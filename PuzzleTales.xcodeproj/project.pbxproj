@@ -45,6 +45,9 @@
 			exceptions = (
 				57BE8194302B570700429FC9 /* Exceptions for "PuzzleTales" folder in "PuzzleTales" target */,
 			);
+			explicitFolders = (
+				Resources/Images,
+			);
 			path = PuzzleTales;
 			sourceTree = "<group>";
 		};

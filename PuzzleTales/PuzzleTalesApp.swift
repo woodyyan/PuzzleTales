@@ -10,6 +10,11 @@ import SwiftData
 
 @main
 struct PuzzleTalesApp: App {
+    @StateObject private var progressStore = ProgressStore()
+    @StateObject private var settingsStore = SettingsStore()
+    
+    private let imageStore = StoryImageStore()
+    
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Item.self,
@@ -25,7 +30,9 @@ struct PuzzleTalesApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            StoryLibraryView(imageStore: imageStore)
+                .environmentObject(progressStore)
+                .environmentObject(settingsStore)
         }
         .modelContainer(sharedModelContainer)
     }

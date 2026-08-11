@@ -1,0 +1,166 @@
+{
+  "stories": [
+    {
+      "id": "mail",
+      "title": "The Last Parcel of the Cloud Post Office",
+      "subtitle": "A tiny courier discovers that the hardest delivery was meant for them.",
+      "coverImage": "Resources/Images/mail/p01.webp",
+      "pages": [
+        {"id":"mail-01","imageName":"Resources/Images/mail/p01.webp","maxColumns":7,"maxRows":7,"caption":"Today, only one last parcel remains undelivered."},
+        {"id":"mail-02","imageName":"Resources/Images/mail/p02.webp","maxColumns":7,"maxRows":7,"caption":"But its address has been blurred by the rain."},
+        {"id":"mail-03","imageName":"Resources/Images/mail/p03.webp","maxColumns":7,"maxRows":8,"caption":"The first headwind sweeps it into Windmill Canyon."},
+        {"id":"mail-04","imageName":"Resources/Images/mail/p04.webp","maxColumns":7,"maxRows":8,"caption":"The cloud whale says the answer lies beyond the storm."},
+        {"id":"mail-05","imageName":"Resources/Images/mail/p05.webp","maxColumns":7,"maxRows":9,"caption":"Thunder tears the route apart, and the little courier nearly loses the parcel."},
+        {"id":"mail-06","imageName":"Resources/Images/mail/p06.webp","maxColumns":7,"maxRows":9,"caption":"Fortunately, a rainbow thread catches them."},
+        {"id":"mail-07","imageName":"Resources/Images/mail/p07.webp","maxColumns":8,"maxRows":10,"caption":"The old postmark points back to their own post office."},
+        {"id":"mail-08","imageName":"Resources/Images/mail/p08.webp","maxColumns":8,"maxRows":10,"caption":"Every delivered letter remembers the little courier."},
+        {"id":"mail-09","imageName":"Resources/Images/mail/p09.webp","maxColumns":8,"maxRows":11,"caption":"Words slowly appear on the parcel: for the most reliable little courier."},
+        {"id":"mail-10","imageName":"Resources/Images/mail/p10.webp","maxColumns":8,"maxRows":11,"caption":"Inside is not another task, but thank-you letters from everyone."},
+        {"id":"mail-11","imageName":"Resources/Images/mail/p11.webp","maxColumns":8,"maxRows":12,"caption":"Every letter delivered on time becomes a small lantern."},
+        {"id":"mail-12","imageName":"Resources/Images/mail/p12.webp","maxColumns":9,"maxRows":12,"caption":"The next morning, they set out again with their very first letter."}
+      ]
+    },
+    {
+      "id": "jungle",
+      "title": "Rainforest Morning Concert",
+      "subtitle": "A missing songbird, a tiny drummer, and a concert saved by friends.",
+      "coverImage": "Resources/Images/jungle/p11.webp",
+      "pages": [
+        {"id":"jungle-01","imageName":"Resources/Images/jungle/p01.webp","maxColumns":7,"maxRows":7,"caption":"The rainforest's annual morning concert is about to begin."},
+        {"id":"jungle-02","imageName":"Resources/Images/jungle/p02.webp","maxColumns":7,"maxRows":7,"caption":"But the lead songbird has disappeared."},
+        {"id":"jungle-03","imageName":"Resources/Images/jungle/p03.webp","maxColumns":7,"maxRows":8,"caption":"A little frog lifts his drum and follows the vine-covered trail."},
+        {"id":"jungle-04","imageName":"Resources/Images/jungle/p04.webp","maxColumns":7,"maxRows":8,"caption":"The old turtle says the song drifted upstream last night."},
+        {"id":"jungle-05","imageName":"Resources/Images/jungle/p05.webp","maxColumns":7,"maxRows":9,"caption":"A butterfly leads the way, and the little frog is no longer afraid."},
+        {"id":"jungle-06","imageName":"Resources/Images/jungle/p06.webp","maxColumns":7,"maxRows":9,"caption":"Among the flowers lies a familiar feather."},
+        {"id":"jungle-07","imageName":"Resources/Images/jungle/p07.webp","maxColumns":8,"maxRows":10,"caption":"A dragonfly saw the bird fly into Echo Canyon."},
+        {"id":"jungle-08","imageName":"Resources/Images/jungle/p08.webp","maxColumns":8,"maxRows":10,"caption":"Deep in the canyon, a hoarse voice is singing."},
+        {"id":"jungle-09","imageName":"Resources/Images/jungle/p09.webp","maxColumns":8,"maxRows":11,"caption":"The songbird practiced in secret until her voice gave out."},
+        {"id":"jungle-10","imageName":"Resources/Images/jungle/p10.webp","maxColumns":8,"maxRows":11,"caption":"The little frog says nothing. He simply begins to drum."},
+        {"id":"jungle-11","imageName":"Resources/Images/jungle/p11.webp","maxColumns":8,"maxRows":12,"caption":"That morning's concert is finished by everyone together."},
+        {"id":"jungle-12","imageName":"Resources/Images/jungle/p12.webp","maxColumns":9,"maxRows":12,"caption":"They promise to write a brand-new song next year."}
+      ]
+    },
+    {
+      "id": "toys",
+      "title": "Midnight at the Toy Store",
+      "subtitle": "A tiny search party discovers why Teddy went missing.",
+      "coverImage": "Resources/Images/toys/p11.webp",
+      "pages": [
+        {"id":"toys-01","imageName":"Resources/Images/toys/p01.webp","maxColumns":7,"maxRows":7,"caption":"When midnight strikes, the toys discover that Teddy is gone."},
+        {"id":"toys-02","imageName":"Resources/Images/toys/p02.webp","maxColumns":7,"maxRows":7,"caption":"The tin soldier calls out: split up and search!"},
+        {"id":"toys-03","imageName":"Resources/Images/toys/p03.webp","maxColumns":7,"maxRows":8,"caption":"The wind-up train checks every inch of its track."},
+        {"id":"toys-04","imageName":"Resources/Images/toys/p04.webp","maxColumns":7,"maxRows":8,"caption":"The doll shakes her head. She has not seen Teddy all night."},
+        {"id":"toys-05","imageName":"Resources/Images/toys/p05.webp","maxColumns":7,"maxRows":9,"caption":"Under the bed, they find a few strands of brown fur."},
+        {"id":"toys-06","imageName":"Resources/Images/toys/p06.webp","maxColumns":7,"maxRows":9,"caption":"The cat says a sound came from the attic."},
+        {"id":"toys-07","imageName":"Resources/Images/toys/p07.webp","maxColumns":8,"maxRows":10,"caption":"In the attic darkness, a familiar pair of eyes appears."},
+        {"id":"toys-08","imageName":"Resources/Images/toys/p08.webp","maxColumns":8,"maxRows":10,"caption":"Teddy had been hiding there all along."},
+        {"id":"toys-09","imageName":"Resources/Images/toys/p09.webp","maxColumns":8,"maxRows":11,"caption":"He whispers that he does not want to leave Grandma."},
+        {"id":"toys-10","imageName":"Resources/Images/toys/p10.webp","maxColumns":8,"maxRows":11,"caption":"Silly bear, she says. You will always be mine."},
+        {"id":"toys-11","imageName":"Resources/Images/toys/p11.webp","maxColumns":8,"maxRows":12,"caption":"That night, the toy store throws a welcome-home party."},
+        {"id":"toys-12","imageName":"Resources/Images/toys/p12.webp","maxColumns":9,"maxRows":12,"caption":"The next morning feels the same, yet somehow different."}
+      ]
+    },
+    {
+      "id": "desert",
+      "title": "Caravan Across the Sands",
+      "subtitle": "A village's last hope follows a trail of stars and courage.",
+      "coverImage": "Resources/Images/desert/p02.webp",
+      "pages": [
+        {"id":"desert-01","imageName":"Resources/Images/desert/p01.webp","maxColumns":7,"maxRows":7,"caption":"The well in Crescent Village runs dry, and the caravan sets out with the village's water."},
+        {"id":"desert-02","imageName":"Resources/Images/desert/p02.webp","maxColumns":7,"maxRows":7,"caption":"Dune after dune stretches on, as if the road will never end."},
+        {"id":"desert-03","imageName":"Resources/Images/desert/p03.webp","maxColumns":7,"maxRows":8,"caption":"When the sandstorm arrives, even the sky is swallowed."},
+        {"id":"desert-04","imageName":"Resources/Images/desert/p04.webp","maxColumns":7,"maxRows":8,"caption":"Only half a bag of water remains."},
+        {"id":"desert-05","imageName":"Resources/Images/desert/p05.webp","maxColumns":7,"maxRows":9,"caption":"An old well in the ruins saves their lives."},
+        {"id":"desert-06","imageName":"Resources/Images/desert/p06.webp","maxColumns":7,"maxRows":9,"caption":"The old camel says that lost travelers should follow the stars."},
+        {"id":"desert-07","imageName":"Resources/Images/desert/p07.webp","maxColumns":8,"maxRows":10,"caption":"That is not an oasis. It is the desert telling a lie."},
+        {"id":"desert-08","imageName":"Resources/Images/desert/p08.webp","maxColumns":8,"maxRows":10,"caption":"The old camel pushes the last sip of water toward the little fox."},
+        {"id":"desert-09","imageName":"Resources/Images/desert/p09.webp","maxColumns":8,"maxRows":11,"caption":"Look! There are trees!"},
+        {"id":"desert-10","imageName":"Resources/Images/desert/p10.webp","maxColumns":8,"maxRows":11,"caption":"Crescent Village finally receives water again."},
+        {"id":"desert-11","imageName":"Resources/Images/desert/p11.webp","maxColumns":8,"maxRows":12,"caption":"That night, rain falls across the desert."},
+        {"id":"desert-12","imageName":"Resources/Images/desert/p12.webp","maxColumns":9,"maxRows":12,"caption":"From then on, the little sand fox becomes the new guide."}
+      ]
+    },
+    {
+      "id": "deep",
+      "title": "Lantern of the Deep",
+      "subtitle": "A brave little fish journeys into darkness to relight the sea.",
+      "coverImage": "Resources/Images/deep/p07.webp",
+      "pages": [
+        {"id":"deep-01","imageName":"Resources/Images/deep/p01.webp","maxColumns":7,"maxRows":7,"caption":"The Heart of Light warmly shines over the coral village."},
+        {"id":"deep-02","imageName":"Resources/Images/deep/p02.webp","maxColumns":7,"maxRows":7,"caption":"One night, the Heart of Light suddenly goes dark."},
+        {"id":"deep-03","imageName":"Resources/Images/deep/p03.webp","maxColumns":7,"maxRows":8,"caption":"Carrying her mother's pearl, the little fish swims alone into the deep."},
+        {"id":"deep-04","imageName":"Resources/Images/deep/p04.webp","maxColumns":7,"maxRows":9,"caption":"On the way, she passes through a shipwreck that has slept for a hundred years."},
+        {"id":"deep-05","imageName":"Resources/Images/deep/p05.webp","maxColumns":7,"maxRows":8,"caption":"Something in the trench is watching her."},
+        {"id":"deep-06","imageName":"Resources/Images/deep/p06.webp","maxColumns":7,"maxRows":7,"caption":"In the deepest darkness, she nearly gives up."},
+        {"id":"deep-07","imageName":"Resources/Images/deep/p07.webp","maxColumns":8,"maxRows":10,"caption":"Just then, a gathering of jellyfish begins to glow."},
+        {"id":"deep-08","imageName":"Resources/Images/deep/p08.webp","maxColumns":8,"maxRows":10,"caption":"The legendary flame rests at the center of the altar."},
+        {"id":"deep-09","imageName":"Resources/Images/deep/p09.webp","maxColumns":8,"maxRows":11,"caption":"Taking the flame requires giving up what is most precious."},
+        {"id":"deep-10","imageName":"Resources/Images/deep/p10.webp","maxColumns":9,"maxRows":12,"caption":"From then on, the whole sea remembers the light of that pearl."}
+      ]
+    },
+    {
+      "id": "bakery",
+      "title": "A Bakery Through the Seasons",
+      "subtitle": "Four seasons of wheat, warmth, and bread shared with friends.",
+      "coverImage": "Resources/Images/bakery/p01.webp",
+      "pages": [
+        {"id":"bakery-01","imageName":"Resources/Images/bakery/p01.webp","maxColumns":7,"maxRows":7,"caption":"In spring, a tiny bakery opens in the forest."},
+        {"id":"bakery-02","imageName":"Resources/Images/bakery/p02.webp","maxColumns":7,"maxRows":7,"caption":"They plant wheat and promise to bake the biggest loaf in autumn."},
+        {"id":"bakery-03","imageName":"Resources/Images/bakery/p03.webp","maxColumns":7,"maxRows":8,"caption":"The scent of the first batch drifts through the whole forest."},
+        {"id":"bakery-04","imageName":"Resources/Images/bakery/p04.webp","maxColumns":7,"maxRows":8,"caption":"By summer, the bakery has become the liveliest place around."},
+        {"id":"bakery-05","imageName":"Resources/Images/bakery/p05.webp","maxColumns":7,"maxRows":9,"caption":"On a stormy night, the bakery feels warmer than ever."},
+        {"id":"bakery-06","imageName":"Resources/Images/bakery/p06.webp","maxColumns":7,"maxRows":9,"caption":"Under the fireflies, they make an autumn promise."},
+        {"id":"bakery-07","imageName":"Resources/Images/bakery/p07.webp","maxColumns":8,"maxRows":10,"caption":"Autumn arrives with a golden harvest."},
+        {"id":"bakery-08","imageName":"Resources/Images/bakery/p08.webp","maxColumns":8,"maxRows":10,"caption":"Bread made from new wheat sweetens every heart."},
+        {"id":"bakery-09","imageName":"Resources/Images/bakery/p09.webp","maxColumns":8,"maxRows":11,"caption":"When the first snow falls, the bakery lights stay on."},
+        {"id":"bakery-10","imageName":"Resources/Images/bakery/p10.webp","maxColumns":9,"maxRows":12,"caption":"Through every season, there is always a place for you."}
+      ]
+    },
+    {
+      "id": "sky",
+      "title": "Treasure of the Sky Islands",
+      "subtitle": "A flying boat, a torn map, and treasure that grows new stories.",
+      "coverImage": "Resources/Images/sky/p03.webp",
+      "pages": [
+        {"id":"sky-01","imageName":"Resources/Images/sky/p01.webp","maxColumns":7,"maxRows":7,"caption":"In the attic of an old curiosity shop, a little fox finds a torn treasure map."},
+        {"id":"sky-02","imageName":"Resources/Images/sky/p02.webp","maxColumns":7,"maxRows":7,"caption":"They turn an old wooden boat into a boat that can fly."},
+        {"id":"sky-03","imageName":"Resources/Images/sky/p03.webp","maxColumns":7,"maxRows":8,"caption":"The moment they cross the clouds, the world becomes small."},
+        {"id":"sky-04","imageName":"Resources/Images/sky/p04.webp","maxColumns":7,"maxRows":8,"caption":"Their first trial is a thundercloud wall that eats ships."},
+        {"id":"sky-05","imageName":"Resources/Images/sky/p05.webp","maxColumns":7,"maxRows":9,"caption":"Beyond the storm, a rainbow is waiting."},
+        {"id":"sky-06","imageName":"Resources/Images/sky/p06.webp","maxColumns":7,"maxRows":9,"caption":"The wounded airship lands on a nameless island."},
+        {"id":"sky-07","imageName":"Resources/Images/sky/p07.webp","maxColumns":8,"maxRows":10,"caption":"New island friends help repair its wings."},
+        {"id":"sky-08","imageName":"Resources/Images/sky/p08.webp","maxColumns":8,"maxRows":10,"caption":"Deep in the ruins, the missing corner of the map reveals its answer."},
+        {"id":"sky-09","imageName":"Resources/Images/sky/p09.webp","maxColumns":8,"maxRows":11,"caption":"The legendary treasure is a bag of glowing seeds."},
+        {"id":"sky-10","imageName":"Resources/Images/sky/p10.webp","maxColumns":9,"maxRows":12,"caption":"Wherever the treasure is planted, new stories will grow."}
+      ]
+    },
+    {
+      "id": "classic",
+      "title": "Four Seasons Gallery",
+      "subtitle": "A relaxed collection of villages, forests, lakes, markets, and snow.",
+      "coverImage": "Resources/Images/village1.webp",
+      "pages": [
+        {"id":"classic-01","imageName":"Resources/Images/village1.webp","maxColumns":7,"maxRows":7,"caption":"Sakura Village: The Girl in Red"},
+        {"id":"classic-02","imageName":"Resources/Images/village2.webp","maxColumns":7,"maxRows":7,"caption":"Sakura Village: The Gardener and the Dog"},
+        {"id":"classic-03","imageName":"Resources/Images/village3.webp","maxColumns":7,"maxRows":7,"caption":"Sakura Village: Kite Day"},
+        {"id":"classic-04","imageName":"Resources/Images/village4.webp","maxColumns":7,"maxRows":8,"caption":"Sakura Village: Umbrella in the Rain"},
+        {"id":"classic-05","imageName":"Resources/Images/seaside1.webp","maxColumns":7,"maxRows":8,"caption":"Seaside: Building a Sandcastle"},
+        {"id":"classic-06","imageName":"Resources/Images/seaside2.webp","maxColumns":7,"maxRows":8,"caption":"Seaside: The Fisherman and the Cat"},
+        {"id":"classic-07","imageName":"Resources/Images/seaside3.webp","maxColumns":7,"maxRows":9,"caption":"Seaside: Collecting Shells"},
+        {"id":"classic-08","imageName":"Resources/Images/seaside4.webp","maxColumns":7,"maxRows":9,"caption":"Seaside: A Family Bike Ride"},
+        {"id":"classic-09","imageName":"Resources/Images/forest1.webp","maxColumns":7,"maxRows":9,"caption":"Forest: The Squirrel and the Rabbit"},
+        {"id":"classic-10","imageName":"Resources/Images/forest2.webp","maxColumns":8,"maxRows":10,"caption":"Forest: Reading on the Porch"},
+        {"id":"classic-11","imageName":"Resources/Images/forest3.webp","maxColumns":8,"maxRows":10,"caption":"Forest: The Bear Cub and the Fox"},
+        {"id":"classic-12","imageName":"Resources/Images/lake1.webp","maxColumns":8,"maxRows":10,"caption":"Starlit Lake: Campfire Night"},
+        {"id":"classic-13","imageName":"Resources/Images/lake2.webp","maxColumns":8,"maxRows":11,"caption":"Starlit Lake: A Quiet Canoe"},
+        {"id":"classic-14","imageName":"Resources/Images/lake3.webp","maxColumns":8,"maxRows":11,"caption":"Starlit Lake: Watching the Stars"},
+        {"id":"classic-15","imageName":"Resources/Images/onsen1.webp","maxColumns":8,"maxRows":11,"caption":"Snowy Hot Spring: The Red Panda"},
+        {"id":"classic-16","imageName":"Resources/Images/onsen2.webp","maxColumns":8,"maxRows":12,"caption":"Snowy Hot Spring: A Winter Yukata"},
+        {"id":"classic-17","imageName":"Resources/Images/onsen3.webp","maxColumns":8,"maxRows":12,"caption":"Snowy Hot Spring: Building a Snowman"},
+        {"id":"classic-18","imageName":"Resources/Images/market1.webp","maxColumns":8,"maxRows":12,"caption":"Garden Market: Fresh Flowers"},
+        {"id":"classic-19","imageName":"Resources/Images/market2.webp","maxColumns":9,"maxRows":12,"caption":"Garden Market: Balloon Day"},
+        {"id":"classic-20","imageName":"Resources/Images/market3.webp","maxColumns":9,"maxRows":12,"caption":"Garden Market: The Gardener"}
+      ]
+    }
+  ]
+}
