@@ -143,7 +143,8 @@ final class PuzzleViewModel: ObservableObject {
         self.image = imageStore.image(named: level.imageName)
     }
 
-    deinit {
+    // Runs on the main actor, so the timer and hint task can be cleaned up safely.
+    isolated deinit {
         timer?.invalidate()
         hintTask?.cancel()
     }

@@ -4,9 +4,14 @@ import Foundation
 /// Sound effects synthesised at runtime: no audio assets, no licensing, and the
 /// pitch can follow the combo streak. Tones are rendered offline into PCM
 /// buffers and played through a small pool of player nodes so effects overlap.
-@MainActor
-final class SoundService {
+///
+/// Not main-actor bound: audio session activation, engine start, and synthesis
+/// all run on a private serial queue so they never block the UI.
+nonisolated final class SoundService: @unchecked Sendable {
     static let shared = SoundService()
+
+    /// Every mutable member below is touched only on this queue.
+    private let queue = DispatchQueue(label: "com.woodystudio.PuzzleTales.sound", qos: .userInitiated)
 
     private let engine = AVAudioEngine()
     private let sampleRate: Double = 44_100
@@ -76,6 +81,12 @@ final class SoundService {
     // MARK: - Playback
 
     private func play(_ tones: [Tone]) {
+        queue.async { [self] in
+            playOnQueue(tones)
+        }
+    }
+
+    private func playOnQueue(_ tones: [Tone]) {
         guard let buffer = render(tones) else { return }
         prepareIfNeeded()
         guard engine.isRunning || startEngine() else { return }
@@ -117,7 +128,7 @@ final class SoundService {
 
     // MARK: - Synthesis
 
-    private lazy var format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1)!
+    private let format = AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 1)!
 
     private func render(_ tones: [Tone]) -> AVAudioPCMBuffer? {
         guard !tones.isEmpty else { return nil }
