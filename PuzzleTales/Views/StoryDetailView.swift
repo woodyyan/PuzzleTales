@@ -58,6 +58,8 @@ private struct StoryHeader: View {
                     .frame(maxWidth: .infinity)
                     .frame(height: 220)
                     .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                    .contentShape(Rectangle())
+                    .allowsHitTesting(false)
             }
 
             VStack(alignment: .leading, spacing: 6) {
@@ -112,6 +114,7 @@ private struct StoryLevelRow: View {
                     .scaledToFill()
                     .frame(width: 56, height: 76)
                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .contentShape(Rectangle())
                     .grayscale(isUnlocked ? 0 : 0.8)
                     .opacity(isUnlocked ? 1 : 0.45)
             }
@@ -123,6 +126,7 @@ private struct StoryLevelRow: View {
         .padding(12)
         .background(Color(uiColor: .secondarySystemBackground))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .opacity(isUnlocked ? 1 : 0.72)
     }
 }

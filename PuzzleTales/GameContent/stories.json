@@ -1,6 +1,3262 @@
 {
   "stories": [
     {
+      "id": "scarves",
+      "title": {
+        "en": "Little Bear's Cozy Scarf Shop",
+        "zh-Hans": "小熊的暖围巾铺",
+        "zh-Hant": "小熊的暖圍巾鋪"
+      },
+      "subtitle": {
+        "en": "A kind bear knits warmth for the whole forest, and the forest knits some back.",
+        "zh-Hans": "小熊为整片森林织出温暖，森林也把温暖织还给了它。",
+        "zh-Hant": "小熊為整片森林織出溫暖，森林也把溫暖織還給了它。"
+      },
+      "coverImage": "GameContent/Images/scarves/p01.webp",
+      "pages": [
+        {
+          "id": "scarves-01",
+          "imageName": "GameContent/Images/scarves/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "As the autumn wind rises, Woolly the bear sees the little animals shivering and decides to knit scarves for everyone.",
+            "zh-Hans": "秋风起，小熊阿绒看见森林里的小动物冻得发抖，决心为大家织围巾。",
+            "zh-Hant": "秋風起，小熊阿絨看見森林裡的小動物凍得發抖，決心為大家織圍巾。"
+          }
+        },
+        {
+          "id": "scarves-02",
+          "imageName": "GameContent/Images/scarves/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "He tidies the little workshop in his treehouse attic, ready to turn it into a cozy scarf shop.",
+            "zh-Hans": "他收拾树屋阁楼的小工坊，准备把它变成温暖的围巾铺。",
+            "zh-Hant": "他收拾樹屋閣樓的小工坊，準備把它變成溫暖的圍巾鋪。"
+          }
+        },
+        {
+          "id": "scarves-03",
+          "imageName": "GameContent/Images/scarves/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "The cupboard swings open and colorful balls of yarn tumble everywhere. Woolly can't stop smiling.",
+            "zh-Hans": "柜门一开，五颜六色的毛线球滚了满地，阿绒笑得合不拢嘴。",
+            "zh-Hant": "櫃門一開，五顏六色的毛線球滾了滿地，阿絨笑得合不攏嘴。"
+          }
+        },
+        {
+          "id": "scarves-04",
+          "imageName": "GameContent/Images/scarves/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "He sets the old loom by the window and carefully threads the very first strand.",
+            "zh-Hans": "他把旧织机架到窗边，仔细穿好第一根彩线。",
+            "zh-Hant": "他把舊織機架到窗邊，仔細穿好第一根綵線。"
+          }
+        },
+        {
+          "id": "scarves-05",
+          "imageName": "GameContent/Images/scarves/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "The first orange scarf is finished. Wrapped around the little rabbit's neck, it feels toasty warm.",
+            "zh-Hans": "第一条橙色围巾织好了，围在小兔子脖子上，暖烘烘的。",
+            "zh-Hant": "第一條橙色圍巾織好了，圍在小兔子脖子上，暖烘烘的。"
+          }
+        },
+        {
+          "id": "scarves-06",
+          "imageName": "GameContent/Images/scarves/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "The squirrel gets a blueberry-blue scarf, and her fluffy tail is never cold again.",
+            "zh-Hans": "小松鼠得到一条蓝莓色围巾，蓬松的尾巴再也不怕冷了。",
+            "zh-Hant": "小松鼠得到一條藍莓色圍巾，蓬鬆的尾巴再也不怕冷了。"
+          }
+        },
+        {
+          "id": "scarves-07",
+          "imageName": "GameContent/Images/scarves/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Late at night, Woolly is still knitting a star-covered scarf by lamplight, the little rabbit quietly by his side.",
+            "zh-Hans": "夜深了，阿绒还在灯下织着缀满星星的围巾，小兔子静静陪在一旁。",
+            "zh-Hant": "夜深了，阿絨還在燈下織著綴滿星星的圍巾，小兔子靜靜陪在一旁。"
+          }
+        },
+        {
+          "id": "scarves-08",
+          "imageName": "GameContent/Images/scarves/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "The yarn is running out, so the forest friends line up with balls of yarn from their own homes.",
+            "zh-Hans": "毛线快用完了，森林朋友们抱着自家的毛线球排队送来。",
+            "zh-Hant": "毛線快用完了，森林朋友們抱著自家的毛線球排隊送來。"
+          }
+        },
+        {
+          "id": "scarves-09",
+          "imageName": "GameContent/Images/scarves/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Everyone sits in a circle knitting together, and the little workshop fills with laughter.",
+            "zh-Hans": "大家围坐成一圈一起织围巾，小工坊里满是笑声。",
+            "zh-Hant": "大家圍坐成一圈一起織圍巾，小工坊裡滿是笑聲。"
+          }
+        },
+        {
+          "id": "scarves-10",
+          "imageName": "GameContent/Images/scarves/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The first snow falls, and every animal in the square wears a colorful scarf.",
+            "zh-Hans": "初雪落下，广场上的每个小动物都围着彩色围巾。",
+            "zh-Hant": "初雪落下，廣場上的每個小動物都圍著彩色圍巾。"
+          }
+        },
+        {
+          "id": "scarves-11",
+          "imageName": "GameContent/Images/scarves/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "Together the friends knit a rainbow scarf and secretly wrap it around Woolly's neck.",
+            "zh-Hans": "朋友们合力织成一条彩虹围巾，悄悄围到阿绒的脖子上。",
+            "zh-Hant": "朋友們合力織成一條彩虹圍巾，悄悄圍到阿絨的脖子上。"
+          }
+        },
+        {
+          "id": "scarves-12",
+          "imageName": "GameContent/Images/scarves/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "The long table is full of hot cocoa. Wearing their scarves, everyone sits in the snowy square, warm all over.",
+            "zh-Hans": "长桌摆满热可可，大家戴着围巾坐在飘雪的广场上，暖意融融。",
+            "zh-Hant": "長桌擺滿熱可可，大家戴著圍巾坐在飄雪的廣場上，暖意融融。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tidegarden",
+      "title": {
+        "en": "Night Visitor of the Tide Garden",
+        "zh-Hans": "潮汐花园的夜访客",
+        "zh-Hant": "潮汐花園的夜訪客"
+      },
+      "subtitle": {
+        "en": "Who fixes the seaside garden while everyone sleeps? An otter detective finds out.",
+        "zh-Hans": "是谁趁大家睡着时修好了海边花园？水獭侦探要查个明白。",
+        "zh-Hant": "是誰趁大家睡著時修好了海邊花園？水獺偵探要查個明白。"
+      },
+      "coverImage": "GameContent/Images/tidegarden/p01.webp",
+      "pages": [
+        {
+          "id": "tidegarden-01",
+          "imageName": "GameContent/Images/tidegarden/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "Overnight, the toppled fence in the cliffside garden stands upright again, leaving only a trail of wet little footprints in the sand.",
+            "zh-Hans": "海崖花园被吹倒的篱笆一夜之间被扶正，沙地上只留一串湿漉漉的小脚印。",
+            "zh-Hant": "海崖花園被吹倒的籬笆一夜之間被扶正，沙地上只留一串溼漉漉的小腳印。"
+          }
+        },
+        {
+          "id": "tidegarden-02",
+          "imageName": "GameContent/Images/tidegarden/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "Ripple the otter detective raises her seashell magnifier and follows the prints along a boardwalk hung with colorful glass floats.",
+            "zh-Hans": "小水獭侦探阿涟举起贝壳放大镜，跟着脚印穿过挂满彩色玻璃浮标的木栈道。",
+            "zh-Hant": "小水獺偵探阿漣舉起貝殼放大鏡，跟著腳印穿過掛滿彩色玻璃浮標的木棧道。"
+          }
+        },
+        {
+          "id": "tidegarden-03",
+          "imageName": "GameContent/Images/tidegarden/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "The broken pinwheel in the flower bed has been fixed too, and beside it lies a blue shell no one has seen before.",
+            "zh-Hans": "花圃里断掉的小风车也被修好了，旁边多出一枚从没见过的蓝贝壳。",
+            "zh-Hant": "花圃裡斷掉的小風車也被修好了，旁邊多出一枚從沒見過的藍貝殼。"
+          }
+        },
+        {
+          "id": "tidegarden-04",
+          "imageName": "GameContent/Images/tidegarden/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Under the drying fishing nets, Ripple finds glowing seaweed and half of a round mark.",
+            "zh-Hans": "晾晒的渔网下，阿涟发现会发亮的海藻和半枚圆圆的印痕。",
+            "zh-Hant": "晾曬的漁網下，阿漣發現會發亮的海藻和半枚圓圓的印痕。"
+          }
+        },
+        {
+          "id": "tidegarden-05",
+          "imageName": "GameContent/Images/tidegarden/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "The neighbors gossip about the \"night visitor\" in the square while Ripple measures the footprints in the sand.",
+            "zh-Hans": "邻居们在广场议论「夜访者」，阿涟在沙地上比对着那串脚印的大小。",
+            "zh-Hant": "鄰居們在廣場議論「夜訪者」，阿漣在沙地上比對著那串腳印的大小。"
+          }
+        },
+        {
+          "id": "tidegarden-06",
+          "imageName": "GameContent/Images/tidegarden/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "At dusk, Ripple hides in the colorful greenhouse. A blurry little shadow darts past the window.",
+            "zh-Hans": "黄昏，阿涟躲在彩色花房里守候，窗外一个模糊的小影子匆匆掠过。",
+            "zh-Hant": "黃昏，阿漣躲在彩色花房裡守候，窗外一個模糊的小影子匆匆掠過。"
+          }
+        },
+        {
+          "id": "tidegarden-07",
+          "imageName": "GameContent/Images/tidegarden/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "At the tide pool, the prints vanish behind barnacle-covered rocks, leaving only a wet trail into a crack.",
+            "zh-Hans": "追到潮池边，脚印在覆满藤壶的礁石后消失，只剩一道水痕通向石缝。",
+            "zh-Hant": "追到潮池邊，腳印在覆滿藤壺的礁石後消失，只剩一道水痕通向石縫。"
+          }
+        },
+        {
+          "id": "tidegarden-08",
+          "imageName": "GameContent/Images/tidegarden/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Through a curtain of seaweed, a shy little octopus stands on tiptoe, mending the crab's wooden house.",
+            "zh-Hans": "钻过海藻帘，岩洞里一只害羞的小章鱼正踮脚修补小螃蟹的木屋。",
+            "zh-Hant": "鑽過海藻簾，巖洞裡一隻害羞的小章魚正踮腳修補小螃蟹的木屋。"
+          }
+        },
+        {
+          "id": "tidegarden-09",
+          "imageName": "GameContent/Images/tidegarden/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The truth comes out: the octopus is shy by day and quietly fixes things at night, hoping to make friends.",
+            "zh-Hans": "真相揭开：小章鱼白天怕生，只在夜里悄悄帮大家修东西，是想交个朋友。",
+            "zh-Hant": "真相揭開：小章魚白天怕生，只在夜裡悄悄幫大家修東西，是想交個朋友。"
+          }
+        },
+        {
+          "id": "tidegarden-10",
+          "imageName": "GameContent/Images/tidegarden/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Ripple lifts her little lamp and, for the first time, lights up the octopus's bashful smile and a floor full of tools.",
+            "zh-Hans": "阿涟举起小灯，第一次照亮小章鱼不好意思的笑脸和满地的修理工具。",
+            "zh-Hant": "阿漣舉起小燈，第一次照亮小章魚不好意思的笑臉和滿地的修理工具。"
+          }
+        },
+        {
+          "id": "tidegarden-11",
+          "imageName": "GameContent/Images/tidegarden/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "The next morning, everyone saves their chores for daytime and sets out tea and snacks to wait for it.",
+            "zh-Hans": "第二天清晨，大家把活儿留到白天，摆好茶点一起等它来。",
+            "zh-Hant": "第二天清晨，大家把活兒留到白天，擺好茶點一起等它來。"
+          }
+        },
+        {
+          "id": "tidegarden-12",
+          "imageName": "GameContent/Images/tidegarden/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "In the sunny seaside garden, the little octopus finally sits with everyone as the colorful floats sway in the breeze.",
+            "zh-Hans": "阳光下的海边花园，小章鱼终于和大家坐在一起，彩色浮标在风里轻轻摇晃。",
+            "zh-Hant": "陽光下的海邊花園，小章魚終於和大家坐在一起，彩色浮標在風裡輕輕搖晃。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "amberwood",
+      "title": {
+        "en": "The Lost Shadows of Amberwood",
+        "zh-Hans": "琥珀林失影谜案",
+        "zh-Hant": "琥珀林失影謎案"
+      },
+      "subtitle": {
+        "en": "Shadows are vanishing in the amber forest, and a badger detective follows the silver trail.",
+        "zh-Hans": "琥珀森林的影子接连消失，小獾侦探沿着银色脚印追查。",
+        "zh-Hant": "琥珀森林的影子接連消失，小獾偵探沿著銀色腳印追查。"
+      },
+      "coverImage": "GameContent/Images/amberwood/p01.webp",
+      "pages": [
+        {
+          "id": "amberwood-01",
+          "imageName": "GameContent/Images/amberwood/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "One morning in Amberwood, Bramble the badger detective finds that the squirrel's shadow is gone, leaving only a trail of silver footprints.",
+            "zh-Hans": "琥珀森林的清晨，小獾侦探阿影发现松鼠的影子不见了，只剩一串银色脚印。",
+            "zh-Hant": "琥珀森林的清晨，小獾偵探阿影發現松鼠的影子不見了，只剩一串銀色腳印。"
+          }
+        },
+        {
+          "id": "amberwood-02",
+          "imageName": "GameContent/Images/amberwood/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "Carrying a bronze lantern, Bramble follows the glowing silver prints down a misty path of red leaves.",
+            "zh-Hans": "阿影提着青铜灯，沿着发光的银色脚印走进雾气弥漫的红叶小径。",
+            "zh-Hant": "阿影提著青銅燈，沿著發光的銀色腳印走進霧氣瀰漫的紅葉小徑。"
+          }
+        },
+        {
+          "id": "amberwood-03",
+          "imageName": "GameContent/Images/amberwood/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "In the stream under the wooden bridge floats a wriggling scrap of shadow, and curious fish circle around it.",
+            "zh-Hans": "木桥下的溪水里漂着一片会动的影子碎片，好奇的鱼儿围着他打转。",
+            "zh-Hant": "木橋下的溪水裡漂著一片會動的影子碎片，好奇的魚兒圍著他打轉。"
+          }
+        },
+        {
+          "id": "amberwood-04",
+          "imageName": "GameContent/Images/amberwood/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Cries ring out in the treehouse village: the rabbit's and the hedgehog's shadows have vanished in the sunlight too.",
+            "zh-Hans": "树屋村里传来惊呼：兔子和小刺猬的影子也在阳光下消失了。",
+            "zh-Hant": "樹屋村裡傳來驚呼：兔子和小刺蝟的影子也在陽光下消失了。"
+          }
+        },
+        {
+          "id": "amberwood-05",
+          "imageName": "GameContent/Images/amberwood/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "On a mossy boulder, a small puff of breathing purple-black mist shyly slips away.",
+            "zh-Hans": "青苔巨石上，一小团会呼吸的紫黑色雾气害羞地溜走了。",
+            "zh-Hant": "青苔巨石上，一小團會呼吸的紫黑色霧氣害羞地溜走了。"
+          }
+        },
+        {
+          "id": "amberwood-06",
+          "imageName": "GameContent/Images/amberwood/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "On the low branches around a mushroom ring, torn shadows hang in the air like strips of cloth.",
+            "zh-Hans": "蘑菇圈的低枝上，被撕碎的影子像布片一样晾在半空。",
+            "zh-Hant": "蘑菇圈的低枝上，被撕碎的影子像布片一樣晾在半空。"
+          }
+        },
+        {
+          "id": "amberwood-07",
+          "imageName": "GameContent/Images/amberwood/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Bramble crawls into a tunnel of roots, where shadows sway and dance on the walls like a tiny theater.",
+            "zh-Hans": "阿影钻进树根隧道，洞壁上的影子像小剧场一样晃动起舞。",
+            "zh-Hant": "阿影鑽進樹根隧道，洞壁上的影子像小劇場一樣晃動起舞。"
+          }
+        },
+        {
+          "id": "amberwood-08",
+          "imageName": "GameContent/Images/amberwood/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Deep in an amber crystal cave, a round little shadow creature hugs a pile of borrowed shadows.",
+            "zh-Hans": "琥珀晶洞深处，一只圆滚滚的小影子兽抱着一堆借来的影子。",
+            "zh-Hant": "琥珀晶洞深處，一隻圓滾滾的小影子獸抱著一堆借來的影子。"
+          }
+        },
+        {
+          "id": "amberwood-09",
+          "imageName": "GameContent/Images/amberwood/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The truth comes out: the shadow creature never had a shadow of its own. It borrowed them so it wouldn't feel so alone.",
+            "zh-Hans": "真相揭开：影子兽从没有自己的影子，借影子只是想不那么孤单。",
+            "zh-Hant": "真相揭開：影子獸從沒有自己的影子，借影子只是想不那麼孤單。"
+          }
+        },
+        {
+          "id": "amberwood-10",
+          "imageName": "GameContent/Images/amberwood/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Bramble raises the lantern, and for the first time the little creature sees a shadow of its very own on the crystal floor.",
+            "zh-Hans": "阿影举起提灯，小影子兽第一次在晶石地上看见属于自己的影子。",
+            "zh-Hant": "阿影舉起提燈，小影子獸第一次在晶石地上看見屬於自己的影子。"
+          }
+        },
+        {
+          "id": "amberwood-11",
+          "imageName": "GameContent/Images/amberwood/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "The forest holds a shadow-puppet night. Everyone's shadow is back, and laughter fills Amberwood.",
+            "zh-Hans": "森林里办起影子戏夜会，大家的影子都回来了，笑声传遍琥珀林。",
+            "zh-Hant": "森林裡辦起影子戲夜會，大家的影子都回來了，笑聲傳遍琥珀林。"
+          }
+        },
+        {
+          "id": "amberwood-12",
+          "imageName": "GameContent/Images/amberwood/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "On the moonlit path, Bramble and the little shadow creature walk home side by side, their shadows together at last.",
+            "zh-Hans": "月光下的林道上，阿影和小影子兽并肩回家，两个影子终于形影不离。",
+            "zh-Hant": "月光下的林道上，阿影和小影子獸並肩回家，兩個影子終於形影不離。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "moonclock",
+      "title": {
+        "en": "The Moonlight Star Lantern Mystery",
+        "zh-Hans": "月光星灯塔谜案",
+        "zh-Hant": "月光星燈塔謎案"
+      },
+      "subtitle": {
+        "en": "The lighthouse lantern has gone dark, and a fox detective follows a trail of stardust.",
+        "zh-Hans": "星灯塔突然熄灭，小狐狸侦探循着星尘寻找真相。",
+        "zh-Hant": "星燈塔突然熄滅，小狐狸偵探循著星塵尋找真相。"
+      },
+      "coverImage": "GameContent/Images/moonclock/p01.webp",
+      "pages": [
+        {
+          "id": "moonclock-01",
+          "imageName": "GameContent/Images/moonclock/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "The Star Lantern Tower in Moonlight Town suddenly goes dark. At its foot, Scout the fox detective finds twinkling stardust.",
+            "zh-Hans": "月光镇的星灯塔忽然熄灭，小狐狸侦探阿寻在塔下发现了闪烁的星尘。",
+            "zh-Hant": "月光鎮的星燈塔忽然熄滅，小狐狸偵探阿尋在塔下發現了閃爍的星塵。"
+          }
+        },
+        {
+          "id": "moonclock-02",
+          "imageName": "GameContent/Images/moonclock/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "Scout follows the stardust inside the tower, where a sliver of blue crystal hides among the colorful gears.",
+            "zh-Hans": "阿寻跟着星尘走进塔内，彩色齿轮间藏着一片蓝色水晶碎屑。",
+            "zh-Hant": "阿尋跟著星塵走進塔內，彩色齒輪間藏著一片藍色水晶碎屑。"
+          }
+        },
+        {
+          "id": "moonclock-03",
+          "imageName": "GameContent/Images/moonclock/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "The stardust drifts through the alleys of the hanging gardens and vanishes at a half-open round door.",
+            "zh-Hans": "星尘穿过悬空花园的小巷，在一扇半开的圆门前消失了。",
+            "zh-Hant": "星塵穿過懸空花園的小巷，在一扇半開的圓門前消失了。"
+          }
+        },
+        {
+          "id": "moonclock-04",
+          "imageName": "GameContent/Images/moonclock/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "On the canal's stone bridge lies a tiny footprint, and someone seems to be hurrying away in the distance.",
+            "zh-Hans": "运河石桥上留着一枚小小的脚印，远处似乎有谁正匆匆离开。",
+            "zh-Hant": "運河石橋上留著一枚小小的腳印，遠處似乎有誰正匆匆離開。"
+          }
+        },
+        {
+          "id": "moonclock-05",
+          "imageName": "GameContent/Images/moonclock/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "A giant gear door swings open, and Scout chases into a secret passage full of pipes and crystal lamps.",
+            "zh-Hans": "一扇巨大的齿轮门转开，阿寻追进布满管道和晶灯的秘密通道。",
+            "zh-Hant": "一扇巨大的齒輪門轉開，阿尋追進佈滿管道和晶燈的秘密通道。"
+          }
+        },
+        {
+          "id": "moonclock-06",
+          "imageName": "GameContent/Images/moonclock/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "In the underground observatory, the star-shaped lamp stand is empty, and firefly-like sparks point deeper still.",
+            "zh-Hans": "地下观测室里，星形灯座空空如也，萤火虫般的光点指向更深处。",
+            "zh-Hant": "地下觀測室裡，星形燈座空空如也，螢火蟲般的光點指向更深處。"
+          }
+        },
+        {
+          "id": "moonclock-07",
+          "imageName": "GameContent/Images/moonclock/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Scout crawls through a tunnel of colorful pipes, and gentle starlight glows behind a round hatch at the end.",
+            "zh-Hans": "阿寻钻过彩色管道隧道，尽头的圆舱门后透出温柔星光。",
+            "zh-Hant": "阿尋鑽過彩色管道隧道，盡頭的圓艙門後透出溫柔星光。"
+          }
+        },
+        {
+          "id": "moonclock-08",
+          "imageName": "GameContent/Images/moonclock/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "In the rooftop greenhouse, the missing star lantern rests in a nest of vines, guarded by a nervous little dormouse mechanic.",
+            "zh-Hans": "屋顶温室里，失踪的星灯躺在藤蔓鸟巢中，小睡鼠修理师紧张地守在旁边。",
+            "zh-Hant": "屋頂溫室裡，失蹤的星燈躺在藤蔓鳥巢中，小睡鼠修理師緊張地守在旁邊。"
+          }
+        },
+        {
+          "id": "moonclock-09",
+          "imageName": "GameContent/Images/moonclock/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The truth comes out: the lantern wasn't stolen. It was borrowed to keep a family of lost baby fireflies warm.",
+            "zh-Hans": "真相揭开：星灯不是被偷走，它被借来为一窝迷路的小萤火虫取暖。",
+            "zh-Hant": "真相揭開：星燈不是被偷走，它被借來為一窩迷路的小螢火蟲取暖。"
+          }
+        },
+        {
+          "id": "moonclock-10",
+          "imageName": "GameContent/Images/moonclock/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Scout and the dormouse fix the lantern together until it shines bright and warm again.",
+            "zh-Hans": "阿寻和小睡鼠一起修好星灯，让它重新发出明亮温暖的光。",
+            "zh-Hant": "阿尋和小睡鼠一起修好星燈，讓它重新發出明亮溫暖的光。"
+          }
+        },
+        {
+          "id": "moonclock-11",
+          "imageName": "GameContent/Images/moonclock/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "They carry the lantern up the spiral stairs, the fireflies following behind in a glowing line.",
+            "zh-Hans": "他们带着修好的星灯登上螺旋塔梯，萤火虫们在身后排成发光的队伍。",
+            "zh-Hant": "他們帶著修好的星燈登上螺旋塔梯，螢火蟲們在身後排成發光的隊伍。"
+          }
+        },
+        {
+          "id": "moonclock-12",
+          "imageName": "GameContent/Images/moonclock/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "The star lantern lights up Moonlight Town once more. The lost fireflies find their way, and Scout finds the answer.",
+            "zh-Hans": "星灯再度照亮月光镇，迷路的小萤火虫找到方向，阿寻也找到了谜题的答案。",
+            "zh-Hant": "星燈再度照亮月光鎮，迷路的小螢火蟲找到方向，阿尋也找到了謎題的答案。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "paintbrush",
+      "title": {
+        "en": "The Missing Paintbrushes",
+        "zh-Hans": "失踪的画笔",
+        "zh-Hant": "失蹤的畫筆"
+      },
+      "subtitle": {
+        "en": "Brushes keep disappearing, yet a sunrise painting keeps growing more beautiful.",
+        "zh-Hans": "画笔接连失踪，日出画却越画越美——小兔侦探要找出答案。",
+        "zh-Hant": "畫筆接連失蹤，日出畫卻越畫越美——小兔偵探要找出答案。"
+      },
+      "coverImage": "GameContent/Images/paintbrush/p01.webp",
+      "pages": [
+        {
+          "id": "paintbrush-01",
+          "imageName": "GameContent/Images/paintbrush/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "The forest studio is open! Dabs the rabbit detective lays out paints, brushes, and canvases, ready to welcome friends.",
+            "zh-Hans": "森林画室开门啦，小兔侦探阿绘摆好颜料、画笔和画布，准备迎接朋友们。",
+            "zh-Hant": "森林畫室開門啦，小兔偵探阿繪擺好顏料、畫筆和畫布，準備迎接朋友們。"
+          }
+        },
+        {
+          "id": "paintbrush-02",
+          "imageName": "GameContent/Images/paintbrush/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "The next morning, a brush is missing, yet the sunrise painting on the easel has a fresh new stroke of color.",
+            "zh-Hans": "第二天清晨，一支画笔不见了，画架上的日出画却多了一道新鲜的颜色。",
+            "zh-Hant": "第二天清晨，一支畫筆不見了，畫架上的日出畫卻多了一道新鮮的顏色。"
+          }
+        },
+        {
+          "id": "paintbrush-03",
+          "imageName": "GameContent/Images/paintbrush/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Day after day, brushes vanish one by one while the sunrise painting grows ever lovelier. Dabs decides to find out why.",
+            "zh-Hans": "接连几天，画笔一支支消失，日出画却越画越美，阿绘决定查个明白。",
+            "zh-Hant": "接連幾天，畫筆一支支消失，日出畫卻越畫越美，阿繪決定查個明白。"
+          }
+        },
+        {
+          "id": "paintbrush-04",
+          "imageName": "GameContent/Images/paintbrush/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "At dusk, Dabs keeps watch in the studio and finds colorful paint footprints leading from the brush cup deep into the forest.",
+            "zh-Hans": "傍晚，阿绘躲进画室守夜，发现彩色颜料脚印从画笔杯一直通向森林深处。",
+            "zh-Hant": "傍晚，阿繪躲進畫室守夜，發現彩色顏料腳印從畫筆杯一直通向森林深處。"
+          }
+        },
+        {
+          "id": "paintbrush-05",
+          "imageName": "GameContent/Images/paintbrush/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Following the dots of paint, Dabs reaches an old oak where warm light glows from the owl's cottage at the top.",
+            "zh-Hans": "它循着颜料点来到老橡树下，树顶的猫头鹰小屋窗口正透出暖暖的光。",
+            "zh-Hant": "它循著顏料點來到老橡樹下，樹頂的貓頭鷹小屋視窗正透出暖暖的光。"
+          }
+        },
+        {
+          "id": "paintbrush-06",
+          "imageName": "GameContent/Images/paintbrush/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Dabs sees a little squirrel carrying brushes upstairs. She looks worried, nothing like a brush thief.",
+            "zh-Hans": "阿绘看见小松鼠抱着画笔上楼，可它神情焦急，一点也不像偷画笔的坏蛋。",
+            "zh-Hant": "阿繪看見小松鼠抱著畫筆上樓，可它神情焦急，一點也不像偷畫筆的壞蛋。"
+          }
+        },
+        {
+          "id": "paintbrush-07",
+          "imageName": "GameContent/Images/paintbrush/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "The squirrel has been using the borrowed brushes to paint a forest sunrise for the sick old owl, so the first thing he sees on waking is something beautiful.",
+            "zh-Hans": "原来小松鼠正用借来的画笔，为生病的老猫头鹰画一幅森林日出，想让它醒来先看到好风景。",
+            "zh-Hant": "原來小松鼠正用借來的畫筆，為生病的老貓頭鷹畫一幅森林日出，想讓它醒來先看到好風景。"
+          }
+        },
+        {
+          "id": "paintbrush-08",
+          "imageName": "GameContent/Images/paintbrush/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Now Dabs understands. Dabs sits beside the squirrel and helps keep the old owl company while they finish the painting.",
+            "zh-Hans": "阿绘终于明白真相，坐到小松鼠身边，一起陪着老猫头鹰把日出画完成。",
+            "zh-Hant": "阿繪終於明白真相，坐到小松鼠身邊，一起陪著老貓頭鷹把日出畫完成。"
+          }
+        },
+        {
+          "id": "paintbrush-09",
+          "imageName": "GameContent/Images/paintbrush/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Side by side, Dabs and the squirrel add the final strokes, and the rosy-gold sunrise lights up the whole treehouse.",
+            "zh-Hans": "阿绘和小松鼠并肩画上最后几笔，画布里的粉金色日出照亮了整个树屋。",
+            "zh-Hant": "阿繪和小松鼠並肩畫上最後幾筆，畫布裡的粉金色日出照亮了整個樹屋。"
+          }
+        },
+        {
+          "id": "paintbrush-10",
+          "imageName": "GameContent/Images/paintbrush/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The old owl wakes, sees the painting, and a bright light returns to his eyes.",
+            "zh-Hans": "老猫头鹰醒来，看见那幅画，眼睛里重新有了明亮的光。",
+            "zh-Hant": "老貓頭鷹醒來，看見那幅畫，眼睛裡重新有了明亮的光。"
+          }
+        },
+        {
+          "id": "paintbrush-11",
+          "imageName": "GameContent/Images/paintbrush/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "From then on, the studio becomes the forest's shared art room, where every animal brings its own colors to paint.",
+            "zh-Hans": "画室从此成了森林共享画坊，小动物们都带着自己的颜色，一起画想画的风景。",
+            "zh-Hant": "畫室從此成了森林共享畫坊，小動物們都帶著自己的顏色，一起畫想畫的風景。"
+          }
+        },
+        {
+          "id": "paintbrush-12",
+          "imageName": "GameContent/Images/paintbrush/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "On a golden morning, Dabs puts down the magnifier and paints the real forest sunrise with friends. The best clue of all was caring.",
+            "zh-Hans": "金色清晨，阿绘放下放大镜，和朋友们一起画真正的森林日出——原来最好的线索，是关心。",
+            "zh-Hant": "金色清晨，阿繪放下放大鏡，和朋友們一起畫真正的森林日出——原來最好的線索，是關心。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scarecrow",
+      "title": {
+        "en": "The Scarecrow's Secret Night Walks",
+        "zh-Hans": "稻草人的神秘夜行",
+        "zh-Hant": "稻草人的神秘夜行"
+      },
+      "subtitle": {
+        "en": "The scarecrow keeps moving and its hat keeps vanishing. Is the wheat field haunted?",
+        "zh-Hans": "稻草人会自己转身、草帽会消失——麦田真的闹鬼了吗？",
+        "zh-Hant": "稻草人會自己轉身、草帽會消失——麥田真的鬧鬼了嗎？"
+      },
+      "coverImage": "GameContent/Images/scarecrow/p01.webp",
+      "pages": [
+        {
+          "id": "scarecrow-01",
+          "imageName": "GameContent/Images/scarecrow/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In a little town by the wheat fields lives Peek, a fox detective who loves watching the scarecrow.",
+            "zh-Hans": "麦田边的小镇，小狐狸阿察是个小侦探，它最爱在麦田边观察稻草人。",
+            "zh-Hant": "麥田邊的小鎮，小狐狸阿察是個小偵探，它最愛在麥田邊觀察稻草人。"
+          }
+        },
+        {
+          "id": "scarecrow-02",
+          "imageName": "GameContent/Images/scarecrow/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "One morning, Peek notices the scarecrow has moved. Yesterday it faced east; today it faces south.",
+            "zh-Hans": "一天早晨，阿察发现稻草人的位置变了——昨天它还面朝东方，今天却面朝南方。",
+            "zh-Hant": "一天早晨，阿察發現稻草人的位置變了——昨天它還面朝東方，今天卻面朝南方。"
+          }
+        },
+        {
+          "id": "scarecrow-03",
+          "imageName": "GameContent/Images/scarecrow/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "The next day, the scarecrow's straw hat is gone, leaving only a bare head.",
+            "zh-Hans": "第二天，稻草人的草帽不见了，只剩光秃秃的脑袋。",
+            "zh-Hant": "第二天，稻草人的草帽不見了，只剩光禿禿的腦袋。"
+          }
+        },
+        {
+          "id": "scarecrow-04",
+          "imageName": "GameContent/Images/scarecrow/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Peek keeps watch all night and sees the hat floating in the air, with tiny shadows moving about.",
+            "zh-Hans": "夜里，阿察蹲在麦田边守了一夜，看见草帽在空中飘，还有小小的影子在动。",
+            "zh-Hant": "夜裡，阿察蹲在麥田邊守了一夜，看見草帽在空中飄，還有小小的影子在動。"
+          }
+        },
+        {
+          "id": "scarecrow-05",
+          "imageName": "GameContent/Images/scarecrow/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "The townsfolk say the scarecrow is haunted, and no one dares go near the field.",
+            "zh-Hans": "镇上的人都说稻草人闹鬼了，谁也不敢靠近麦田。",
+            "zh-Hant": "鎮上的人都說稻草人鬧鬼了，誰也不敢靠近麥田。"
+          }
+        },
+        {
+          "id": "scarecrow-06",
+          "imageName": "GameContent/Images/scarecrow/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Peek doesn't believe it. In daylight, Peek climbs the scarecrow and finds a few small feathers under the brim.",
+            "zh-Hans": "阿察不信，白天它爬上稻草人仔细检查，在帽檐下发现了几根小羽毛。",
+            "zh-Hant": "阿察不信，白天它爬上稻草人仔細檢查，在帽簷下發現了幾根小羽毛。"
+          }
+        },
+        {
+          "id": "scarecrow-07",
+          "imageName": "GameContent/Images/scarecrow/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "That night, Peek finally sees it: little sparrows carrying twigs are flying into the scarecrow's hat.",
+            "zh-Hans": "夜里，阿察终于看见：几只小麻雀衔着树枝，正飞进稻草人的帽子里。",
+            "zh-Hant": "夜裡，阿察終於看見：幾隻小麻雀銜著樹枝，正飛進稻草人的帽子裡。"
+          }
+        },
+        {
+          "id": "scarecrow-08",
+          "imageName": "GameContent/Images/scarecrow/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "It isn't a ghost at all. The sparrows are building a nest in the hat, and carrying twigs makes it wobble about.",
+            "zh-Hans": "原来不是闹鬼，是麻雀们在草帽里筑巢安家，搬树枝时把帽子顶得动来动去。",
+            "zh-Hant": "原來不是鬧鬼，是麻雀們在草帽裡築巢安家，搬樹枝時把帽子頂得動來動去。"
+          }
+        },
+        {
+          "id": "scarecrow-09",
+          "imageName": "GameContent/Images/scarecrow/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Peek climbs onto the scarecrow's arm and peeks inside: a warm little nest with a few eggs.",
+            "zh-Hans": "阿察爬上稻草人的手臂往里看——帽子里是暖暖的小窝，还躺着几颗蛋。",
+            "zh-Hant": "阿察爬上稻草人的手臂往裡看——帽子裡是暖暖的小窩，還躺著幾顆蛋。"
+          }
+        },
+        {
+          "id": "scarecrow-10",
+          "imageName": "GameContent/Images/scarecrow/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Peek leaves them in peace, climbs down quietly, and props up some wheat stalks to block the wind.",
+            "zh-Hans": "阿察没有惊动它们，悄悄退下来，还用麦秆帮它们挡住了风。",
+            "zh-Hant": "阿察沒有驚動它們，悄悄退下來，還用麥稈幫它們擋住了風。"
+          }
+        },
+        {
+          "id": "scarecrow-11",
+          "imageName": "GameContent/Images/scarecrow/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "A few days later, the chicks hatch and chirp on the brim, like a hat that can sing.",
+            "zh-Hans": "几天后，小鸟孵出来了，站在帽檐上叽叽喳喳，像戴了一顶会唱歌的帽子。",
+            "zh-Hant": "幾天後，小鳥孵出來了，站在帽簷上嘰嘰喳喳，像戴了一頂會唱歌的帽子。"
+          }
+        },
+        {
+          "id": "scarecrow-12",
+          "imageName": "GameContent/Images/scarecrow/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "From then on, the scarecrow is the field's \"bird apartment.\" The townsfolk say: it was never a ghost, it was a home.",
+            "zh-Hans": "从此稻草人成了麦田的「小鸟公寓」，镇上的人都说：那不是鬼，是家。",
+            "zh-Hant": "從此稻草人成了麥田的「小鳥公寓」，鎮上的人都說：那不是鬼，是家。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "raccoon",
+      "title": {
+        "en": "Little Raccoon Washes the Stars",
+        "zh-Hans": "小浣熊洗星星",
+        "zh-Hant": "小浣熊洗星星"
+      },
+      "subtitle": {
+        "en": "A raccoon who washes everything finds stars in the river, and a moon missing a bite.",
+        "zh-Hans": "爱洗东西的小浣熊在河里捞到星星，也发现了缺了一角的月亮。",
+        "zh-Hant": "愛洗東西的小浣熊在河裡撈到星星，也發現了缺了一角的月亮。"
+      },
+      "coverImage": "GameContent/Images/raccoon/p01.webp",
+      "pages": [
+        {
+          "id": "raccoon-01",
+          "imageName": "GameContent/Images/raccoon/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "By the river lives a little raccoon who loves washing things: fruit, pebbles, anything at all.",
+            "zh-Hans": "河边住着一只爱洗东西的小浣熊，它洗果子、洗石头，什么都想洗一洗。",
+            "zh-Hant": "河邊住著一隻愛洗東西的小浣熊，它洗果子、洗石頭，什麼都想洗一洗。"
+          }
+        },
+        {
+          "id": "raccoon-02",
+          "imageName": "GameContent/Images/raccoon/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "One evening, Splash sees something twinkling in the river and scoops it up. It's a tiny star!",
+            "zh-Hans": "一天傍晚，阿浣发现河里有个东西一闪一闪，捞起来一看——是一颗小小的星星。",
+            "zh-Hant": "一天傍晚，阿浣發現河裡有個東西一閃一閃，撈起來一看——是一顆小小的星星。"
+          }
+        },
+        {
+          "id": "raccoon-03",
+          "imageName": "GameContent/Images/raccoon/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Thinking the star is dirty, Splash washes it carefully, but the more he washes, the brighter it shines.",
+            "zh-Hans": "阿浣以为星星脏了，把它放进水里仔细地洗，可星星越洗越亮。",
+            "zh-Hant": "阿浣以為星星髒了，把它放進水裡仔細地洗，可星星越洗越亮。"
+          }
+        },
+        {
+          "id": "raccoon-04",
+          "imageName": "GameContent/Images/raccoon/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "He sets the star on the bank. It glows softly, and Splash spins around with joy.",
+            "zh-Hans": "它把星星捞起来放在岸边，星星发出柔柔的光，阿浣开心得直转圈。",
+            "zh-Hant": "它把星星撈起來放在岸邊，星星發出柔柔的光，阿浣開心得直轉圈。"
+          }
+        },
+        {
+          "id": "raccoon-05",
+          "imageName": "GameContent/Images/raccoon/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "That night, lots more lights twinkle in the river. Splash scoops them up one by one. They're all little stars.",
+            "zh-Hans": "夜里，河里又亮起好多光点，阿浣一颗颗捞起来，全都是小星星。",
+            "zh-Hant": "夜裡，河裡又亮起好多光點，阿浣一顆顆撈起來，全都是小星星。"
+          }
+        },
+        {
+          "id": "raccoon-06",
+          "imageName": "GameContent/Images/raccoon/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Splash looks up: a piece of the moon is missing, like a round cookie with a bite taken out.",
+            "zh-Hans": "阿浣抬头一看，天上的月亮缺了一块，像个被咬了一口的圆饼。",
+            "zh-Hant": "阿浣抬頭一看，天上的月亮缺了一塊，像個被咬了一口的圓餅。"
+          }
+        },
+        {
+          "id": "raccoon-07",
+          "imageName": "GameContent/Images/raccoon/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "These stars are pieces that fell from the moon, and the moon has been waiting for them to come home.",
+            "zh-Hans": "原来这些星星是月亮掉下来的碎片，月亮一直在等它们回家。",
+            "zh-Hant": "原來這些星星是月亮掉下來的碎片，月亮一直在等它們回家。"
+          }
+        },
+        {
+          "id": "raccoon-08",
+          "imageName": "GameContent/Images/raccoon/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Now Splash understands. He carefully returns the washed stars to the sky, one at a time.",
+            "zh-Hans": "阿浣明白了，它把洗好的星星一颗颗小心地放回天上。",
+            "zh-Hant": "阿浣明白了，它把洗好的星星一顆顆小心地放回天上。"
+          }
+        },
+        {
+          "id": "raccoon-09",
+          "imageName": "GameContent/Images/raccoon/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The stars float up into the night and settle back into the moon's missing piece.",
+            "zh-Hans": "星星自己飘向夜空，一颗颗重新镶回月亮缺掉的地方。",
+            "zh-Hant": "星星自己飄向夜空，一顆顆重新鑲回月亮缺掉的地方。"
+          }
+        },
+        {
+          "id": "raccoon-10",
+          "imageName": "GameContent/Images/raccoon/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Little by little the moon grows round, and Splash and the riverside animals gaze up in wonder.",
+            "zh-Hans": "月亮一点点变圆，阿浣和河边的小动物们仰着头看呆了。",
+            "zh-Hant": "月亮一點點變圓，阿浣和河邊的小動物們仰著頭看呆了。"
+          }
+        },
+        {
+          "id": "raccoon-11",
+          "imageName": "GameContent/Images/raccoon/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "The last star goes back, the moon is whole, and the whole river shines with starlight reflections.",
+            "zh-Hans": "最后一颗星星放回去，月亮圆了，整条河都亮起星光的倒影。",
+            "zh-Hant": "最後一顆星星放回去，月亮圓了，整條河都亮起星光的倒影。"
+          }
+        },
+        {
+          "id": "raccoon-12",
+          "imageName": "GameContent/Images/raccoon/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "Now Splash knows: stars shine on their own, no washing needed. And every night, the moon winks at him.",
+            "zh-Hans": "从此阿浣知道：星星本来就会发光，不用洗也亮；月亮每晚都朝它眨眼睛。",
+            "zh-Hant": "從此阿浣知道：星星本來就會發光，不用洗也亮；月亮每晚都朝它眨眼睛。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hood",
+      "title": {
+        "en": "Little Red Hood and the Treat Basket",
+        "zh-Hans": "小红帽与点心篮",
+        "zh-Hant": "小紅帽與點心籃"
+      },
+      "subtitle": {
+        "en": "A walk to Grandma's, a basket of treats, and a \"wolf\" who isn't what he seems.",
+        "zh-Hans": "去外婆家的路、一篮点心，还有一只不太像狼的「大灰狼」。",
+        "zh-Hant": "去外婆家的路、一籃點心，還有一隻不太像狼的「大灰狼」。"
+      },
+      "coverImage": "GameContent/Images/hood/p01.webp",
+      "pages": [
+        {
+          "id": "hood-01",
+          "imageName": "GameContent/Images/hood/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In the morning, Rosie puts on her red hooded cape and picks up a basket full of treats to cross the forest to Grandma's.",
+            "zh-Hans": "清晨，小雅戴上红斗篷帽子，挎起满满一篮点心，要穿过森林去外婆家。",
+            "zh-Hant": "清晨，小雅戴上紅斗篷帽子，挎起滿滿一籃點心，要穿過森林去外婆家。"
+          }
+        },
+        {
+          "id": "hood-02",
+          "imageName": "GameContent/Images/hood/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "Sunlight filters through the leaves. Rosie picks wildflowers as she goes, and a sweet smell drifts from her basket.",
+            "zh-Hans": "森林里阳光透过树叶，小雅边走边摘野花，篮子里飘出甜甜的香味。",
+            "zh-Hant": "森林裡陽光透過樹葉，小雅邊走邊摘野花，籃子裡飄出甜甜的香味。"
+          }
+        },
+        {
+          "id": "hood-03",
+          "imageName": "GameContent/Images/hood/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "She meets a squirrel, a rabbit, and a bird, and shares a few treats with each. Everyone is delighted.",
+            "zh-Hans": "她遇到小松鼠、小兔子、小鸟，分给它们几块点心，大家都开心极了。",
+            "zh-Hant": "她遇到小松鼠、小兔子、小鳥，分給它們幾塊點心，大家都開心極了。"
+          }
+        },
+        {
+          "id": "hood-04",
+          "imageName": "GameContent/Images/hood/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Suddenly a \"big gray wolf\" leaps out from behind a tree, blocks her way, and stares at the basket.",
+            "zh-Hans": "这时，一只「大灰狼」从树后跳出来，拦住了她，直盯着她的点心篮。",
+            "zh-Hant": "這時，一隻「大灰狼」從樹後跳出來，攔住了她，直盯著她的點心籃。"
+          }
+        },
+        {
+          "id": "hood-05",
+          "imageName": "GameContent/Images/hood/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Rosie clutches her basket and steps back. The wolf Grandma warned her about is really here!",
+            "zh-Hans": "小雅吓得抱紧篮子，一步步往后退，心想：外婆说的狼，真的来了。",
+            "zh-Hant": "小雅嚇得抱緊籃子，一步步往後退，心想：外婆說的狼，真的來了。"
+          }
+        },
+        {
+          "id": "hood-06",
+          "imageName": "GameContent/Images/hood/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "But the \"wolf\" doesn't pounce. It crouches down and waves its paws clumsily, as if trying to explain.",
+            "zh-Hans": "可「大灰狼」没有扑上来，它蹲下来，用爪子笨拙地比划着，好像在解释什么。",
+            "zh-Hant": "可「大灰狼」沒有撲上來，它蹲下來，用爪子笨拙地比劃著，好像在解釋什麼。"
+          }
+        },
+        {
+          "id": "hood-07",
+          "imageName": "GameContent/Images/hood/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "It isn't a wolf at all. It's Grandma's sheep, wearing a wolf hat Grandma knitted, come to meet her after smelling the treats.",
+            "zh-Hans": "原来那不是狼，是外婆家养的羊，戴着外婆织的狼形帽子，闻到点心香跑出来接她。",
+            "zh-Hant": "原來那不是狼，是外婆家養的羊，戴著外婆織的狼形帽子，聞到點心香跑出來接她。"
+          }
+        },
+        {
+          "id": "hood-08",
+          "imageName": "GameContent/Images/hood/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "The sheep takes off the hat, showing its fluffy white curls, and nudges Rosie's basket to help carry it.",
+            "zh-Hans": "羊摘下帽子，露出白白的卷毛，还顶了顶小雅的篮子，想帮她拿点心。",
+            "zh-Hant": "羊摘下帽子，露出白白的捲毛，還頂了頂小雅的籃子，想幫她拿點心。"
+          }
+        },
+        {
+          "id": "hood-09",
+          "imageName": "GameContent/Images/hood/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Rosie bursts out laughing and walks through the forest with the sheep, sharing treats with every animal.",
+            "zh-Hans": "小雅噗嗤一声笑了，和羊一起穿过森林，一路分点心给所有小动物。",
+            "zh-Hant": "小雅噗嗤一聲笑了，和羊一起穿過森林，一路分點心給所有小動物。"
+          }
+        },
+        {
+          "id": "hood-10",
+          "imageName": "GameContent/Images/hood/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Smoke curls from Grandma's chimney. Grandma waves from the door while the sheep bounces ahead to lead the way.",
+            "zh-Hans": "外婆家的烟囱正冒着烟，外婆站在门口招手，羊在前面蹦蹦跳跳地带路。",
+            "zh-Hant": "外婆家的煙囪正冒著煙，外婆站在門口招手，羊在前面蹦蹦跳跳地帶路。"
+          }
+        },
+        {
+          "id": "hood-11",
+          "imageName": "GameContent/Images/hood/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "Grandma throws a treat party. The sheep greets guests in its wolf hat, and all the forest animals come to eat.",
+            "zh-Hans": "外婆家开起点心会，羊戴着狼帽当「迎宾」，森林动物都来吃点心。",
+            "zh-Hant": "外婆家開起點心會，羊戴著狼帽當「迎賓」，森林動物都來吃點心。"
+          }
+        },
+        {
+          "id": "hood-12",
+          "imageName": "GameContent/Images/hood/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "At dusk, the basket is full of flowers and fruit from friends. Grandma says: tomorrow, the sheep will come for you again.",
+            "zh-Hans": "黄昏，篮子里装满了大家回赠的花和果子，外婆说：明天，羊还会来接你。",
+            "zh-Hant": "黃昏，籃子裡裝滿了大家回贈的花和果子，外婆說：明天，羊還會來接你。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "whale",
+      "title": {
+        "en": "The Girl and the Rainbow Whale",
+        "zh-Hans": "小女孩与彩虹鲸",
+        "zh-Hant": "小女孩與彩虹鯨"
+      },
+      "subtitle": {
+        "en": "A shy whale, an old fishing net, and a thank-you many years in the making.",
+        "zh-Hans": "一头害羞的小鲸鱼、一张旧渔网，和一份迟到多年的报恩。",
+        "zh-Hant": "一頭害羞的小鯨魚、一張舊漁網，和一份遲到多年的報恩。"
+      },
+      "coverImage": "GameContent/Images/whale/p01.webp",
+      "pages": [
+        {
+          "id": "whale-01",
+          "imageName": "GameContent/Images/whale/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In a seaside fishing village, Marina helps Grandpa haul in the nets and spots a rainbow spout rising far out at sea.",
+            "zh-Hans": "海边渔村，小浪在码头帮爷爷收渔网，远远看见海面升起一道彩虹水柱。",
+            "zh-Hant": "海邊漁村，小浪在碼頭幫爺爺收漁網，遠遠看見海面升起一道彩虹水柱。"
+          }
+        },
+        {
+          "id": "whale-02",
+          "imageName": "GameContent/Images/whale/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "The next day she returns to the pier and finds a little whale spouting rainbows. It sees her and shyly dives.",
+            "zh-Hans": "第二天她又去了码头，发现是一头小鲸鱼在喷彩虹，它看到她就害羞地潜下水面。",
+            "zh-Hant": "第二天她又去了碼頭，發現是一頭小鯨魚在噴彩虹，它看到她就害羞地潛下水面。"
+          }
+        },
+        {
+          "id": "whale-03",
+          "imageName": "GameContent/Images/whale/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Marina visits every day with little shells, and slowly the whale dares to come closer.",
+            "zh-Hans": "小浪每天都来看它，给它带小贝壳，鲸鱼终于慢慢敢靠近她。",
+            "zh-Hant": "小浪每天都來看它，給它帶小貝殼，鯨魚終於慢慢敢靠近她。"
+          }
+        },
+        {
+          "id": "whale-04",
+          "imageName": "GameContent/Images/whale/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Then one day the fishermen say they will catch the \"rainbow whale,\" claiming it hides treasure in its belly.",
+            "zh-Hans": "可有一天，渔民们说要抓走这头「彩虹鲸」，说它肚子里藏着宝藏。",
+            "zh-Hant": "可有一天，漁民們說要抓走這頭「彩虹鯨」，說它肚子裡藏著寶藏。"
+          }
+        },
+        {
+          "id": "whale-05",
+          "imageName": "GameContent/Images/whale/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Marina is frantic. She spreads her arms in front of the pier and refuses to let the boats go out.",
+            "zh-Hans": "小浪急坏了，张开手臂挡在码头前，说什么也不让船出海。",
+            "zh-Hant": "小浪急壞了，張開手臂擋在碼頭前，說什麼也不讓船出海。"
+          }
+        },
+        {
+          "id": "whale-06",
+          "imageName": "GameContent/Images/whale/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "That night, Marina sneaks back to the pier. The whale is circling anxiously, an old fishing net pulled tight around its neck.",
+            "zh-Hans": "夜里，小浪偷偷跑回码头，鲸鱼正焦急地绕圈——它的脖子上紧紧勒着一圈旧渔网。",
+            "zh-Hant": "夜裡，小浪偷偷跑回碼頭，鯨魚正焦急地繞圈——它的脖子上緊緊勒著一圈舊漁網。"
+          }
+        },
+        {
+          "id": "whale-07",
+          "imageName": "GameContent/Images/whale/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Looking closer, Marina sees the net is one Grandpa knitted when he was young. Grandpa once saved it, and the whale came back to repay him.",
+            "zh-Hans": "小浪仔细一看，那渔网是爷爷年轻时织的——原来爷爷救过它，鲸鱼是来报恩的。",
+            "zh-Hant": "小浪仔細一看，那漁網是爺爺年輕時織的——原來爺爺救過它，鯨魚是來報恩的。"
+          }
+        },
+        {
+          "id": "whale-08",
+          "imageName": "GameContent/Images/whale/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Marina fetches Grandpa, and together they wade in and gently free the whale from the net it has carried for years.",
+            "zh-Hans": "小浪喊来爷爷，两人一起下水，小心地帮鲸鱼解开缠了很多年的旧渔网。",
+            "zh-Hant": "小浪喊來爺爺，兩人一起下水，小心地幫鯨魚解開纏了很多年的舊漁網。"
+          }
+        },
+        {
+          "id": "whale-09",
+          "imageName": "GameContent/Images/whale/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The moment the net comes loose, the whale sprays a huge, brilliant rainbow that the whole village can see.",
+            "zh-Hans": "渔网解开的瞬间，鲸鱼喷出一道又大又亮的彩虹，整个渔村都看见了。",
+            "zh-Hant": "漁網解開的瞬間，鯨魚噴出一道又大又亮的彩虹，整個漁村都看見了。"
+          }
+        },
+        {
+          "id": "whale-10",
+          "imageName": "GameContent/Images/whale/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The fishermen understand: there's no treasure, only a grateful whale. Everyone runs to the pier to see it.",
+            "zh-Hans": "渔民们明白了：不是宝藏，是报恩的鲸鱼，大家都跑到码头来看它。",
+            "zh-Hant": "漁民們明白了：不是寶藏，是報恩的鯨魚，大家都跑到碼頭來看它。"
+          }
+        },
+        {
+          "id": "whale-11",
+          "imageName": "GameContent/Images/whale/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "The rainbow whale carries all the village children out to sea to watch the sunrise. The children cheer and clap.",
+            "zh-Hans": "彩虹鲸驮着全村孩子游向大海深处，看海上日出，孩子们欢呼着拍手。",
+            "zh-Hant": "彩虹鯨馱著全村孩子游向大海深處，看海上日出，孩子們歡呼著拍手。"
+          }
+        },
+        {
+          "id": "whale-12",
+          "imageName": "GameContent/Images/whale/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "From then on, the village holds a whale festival. Every summer the rainbow whale returns, and Marina waves from the pier.",
+            "zh-Hans": "从此海边有了鲸鱼节，每年夏天彩虹鲸都会回来，小浪站在码头上朝它挥手。",
+            "zh-Hant": "從此海邊有了鯨魚節，每年夏天彩虹鯨都會回來，小浪站在碼頭上朝它揮手。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "starfox",
+      "title": {
+        "en": "Star Fox's Planet Voyage",
+        "zh-Hans": "小星狐的星球旅行",
+        "zh-Hant": "小星狐的星球旅行"
+      },
+      "subtitle": {
+        "en": "Ten wondrous planets, one little fox, and the best place of all to land.",
+        "zh-Hans": "十颗奇妙星球、一只小星狐，和最终最想回去的地方。",
+        "zh-Hant": "十顆奇妙星球、一隻小星狐，和最終最想回去的地方。"
+      },
+      "coverImage": "GameContent/Images/starfox/p01.webp",
+      "pages": [
+        {
+          "id": "starfox-01",
+          "imageName": "GameContent/Images/starfox/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "Little Star Fox waves goodbye to friends in the nebula home and rides a shooting star off to explore the universe's most wondrous planets.",
+            "zh-Hans": "小星狐挥别星云家园的朋友们，乘着流星出发，去探索宇宙里最神奇的星球。",
+            "zh-Hant": "小星狐揮別星雲家園的朋友們，乘著流星出發，去探索宇宙裡最神奇的星球。"
+          }
+        },
+        {
+          "id": "starfox-02",
+          "imageName": "GameContent/Images/starfox/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "First stop, Crystal Planet: the whole world is colorful crystal, and glowing crystal sprites live in its crystal forest.",
+            "zh-Hans": "第一站水晶星：整颗星球都是彩色水晶，水晶森林里住着会发光的晶灵。",
+            "zh-Hant": "第一站水晶星：整顆星球都是彩色水晶，水晶森林裡住著會發光的晶靈。"
+          }
+        },
+        {
+          "id": "starfox-03",
+          "imageName": "GameContent/Images/starfox/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Second stop, Rainbow Dune Planet: pink, purple, and gold dunes roll like waves, and every grain of sand is a tiny gem.",
+            "zh-Hans": "第二站彩虹沙丘星：粉紫金黄的沙丘像海浪，每一粒沙都是一颗小宝石。",
+            "zh-Hant": "第二站彩虹沙丘星：粉紫金黃的沙丘像海浪，每一粒沙都是一顆小寶石。"
+          }
+        },
+        {
+          "id": "starfox-04",
+          "imageName": "GameContent/Images/starfox/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Third stop, Bubble Planet: the hills are giant clear bubbles, and bubble trees release strings of bubbles at a touch.",
+            "zh-Hans": "第三站气泡星：山丘是透明的大气泡，泡泡树一碰就飘出成串的小泡泡。",
+            "zh-Hant": "第三站氣泡星：山丘是透明的大氣泡，泡泡樹一碰就飄出成串的小泡泡。"
+          }
+        },
+        {
+          "id": "starfox-05",
+          "imageName": "GameContent/Images/starfox/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Fourth stop, Ice Crystal Planet: colorful ice towers pierce the sky, and ice flowers sparkle like stars.",
+            "zh-Hans": "第四站冰晶星：彩色冰晶塔直插天空，冰晶花开得像星星一样闪。",
+            "zh-Hant": "第四站冰晶星：彩色冰晶塔直插天空，冰晶花開得像星星一樣閃。"
+          }
+        },
+        {
+          "id": "starfox-06",
+          "imageName": "GameContent/Images/starfox/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Fifth stop, Mushroom Planet: giant mushroom forests glow at night, and little mushroom boats float down the mushroom river.",
+            "zh-Hans": "第五站蘑菇星：巨型蘑菇森林在夜里发光，蘑菇河里漂着一艘艘小蘑菇船。",
+            "zh-Hant": "第五站蘑菇星：巨型蘑菇森林在夜裡發光，蘑菇河裡漂著一艘艘小蘑菇船。"
+          }
+        },
+        {
+          "id": "starfox-07",
+          "imageName": "GameContent/Images/starfox/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Sixth stop, Vine Planet: glowing vines weave bridges in the air, and Star Fox swings across deep valleys on them.",
+            "zh-Hans": "第六站藤蔓星：发光藤蔓在空中织成桥，小星狐顺着藤桥荡过深深的山谷。",
+            "zh-Hant": "第六站藤蔓星：發光藤蔓在空中織成橋，小星狐順著藤橋蕩過深深的山谷。"
+          }
+        },
+        {
+          "id": "starfox-08",
+          "imageName": "GameContent/Images/starfox/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Seventh stop, Magnet Planet: stone mountains float in midair, lined up neatly by rainbow magnetic poles.",
+            "zh-Hans": "第七站磁力星：石头山一座座悬浮在半空，彩虹磁极让石头排成一列列。",
+            "zh-Hant": "第七站磁力星：石頭山一座座懸浮在半空，彩虹磁極讓石頭排成一列列。"
+          }
+        },
+        {
+          "id": "starfox-09",
+          "imageName": "GameContent/Images/starfox/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Eighth stop, Flower Sea Planet: giant flowers are as big as houses, and the lake is filled with sweet nectar.",
+            "zh-Hans": "第八站花海星：巨型花朵像小房子，花海湖里装的是甜甜的花露。",
+            "zh-Hant": "第八站花海星：巨型花朵像小房子，花海湖裡裝的是甜甜的花露。"
+          }
+        },
+        {
+          "id": "starfox-10",
+          "imageName": "GameContent/Images/starfox/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Ninth stop, Rainbow Falls Planet: rainbow waterfalls pour from the sky into a glowing ocean of starlight.",
+            "zh-Hans": "第九站彩虹瀑布星：彩虹瀑布从天空倾泻而下，落入一片发光的星光海洋。",
+            "zh-Hant": "第九站彩虹瀑布星：彩虹瀑布從天空傾瀉而下，落入一片發光的星光海洋。"
+          }
+        },
+        {
+          "id": "starfox-11",
+          "imageName": "GameContent/Images/starfox/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "Tenth stop, Stardust Desert Planet: dunes of stardust shimmer as shooting stars streak across the sky like rain.",
+            "zh-Hans": "第十站星尘沙漠星：星尘沙丘闪着微光，流星像雨一样划过整片天空。",
+            "zh-Hant": "第十站星塵沙漠星：星塵沙丘閃著微光，流星像雨一樣劃過整片天空。"
+          }
+        },
+        {
+          "id": "starfox-12",
+          "imageName": "GameContent/Images/starfox/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "Star Fox comes home carrying the starlight of the journey, and friends rush out to greet it. The most wondrous planet is the one called home.",
+            "zh-Hans": "小星狐带着一路的星光回到家园，朋友们都来迎接它——原来最神奇的星球，是回家的地方。",
+            "zh-Hant": "小星狐帶著一路的星光回到家園，朋友們都來迎接它——原來最神奇的星球，是回家的地方。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "title": {
+        "en": "The Kitten Who Planted a Fish",
+        "zh-Hans": "小猫种鱼",
+        "zh-Hant": "小貓種魚"
+      },
+      "subtitle": {
+        "en": "If you plant beans you get beans, so what grows from a fish?",
+        "zh-Hans": "种瓜得瓜、种豆得豆——那种下一条鱼，会长出什么呢？",
+        "zh-Hant": "種瓜得瓜、種豆得豆——那種下一條魚，會長出什麼呢？"
+      },
+      "coverImage": "GameContent/Images/cat/p01.webp",
+      "pages": [
+        {
+          "id": "cat-01",
+          "imageName": "GameContent/Images/cat/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In a garden cottage, Marmalade the orange kitten hears Grandma say \"plant beans, grow beans,\" and tilts her head, thinking hard.",
+            "zh-Hans": "花园小屋里，小橘猫听奶奶说「种瓜得瓜、种豆得豆」，歪着脑袋想了好久。",
+            "zh-Hant": "花園小屋裡，小橘貓聽奶奶說「種瓜得瓜、種豆得豆」，歪著腦袋想了好久。"
+          }
+        },
+        {
+          "id": "cat-02",
+          "imageName": "GameContent/Images/cat/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "She holds up a little fish and wonders: if I plant a fish, will lots and lots of fish grow?",
+            "zh-Hans": "它捧起一条小鱼，心想：把鱼种下去，是不是就能长出好多好多鱼？",
+            "zh-Hant": "它捧起一條小魚，心想：把魚種下去，是不是就能長出好多好多魚？"
+          }
+        },
+        {
+          "id": "cat-03",
+          "imageName": "GameContent/Images/cat/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Marmalade digs a hole in the corner of the garden, lays the fish in gently, and carefully covers it with soil.",
+            "zh-Hans": "小橘猫在花园角落挖了个坑，把小鱼轻轻放进去，又小心地盖好土。",
+            "zh-Hant": "小橘貓在花園角落挖了個坑，把小魚輕輕放進去，又小心地蓋好土。"
+          }
+        },
+        {
+          "id": "cat-04",
+          "imageName": "GameContent/Images/cat/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Every day she waters, lets the sun shine, and pulls weeds, but nothing stirs in the soil.",
+            "zh-Hans": "它天天浇水、晒太阳、除草，可土里一点动静都没有。",
+            "zh-Hant": "它天天澆水、曬太陽、除草，可土裡一點動靜都沒有。"
+          }
+        },
+        {
+          "id": "cat-05",
+          "imageName": "GameContent/Images/cat/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "The puppy, the duckling, and the chick all laugh: how can you grow a fish?",
+            "zh-Hans": "小狗、小鸭、小鸡都笑它：鱼怎么能种得出来呢！",
+            "zh-Hant": "小狗、小鴨、小雞都笑它：魚怎麼能種得出來呢！"
+          }
+        },
+        {
+          "id": "cat-06",
+          "imageName": "GameContent/Images/cat/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Marmalade feels a little sad, but she still waters every day and whispers secrets to the soil.",
+            "zh-Hans": "小橘猫有点难过，可它还是每天来浇水，还给土说悄悄话。",
+            "zh-Hant": "小橘貓有點難過，可它還是每天來澆水，還給土說悄悄話。"
+          }
+        },
+        {
+          "id": "cat-07",
+          "imageName": "GameContent/Images/cat/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "One night, a soft glow suddenly seeps from the soil.",
+            "zh-Hans": "一天夜里，土里忽然透出一丝柔柔的光。",
+            "zh-Hant": "一天夜裡，土裡忽然透出一絲柔柔的光。"
+          }
+        },
+        {
+          "id": "cat-08",
+          "imageName": "GameContent/Images/cat/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "The next morning, a glowing moonflower has sprouted, round and bright like a little moon.",
+            "zh-Hans": "第二天清晨，土里长出一株会发光的月亮花，圆圆的，像小月亮一样亮。",
+            "zh-Hant": "第二天清晨，土裡長出一株會發光的月亮花，圓圓的，像小月亮一樣亮。"
+          }
+        },
+        {
+          "id": "cat-09",
+          "imageName": "GameContent/Images/cat/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Marmalade is overjoyed. This must be a gift from the little fish, she thinks.",
+            "zh-Hans": "小橘猫开心极了，它想：这一定是小鱼送给我的礼物。",
+            "zh-Hant": "小橘貓開心極了，它想：這一定是小魚送給我的禮物。"
+          }
+        },
+        {
+          "id": "cat-10",
+          "imageName": "GameContent/Images/cat/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "More and more moonflowers bloom, and at night the garden glows as if covered in little moons.",
+            "zh-Hans": "月亮花开得越来越多，夜里整个花园都亮堂堂的，像落满了一地小月亮。",
+            "zh-Hant": "月亮花開得越來越多，夜裡整個花園都亮堂堂的，像落滿了一地小月亮。"
+          }
+        },
+        {
+          "id": "cat-11",
+          "imageName": "GameContent/Images/cat/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "Marmalade gathers the seeds and plants them all along the path, and every flower shines at night.",
+            "zh-Hans": "小橘猫采下花籽，沿着小路把花园种满，每一朵都在夜里发光。",
+            "zh-Hant": "小橘貓採下花籽，沿著小路把花園種滿，每一朵都在夜裡發光。"
+          }
+        },
+        {
+          "id": "cat-12",
+          "imageName": "GameContent/Images/cat/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "She gives moonflowers to every home. At night the town glows with little moons, and everyone says it's a miracle grown from a fish.",
+            "zh-Hans": "它把月亮花送给每家每户，夜里小镇亮起一朵朵小月亮，大家都说：这是小鱼种出来的奇迹。",
+            "zh-Hant": "它把月亮花送給每家每戶，夜裡小鎮亮起一朵朵小月亮，大家都說：這是小魚種出來的奇蹟。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chameleon",
+      "title": {
+        "en": "The Chameleon's Mood Colors",
+        "zh-Hans": "小变色龙的心情色",
+        "zh-Hant": "小變色龍的心情色"
+      },
+      "subtitle": {
+        "en": "A chameleon who turns the \"wrong\" colors discovers what its colors really mean.",
+        "zh-Hans": "总是变错颜色的小变色龙，发现了颜色背后的秘密。",
+        "zh-Hant": "總是變錯顏色的小變色龍，發現了顏色背後的秘密。"
+      },
+      "coverImage": "GameContent/Images/chameleon/p01.webp",
+      "pages": [
+        {
+          "id": "chameleon-01",
+          "imageName": "GameContent/Images/chameleon/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In the forest lives a little chameleon who keeps turning strange \"wrong\" colors, and the others laugh at it.",
+            "zh-Hans": "森林里住着一只小变色龙，它总变出奇怪的「错颜色」，同伴们看了都笑它。",
+            "zh-Hant": "森林裡住著一隻小變色龍，它總變出奇怪的「錯顏色」，同伴們看了都笑它。"
+          }
+        },
+        {
+          "id": "chameleon-02",
+          "imageName": "GameContent/Images/chameleon/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "On a green leaf it tries to turn green and turns yellow; on a gray stone it tries to turn gray and turns pink.",
+            "zh-Hans": "它趴在绿叶上想变绿色，却变成了黄色；趴在石头上想变灰色，却变成了粉色。",
+            "zh-Hant": "它趴在綠葉上想變綠色，卻變成了黃色；趴在石頭上想變灰色，卻變成了粉色。"
+          }
+        },
+        {
+          "id": "chameleon-03",
+          "imageName": "GameContent/Images/chameleon/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "The fawn laughs that it can't change color, the squirrel calls it \"rainbow-flavored,\" and the chameleon sadly turns pale blue.",
+            "zh-Hans": "小鹿笑它不会变色，松鼠说它是「彩虹味的」，小变色龙难过地变出了淡蓝色。",
+            "zh-Hant": "小鹿笑它不會變色，松鼠說它是「彩虹味的」，小變色龍難過地變出了淡藍色。"
+          }
+        },
+        {
+          "id": "chameleon-04",
+          "imageName": "GameContent/Images/chameleon/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "It hides behind the flowers, but the more it hides, the brighter it glows.",
+            "zh-Hans": "它躲到花丛后面想藏起来，可越躲身上越亮。",
+            "zh-Hant": "它躲到花叢後面想藏起來，可越躲身上越亮。"
+          }
+        },
+        {
+          "id": "chameleon-05",
+          "imageName": "GameContent/Images/chameleon/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "The little rabbit falls and cries. The chameleon rushes over in worry and turns a warm gold. Seeing the gold, the rabbit stops crying.",
+            "zh-Hans": "小兔子摔哭了，小变色龙担心地跑过去，身上变成暖暖的金黄色——小兔子看着金色，忽然不哭了。",
+            "zh-Hant": "小兔子摔哭了，小變色龍擔心地跑過去，身上變成暖暖的金黃色——小兔子看著金色，忽然不哭了。"
+          }
+        },
+        {
+          "id": "chameleon-06",
+          "imageName": "GameContent/Images/chameleon/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "It isn't changing to the wrong colors at all. It shows mood colors: gold for happy, pink for shy, pale blue for sad, warm orange for worried.",
+            "zh-Hans": "原来它不是变错色，它是在变「心情的颜色」：开心金黄、害羞粉红、难过淡蓝、担心暖橙。",
+            "zh-Hant": "原來它不是變錯色，它是在變「心情的顏色」：開心金黃、害羞粉紅、難過淡藍、擔心暖橙。"
+          }
+        },
+        {
+          "id": "chameleon-07",
+          "imageName": "GameContent/Images/chameleon/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Gathering its courage, the chameleon turns itself into a round yellow smiley face to \"explain\" itself to its friends.",
+            "zh-Hans": "小变色龙鼓起勇气，把自己变成一个圆圆的黄色笑脸，向朋友们「解释」自己。",
+            "zh-Hant": "小變色龍鼓起勇氣，把自己變成一個圓圓的黃色笑臉，向朋友們「解釋」自己。"
+          }
+        },
+        {
+          "id": "chameleon-08",
+          "imageName": "GameContent/Images/chameleon/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "The friends understand. One by one they gather round and ask it to \"translate\" how they feel.",
+            "zh-Hans": "朋友们看懂了，一个个围上来，请它「翻译」自己的心情。",
+            "zh-Hant": "朋友們看懂了，一個個圍上來，請它「翻譯」自己的心情。"
+          }
+        },
+        {
+          "id": "chameleon-09",
+          "imageName": "GameContent/Images/chameleon/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The forest holds a Mood Rainbow Festival: the fawn glows gold with joy, the squirrel turns pale blue missing home, the rabbit turns pink with shyness.",
+            "zh-Hans": "森林办起心情彩虹节：小鹿开心变金黄，松鼠想家变淡蓝，小兔害羞变粉红。",
+            "zh-Hant": "森林辦起心情彩虹節：小鹿開心變金黃，松鼠想家變淡藍，小兔害羞變粉紅。"
+          }
+        },
+        {
+          "id": "chameleon-10",
+          "imageName": "GameContent/Images/chameleon/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "At dusk, the forest is hung with ribbons and lanterns. The chameleon stands in the middle and paints the forest in flowing colors.",
+            "zh-Hans": "黄昏，森林挂满彩带灯笼，小变色龙站在最中间，把整片森林染成流动的颜色。",
+            "zh-Hant": "黃昏，森林掛滿綵帶燈籠，小變色龍站在最中間，把整片森林染成流動的顏色。"
+          }
+        },
+        {
+          "id": "chameleon-11",
+          "imageName": "GameContent/Images/chameleon/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "Its glow is like a living rainbow, spilling over the trees, the flowers, and all its friends.",
+            "zh-Hans": "它的光芒像一道活的彩虹，洒在树上、花上、朋友们的身上。",
+            "zh-Hant": "它的光芒像一道活的彩虹，灑在樹上、花上、朋友們的身上。"
+          }
+        },
+        {
+          "id": "chameleon-12",
+          "imageName": "GameContent/Images/chameleon/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "No one laughs at it anymore. Everyone learns to read colors and understand feelings, and the chameleon becomes the forest's favorite.",
+            "zh-Hans": "从此没人再笑它，大家都学会看颜色、懂心情，小变色龙成了森林里最受欢迎的小家伙。",
+            "zh-Hant": "從此沒人再笑它，大家都學會看顏色、懂心情，小變色龍成了森林裡最受歡迎的小傢伙。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snail",
+      "title": {
+        "en": "Little Snail Goes to School",
+        "zh-Hans": "小蜗牛上学",
+        "zh-Hant": "小蝸牛上學"
+      },
+      "subtitle": {
+        "en": "The slowest walk to school turns out to be the kindest.",
+        "zh-Hans": "最慢的上学路，原来也是最温暖的路。",
+        "zh-Hant": "最慢的上學路，原來也是最溫暖的路。"
+      },
+      "coverImage": "GameContent/Images/snail/p01.webp",
+      "pages": [
+        {
+          "id": "snail-01",
+          "imageName": "GameContent/Images/snail/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "School starts in the valley. The little animals race to school with their backpacks, while the little snail is still creeping down the hill.",
+            "zh-Hans": "山谷学校开学了，小动物们背着书包往学校跑，只有小蜗牛还在山坡上慢慢爬。",
+            "zh-Hant": "山谷學校開學了，小動物們揹著書包往學校跑，只有小蝸牛還在山坡上慢慢爬。"
+          }
+        },
+        {
+          "id": "snail-02",
+          "imageName": "GameContent/Images/snail/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "The snail sets off with a tiny backpack and thinks: going slowly is fine, as long as I'm not late.",
+            "zh-Hans": "小蜗牛背上小书包出发，它想，慢慢爬也没关系，只要不迟到。",
+            "zh-Hant": "小蝸牛背上小書包出發，它想，慢慢爬也沒關係，只要不遲到。"
+          }
+        },
+        {
+          "id": "snail-03",
+          "imageName": "GameContent/Images/snail/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "A line of ants needs to cross a puddle, so the snail stops and lets them use its shell as a bridge.",
+            "zh-Hans": "路上遇到一队蚂蚁要过水坑，小蜗牛停下来，用自己的壳当小桥让它们爬过去。",
+            "zh-Hant": "路上遇到一隊螞蟻要過水坑，小蝸牛停下來，用自己的殼當小橋讓它們爬過去。"
+          }
+        },
+        {
+          "id": "snail-04",
+          "imageName": "GameContent/Images/snail/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "A butterfly is tangled in a spider's web, and the snail frees it bit by bit with its antennae.",
+            "zh-Hans": "一只蝴蝶被蛛网缠住，小蜗牛用触角一点一点帮它解开。",
+            "zh-Hant": "一隻蝴蝶被蛛網纏住，小蝸牛用觸角一點一點幫它解開。"
+          }
+        },
+        {
+          "id": "snail-05",
+          "imageName": "GameContent/Images/snail/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "A bee spills its pollen bucket, and the snail helps pick up the pollen grain by grain.",
+            "zh-Hans": "蜜蜂的花粉桶打翻了，小蜗牛帮它把花粉一粒一粒捡回桶里。",
+            "zh-Hant": "蜜蜂的花粉桶打翻了，小蝸牛幫它把花粉一粒一粒撿回桶裡。"
+          }
+        },
+        {
+          "id": "snail-06",
+          "imageName": "GameContent/Images/snail/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "The sky grows dark. The snail finally sees the school roof, but classes are already over.",
+            "zh-Hans": "天色越来越暗，小蜗牛终于看见学校的屋顶，可同学们已经放学了。",
+            "zh-Hant": "天色越來越暗，小蝸牛終於看見學校的屋頂，可同學們已經放學了。"
+          }
+        },
+        {
+          "id": "snail-07",
+          "imageName": "GameContent/Images/snail/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Yet the classroom light is still on. Not one classmate has left; they're all waiting at the gate.",
+            "zh-Hans": "教室里却亮着灯——同学们一个都没走，都在校门口等它。",
+            "zh-Hant": "教室裡卻亮著燈——同學們一個都沒走，都在校門口等它。"
+          }
+        },
+        {
+          "id": "snail-08",
+          "imageName": "GameContent/Images/snail/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "The class leader counted heads and noticed the snail was missing, so the whole class decided to wait.",
+            "zh-Hans": "原来班长早就数了人数，发现少了小蜗牛，全班决定一起等它来。",
+            "zh-Hant": "原來班長早就數了人數，發現少了小蝸牛，全班決定一起等它來。"
+          }
+        },
+        {
+          "id": "snail-09",
+          "imageName": "GameContent/Images/snail/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The snail comes into the classroom, and its classmates gather round to share everything they learned today.",
+            "zh-Hans": "小蜗牛走进教室，同学们围过来，把今天学的功课一样样讲给它听。",
+            "zh-Hant": "小蝸牛走進教室，同學們圍過來，把今天學的功課一樣樣講給它聽。"
+          }
+        },
+        {
+          "id": "snail-10",
+          "imageName": "GameContent/Images/snail/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The teacher pins a little red flower on its shell: you are the slowest snail, and the kindest.",
+            "zh-Hans": "老师把一朵小红花戴到它的壳上：你是最慢、也最暖的蜗牛。",
+            "zh-Hant": "老師把一朵小紅花戴到它的殼上：你是最慢、也最暖的蝸牛。"
+          }
+        },
+        {
+          "id": "snail-11",
+          "imageName": "GameContent/Images/snail/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "At dusk, the snail creeps out of the gate with its red flower as classmates wave goodbye.",
+            "zh-Hans": "黄昏，小蜗牛背着小红花爬出校门，同学们在校门口挥手送别它。",
+            "zh-Hant": "黃昏，小蝸牛揹著小紅花爬出校門，同學們在校門口揮手送別它。"
+          }
+        },
+        {
+          "id": "snail-12",
+          "imageName": "GameContent/Images/snail/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "The moon rises as the snail slowly heads home. Today it learned that being slow has its own gifts.",
+            "zh-Hans": "月亮升起来，小蜗牛背着小红花慢慢爬回家，它今天明白了：慢也有慢的好。",
+            "zh-Hant": "月亮升起來，小蝸牛揹著小紅花慢慢爬回家，它今天明白了：慢也有慢的好。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ant",
+      "title": {
+        "en": "The Ants and the Watermelon",
+        "zh-Hans": "蚂蚁与西瓜",
+        "zh-Hant": "螞蟻與西瓜"
+      },
+      "subtitle": {
+        "en": "A watermelon too big to move turns out to be a gift from across the river.",
+        "zh-Hans": "一块搬不动的大西瓜，原来是河对岸送来的礼物。",
+        "zh-Hant": "一塊搬不動的大西瓜，原來是河對岸送來的禮物。"
+      },
+      "coverImage": "GameContent/Images/ant/p01.webp",
+      "pages": [
+        {
+          "id": "ant-01",
+          "imageName": "GameContent/Images/ant/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "On the riverside grass, a team of ants finds half a big red watermelon and gathers round in amazement.",
+            "zh-Hans": "河边的草地上，蚂蚁小队发现半个红瓤大西瓜，围着它又惊又喜。",
+            "zh-Hant": "河邊的草地上，螞蟻小隊發現半個紅瓤大西瓜，圍著它又驚又喜。"
+          }
+        },
+        {
+          "id": "ant-02",
+          "imageName": "GameContent/Images/ant/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "They push and push, but the watermelon is too heavy. Red-faced, they can't budge it.",
+            "zh-Hans": "它们搬呀搬，西瓜太重，一只只涨红了脸也一动也不动。",
+            "zh-Hant": "它們搬呀搬，西瓜太重，一隻只漲紅了臉也一動也不動。"
+          }
+        },
+        {
+          "id": "ant-03",
+          "imageName": "GameContent/Images/ant/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "The ants call every friend they have. Together they push and pull, but the watermelon still won't move.",
+            "zh-Hans": "蚂蚁们喊来所有伙伴，大家一起推一起拉，西瓜还是纹丝不动。",
+            "zh-Hant": "螞蟻們喊來所有夥伴，大家一起推一起拉，西瓜還是紋絲不動。"
+          }
+        },
+        {
+          "id": "ant-04",
+          "imageName": "GameContent/Images/ant/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "A little ant climbs to the top and sees an elephant across the river, waving.",
+            "zh-Hans": "一只小蚂蚁爬上西瓜顶，看见河对岸有一头大象正在向这边招手。",
+            "zh-Hant": "一隻小螞蟻爬上西瓜頂，看見河對岸有一頭大象正在向這邊招手。"
+          }
+        },
+        {
+          "id": "ant-05",
+          "imageName": "GameContent/Images/ant/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "The watermelon is a gift from the elephant, who has long wanted to be friends with the ants.",
+            "zh-Hans": "原来西瓜是大象送来的礼物，大象一直想和蚂蚁们做朋友。",
+            "zh-Hant": "原來西瓜是大象送來的禮物，大象一直想和螞蟻們做朋友。"
+          }
+        },
+        {
+          "id": "ant-06",
+          "imageName": "GameContent/Images/ant/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "But the elephant can't cross the river and neither can the ants, so the friends can only wave across the water.",
+            "zh-Hans": "可是大象过不来河，蚂蚁们过不去河，两个好朋友只能隔水相望。",
+            "zh-Hant": "可是大象過不來河，螞蟻們過不去河，兩個好朋友只能隔水相望。"
+          }
+        },
+        {
+          "id": "ant-07",
+          "imageName": "GameContent/Images/ant/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "The ants lay leaves one by one into a little bridge, and the elephant stretches its long trunk across the river.",
+            "zh-Hans": "蚂蚁们把树叶一片片铺成小桥，大象也把长长的鼻子伸过河来。",
+            "zh-Hant": "螞蟻們把樹葉一片片鋪成小橋，大象也把長長的鼻子伸過河來。"
+          }
+        },
+        {
+          "id": "ant-08",
+          "imageName": "GameContent/Images/ant/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "The bridge is done. The elephant crosses carefully as the ants wave to welcome it.",
+            "zh-Hans": "桥搭好了，大象小心翼翼地走过桥，蚂蚁们在桥头挥手迎接它。",
+            "zh-Hant": "橋搭好了，大象小心翼翼地走過橋，螞蟻們在橋頭揮手迎接它。"
+          }
+        },
+        {
+          "id": "ant-09",
+          "imageName": "GameContent/Images/ant/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The elephant and the ants cut the watermelon together. It's sweet as honey, and everyone ends up with sticky faces.",
+            "zh-Hans": "大象和蚂蚁们一起切开西瓜，红瓤甜得像蜜，大家都吃成了花脸。",
+            "zh-Hant": "大象和螞蟻們一起切開西瓜，紅瓤甜得像蜜，大家都吃成了花臉。"
+          }
+        },
+        {
+          "id": "ant-10",
+          "imageName": "GameContent/Images/ant/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The ants ride on the elephant's back and see farther than ever before, clapping with delight.",
+            "zh-Hans": "蚂蚁们坐上大象的背，第一次看到那么远的地方，开心得直拍手。",
+            "zh-Hant": "螞蟻們坐上大象的背，第一次看到那麼遠的地方，開心得直拍手。"
+          }
+        },
+        {
+          "id": "ant-11",
+          "imageName": "GameContent/Images/ant/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "The elephant and the ants become best friends, hanging colorful flags by the river and dancing to celebrate.",
+            "zh-Hans": "大象和蚂蚁成了最好的朋友，河边挂起彩旗，一起跳舞庆祝。",
+            "zh-Hant": "大象和螞蟻成了最好的朋友，河邊掛起彩旗，一起跳舞慶祝。"
+          }
+        },
+        {
+          "id": "ant-12",
+          "imageName": "GameContent/Images/ant/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "At dusk, the elephant strolls along the river with the ants on its back while a watermelon-rind boat drifts slowly by.",
+            "zh-Hans": "黄昏，大象驮着蚂蚁们沿着河边散步，西瓜皮当小船在河里慢慢漂。",
+            "zh-Hant": "黃昏，大象馱著螞蟻們沿著河邊散步，西瓜皮當小船在河裡慢慢漂。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mill",
+      "title": {
+        "en": "The Otters at the Water Mill",
+        "zh-Hans": "水车磨坊的水獭朋友",
+        "zh-Hant": "水車磨坊的水獺朋友"
+      },
+      "subtitle": {
+        "en": "The mill wheel stops, and the reason is a family that needs a home.",
+        "zh-Hans": "磨坊的水车突然停了，原因是一家需要安身的水獭。",
+        "zh-Hant": "磨坊的水車突然停了，原因是一家需要安身的水獺。"
+      },
+      "coverImage": "GameContent/Images/mill/p01.webp",
+      "pages": [
+        {
+          "id": "mill-01",
+          "imageName": "GameContent/Images/mill/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "The big wooden water wheel splashes and turns at the valley mill as Grandpa and his granddaughter Wren carry golden sacks of wheat inside.",
+            "zh-Hans": "山谷磨坊的木质大水车在河边哗哗转动，爷爷和孙女小禾正把金黄的麦袋搬进磨坊。",
+            "zh-Hant": "山谷磨坊的木質大水車在河邊嘩嘩轉動，爺爺和孫女小禾正把金黃的麥袋搬進磨坊。"
+          }
+        },
+        {
+          "id": "mill-02",
+          "imageName": "GameContent/Images/mill/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "The wheel turns the millstone, snow-white flour falls like snowflakes, and the whole village comes here to grind grain.",
+            "zh-Hans": "水车带动石磨，雪白的面粉像雪花一样洒下来，全村人都来这里磨面。",
+            "zh-Hant": "水車帶動石磨，雪白的麵粉像雪花一樣灑下來，全村人都來這裡磨麵。"
+          }
+        },
+        {
+          "id": "mill-03",
+          "imageName": "GameContent/Images/mill/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "One morning, the wheel suddenly stops. The mill falls silent, and so does the flour.",
+            "zh-Hans": "一天清晨，水车突然停了，磨坊安静下来，面粉也停了下来。",
+            "zh-Hant": "一天清晨，水車突然停了，磨坊安靜下來，麵粉也停了下來。"
+          }
+        },
+        {
+          "id": "mill-04",
+          "imageName": "GameContent/Images/mill/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Grandpa climbs up to check: the wood is sound, the wheel spins freely. Nothing is broken.",
+            "zh-Hans": "爷爷爬上水车仔细检查：木头好好的，轮子也灵活，水车根本没有坏。",
+            "zh-Hant": "爺爺爬上水車仔細檢查：木頭好好的，輪子也靈活，水車根本沒有壞。"
+          }
+        },
+        {
+          "id": "mill-05",
+          "imageName": "GameContent/Images/mill/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Wren notices the water in the channel has dropped, and there's a trail of unfamiliar little footprints in the mud.",
+            "zh-Hans": "小禾发现引水渠里的水变浅了，泥地上还有一串陌生的小脚印。",
+            "zh-Hant": "小禾發現引水渠裡的水變淺了，泥地上還有一串陌生的小腳印。"
+          }
+        },
+        {
+          "id": "mill-06",
+          "imageName": "GameContent/Images/mill/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "That night, Wren takes a lamp to the channel and sees two little shadows stuffing branches into the water.",
+            "zh-Hans": "夜里，小禾提着灯来到水渠边，看见两个小影子正抱着树枝往水里塞。",
+            "zh-Hant": "夜裡，小禾提著燈來到水渠邊，看見兩個小影子正抱著樹枝往水裡塞。"
+          }
+        },
+        {
+          "id": "mill-07",
+          "imageName": "GameContent/Images/mill/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "The wheel isn't broken. A family of otters has moved into the channel and blocked it while building a nest of sticks and mud.",
+            "zh-Hans": "原来不是水车坏了，是一窝水獭搬进了引水渠，用树枝和泥巴筑窝，把水道堵住了。",
+            "zh-Hant": "原來不是水車壞了，是一窩水獺搬進了引水渠，用樹枝和泥巴築窩，把水道堵住了。"
+          }
+        },
+        {
+          "id": "mill-08",
+          "imageName": "GameContent/Images/mill/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Mother otter holds her pup, cold and frightened, looking up at Wren. Wren runs back to fetch Grandpa.",
+            "zh-Hans": "水獭妈妈抱着小水獭，又冷又怕地看着小禾，小禾赶紧跑回去喊爷爷。",
+            "zh-Hant": "水獺媽媽抱著小水獺，又冷又怕地看著小禾，小禾趕緊跑回去喊爺爺。"
+          }
+        },
+        {
+          "id": "mill-09",
+          "imageName": "GameContent/Images/mill/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Grandpa smiles: they just want a home. The next day, the whole village comes to the channel to help.",
+            "zh-Hans": "爷爷笑了：它们只是想有个家。第二天，全村人都来到水渠边帮忙。",
+            "zh-Hant": "爺爺笑了：它們只是想有個家。第二天，全村人都來到水渠邊幫忙。"
+          }
+        },
+        {
+          "id": "mill-10",
+          "imageName": "GameContent/Images/mill/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Everyone builds the otters a cozy little wooden house by the river. The otter family moves in and flips happily in the water.",
+            "zh-Hans": "大家在河畔给水獭建了一座温暖的小木屋，水獭一家搬进去，高兴地在河里翻起了跟头。",
+            "zh-Hant": "大家在河畔給水獺建了一座溫暖的小木屋，水獺一家搬進去，高興地在河裡翻起了跟頭。"
+          }
+        },
+        {
+          "id": "mill-11",
+          "imageName": "GameContent/Images/mill/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "The channel is cleared, the wheel splashes back to life, and flour fills the mill again as the otters watch from their roof.",
+            "zh-Hans": "水道重新疏通，水车又哗哗转起来，雪白的面粉再次洒满磨坊，水獭们趴在木屋上看。",
+            "zh-Hant": "水道重新疏通，水車又嘩嘩轉起來，雪白的麵粉再次灑滿磨坊，水獺們趴在木屋上看。"
+          }
+        },
+        {
+          "id": "mill-12",
+          "imageName": "GameContent/Images/mill/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "At dusk, the wheel turns, the otters play in the river, and the villagers eat fresh flatbread at the mill door. Grandpa says: this is the sweetest flour in the village.",
+            "zh-Hans": "黄昏，水车转着，水獭一家在河里玩耍，全村人在磨坊门口吃新烙的饼，爷爷说：这是全村最甜的面粉。",
+            "zh-Hant": "黃昏，水車轉著，水獺一家在河裡玩耍，全村人在磨坊門口吃新烙的餅，爺爺說：這是全村最甜的麵粉。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bamboo",
+      "title": {
+        "en": "Panda and Sparrow's Dream of Flight",
+        "zh-Hans": "熊猫与麻雀的飞行梦",
+        "zh-Hant": "熊貓與麻雀的飛行夢"
+      },
+      "subtitle": {
+        "en": "A panda who longs to fly, a sparrow who won't give up on him, and a new way to soar.",
+        "zh-Hans": "想飞的熊猫、不放弃它的麻雀，和一种不一样的飞法。",
+        "zh-Hant": "想飛的熊貓、不放棄它的麻雀，和一種不一樣的飛法。"
+      },
+      "coverImage": "GameContent/Images/bamboo/p01.webp",
+      "pages": [
+        {
+          "id": "bamboo-01",
+          "imageName": "GameContent/Images/bamboo/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In the bamboo grove, Roly the panda gazes up at the sky, watching Chirp the sparrow flit about, his eyes full of longing.",
+            "zh-Hans": "竹林里，熊猫阿滚滚仰头望着天空，看麻雀阿啾飞来飞去，满眼都是羡慕。",
+            "zh-Hant": "竹林裡，熊貓阿滾滾仰頭望著天空，看麻雀阿啾飛來飛去，滿眼都是羨慕。"
+          }
+        },
+        {
+          "id": "bamboo-02",
+          "imageName": "GameContent/Images/bamboo/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "Chirp lands on his head and asks what's wrong. Roly says he wants to fly. Chirp flaps her wings: \"Come on, I'll teach you!\"",
+            "zh-Hans": "阿啾落在它头顶问它怎么了，它说想飞，阿啾拍拍翅膀：「来，我教你飞！」",
+            "zh-Hant": "阿啾落在它頭頂問它怎麼了，它說想飛，阿啾拍拍翅膀：「來，我教你飛！」"
+          }
+        },
+        {
+          "id": "bamboo-03",
+          "imageName": "GameContent/Images/bamboo/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "First try: Roly jumps from the top of a bamboo stalk and lands with a thump in a pile of leaves.",
+            "zh-Hans": "第一次，阿滚滚站上竹梢往下跳，咚的一声摔进了竹叶堆里。",
+            "zh-Hant": "第一次，阿滾滾站上竹梢往下跳，咚的一聲摔進了竹葉堆裡。"
+          }
+        },
+        {
+          "id": "bamboo-04",
+          "imageName": "GameContent/Images/bamboo/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Second try: he straps on bamboo-leaf wings and runs, but rolls into a big ball all the way to the pond.",
+            "zh-Hans": "第二次，它绑上竹叶翅膀跑起来，结果滚成了一个大球，一路滚到水潭边。",
+            "zh-Hant": "第二次，它綁上竹葉翅膀跑起來，結果滾成了一個大球，一路滾到水潭邊。"
+          }
+        },
+        {
+          "id": "bamboo-05",
+          "imageName": "GameContent/Images/bamboo/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Third try: he glides from a steep slope and still drops straight into the leaves. Even Chirp is too tired to flap.",
+            "zh-Hans": "第三次，它从陡坡滑翔，还是直直坠进竹叶堆，阿啾也累得扑腾不动了。",
+            "zh-Hant": "第三次，它從陡坡滑翔，還是直直墜進竹葉堆，阿啾也累得撲騰不動了。"
+          }
+        },
+        {
+          "id": "bamboo-06",
+          "imageName": "GameContent/Images/bamboo/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Roly loses heart and hides behind the bamboo hut, thinking he's too heavy to ever fly.",
+            "zh-Hans": "阿滚滚泄了气，躲到竹屋后面，觉得自己太重，这辈子都飞不起来。",
+            "zh-Hant": "阿滾滾洩了氣，躲到竹屋後面，覺得自己太重，這輩子都飛不起來。"
+          }
+        },
+        {
+          "id": "bamboo-07",
+          "imageName": "GameContent/Images/bamboo/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Chirp searches a long time and finds him in the bamboo. Fly or not, she says softly, you're my best friend.",
+            "zh-Hans": "阿啾找了它很久，在竹丛里找到它，轻声说：飞不飞都没关系，你是我最好的朋友。",
+            "zh-Hant": "阿啾找了它很久，在竹叢裡找到它，輕聲說：飛不飛都沒關係，你是我最好的朋友。"
+          }
+        },
+        {
+          "id": "bamboo-08",
+          "imageName": "GameContent/Images/bamboo/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Chirp takes him to a bamboo swing. At the highest point he lets go and \"floats\" out over the pond.",
+            "zh-Hans": "阿啾带它去荡竹秋千，荡到最高点时阿滚滚松开手——它「飘」了出去，划过水潭上空。",
+            "zh-Hant": "阿啾帶它去蕩竹鞦韆，盪到最高點時阿滾滾鬆開手——它「飄」了出去，劃過水潭上空。"
+          }
+        },
+        {
+          "id": "bamboo-09",
+          "imageName": "GameContent/Images/bamboo/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "He was born to \"swing-fly\": the bamboo is his wing, and for the first time he knows how flying feels.",
+            "zh-Hans": "原来它天生就适合「荡着飞」，竹子就是它的翅膀，它第一次尝到了飞的感觉。",
+            "zh-Hant": "原來它天生就適合「蕩著飛」，竹子就是它的翅膀，它第一次嚐到了飛的感覺。"
+          }
+        },
+        {
+          "id": "bamboo-10",
+          "imageName": "GameContent/Images/bamboo/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Chirp teaches him to kick, let go, and pick his landing. Again and again he swings farther and steadier.",
+            "zh-Hans": "阿啾教它摆腿、松手、看落点，阿滚滚一次次荡出去，越荡越远、越荡越稳。",
+            "zh-Hant": "阿啾教它擺腿、鬆手、看落點，阿滾滾一次次盪出去，越蕩越遠、越蕩越穩。"
+          }
+        },
+        {
+          "id": "bamboo-11",
+          "imageName": "GameContent/Images/bamboo/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "On Bamboo Flight Day, Roly swings the longest arc of all. The animals cheer below while Chirp judges beside him.",
+            "zh-Hans": "竹林飞行节那天，阿滚滚从竹秋千上荡出最远的一道弧线，小动物们在下面欢呼，阿啾在旁边当裁判。",
+            "zh-Hant": "竹林飛行節那天，阿滾滾從竹鞦韆上盪出最遠的一道弧線，小動物們在下面歡呼，阿啾在旁邊當裁判。"
+          }
+        },
+        {
+          "id": "bamboo-12",
+          "imageName": "GameContent/Images/bamboo/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "At dusk, the two sit atop the tallest bamboo watching the sunset. Chirp says: you could always fly, just in your own way.",
+            "zh-Hans": "黄昏，两只坐在最高的竹子上看夕阳，阿啾说：你一直都会飞，只是方式不一样。",
+            "zh-Hant": "黃昏，兩隻坐在最高的竹子上看夕陽，阿啾說：你一直都會飛，只是方式不一樣。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "owl",
+      "title": {
+        "en": "The Owl and the Squirrel's Twilight Promise",
+        "zh-Hans": "猫头鹰与松鼠的黄昏约定",
+        "zh-Hant": "貓頭鷹與松鼠的黃昏約定"
+      },
+      "subtitle": {
+        "en": "One lives by day, one by night. Can two neighbors ever meet?",
+        "zh-Hans": "一个白天醒、一个夜里醒，两个邻居能见上一面吗？",
+        "zh-Hant": "一個白天醒、一個夜裡醒，兩個鄰居能見上一面嗎？"
+      },
+      "coverImage": "GameContent/Images/owl/p01.webp",
+      "pages": [
+        {
+          "id": "owl-01",
+          "imageName": "GameContent/Images/owl/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In the old oak at the heart of the valley, Midnight the owl lives at the top and Sunny the squirrel lives halfway down. One wakes by day, one by night, and they have never met.",
+            "zh-Hans": "山谷中央的老橡树上，树顶住着猫头鹰阿夜，树腰住着松鼠阿昼，它们一个白天一个黑夜，从没见过面。",
+            "zh-Hant": "山谷中央的老橡樹上，樹頂住著貓頭鷹阿夜，樹腰住著松鼠阿晝，它們一個白天一個黑夜，從沒見過面。"
+          }
+        },
+        {
+          "id": "owl-02",
+          "imageName": "GameContent/Images/owl/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In the morning, Sunny gathers acorns in the sun and always hears soft snoring from the treetop. Who lives up there?",
+            "zh-Hans": "清晨，阿昼在树梢摘橡果晒太阳，总听见树顶传来轻轻的鼾声，它好奇上面住着谁。",
+            "zh-Hant": "清晨，阿晝在樹梢摘橡果曬太陽，總聽見樹頂傳來輕輕的鼾聲，它好奇上面住著誰。"
+          }
+        },
+        {
+          "id": "owl-03",
+          "imageName": "GameContent/Images/owl/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Late at night, Midnight patrols the forest with big round eyes and always hears crunching from below. Who lives down there?",
+            "zh-Hans": "深夜，阿夜睁着圆眼睛巡视森林，总听见树下传来咔嚓咔嚓啃橡果的声音，它好奇下面是谁。",
+            "zh-Hant": "深夜，阿夜睜著圓眼睛巡視森林，總聽見樹下傳來咔嚓咔嚓啃橡果的聲音，它好奇下面是誰。"
+          }
+        },
+        {
+          "id": "owl-04",
+          "imageName": "GameContent/Images/owl/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Sunny decides to stay awake by day to wait for the treetop friend, and Midnight decides to stay awake by day to wait for the friend below.",
+            "zh-Hans": "阿昼决定白天不睡，等树顶的朋友下来；阿夜也决定白天不睡，等树下的朋友上来。",
+            "zh-Hant": "阿晝決定白天不睡，等樹頂的朋友下來；阿夜也決定白天不睡，等樹下的朋友上來。"
+          }
+        },
+        {
+          "id": "owl-05",
+          "imageName": "GameContent/Images/owl/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Sunny waits until dusk, but her eyelids droop and she falls asleep, missing the very second Midnight opens his eyes.",
+            "zh-Hans": "阿昼等到黄昏，眼皮打架睡着了，错过了阿夜刚睁开眼的那一秒。",
+            "zh-Hant": "阿晝等到黃昏，眼皮打架睡著了，錯過了阿夜剛睜開眼的那一秒。"
+          }
+        },
+        {
+          "id": "owl-06",
+          "imageName": "GameContent/Images/owl/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Midnight waits until dawn, nodding off, and misses the very step Sunny takes out the door.",
+            "zh-Hans": "阿夜等到清晨，困得直点头，错过了阿昼刚跳出门的那一步。",
+            "zh-Hant": "阿夜等到清晨，困得直點頭，錯過了阿晝剛跳出門的那一步。"
+          }
+        },
+        {
+          "id": "owl-07",
+          "imageName": "GameContent/Images/owl/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "They start leaving gifts: Sunny leaves acorns and little paintings in a hollow, and Midnight leaves feathers and moonstones on a branch.",
+            "zh-Hans": "它们开始留礼物：阿昼在树洞里放橡果和彩绘小画，阿夜在树杈上放羽毛和月光石。",
+            "zh-Hant": "它們開始留禮物：阿晝在樹洞裡放橡果和彩繪小畫，阿夜在樹杈上放羽毛和月光石。"
+          }
+        },
+        {
+          "id": "owl-08",
+          "imageName": "GameContent/Images/owl/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Midnight sees the acorns and paintings, Sunny sees the feathers and moonstones, and each is sure the other is the best friend in the world.",
+            "zh-Hans": "阿夜看见橡果和画，阿昼看见羽毛和月光石，都觉得对方一定是世界上最好的朋友。",
+            "zh-Hant": "阿夜看見橡果和畫，阿晝看見羽毛和月光石，都覺得對方一定是世界上最好的朋友。"
+          }
+        },
+        {
+          "id": "owl-09",
+          "imageName": "GameContent/Images/owl/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The night of the storm, Sunny's hollow leaks. Midnight braves the rain to plug it with leaves and ends up soaked to the feathers.",
+            "zh-Hans": "暴风雨那晚阿昼的树洞漏雨，阿夜顶着雨把树叶衔来堵住洞口，自己却被淋得羽毛湿透。",
+            "zh-Hant": "暴風雨那晚阿晝的樹洞漏雨，阿夜頂著雨把樹葉銜來堵住洞口，自己卻被淋得羽毛溼透。"
+          }
+        },
+        {
+          "id": "owl-10",
+          "imageName": "GameContent/Images/owl/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "In her hollow, Sunny finds a note written with a feather: Twilight, at the treetop. Midnight had already moved to the branch across from her.",
+            "zh-Hans": "阿昼在树洞里发现一张羽毛写的小纸条：黄昏，树梢见。原来阿夜早就搬到了它对面的树杈。",
+            "zh-Hant": "阿晝在樹洞裡發現一張羽毛寫的小紙條：黃昏，樹梢見。原來阿夜早就搬到了它對面的樹杈。"
+          }
+        },
+        {
+          "id": "owl-11",
+          "imageName": "GameContent/Images/owl/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "The moment the sun touches the treetop, Sunny climbs up with a basket of acorns, and Midnight is waiting with wide round eyes.",
+            "zh-Hans": "黄昏太阳落到树梢的那一刻，阿昼捧着一篮橡果爬上树顶，阿夜睁着圆眼睛等在那里。",
+            "zh-Hant": "黃昏太陽落到樹梢的那一刻，阿晝捧著一籃橡果爬上樹頂，阿夜睜著圓眼睛等在那裡。"
+          }
+        },
+        {
+          "id": "owl-12",
+          "imageName": "GameContent/Images/owl/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "Since then, twilight is the forest's treetop meeting time. Every evening the two share acorns and moonlight while the animals smile below.",
+            "zh-Hans": "从此黄昏成了森林的树梢约会时间，阿夜和阿昼每天黄昏分享橡果和月光，小动物们在树下笑着看。",
+            "zh-Hant": "從此黃昏成了森林的樹梢約會時間，阿夜和阿晝每天黃昏分享橡果和月光，小動物們在樹下笑著看。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "title": {
+        "en": "The Wishing Bridge",
+        "zh-Hans": "心愿桥",
+        "zh-Hant": "心願橋"
+      },
+      "subtitle": {
+        "en": "A town's old bridge must come down, until it reveals what it has carried all along.",
+        "zh-Hans": "小镇的老桥要拆了，直到它露出了几百年来承载的东西。",
+        "zh-Hant": "小鎮的老橋要拆了，直到它露出了幾百年來承載的東西。"
+      },
+      "coverImage": "GameContent/Images/bridge/p01.webp",
+      "pages": [
+        {
+          "id": "bridge-01",
+          "imageName": "GameContent/Images/bridge/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "A century-old stone bridge spans the river in a valley town. Its railings are covered in ivy; children run across it and the elders play chess.",
+            "zh-Hans": "山谷小镇的百年石桥横跨小河，桥栏爬满青藤，孩子们在桥上来回奔跑，老人们在下棋。",
+            "zh-Hant": "山谷小鎮的百年石橋橫跨小河，橋欄爬滿青藤，孩子們在橋上來回奔跑，老人們在下棋。"
+          }
+        },
+        {
+          "id": "bridge-02",
+          "imageName": "GameContent/Images/bridge/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "The bridge is the heart of the town. Market days, weddings, the walk home from school: everyone crosses it every day.",
+            "zh-Hans": "石桥是全镇的中心——赶集、婚礼、放学，每个人每天都要从它身上走过。",
+            "zh-Hant": "石橋是全鎮的中心——趕集、婚禮、放學，每個人每天都要從它身上走過。"
+          }
+        },
+        {
+          "id": "bridge-03",
+          "imageName": "GameContent/Images/bridge/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "After a storm, a crack splits the bridge. The engineer inspects it and shakes his head: it's too old and must be torn down and rebuilt.",
+            "zh-Hans": "一场暴风雨后，桥身裂开一道缝，工程师检查后摇头：桥太老了，必须拆掉重建。",
+            "zh-Hant": "一場暴風雨後，橋身裂開一道縫，工程師檢查後搖頭：橋太老了，必須拆掉重建。"
+          }
+        },
+        {
+          "id": "bridge-04",
+          "imageName": "GameContent/Images/bridge/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "A notice goes up: the bridge comes down next month. The town can't bear it. Elders sit staring; children cling to the railings.",
+            "zh-Hans": "告示贴出：下个月拆桥。全镇人都舍不得，老人们坐在桥头发呆，孩子们抱着桥栏不撒手。",
+            "zh-Hant": "告示貼出：下個月拆橋。全鎮人都捨不得，老人們坐在橋頭髮呆，孩子們抱著橋欄不撒手。"
+          }
+        },
+        {
+          "id": "bridge-05",
+          "imageName": "GameContent/Images/bridge/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "At night, Bridget takes a little lamp to the bridge to \"fix\" it in secret, but the crack is far deeper than she thought.",
+            "zh-Hans": "夜里，小桥提着小灯来到桥边，想偷偷「修桥」，却发现裂缝比她想象的深得多。",
+            "zh-Hant": "夜裡，小橋提著小燈來到橋邊，想偷偷「修橋」，卻發現裂縫比她想象的深得多。"
+          }
+        },
+        {
+          "id": "bridge-06",
+          "imageName": "GameContent/Images/bridge/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "The crew sets up machines to begin. Bridget spreads her arms in front of them and begs them to wait.",
+            "zh-Hans": "拆桥队架起机器准备动工，小桥张开手臂挡在前面，求他们再等一等。",
+            "zh-Hant": "拆橋隊架起機器準備動工，小橋張開手臂擋在前面，求他們再等一等。"
+          }
+        },
+        {
+          "id": "bridge-07",
+          "imageName": "GameContent/Images/bridge/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "When a worker breaks open a stone, they find a weathered tablet set in the bridge's heart, covered in carved names.",
+            "zh-Hans": "工人敲开一块桥石时，发现桥心里嵌着一块斑驳的石碑，上面密密麻麻刻满了名字。",
+            "zh-Hant": "工人敲開一塊橋石時，發現橋心裡嵌著一塊斑駁的石碑，上面密密麻麻刻滿了名字。"
+          }
+        },
+        {
+          "id": "bridge-08",
+          "imageName": "GameContent/Images/bridge/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Washed clean, the mayor reads it softly: the names of every townsperson who built the bridge centuries ago, and the words: may all who cross find their way home.",
+            "zh-Hans": "石碑洗净后，镇长轻声读出来——那是几百年前建桥时全镇人的名字，旁边写着：愿过桥的人都能回家。",
+            "zh-Hant": "石碑洗淨後，鎮長輕聲讀出來——那是幾百年前建橋時全鎮人的名字，旁邊寫著：願過橋的人都能回家。"
+          }
+        },
+        {
+          "id": "bridge-09",
+          "imageName": "GameContent/Images/bridge/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The whole town gathers round, finding their ancestors' names. The elders tell how the bridge was built; it holds the wishes of every generation.",
+            "zh-Hans": "全镇人围着石碑，认出自己祖先的名字，老人们讲起建桥的传说——这桥装满了每一代人的心愿。",
+            "zh-Hant": "全鎮人圍著石碑，認出自己祖先的名字，老人們講起建橋的傳說——這橋裝滿了每一代人的心願。"
+          }
+        },
+        {
+          "id": "bridge-10",
+          "imageName": "GameContent/Images/bridge/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The mayor and the crew chief agree: no demolition. They'll strengthen it and keep the bridge just as it is.",
+            "zh-Hans": "镇长和拆桥队长商量后决定：不拆了，改成加固，把这座桥原样留下来。",
+            "zh-Hant": "鎮長和拆橋隊長商量後決定：不拆了，改成加固，把這座橋原樣留下來。"
+          }
+        },
+        {
+          "id": "bridge-11",
+          "imageName": "GameContent/Images/bridge/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "The demolition crew becomes a repair crew. Villagers paint the railings, and children hang wish tags all along the bridge.",
+            "zh-Hans": "拆桥队变成了修桥队，村民们彩绘桥栏，孩子们把心愿写在木牌上挂满桥边。",
+            "zh-Hant": "拆橋隊變成了修橋隊，村民們彩繪橋欄，孩子們把心願寫在木牌上掛滿橋邊。"
+          }
+        },
+        {
+          "id": "bridge-12",
+          "imageName": "GameContent/Images/bridge/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "At dusk, the restored bridge glows with wish tags. Bridget and everyone float lanterns on the river, and the water fills with twinkling light.",
+            "zh-Hans": "黄昏，新修的桥挂满发光的心愿木牌，小桥和大家在桥上放下河灯，河面漂满星星点点的光。",
+            "zh-Hant": "黃昏，新修的橋掛滿發光的心願木牌，小橋和大家在橋上放下河燈，河面漂滿星星點點的光。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "robot",
+      "title": {
+        "en": "The Tin Robot's Wind-Up Waltz",
+        "zh-Hans": "铁皮机器人的发条曲",
+        "zh-Hant": "鐵皮機器人的發條曲"
+      },
+      "subtitle": {
+        "en": "An old robot about to be sold has been hiding a song all along.",
+        "zh-Hans": "一台快被卖掉的老机器人，心里一直藏着一首歌。",
+        "zh-Hant": "一臺快被賣掉的老機器人，心裡一直藏著一首歌。"
+      },
+      "coverImage": "GameContent/Images/robot/p01.webp",
+      "pages": [
+        {
+          "id": "robot-01",
+          "imageName": "GameContent/Images/robot/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In the town's old robot workshop, the clock robot and the broom robot clatter busily, while the old robot in the corner keeps jamming and smoking.",
+            "zh-Hans": "小镇旧机器人工坊里，时钟机器人和扫帚机器人叮叮当当忙个不停，角落里的老机器人却总卡壳冒烟。",
+            "zh-Hant": "小鎮舊機器人工坊裡，時鐘機器人和掃帚機器人叮叮噹噹忙個不停，角落裡的老機器人卻總卡殼冒煙。"
+          }
+        },
+        {
+          "id": "robot-02",
+          "imageName": "GameContent/Images/robot/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "Tinker the apprentice winds up the old robot, but after two steps it clicks to a stop and spins in place.",
+            "zh-Hans": "学徒小铁给老机器人上发条，可它刚走两步就咔哒一声停住，原地转起了圈。",
+            "zh-Hant": "學徒小鐵給老機器人上發條，可它剛走兩步就咔噠一聲停住，原地轉起了圈。"
+          }
+        },
+        {
+          "id": "robot-03",
+          "imageName": "GameContent/Images/robot/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Grandpa shakes his head and posts a notice at the door: next month this old robot will be sold for a new one.",
+            "zh-Hans": "爷爷摇摇头，在工坊门口贴出告示：下个月把这台老机器人卖掉换新的。",
+            "zh-Hant": "爺爺搖搖頭，在工坊門口貼出告示：下個月把這臺老機器人賣掉換新的。"
+          }
+        },
+        {
+          "id": "robot-04",
+          "imageName": "GameContent/Images/robot/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Tinker can't bear it. At night he sneaks in with a lamp to scrub off rust, oil its joints, and tighten loose screws.",
+            "zh-Hans": "小铁舍不得，夜里提着灯溜进工坊，给老机器人擦锈、上油、拧紧松掉的螺丝。",
+            "zh-Hant": "小鐵捨不得，夜裡提著燈溜進工坊，給老機器人擦鏽、上油、擰緊鬆掉的螺絲。"
+          }
+        },
+        {
+          "id": "robot-05",
+          "imageName": "GameContent/Images/robot/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "The old robot is the same as ever, but Tinker finds a tiny music box hidden in its chest, engraved with faded words.",
+            "zh-Hans": "老机器人还是老样子，小铁却发现它胸口藏着一只小小的八音盒，里面刻着模糊的字。",
+            "zh-Hant": "老機器人還是老樣子，小鐵卻發現它胸口藏著一隻小小的八音盒，裡面刻著模糊的字。"
+          }
+        },
+        {
+          "id": "robot-06",
+          "imageName": "GameContent/Images/robot/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "He rummages through the storeroom and finds Grandpa's old accordion and a yellowed score: \"The Wind-Up Waltz.\"",
+            "zh-Hans": "他在仓库翻箱倒柜，找到了爷爷年轻时的手风琴和一张泛黄的乐谱《发条圆舞曲》。",
+            "zh-Hant": "他在倉庫翻箱倒櫃，找到了爺爺年輕時的手風琴和一張泛黃的樂譜《發條圓舞曲》。"
+          }
+        },
+        {
+          "id": "robot-07",
+          "imageName": "GameContent/Images/robot/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "The next day the scrap collector comes for the old robot. Tinker hugs its leg in tears and won't let go.",
+            "zh-Hans": "第二天收废铁的人来拉老机器人，小铁哭着抱住它的腿不让走。",
+            "zh-Hant": "第二天收廢鐵的人來拉老機器人，小鐵哭著抱住它的腿不讓走。"
+          }
+        },
+        {
+          "id": "robot-08",
+          "imageName": "GameContent/Images/robot/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Just then, the music box in its chest begins to play \"The Wind-Up Waltz,\" and golden notes fill the whole street.",
+            "zh-Hans": "就在这时老机器人胸口的八音盒突然奏响，正是那首《发条圆舞曲》——金灿灿的音符飘满了整条街。",
+            "zh-Hant": "就在這時老機器人胸口的八音盒突然奏響，正是那首《發條圓舞曲》——金燦燦的音符飄滿了整條街。"
+          }
+        },
+        {
+          "id": "robot-09",
+          "imageName": "GameContent/Images/robot/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "It was never broken. It had been quietly saving energy to engrave Grandpa's old song into the music box. The melody drifts out, and the whole town gathers.",
+            "zh-Hans": "原来它不是坏了，它一直悄悄储存能量、把爷爷年轻时写的曲子刻进八音盒；旋律飘出工坊，全镇人都围了过来。",
+            "zh-Hant": "原來它不是壞了，它一直悄悄儲存能量、把爺爺年輕時寫的曲子刻進八音盒；旋律飄出工坊，全鎮人都圍了過來。"
+          }
+        },
+        {
+          "id": "robot-10",
+          "imageName": "GameContent/Images/robot/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Grandpa takes down the \"Sold\" sign. That night the workshop becomes a music corner, with every tin robot clinking along.",
+            "zh-Hans": "爷爷摘下「售出」的牌子，当晚工坊变成了音乐角，所有铁皮机器人叮叮当当跟着伴奏。",
+            "zh-Hant": "爺爺摘下「售出」的牌子，當晚工坊變成了音樂角，所有鐵皮機器人叮叮噹噹跟著伴奏。"
+          }
+        },
+        {
+          "id": "robot-11",
+          "imageName": "GameContent/Images/robot/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "Moved, the scrap collector donates all the old parts in his truck so more robots can \"come back to life.\"",
+            "zh-Hans": "收废铁的人也被感动，把货车里的旧零件全捐给工坊，说要让更多机器人「活」过来。",
+            "zh-Hant": "收廢鐵的人也被感動，把貨車裡的舊零件全捐給工坊，說要讓更多機器人「活」過來。"
+          }
+        },
+        {
+          "id": "robot-12",
+          "imageName": "GameContent/Images/robot/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "At dusk outside the workshop, the old robot softly plays its song, Tinker leaning on its shoulder, as Grandpa smiles and closes his eyes in his rocking chair.",
+            "zh-Hans": "黄昏的工坊门口，老机器人轻轻奏着歌，小铁靠着它的肩，爷爷坐在摇椅里笑着合上了眼。",
+            "zh-Hant": "黃昏的工坊門口，老機器人輕輕奏著歌，小鐵靠著它的肩，爺爺坐在搖椅裡笑著合上了眼。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "candy",
+      "title": {
+        "en": "The Bitter Mystery of the Candy Shop",
+        "zh-Hans": "糖果工坊的苦味谜团",
+        "zh-Hant": "糖果工坊的苦味謎團"
+      },
+      "subtitle": {
+        "en": "Every candy has turned bitter, and the reason is closer to home than anyone thinks.",
+        "zh-Hans": "所有糖果都变苦了，原因比任何人想的都近。",
+        "zh-Hant": "所有糖果都變苦了，原因比任何人想的都近。"
+      },
+      "coverImage": "GameContent/Images/candy/p01.webp",
+      "pages": [
+        {
+          "id": "candy-01",
+          "imageName": "GameContent/Images/candy/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In the valley town's candy workshop, Honey and Grandma bake rainbow candies while children line up outside the window.",
+            "zh-Hans": "山谷小镇的糖果工坊里，小甜和奶奶烤出彩虹色的糖果，孩子们在窗外排着长队。",
+            "zh-Hant": "山谷小鎮的糖果工坊裡，小甜和奶奶烤出彩虹色的糖果，孩子們在窗外排著長隊。"
+          }
+        },
+        {
+          "id": "candy-02",
+          "imageName": "GameContent/Images/candy/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "Honey learns to make a new flavor. Syrup bubbles in the copper pot, and the whole shop smells sweet.",
+            "zh-Hans": "小甜学做新口味的糖，糖浆在铜锅里咕嘟咕嘟冒泡，满屋子都是甜甜的香气。",
+            "zh-Hant": "小甜學做新口味的糖，糖漿在銅鍋裡咕嘟咕嘟冒泡，滿屋子都是甜甜的香氣。"
+          }
+        },
+        {
+          "id": "candy-03",
+          "imageName": "GameContent/Images/candy/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "But the next morning she lifts the lid for a taste: every candy has turned bitter! The children wrinkle their noses and stick out their tongues.",
+            "zh-Hans": "可第二天清晨，她揭开锅盖一尝——所有的糖果都变苦了！孩子们皱着眉直吐舌头。",
+            "zh-Hant": "可第二天清晨，她揭開鍋蓋一嘗——所有的糖果都變苦了！孩子們皺著眉直吐舌頭。"
+          }
+        },
+        {
+          "id": "candy-04",
+          "imageName": "GameContent/Images/candy/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Orders are canceled one after another. The counter empties, Grandma sighs at the door, and the shop falls quiet.",
+            "zh-Hans": "订单一张张被退掉，柜台空了，奶奶坐在门口叹气，工坊冷清了下来。",
+            "zh-Hant": "訂單一張張被退掉，櫃檯空了，奶奶坐在門口嘆氣，工坊冷清了下來。"
+          }
+        },
+        {
+          "id": "candy-05",
+          "imageName": "GameContent/Images/candy/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "At night, Honey slips into the workshop and adds something to the candy jar, looking nervous. Grandma, passing by, sees it all.",
+            "zh-Hans": "夜里，小甜悄悄溜进工坊，往糖罐里加了什么，神情紧张——这一幕被路过的奶奶看见了。",
+            "zh-Hant": "夜裡，小甜悄悄溜進工坊，往糖罐裡加了什麼，神情緊張——這一幕被路過的奶奶看見了。"
+          }
+        },
+        {
+          "id": "candy-06",
+          "imageName": "GameContent/Images/candy/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Grandma confronts her. Honey can't explain, they have a big fight, and Honey runs out in tears.",
+            "zh-Hans": "奶奶质问她，小甜支支吾吾说不清楚，两人大吵一架，小甜哭着跑了出去。",
+            "zh-Hant": "奶奶質問她，小甜支支吾吾說不清楚，兩人大吵一架，小甜哭著跑了出去。"
+          }
+        },
+        {
+          "id": "candy-07",
+          "imageName": "GameContent/Images/candy/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "A merchant from the city wants to buy the old recipe. Grandma hesitates with the pen while the merchant opens his money box.",
+            "zh-Hans": "城里来的商人要收购老配方，奶奶犹豫着拿起笔，商人在一旁打开了钱箱。",
+            "zh-Hant": "城裡來的商人要收購老配方，奶奶猶豫著拿起筆，商人在一旁開啟了錢箱。"
+          }
+        },
+        {
+          "id": "candy-08",
+          "imageName": "GameContent/Images/candy/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Honey rushes back, snatches the contract, and cries out the truth: she made the candy bitter on purpose because she didn't want Grandma to sell the shop, their home.",
+            "zh-Hans": "小甜冲了回来，一把抢走合同，喊出真相：是她故意让糖变苦，因为她不想奶奶卖掉工坊、卖掉这个家。",
+            "zh-Hant": "小甜衝了回來，一把搶走合同，喊出真相：是她故意讓糖變苦，因為她不想奶奶賣掉工坊、賣掉這個家。"
+          }
+        },
+        {
+          "id": "candy-09",
+          "imageName": "GameContent/Images/candy/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Grandma freezes, then pulls Grandpa's old ledger from under the counter. On the first page, in Grandpa's hand: candy should be sweet, home should be warm.",
+            "zh-Hans": "奶奶愣住了，从柜底翻出爷爷留下的旧账本，扉页上写着爷爷的字：糖要甜，家要暖。",
+            "zh-Hant": "奶奶愣住了，從櫃底翻出爺爺留下的舊賬本，扉頁上寫著爺爺的字：糖要甜，家要暖。"
+          }
+        },
+        {
+          "id": "candy-10",
+          "imageName": "GameContent/Images/candy/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The merchant closes his money box and tears up the contract in front of everyone. He'll pay to renovate the shop instead of buying it.",
+            "zh-Hans": "商人合上钱箱，当着大家的面撕掉合同，决定出钱帮工坊翻新，而不是买走它。",
+            "zh-Hant": "商人合上錢箱，當著大家的面撕掉合同，決定出錢幫工坊翻新，而不是買走它。"
+          }
+        },
+        {
+          "id": "candy-11",
+          "imageName": "GameContent/Images/candy/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "On Candy Lantern Day, candy lanterns line the streets, and Honey leads the parade with the biggest one.",
+            "zh-Hans": "糖果灯节那天，糖果做的灯笼挂满街道，小甜举着最大的糖灯笼走在队伍最前面。",
+            "zh-Hant": "糖果燈節那天，糖果做的燈籠掛滿街道，小甜舉著最大的糖燈籠走在隊伍最前面。"
+          }
+        },
+        {
+          "id": "candy-12",
+          "imageName": "GameContent/Images/candy/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "The workshop reopens with a longer line than ever. Grandma and Honey hand out candy at the door, Grandpa's photo smiling from the wall.",
+            "zh-Hans": "工坊重新开业，队伍排得比以前更长，奶奶和小甜在门口笑着分糖，爷爷的照片挂在墙上。",
+            "zh-Hant": "工坊重新開業，隊伍排得比以前更長，奶奶和小甜在門口笑著分糖，爺爺的照片掛在牆上。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "title": {
+        "en": "The Walking Library",
+        "zh-Hans": "会走路的图书馆",
+        "zh-Hant": "會走路的圖書館"
+      },
+      "subtitle": {
+        "en": "A library on legs falls ill, and its missing heart is a book that never came back.",
+        "zh-Hans": "会走路的图书馆病倒了，它丢失的心脏是一本多年未还的书。",
+        "zh-Hant": "會走路的圖書館病倒了，它丟失的心臟是一本多年未還的書。"
+      },
+      "coverImage": "GameContent/Images/library/p01.webp",
+      "pages": [
+        {
+          "id": "library-01",
+          "imageName": "GameContent/Images/library/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "A giant library on four wooden legs strolls into a valley town, and children run out cheering with books held high.",
+            "zh-Hans": "一座长着四条木腿的巨型图书馆走进山谷小镇，孩子们举着书欢呼着跑出来迎接它。",
+            "zh-Hant": "一座長著四條木腿的巨型圖書館走進山谷小鎮，孩子們舉著書歡呼著跑出來迎接它。"
+          }
+        },
+        {
+          "id": "library-02",
+          "imageName": "GameContent/Images/library/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "Ollie the librarian rings a brass bell, the spiral book ladder unfolds, and the whole town lines up to borrow books.",
+            "zh-Hans": "管理员阿狸摇响铜铃，旋转书梯缓缓展开，全镇人排起队来借书。",
+            "zh-Hant": "管理員阿狸搖響銅鈴，旋轉書梯緩緩展開，全鎮人排起隊來借書。"
+          }
+        },
+        {
+          "id": "library-03",
+          "imageName": "GameContent/Images/library/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Crossing a bridge, the library slips. Pages fly out the windows as Ollie grips the railing.",
+            "zh-Hans": "图书馆过桥时脚下一滑，书页从窗户里飞了出来，阿狸紧紧抓住栏杆。",
+            "zh-Hant": "圖書館過橋時腳下一滑，書頁從窗戶裡飛了出來，阿狸緊緊抓住欄杆。"
+          }
+        },
+        {
+          "id": "library-04",
+          "imageName": "GameContent/Images/library/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "At dusk, the shelves start shedding pages and a beam cracks. Ollie runs a hand over the crack by lamplight.",
+            "zh-Hans": "黄昏时分，书架开始掉页，一根横梁上出现了裂纹，阿狸提着灯摸了摸裂缝。",
+            "zh-Hant": "黃昏時分，書架開始掉頁，一根橫樑上出現了裂紋，阿狸提著燈摸了摸裂縫。"
+          }
+        },
+        {
+          "id": "library-05",
+          "imageName": "GameContent/Images/library/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "The library slowly kneels in a flower field, folding its legs, as villagers gather with blankets and ladders.",
+            "zh-Hans": "图书馆慢慢跪倒在花田里，四条腿收拢，村民们带着毯子和梯子围了上来。",
+            "zh-Hant": "圖書館慢慢跪倒在花田裡，四條腿收攏，村民們帶著毯子和梯子圍了上來。"
+          }
+        },
+        {
+          "id": "library-06",
+          "imageName": "GameContent/Images/library/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Ollie climbs into the innermost chamber: gears, brass pipes, and crystal tubes surround an empty wooden cradle with only a brass plate.",
+            "zh-Hans": "阿狸爬进最深处的心室：齿轮、铜管、水晶管环绕，正中央的木质摇篮空着，只有一块铜牌。",
+            "zh-Hant": "阿狸爬進最深處的心室：齒輪、銅管、水晶管環繞，正中央的木質搖籃空著，只有一塊銅牌。"
+          }
+        },
+        {
+          "id": "library-07",
+          "imageName": "GameContent/Images/library/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "She opens the lending ledger, and a line of glowing words appears: the library's heart is \"The Wanderer's Journal,\" borrowed years ago and never returned.",
+            "zh-Hans": "她翻开借阅登记簿，一行发光的字迹浮现——原来图书馆的心脏是一本多年前被借走未还的《漫游志》。",
+            "zh-Hant": "她翻開借閱登記簿，一行發光的字跡浮現——原來圖書館的心臟是一本多年前被借走未還的《漫遊志》。"
+          }
+        },
+        {
+          "id": "library-08",
+          "imageName": "GameContent/Images/library/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Ollie sets out to find the book, crossing markets, ferries, and golden wheat fields, asking everyone she meets.",
+            "zh-Hans": "阿狸出发寻找那本书，穿过集市、渡船和金色麦田，一路问遍了所有人。",
+            "zh-Hant": "阿狸出發尋找那本書，穿過集市、渡船和金色麥田，一路問遍了所有人。"
+          }
+        },
+        {
+          "id": "library-09",
+          "imageName": "GameContent/Images/library/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "In a hillside greenhouse, she finds a thick copy of \"The Wanderer's Journal\" pressing flowers on the windowsill, beside a white-haired man and his granddaughter.",
+            "zh-Hans": "在山坡花房里，她看到一本厚厚的《漫游志》被压在窗台上做花夹，旁边站着一位白发老人和他的小孙女。",
+            "zh-Hant": "在山坡花房裡，她看到一本厚厚的《漫遊志》被壓在窗臺上做花夾，旁邊站著一位白髮老人和他的小孫女。"
+          }
+        },
+        {
+          "id": "library-10",
+          "imageName": "GameContent/Images/library/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The old man opens the book. Inside are his late wife's handwritten notes and an apology letter never sent. He could never bear to return it.",
+            "zh-Hans": "老人翻开书，里面夹着他亡妻的亲笔批注和一封没寄出的道歉信，他一直舍不得还回去。",
+            "zh-Hant": "老人翻開書，裡面夾著他亡妻的親筆批註和一封沒寄出的道歉信，他一直捨不得還回去。"
+          }
+        },
+        {
+          "id": "library-11",
+          "imageName": "GameContent/Images/library/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "The whole town carries the book back to the cradle. Golden light bursts from the gears, and the library's legs stretch out again.",
+            "zh-Hans": "全镇人一起把书送回心室的摇篮里，金光从齿轮间迸发，图书馆的木腿重新舒展开来。",
+            "zh-Hant": "全鎮人一起把書送回心室的搖籃裡，金光從齒輪間迸發，圖書館的木腿重新舒展開來。"
+          }
+        },
+        {
+          "id": "library-12",
+          "imageName": "GameContent/Images/library/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "The library grows leaves made of pages and becomes the children's favorite book tree. The old man becomes the new librarian, and Ollie waves from the balcony.",
+            "zh-Hans": "图书馆长出了书页做的叶子，变成了孩子们最爱爬的书之树；老人成了新管理员，阿狸笑着站在阳台上挥手。",
+            "zh-Hant": "圖書館長出了書頁做的葉子，變成了孩子們最愛爬的書之樹；老人成了新管理員，阿狸笑著站在陽臺上揮手。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "balloon",
+      "title": {
+        "en": "The Prairie Balloon Courier",
+        "zh-Hans": "草原热气球邮差",
+        "zh-Hant": "草原熱氣球郵差"
+      },
+      "subtitle": {
+        "en": "One unaddressed letter leads a balloon courier back to a promise from long ago.",
+        "zh-Hans": "一封没写名字的信，带着热气球邮差找回多年前的约定。",
+        "zh-Hant": "一封沒寫名字的信，帶著熱氣球郵差找回多年前的約定。"
+      },
+      "coverImage": "GameContent/Images/balloon/p01.webp",
+      "pages": [
+        {
+          "id": "balloon-01",
+          "imageName": "GameContent/Images/balloon/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "On the prairie at dawn, Clover the balloon courier tucks the last letter, one with no name, into her canvas mailbag.",
+            "zh-Hans": "清晨的草原上，热气球邮差小满把最后一封没写名字的信装进帆布邮包。",
+            "zh-Hant": "清晨的草原上，熱氣球郵差小滿把最後一封沒寫名字的信裝進帆布郵包。"
+          }
+        },
+        {
+          "id": "balloon-02",
+          "imageName": "GameContent/Images/balloon/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "It bears only a faded address: the far hill, before sunset. She lifts off in her balloon.",
+            "zh-Hans": "信上只有一个泛黄的地址：对面山丘，日落前送到。她升起热气球出发。",
+            "zh-Hant": "信上只有一個泛黃的地址：對面山丘，日落前送到。她升起熱氣球出發。"
+          }
+        },
+        {
+          "id": "balloon-03",
+          "imageName": "GameContent/Images/balloon/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Halfway there, the winds turn strange. Colorful hills drift in and out of the fog, and the compass needle spins.",
+            "zh-Hans": "半路气流变得古怪，彩色丘陵在雾里若隐若现，指南针的指针乱转。",
+            "zh-Hant": "半路氣流變得古怪，彩色丘陵在霧裡若隱若現，指南針的指標亂轉。"
+          }
+        },
+        {
+          "id": "balloon-04",
+          "imageName": "GameContent/Images/balloon/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "A gust scatters the mailbag. The letter flutters down into a deep valley, and Clover lunges but misses.",
+            "zh-Hans": "一阵怪风把邮包吹散，那封信飘向深谷，小满扑过去却没抓住。",
+            "zh-Hant": "一陣怪風把郵包吹散，那封信飄向深谷，小滿撲過去卻沒抓住。"
+          }
+        },
+        {
+          "id": "balloon-05",
+          "imageName": "GameContent/Images/balloon/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "She slides down a vine into the valley, finds the letter among the flowers, and discovers a forgotten little post station.",
+            "zh-Hans": "她抓住藤蔓滑下山谷，在花丛里找回了信，也发现谷底一座被遗忘的小驿站。",
+            "zh-Hant": "她抓住藤蔓滑下山谷，在花叢裡找回了信，也發現谷底一座被遺忘的小驛站。"
+          }
+        },
+        {
+          "id": "balloon-06",
+          "imageName": "GameContent/Images/balloon/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Inside hangs a row of old, idle balloons, and the walls are covered in unclaimed letters. It all feels strangely familiar.",
+            "zh-Hans": "驿站里挂着一排停摆的旧热气球，墙上贴满无人认领的信。小满觉得有点眼熟。",
+            "zh-Hant": "驛站裡掛著一排停擺的舊熱氣球，牆上貼滿無人認領的信。小滿覺得有點眼熟。"
+          }
+        },
+        {
+          "id": "balloon-07",
+          "imageName": "GameContent/Images/balloon/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Leafing through a yellowed logbook, she recognizes the handwriting: her own, as a child, and a promise with her lost friend Rowan.",
+            "zh-Hans": "翻到一本发黄的登记簿，她认出了字迹——那是小时候的自己，和走散的伙伴阿野的约定。",
+            "zh-Hant": "翻到一本發黃的登記簿，她認出了字跡——那是小時候的自己，和走散的夥伴阿野的約定。"
+          }
+        },
+        {
+          "id": "balloon-08",
+          "imageName": "GameContent/Images/balloon/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "This letter was written to her by Rowan years ago, kept hidden by the wind. Following the clues, she finds a little lamp still lit beyond the hills.",
+            "zh-Hans": "原来这封信是多年前的阿野写给她的，被风一直藏着。她顺着线索找到丘陵另一边那盏还亮着的小灯。",
+            "zh-Hant": "原來這封信是多年前的阿野寫給她的，被風一直藏著。她順著線索找到丘陵另一邊那盞還亮著的小燈。"
+          }
+        },
+        {
+          "id": "balloon-09",
+          "imageName": "GameContent/Images/balloon/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Beneath the lamp sits a white-haired man, who looks up and smiles. It's Rowan, all grown up. He comes here every year to wait for the letter.",
+            "zh-Hans": "灯下坐着一位白发老人，抬头一笑——正是长大后的阿野，他每年都来这里等信。",
+            "zh-Hant": "燈下坐著一位白髮老人，抬頭一笑——正是長大後的阿野，他每年都來這裡等信。"
+          }
+        },
+        {
+          "id": "balloon-10",
+          "imageName": "GameContent/Images/balloon/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Together they refill the old balloons and tie the long-waiting letters to them with ribbons, one by one.",
+            "zh-Hans": "两人把旧热气球重新充满气，把积压多年的信一封封系上彩带。",
+            "zh-Hant": "兩人把舊熱氣球重新充滿氣，把積壓多年的信一封封繫上綵帶。"
+          }
+        },
+        {
+          "id": "balloon-11",
+          "imageName": "GameContent/Images/balloon/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "At dusk, countless little lanterns rise from the balloons, turning the prairie into a gentle sea of stars.",
+            "zh-Hans": "黄昏，无数小灯笼从热气球上缓缓升空，把整片草原照成温柔的星海。",
+            "zh-Hant": "黃昏，無數小燈籠從熱氣球上緩緩升空，把整片草原照成溫柔的星海。"
+          }
+        },
+        {
+          "id": "balloon-12",
+          "imageName": "GameContent/Images/balloon/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "Clover and Rowan sit side by side on the golden prairie and read the letter, so many years late, softly to each other.",
+            "zh-Hans": "小满和阿野在金色草原上并肩坐下，把那封迟到了多年的信，轻轻读给对方听。",
+            "zh-Hant": "小滿和阿野在金色草原上並肩坐下，把那封遲到了多年的信，輕輕讀給對方聽。"
+          }
+        }
+      ]
+    },
+    {
       "id": "mail",
       "title": {
         "en": "The Last Parcel of the Cloud Post Office",
@@ -144,6 +3400,828 @@
             "en": "The next morning, they set out again with their very first letter.",
             "zh-Hans": "第二天，它带着第一封属于自己的信，再次出发。",
             "zh-Hant": "第二天，它帶著第一封屬於自己的信，再次出發。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jungle",
+      "title": {
+        "en": "Rainforest Morning Concert",
+        "zh-Hans": "雨林清晨音乐会",
+        "zh-Hant": "雨林清晨音樂會"
+      },
+      "subtitle": {
+        "en": "A missing songbird, a tiny drummer, and a concert saved by friends.",
+        "zh-Hans": "失踪的百灵鸟、小小的鼓手，和一场被朋友们救回来的音乐会。",
+        "zh-Hant": "失蹤的百靈鳥、小小的鼓手，和一場被朋友們救回來的音樂會。"
+      },
+      "coverImage": "GameContent/Images/jungle/p11.webp",
+      "pages": [
+        {
+          "id": "jungle-01",
+          "imageName": "GameContent/Images/jungle/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "The rainforest's annual morning concert is about to begin.",
+            "zh-Hans": "雨林一年一度的清晨音乐会，就要开场了。",
+            "zh-Hant": "雨林一年一度的清晨音樂會，就要開場了。"
+          }
+        },
+        {
+          "id": "jungle-02",
+          "imageName": "GameContent/Images/jungle/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "But the lead songbird has disappeared.",
+            "zh-Hans": "可是，主唱百灵鸟不见了。",
+            "zh-Hant": "可是，主唱百靈鳥不見了。"
+          }
+        },
+        {
+          "id": "jungle-03",
+          "imageName": "GameContent/Images/jungle/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "A little frog lifts his drum and follows the vine-covered trail.",
+            "zh-Hans": "小青蛙背起鼓，顺着藤蔓小路去找。",
+            "zh-Hant": "小青蛙背起鼓，順著藤蔓小路去找。"
+          }
+        },
+        {
+          "id": "jungle-04",
+          "imageName": "GameContent/Images/jungle/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "The old turtle says the song drifted upstream last night.",
+            "zh-Hans": "老乌龟说，昨晚的歌声往上游去了。",
+            "zh-Hant": "老烏龜說，昨晚的歌聲往上游去了。"
+          }
+        },
+        {
+          "id": "jungle-05",
+          "imageName": "GameContent/Images/jungle/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "A butterfly leads the way, and the little frog is no longer afraid.",
+            "zh-Hans": "蝴蝶在前面带路，它一点都不怕了。",
+            "zh-Hant": "蝴蝶在前面帶路，它一點都不怕了。"
+          }
+        },
+        {
+          "id": "jungle-06",
+          "imageName": "GameContent/Images/jungle/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Among the flowers lies a familiar feather.",
+            "zh-Hans": "花丛里，躺着一根熟悉的羽毛。",
+            "zh-Hant": "花叢裡，躺著一根熟悉的羽毛。"
+          }
+        },
+        {
+          "id": "jungle-07",
+          "imageName": "GameContent/Images/jungle/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "A dragonfly saw the bird fly into Echo Canyon.",
+            "zh-Hans": "蜻蜓说，它飞进了回音溪谷。",
+            "zh-Hant": "蜻蜓說，它飛進了迴音溪谷。"
+          }
+        },
+        {
+          "id": "jungle-08",
+          "imageName": "GameContent/Images/jungle/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Deep in the canyon, a hoarse voice is singing.",
+            "zh-Hans": "溪谷深处，传来沙哑的歌声。",
+            "zh-Hant": "溪谷深處，傳來沙啞的歌聲。"
+          }
+        },
+        {
+          "id": "jungle-09",
+          "imageName": "GameContent/Images/jungle/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The songbird practiced in secret until her voice gave out.",
+            "zh-Hans": "原来，它偷偷练歌，把嗓子练哑了。",
+            "zh-Hant": "原來，它偷偷練歌，把嗓子練啞了。"
+          }
+        },
+        {
+          "id": "jungle-10",
+          "imageName": "GameContent/Images/jungle/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The little frog says nothing. He simply begins to drum.",
+            "zh-Hans": "小青蛙什么也没说，只是敲起了鼓。",
+            "zh-Hant": "小青蛙什麼也沒說，只是敲起了鼓。"
+          }
+        },
+        {
+          "id": "jungle-11",
+          "imageName": "GameContent/Images/jungle/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "That morning's concert is finished by everyone together.",
+            "zh-Hans": "那场音乐会，是大家一起唱完的。",
+            "zh-Hant": "那場音樂會，是大家一起唱完的。"
+          }
+        },
+        {
+          "id": "jungle-12",
+          "imageName": "GameContent/Images/jungle/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "They promise to write a brand-new song next year.",
+            "zh-Hans": "它们约好，明年一起写一首新的歌。",
+            "zh-Hant": "它們約好，明年一起寫一首新的歌。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "toys",
+      "title": {
+        "en": "Midnight at the Toy Store",
+        "zh-Hans": "玩具店午夜失踪案",
+        "zh-Hant": "玩具店午夜失蹤案"
+      },
+      "subtitle": {
+        "en": "A tiny search party discovers why Teddy went missing.",
+        "zh-Hans": "一支小小的搜救队，找到了泰迪失踪的原因。",
+        "zh-Hant": "一支小小的搜救隊，找到了泰迪失蹤的原因。"
+      },
+      "coverImage": "GameContent/Images/toys/p11.webp",
+      "pages": [
+        {
+          "id": "toys-01",
+          "imageName": "GameContent/Images/toys/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "When midnight strikes, the toys discover that Teddy is gone.",
+            "zh-Hans": "午夜的钟声一响，玩具们发现泰迪不见了。",
+            "zh-Hant": "午夜的鐘聲一響，玩具們發現泰迪不見了。"
+          }
+        },
+        {
+          "id": "toys-02",
+          "imageName": "GameContent/Images/toys/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "The tin soldier calls out: split up and search!",
+            "zh-Hans": "小锡兵说：大家分头找！",
+            "zh-Hant": "小錫兵說：大家分頭找！"
+          }
+        },
+        {
+          "id": "toys-03",
+          "imageName": "GameContent/Images/toys/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "The wind-up train checks every inch of its track.",
+            "zh-Hans": "铁皮火车搜遍了每一条轨道。",
+            "zh-Hant": "鐵皮火車搜遍了每一條軌道。"
+          }
+        },
+        {
+          "id": "toys-04",
+          "imageName": "GameContent/Images/toys/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "The doll shakes her head. She has not seen Teddy all night.",
+            "zh-Hans": "洋娃娃摇摇头：整晚都没见过它。",
+            "zh-Hant": "洋娃娃搖搖頭：整晚都沒見過它。"
+          }
+        },
+        {
+          "id": "toys-05",
+          "imageName": "GameContent/Images/toys/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Under the bed, they find a few strands of brown fur.",
+            "zh-Hans": "床底下，找到了几缕棕色的毛。",
+            "zh-Hant": "床底下，找到了幾縷棕色的毛。"
+          }
+        },
+        {
+          "id": "toys-06",
+          "imageName": "GameContent/Images/toys/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "The cat says a sound came from the attic.",
+            "zh-Hans": "花猫说，阁楼上好像有声音。",
+            "zh-Hant": "花貓說，閣樓上好像有聲音。"
+          }
+        },
+        {
+          "id": "toys-07",
+          "imageName": "GameContent/Images/toys/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "In the attic darkness, a familiar pair of eyes appears.",
+            "zh-Hans": "阁楼的黑暗里，有一双熟悉的眼睛。",
+            "zh-Hant": "閣樓的黑暗裡，有一雙熟悉的眼睛。"
+          }
+        },
+        {
+          "id": "toys-08",
+          "imageName": "GameContent/Images/toys/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Teddy had been hiding there all along.",
+            "zh-Hans": "原来，泰迪是自己藏起来的。",
+            "zh-Hant": "原來，泰迪是自己藏起來的。"
+          }
+        },
+        {
+          "id": "toys-09",
+          "imageName": "GameContent/Images/toys/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "He whispers that he does not want to leave Grandma.",
+            "zh-Hans": "它小声说：我不想离开奶奶。",
+            "zh-Hant": "它小聲說：我不想離開奶奶。"
+          }
+        },
+        {
+          "id": "toys-10",
+          "imageName": "GameContent/Images/toys/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Silly bear, she says. You will always be mine.",
+            "zh-Hans": "“傻孩子，你永远都是我的。”",
+            "zh-Hant": "“傻孩子，你永遠都是我的。”"
+          }
+        },
+        {
+          "id": "toys-11",
+          "imageName": "GameContent/Images/toys/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "That night, the toy store throws a welcome-home party.",
+            "zh-Hans": "那晚，玩具店开了一场回家派对。",
+            "zh-Hant": "那晚，玩具店開了一場回家派對。"
+          }
+        },
+        {
+          "id": "toys-12",
+          "imageName": "GameContent/Images/toys/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "The next morning feels the same, yet somehow different.",
+            "zh-Hans": "第二天早上，一切如常，又不太一样了。",
+            "zh-Hant": "第二天早上，一切如常，又不太一樣了。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desert",
+      "title": {
+        "en": "Caravan Across the Sands",
+        "zh-Hans": "沙海驼铃",
+        "zh-Hant": "沙海駝鈴"
+      },
+      "subtitle": {
+        "en": "A village's last hope follows a trail of stars and courage.",
+        "zh-Hans": "全村最后的希望，循着星星和勇气穿越沙海。",
+        "zh-Hant": "全村最後的希望，循著星星和勇氣穿越沙海。"
+      },
+      "coverImage": "GameContent/Images/desert/p02.webp",
+      "pages": [
+        {
+          "id": "desert-01",
+          "imageName": "GameContent/Images/desert/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "The well in Crescent Village runs dry, and the caravan sets out with the village's water.",
+            "zh-Hans": "月牙村的水井干了，驼队带着全村的水出发。",
+            "zh-Hant": "月牙村的水井榦了，駝隊帶著全村的水出發。"
+          }
+        },
+        {
+          "id": "desert-02",
+          "imageName": "GameContent/Images/desert/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "Dune after dune stretches on, as if the road will never end.",
+            "zh-Hans": "沙丘一座连着一座，像永远走不到头。",
+            "zh-Hant": "沙丘一座連著一座，像永遠走不到頭。"
+          }
+        },
+        {
+          "id": "desert-03",
+          "imageName": "GameContent/Images/desert/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "When the sandstorm arrives, even the sky is swallowed.",
+            "zh-Hans": "沙暴来的时候，连天空都被吃掉了。",
+            "zh-Hant": "沙暴來的時候，連天空都被吃掉了。"
+          }
+        },
+        {
+          "id": "desert-04",
+          "imageName": "GameContent/Images/desert/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Only half a bag of water remains.",
+            "zh-Hans": "水，只剩下最后半袋了。",
+            "zh-Hant": "水，只剩下最後半袋了。"
+          }
+        },
+        {
+          "id": "desert-05",
+          "imageName": "GameContent/Images/desert/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "An old well in the ruins saves their lives.",
+            "zh-Hans": "废墟里的这口老井，救了他们的命。",
+            "zh-Hant": "廢墟裡的這口老井，救了他們的命。"
+          }
+        },
+        {
+          "id": "desert-06",
+          "imageName": "GameContent/Images/desert/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "The old camel says that lost travelers should follow the stars.",
+            "zh-Hans": "老骆驼说，迷路了就看天上的星星。",
+            "zh-Hant": "老駱駝說，迷路了就看天上的星星。"
+          }
+        },
+        {
+          "id": "desert-07",
+          "imageName": "GameContent/Images/desert/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "That is not an oasis. It is the desert telling a lie.",
+            "zh-Hans": "那不是绿洲，是沙漠撒的谎。",
+            "zh-Hant": "那不是綠洲，是沙漠撒的謊。"
+          }
+        },
+        {
+          "id": "desert-08",
+          "imageName": "GameContent/Images/desert/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "The old camel pushes the last sip of water toward the little fox.",
+            "zh-Hans": "老骆驼把最后一口水，推到了它面前。",
+            "zh-Hant": "老駱駝把最後一口水，推到了它面前。"
+          }
+        },
+        {
+          "id": "desert-09",
+          "imageName": "GameContent/Images/desert/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Look! There are trees!",
+            "zh-Hans": "快看！那里有树！",
+            "zh-Hant": "快看！那裡有樹！"
+          }
+        },
+        {
+          "id": "desert-10",
+          "imageName": "GameContent/Images/desert/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Crescent Village finally receives water again.",
+            "zh-Hans": "月牙村，终于等到水了。",
+            "zh-Hant": "月牙村，終於等到水了。"
+          }
+        },
+        {
+          "id": "desert-11",
+          "imageName": "GameContent/Images/desert/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "That night, rain falls across the desert.",
+            "zh-Hans": "那天夜里，沙漠下了一场雨。",
+            "zh-Hant": "那天夜裡，沙漠下了一場雨。"
+          }
+        },
+        {
+          "id": "desert-12",
+          "imageName": "GameContent/Images/desert/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "From then on, the little sand fox becomes the new guide.",
+            "zh-Hans": "从此，小沙狐成了新的引路人。",
+            "zh-Hant": "從此，小沙狐成了新的引路人。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deep",
+      "title": {
+        "en": "Lantern of the Deep",
+        "zh-Hans": "深海灯火",
+        "zh-Hant": "深海燈火"
+      },
+      "subtitle": {
+        "en": "A brave little fish journeys into darkness to relight the sea.",
+        "zh-Hans": "一条勇敢的小鱼游进黑暗，为大海重新点亮灯火。",
+        "zh-Hant": "一條勇敢的小魚遊進黑暗，為大海重新點亮燈火。"
+      },
+      "coverImage": "GameContent/Images/deep/p07.webp",
+      "pages": [
+        {
+          "id": "deep-01",
+          "imageName": "GameContent/Images/deep/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "The Heart of Light warmly shines over the coral village.",
+            "zh-Hans": "海底的珊瑚村庄，被「灯之心」温暖地照亮着。",
+            "zh-Hant": "海底的珊瑚村莊，被「燈之心」溫暖地照亮著。"
+          }
+        },
+        {
+          "id": "deep-02",
+          "imageName": "GameContent/Images/deep/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "One night, the Heart of Light suddenly goes dark.",
+            "zh-Hans": "那一夜，灯之心突然熄灭了。",
+            "zh-Hant": "那一夜，燈之心突然熄滅了。"
+          }
+        },
+        {
+          "id": "deep-03",
+          "imageName": "GameContent/Images/deep/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Carrying her mother's pearl, the little fish swims alone into the deep.",
+            "zh-Hans": "它带着母亲的护身珠，独自游向深处。",
+            "zh-Hant": "它帶著母親的護身珠，獨自遊向深處。"
+          }
+        },
+        {
+          "id": "deep-04",
+          "imageName": "GameContent/Images/deep/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "On the way, she passes through a shipwreck that has slept for a hundred years.",
+            "zh-Hans": "途中，它穿过了沉睡百年的沉船。",
+            "zh-Hant": "途中，它穿過了沉睡百年的沉船。"
+          }
+        },
+        {
+          "id": "deep-05",
+          "imageName": "GameContent/Images/deep/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Something in the trench is watching her.",
+            "zh-Hans": "海沟深处，有什么东西正盯着它。",
+            "zh-Hant": "海溝深處，有什麼東西正盯著它。"
+          }
+        },
+        {
+          "id": "deep-06",
+          "imageName": "GameContent/Images/deep/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In the deepest darkness, she nearly gives up.",
+            "zh-Hans": "在最深最黑的地方，它几乎放弃了。",
+            "zh-Hant": "在最深最黑的地方，它幾乎放棄了。"
+          }
+        },
+        {
+          "id": "deep-07",
+          "imageName": "GameContent/Images/deep/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Just then, a gathering of jellyfish begins to glow.",
+            "zh-Hans": "就在那时，一群水母亮起了。",
+            "zh-Hant": "就在那時，一群水母亮起了。"
+          }
+        },
+        {
+          "id": "deep-08",
+          "imageName": "GameContent/Images/deep/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "The legendary flame rests at the center of the altar.",
+            "zh-Hans": "传说中的火种，就在祭坛中央。",
+            "zh-Hant": "傳說中的火種，就在祭壇中央。"
+          }
+        },
+        {
+          "id": "deep-09",
+          "imageName": "GameContent/Images/deep/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Taking the flame requires giving up what is most precious.",
+            "zh-Hans": "取走火种的代价，是献出最珍贵的东西。",
+            "zh-Hant": "取走火種的代價，是獻出最珍貴的東西。"
+          }
+        },
+        {
+          "id": "deep-10",
+          "imageName": "GameContent/Images/deep/p10.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "From then on, the whole sea remembers the light of that pearl.",
+            "zh-Hans": "从此，整片海都记得那颗珠子的光。",
+            "zh-Hant": "從此，整片海都記得那顆珠子的光。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bakery",
+      "title": {
+        "en": "A Bakery Through the Seasons",
+        "zh-Hans": "森林面包房的四季",
+        "zh-Hant": "森林麵包房的四季"
+      },
+      "subtitle": {
+        "en": "Four seasons of wheat, warmth, and bread shared with friends.",
+        "zh-Hans": "四季的麦子、温暖，和与朋友们分享的面包。",
+        "zh-Hant": "四季的麥子、溫暖，和與朋友們分享的麵包。"
+      },
+      "coverImage": "GameContent/Images/bakery/p01.webp",
+      "pages": [
+        {
+          "id": "bakery-01",
+          "imageName": "GameContent/Images/bakery/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In spring, a tiny bakery opens in the forest.",
+            "zh-Hans": "春天，森林里开了一家小小的面包房。",
+            "zh-Hant": "春天，森林裡開了一家小小的麵包房。"
+          }
+        },
+        {
+          "id": "bakery-02",
+          "imageName": "GameContent/Images/bakery/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "They plant wheat and promise to bake the biggest loaf in autumn.",
+            "zh-Hans": "他们种下小麦，约定秋天做最大的面包。",
+            "zh-Hant": "他們種下小麥，約定秋天做最大的麵包。"
+          }
+        },
+        {
+          "id": "bakery-03",
+          "imageName": "GameContent/Images/bakery/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "The scent of the first batch drifts through the whole forest.",
+            "zh-Hans": "第一炉面包的香气，飘遍了整座森林。",
+            "zh-Hant": "第一爐麵包的香氣，飄遍了整座森林。"
+          }
+        },
+        {
+          "id": "bakery-04",
+          "imageName": "GameContent/Images/bakery/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "By summer, the bakery has become the liveliest place around.",
+            "zh-Hans": "夏天，面包房成了森林里最热闹的地方。",
+            "zh-Hant": "夏天，麵包房成了森林裡最熱鬧的地方。"
+          }
+        },
+        {
+          "id": "bakery-05",
+          "imageName": "GameContent/Images/bakery/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "On a stormy night, the bakery feels warmer than ever.",
+            "zh-Hans": "雷雨夜，面包房里却比任何时候都温暖。",
+            "zh-Hant": "雷雨夜，麵包房裡卻比任何時候都溫暖。"
+          }
+        },
+        {
+          "id": "bakery-06",
+          "imageName": "GameContent/Images/bakery/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Under the fireflies, they make an autumn promise.",
+            "zh-Hans": "萤火虫的夜里，他们许下秋天的约定。",
+            "zh-Hant": "螢火蟲的夜裡，他們許下秋天的約定。"
+          }
+        },
+        {
+          "id": "bakery-07",
+          "imageName": "GameContent/Images/bakery/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Autumn arrives with a golden harvest.",
+            "zh-Hans": "秋天，他们迎来了金色的丰收。",
+            "zh-Hant": "秋天，他們迎來了金色的豐收。"
+          }
+        },
+        {
+          "id": "bakery-08",
+          "imageName": "GameContent/Images/bakery/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Bread made from new wheat sweetens every heart.",
+            "zh-Hans": "用新麦烤的大面包，甜到了每个人心里。",
+            "zh-Hant": "用新麥烤的大麵包，甜到了每個人心裡。"
+          }
+        },
+        {
+          "id": "bakery-09",
+          "imageName": "GameContent/Images/bakery/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "When the first snow falls, the bakery lights stay on.",
+            "zh-Hans": "初雪落下时，面包房的灯总是亮着。",
+            "zh-Hant": "初雪落下時，麵包房的燈總是亮著。"
+          }
+        },
+        {
+          "id": "bakery-10",
+          "imageName": "GameContent/Images/bakery/p10.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "Through every season, there is always a place for you.",
+            "zh-Hans": "四季轮回，面包房里永远有你的一席之地。",
+            "zh-Hant": "四季輪迴，麵包房裡永遠有你的一席之地。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sky",
+      "title": {
+        "en": "Treasure of the Sky Islands",
+        "zh-Hans": "天空岛寻宝记",
+        "zh-Hant": "天空島尋寶記"
+      },
+      "subtitle": {
+        "en": "A flying boat, a torn map, and treasure that grows new stories.",
+        "zh-Hans": "一艘会飞的船、一张残缺的地图，和会长出新故事的宝藏。",
+        "zh-Hant": "一艘會飛的船、一張殘缺的地圖，和會長出新故事的寶藏。"
+      },
+      "coverImage": "GameContent/Images/sky/p03.webp",
+      "pages": [
+        {
+          "id": "sky-01",
+          "imageName": "GameContent/Images/sky/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In the attic of an old curiosity shop, a little fox finds a torn treasure map.",
+            "zh-Hans": "旧物店的阁楼上，小狐狸发现了一张残缺的藏宝图。",
+            "zh-Hant": "舊物店的閣樓上，小狐狸發現了一張殘缺的藏寶圖。"
+          }
+        },
+        {
+          "id": "sky-02",
+          "imageName": "GameContent/Images/sky/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "They turn an old wooden boat into a boat that can fly.",
+            "zh-Hans": "他们把旧木船，改成了会飞的船。",
+            "zh-Hant": "他們把舊木船，改成了會飛的船。"
+          }
+        },
+        {
+          "id": "sky-03",
+          "imageName": "GameContent/Images/sky/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "The moment they cross the clouds, the world becomes small.",
+            "zh-Hans": "穿过云层的那一刻，世界变小了。",
+            "zh-Hant": "穿過雲層的那一刻，世界變小了。"
+          }
+        },
+        {
+          "id": "sky-04",
+          "imageName": "GameContent/Images/sky/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Their first trial is a thundercloud wall that eats ships.",
+            "zh-Hans": "第一道难关，是会“吃船”的雷暴云墙。",
+            "zh-Hant": "第一道難關，是會“吃船”的雷暴雲牆。"
+          }
+        },
+        {
+          "id": "sky-05",
+          "imageName": "GameContent/Images/sky/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Beyond the storm, a rainbow is waiting.",
+            "zh-Hans": "闯过去才发现，风暴的背后藏着彩虹。",
+            "zh-Hant": "闖過去才發現，風暴的背後藏著彩虹。"
+          }
+        },
+        {
+          "id": "sky-06",
+          "imageName": "GameContent/Images/sky/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "The wounded airship lands on a nameless island.",
+            "zh-Hans": "飞艇受了伤，他们迫降在一座无名小岛。",
+            "zh-Hant": "飛艇受了傷，他們迫降在一座無名小島。"
+          }
+        },
+        {
+          "id": "sky-07",
+          "imageName": "GameContent/Images/sky/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "New island friends help repair its wings.",
+            "zh-Hans": "岛上的新朋友，帮他们修好了翅膀。",
+            "zh-Hant": "島上的新朋友，幫他們修好了翅膀。"
+          }
+        },
+        {
+          "id": "sky-08",
+          "imageName": "GameContent/Images/sky/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Deep in the ruins, the missing corner of the map reveals its answer.",
+            "zh-Hans": "遗迹深处，藏宝图的缺角找到了答案。",
+            "zh-Hant": "遺蹟深處，藏寶圖的缺角找到了答案。"
+          }
+        },
+        {
+          "id": "sky-09",
+          "imageName": "GameContent/Images/sky/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The legendary treasure is a bag of glowing seeds.",
+            "zh-Hans": "传说中的宝藏，竟然是一袋会发光的种子。",
+            "zh-Hant": "傳說中的寶藏，竟然是一袋會發光的種子。"
+          }
+        },
+        {
+          "id": "sky-10",
+          "imageName": "GameContent/Images/sky/p10.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "Wherever the treasure is planted, new stories will grow.",
+            "zh-Hans": "把宝藏种下去的地方，会长出新的故事。",
+            "zh-Hant": "把寶藏種下去的地方，會長出新的故事。"
           }
         }
       ]

@@ -77,6 +77,8 @@ private struct StoryCard: View {
                         .frame(maxWidth: .infinity)
                         .frame(height: 170)
                         .clipped()
+                        // scaledToFill overflows; keep touches inside the frame.
+                        .contentShape(Rectangle())
                 } else {
                     Color.secondary.opacity(0.12)
                         .frame(height: 170)
@@ -114,6 +116,7 @@ private struct StoryCard: View {
         }
         .background(Color(uiColor: .secondarySystemBackground))
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .stroke(Color.primary.opacity(0.08), lineWidth: 1)
