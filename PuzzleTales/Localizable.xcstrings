@@ -613,13 +613,13 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "拼图故事集"
+            "value": "拼图故事"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "拼圖故事集"
+            "value": "拼圖故事"
           }
         }
       }
@@ -636,13 +636,13 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "《拼图故事集》跟随系统语言。若只为这个 App 单独设置语言，请在系统「设置」中修改。"
+            "value": "《拼图故事》跟随系统语言。若只为这个 App 单独设置语言，请在系统「设置」中修改。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "《拼圖故事集》跟隨系統語言。若只為這個 App 單獨設定語言，請在系統「設定」中修改。"
+            "value": "《拼圖故事》跟隨系統語言。若只為這個 App 單獨設定語言，請在系統「設定」中修改。"
           }
         }
       }
