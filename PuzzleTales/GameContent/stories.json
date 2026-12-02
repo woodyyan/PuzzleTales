@@ -1,0 +1,24 @@
+{
+  "stories": [
+    {
+      "id": "mail",
+      "title": "The Last Parcel of the Cloud Post Office",
+      "subtitle": "A tiny courier discovers that the hardest delivery was meant for them.",
+      "coverImage": "GameContent/Images/mail/p01.webp",
+      "pages": [
+        {"id":"mail-01","imageName":"GameContent/Images/mail/p01.webp","maxColumns":7,"maxRows":7,"caption":"Today, only one last parcel remains undelivered."},
+        {"id":"mail-02","imageName":"GameContent/Images/mail/p02.webp","maxColumns":7,"maxRows":7,"caption":"But its address has been blurred by the rain."},
+        {"id":"mail-03","imageName":"GameContent/Images/mail/p03.webp","maxColumns":7,"maxRows":8,"caption":"The first headwind sweeps it into Windmill Canyon."},
+        {"id":"mail-04","imageName":"GameContent/Images/mail/p04.webp","maxColumns":7,"maxRows":8,"caption":"The cloud whale says the answer lies beyond the storm."},
+        {"id":"mail-05","imageName":"GameContent/Images/mail/p05.webp","maxColumns":7,"maxRows":9,"caption":"Thunder tears the route apart, and the little courier nearly loses the parcel."},
+        {"id":"mail-06","imageName":"GameContent/Images/mail/p06.webp","maxColumns":7,"maxRows":9,"caption":"Fortunately, a rainbow thread catches them."},
+        {"id":"mail-07","imageName":"GameContent/Images/mail/p07.webp","maxColumns":8,"maxRows":10,"caption":"The old postmark points back to their own post office."},
+        {"id":"mail-08","imageName":"GameContent/Images/mail/p08.webp","maxColumns":8,"maxRows":10,"caption":"Every delivered letter remembers the little courier."},
+        {"id":"mail-09","imageName":"GameContent/Images/mail/p09.webp","maxColumns":8,"maxRows":11,"caption":"Words slowly appear on the parcel: for the most reliable little courier."},
+        {"id":"mail-10","imageName":"GameContent/Images/mail/p10.webp","maxColumns":8,"maxRows":11,"caption":"Inside is not another task, but thank-you letters from everyone."},
+        {"id":"mail-11","imageName":"GameContent/Images/mail/p11.webp","maxColumns":8,"maxRows":12,"caption":"Every letter delivered on time becomes a small lantern."},
+        {"id":"mail-12","imageName":"GameContent/Images/mail/p12.webp","maxColumns":9,"maxRows":12,"caption":"The next morning, they set out again with their very first letter."}
+      ]
+    }
+  ]
+}

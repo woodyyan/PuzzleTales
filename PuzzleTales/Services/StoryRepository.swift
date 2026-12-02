@@ -34,7 +34,7 @@ final class StoryRepository {
     }
 
     func loadStories() throws -> [Story] {
-        guard let url = bundle.url(forResource: "stories", withExtension: "json", subdirectory: "Resources") else {
+        guard let url = bundle.url(forResource: "stories", withExtension: "json", subdirectory: "GameContent") else {
             throw StoryRepositoryError.missingCatalog
         }
 
