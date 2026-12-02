@@ -9,6 +9,9 @@ struct CompletionOverlay: View {
     let stars: Int
     let time: String
     let moves: Int
+    let bestCombo: Int
+    let isNewComboRecord: Bool
+    let isCelebrating: Bool
     let isExpanded: Bool
     let hasNextLevel: Bool
     let onExpand: () -> Void
@@ -19,6 +22,13 @@ struct CompletionOverlay: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
+            if isCelebrating {
+                ConfettiLayer()
+                    .allowsHitTesting(false)
+                    .ignoresSafeArea()
+                    .transition(.opacity)
+            }
+
             if isExpanded {
                 LinearGradient(
                     colors: [.black.opacity(0), .black.opacity(0.45)],
@@ -37,6 +47,8 @@ struct CompletionOverlay: View {
                     stars: stars,
                     time: time,
                     moves: moves,
+                    bestCombo: bestCombo,
+                    isNewComboRecord: isNewComboRecord,
                     hasNextLevel: hasNextLevel,
                     onCollapse: onCollapse,
                     onNextLevel: onNextLevel,
@@ -66,6 +78,8 @@ private struct CompletionPanel: View {
     let stars: Int
     let time: String
     let moves: Int
+    let bestCombo: Int
+    let isNewComboRecord: Bool
     let hasNextLevel: Bool
     let onCollapse: () -> Void
     let onNextLevel: () -> Void
@@ -133,6 +147,22 @@ private struct CompletionPanel: View {
             }
             .font(.subheadline.monospacedDigit())
             .foregroundStyle(.secondary)
+
+            if bestCombo >= 2 {
+                HStack(spacing: 6) {
+                    Text("Best combo ×\(bestCombo)")
+                        .font(.subheadline.weight(.semibold))
+                    if isNewComboRecord {
+                        Text("New record")
+                            .font(.caption.weight(.bold))
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(Color.accentColor.opacity(0.16)))
+                            .foregroundStyle(Color.accentColor)
+                    }
+                }
+                .padding(.top, -6)
+            }
 
             VStack(spacing: 10) {
                 if hasNextLevel {
@@ -227,6 +257,68 @@ private struct CollapsedBar: View {
         .padding(8)
         .background(.regularMaterial, in: Capsule())
         .shadow(color: .black.opacity(0.18), radius: 14, x: 0, y: 6)
+    }
+}
+
+/// Falling confetti for the completion celebration.
+private struct ConfettiLayer: View {
+    private struct Flake: Identifiable {
+        let id: Int
+        let x: CGFloat
+        let delay: Double
+        let duration: Double
+        let drift: CGFloat
+        let size: CGFloat
+        let color: Color
+        let spin: Double
+    }
+
+    @State private var isFalling = false
+
+    private static let colors: [Color] = [
+        Color(red: 240 / 255, green: 178 / 255, blue: 74 / 255),
+        Color(red: 231 / 255, green: 106 / 255, blue: 58 / 255),
+        Color(red: 63 / 255, green: 174 / 255, blue: 138 / 255),
+        Color(red: 120 / 255, green: 160 / 255, blue: 235 / 255)
+    ]
+
+    private var flakes: [Flake] {
+        (0..<36).map { index in
+            let jitter = Double(index) * 0.137
+            return Flake(
+                id: index,
+                x: CGFloat((jitter.truncatingRemainder(dividingBy: 1))),
+                delay: jitter.truncatingRemainder(dividingBy: 0.6),
+                duration: 1.5 + (jitter * 1.7).truncatingRemainder(dividingBy: 0.9),
+                drift: CGFloat(((index % 5) - 2)) * 14,
+                size: CGFloat(6 + index % 4 * 2),
+                color: Self.colors[index % Self.colors.count],
+                spin: 360 * (index % 2 == 0 ? 1 : -1)
+            )
+        }
+    }
+
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack(alignment: .top) {
+                ForEach(flakes) { flake in
+                    RoundedRectangle(cornerRadius: 2, style: .continuous)
+                        .fill(flake.color)
+                        .frame(width: flake.size, height: flake.size * 1.6)
+                        .rotationEffect(.degrees(isFalling ? flake.spin : 0))
+                        .position(
+                            x: proxy.size.width * flake.x + (isFalling ? flake.drift : 0),
+                            y: isFalling ? proxy.size.height + 40 : -40
+                        )
+                        .opacity(isFalling ? 0 : 1)
+                        .animation(
+                            .easeIn(duration: flake.duration).delay(flake.delay),
+                            value: isFalling
+                        )
+                }
+            }
+            .onAppear { isFalling = true }
+        }
     }
 }
 

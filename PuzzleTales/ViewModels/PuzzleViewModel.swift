@@ -20,6 +20,14 @@ final class PuzzleViewModel: ObservableObject {
     @Published private(set) var hintedPositions: Set<Int> = []
     @Published private(set) var elapsedSeconds = 0
     @Published private(set) var moveCount = 0
+    /// Consecutive moves that produced a new merge; resets on any other drop.
+    @Published private(set) var combo = 0
+    /// Highest combo reached in this attempt.
+    @Published private(set) var bestCombo = 0
+    /// Set when this attempt beat the stored combo record for the level.
+    @Published private(set) var isNewComboRecord = false
+    /// Bumped on every merge so the board can play a pop/burst at that spot.
+    @Published private(set) var mergeEvent = MergeEvent()
     @Published var isPreviewPresented = false
     /// Puzzle solved; the board stays visible as the finished picture.
     @Published private(set) var isCompleted = false
@@ -56,10 +64,37 @@ final class PuzzleViewModel: ObservableObject {
         PuzzleEngine.stars(moves: moveCount, pieceCount: pieceCount)
     }
 
+    /// Motion effects are suppressed by the in-app switch or the system setting.
+    var reduceMotionEnabled: Bool {
+        reduceMotion() || UIAccessibility.isReduceMotionEnabled
+    }
+
+    var storedBestCombo: Int {
+        progressStore.bestCombo(for: level.id)
+    }
+
+    /// How many pieces are still unmerged (used to calm the effects at the end).
+    var remainingGroups: Int {
+        groups.count
+    }
+
+    struct MergeEvent: Equatable {
+        var token = 0
+        /// Board-space centre of the newly joined block, for the particle burst.
+        var point: CGPoint = .zero
+        /// Board cells the moved block now occupies, for the pop animation.
+        var positions: Set<Int> = []
+        /// Combo reached by this merge.
+        var combo = 0
+    }
+
     private let imageStore: StoryImageStore
     private let progressStore: ProgressStore
     private let hapticsService: HapticsService
+    private let soundService: SoundService
     private let hapticsEnabled: () -> Bool
+    private let soundEnabled: () -> Bool
+    private let reduceMotion: () -> Bool
     private var timer: Timer?
     private var hintTask: Task<Void, Never>?
 
@@ -68,7 +103,9 @@ final class PuzzleViewModel: ObservableObject {
         level: PuzzleLevel,
         imageStore: StoryImageStore,
         progressStore: ProgressStore,
-        hapticsEnabled: @escaping () -> Bool = { true }
+        hapticsEnabled: @escaping () -> Bool = { true },
+        soundEnabled: @escaping () -> Bool = { true },
+        reduceMotion: @escaping () -> Bool = { false }
     ) {
         self.init(
             story: story,
@@ -76,7 +113,10 @@ final class PuzzleViewModel: ObservableObject {
             imageStore: imageStore,
             progressStore: progressStore,
             hapticsService: HapticsService(),
-            hapticsEnabled: hapticsEnabled
+            soundService: SoundService.shared,
+            hapticsEnabled: hapticsEnabled,
+            soundEnabled: soundEnabled,
+            reduceMotion: reduceMotion
         )
     }
 
@@ -86,14 +126,20 @@ final class PuzzleViewModel: ObservableObject {
         imageStore: StoryImageStore,
         progressStore: ProgressStore,
         hapticsService: HapticsService,
-        hapticsEnabled: @escaping () -> Bool = { true }
+        soundService: SoundService = .shared,
+        hapticsEnabled: @escaping () -> Bool = { true },
+        soundEnabled: @escaping () -> Bool = { true },
+        reduceMotion: @escaping () -> Bool = { false }
     ) {
         self.story = story
         self.level = level
         self.imageStore = imageStore
         self.progressStore = progressStore
         self.hapticsService = hapticsService
+        self.soundService = soundService
         self.hapticsEnabled = hapticsEnabled
+        self.soundEnabled = soundEnabled
+        self.reduceMotion = reduceMotion
         self.image = imageStore.image(named: level.imageName)
     }
 
@@ -129,6 +175,8 @@ final class PuzzleViewModel: ObservableObject {
         if draggingPositions.isEmpty {
             guard groupID.indices.contains(position), groups.indices.contains(groupID[position]) else { return }
             draggingPositions = Set(groups[groupID[position]])
+            playSound { $0.playPickup() }
+            hapticsService.playPickup(enabled: hapticsEnabled())
         }
         dragTranslation = translation
     }
@@ -150,6 +198,7 @@ final class PuzzleViewModel: ObservableObject {
         let size = pieceSize
 
         guard moved, size.width > 0, size.height > 0 else {
+            playSound { $0.playDrop() }
             resetDrag(animated: true)
             return
         }
@@ -164,7 +213,9 @@ final class PuzzleViewModel: ObservableObject {
             columnOffset: columnOffset,
             rowOffset: rowOffset
         ) else {
-            // Zero move or off the board: spring back.
+            // Zero move or off the board: spring back with a soft thud.
+            playSound { $0.playBounce() }
+            hapticsService.playBounce(enabled: hapticsEnabled())
             resetDrag(animated: true)
             return
         }
@@ -178,12 +229,61 @@ final class PuzzleViewModel: ObservableObject {
         hintedPositions = []
 
         if result.merged {
-            hapticsService.playSnap(enabled: hapticsEnabled())
+            combo += 1
+            bestCombo = max(bestCombo, combo)
+            playSound { $0.playMerge(combo: self.combo) }
+            hapticsService.playMerge(combo: combo, enabled: hapticsEnabled())
+
+            if !reduceMotion() {
+                let landed = landedPositions(for: group, columnOffset: columnOffset, rowOffset: rowOffset)
+                mergeEvent = MergeEvent(
+                    token: mergeEvent.token + 1,
+                    point: center(of: landed),
+                    positions: Set(landed),
+                    combo: combo
+                )
+            }
+        } else {
+            combo = 0
+            if result.brokeApart {
+                playSound { $0.playBreak() }
+            } else {
+                playSound { $0.playDrop() }
+            }
         }
 
         if PuzzleEngine.isSolved(slots) {
             completePuzzle()
         }
+    }
+
+    /// Board cells the moved block occupies after the move.
+    private func landedPositions(for group: [Int], columnOffset: Int, rowOffset: Int) -> [Int] {
+        let columns = max(grid.columns, 1)
+        return group.compactMap { position in
+            let row = position / columns + rowOffset
+            let column = position % columns + columnOffset
+            guard row >= 0, row < grid.rows, column >= 0, column < columns else { return nil }
+            return row * columns + column
+        }
+    }
+
+    /// Centre of a set of cells in board coordinates, where particles appear.
+    private func center(of positions: [Int]) -> CGPoint {
+        guard !positions.isEmpty else { return .zero }
+        let size = pieceSize
+        let columns = max(grid.columns, 1)
+        var total = CGPoint.zero
+        for position in positions {
+            total.x += (CGFloat(position % columns) + 0.5) * size.width
+            total.y += (CGFloat(position / columns) + 0.5) * size.height
+        }
+        return CGPoint(x: total.x / CGFloat(positions.count), y: total.y / CGFloat(positions.count))
+    }
+
+    private func playSound(_ effect: (SoundService) -> Void) {
+        guard soundEnabled() else { return }
+        effect(soundService)
     }
 
     // MARK: - Completion panel
@@ -251,6 +351,10 @@ final class PuzzleViewModel: ObservableObject {
         hintedPositions = []
         moveCount = 0
         elapsedSeconds = 0
+        combo = 0
+        bestCombo = 0
+        isNewComboRecord = false
+        mergeEvent = MergeEvent()
         isCompleted = false
         isCompletionPresented = false
         startTimer()
@@ -289,6 +393,8 @@ final class PuzzleViewModel: ObservableObject {
         stopTimer()
         let stars = completionStars
         progressStore.recordCompletion(levelID: level.id, stars: stars)
+        isNewComboRecord = progressStore.recordBestCombo(levelID: level.id, combo: bestCombo)
+        playSound { $0.playWin() }
         hapticsService.playCompletion(enabled: hapticsEnabled())
         withAnimation(.spring(response: 0.42, dampingFraction: 0.86).delay(0.25)) {
             isCompletionPresented = true

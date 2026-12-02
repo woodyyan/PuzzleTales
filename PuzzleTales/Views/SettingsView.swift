@@ -12,6 +12,7 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section("Gameplay") {
+                    Toggle("Sound effects", isOn: $settingsStore.soundEnabled)
                     Toggle("Haptic feedback", isOn: $settingsStore.hapticsEnabled)
                     Toggle("Reduce motion", isOn: $settingsStore.reduceMotion)
                 }

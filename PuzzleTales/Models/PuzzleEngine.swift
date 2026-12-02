@@ -13,7 +13,13 @@ struct GridSize: Equatable, Hashable {
 /// Result of moving a connected group of pieces on the board.
 struct PuzzleMoveResult: Equatable {
     let slots: [Int]
-    let merged: Bool
+    /// Correctly joined edges before and after the move.
+    let joinedBefore: Int
+    let joinedAfter: Int
+
+    var merged: Bool { joinedAfter > joinedBefore }
+    /// A move that pulled previously joined pieces apart.
+    var brokeApart: Bool { joinedAfter < joinedBefore }
 }
 
 /// Grid-based puzzle rules, ported from the web version (PuzzleCore).
@@ -224,9 +230,11 @@ enum PuzzleEngine {
         var result = slots
         for (from, to) in mapping { result[to] = slots[from] }
 
-        let before = countJoined(slots, grid: grid)
-        let after = countJoined(result, grid: grid)
-        return PuzzleMoveResult(slots: result, merged: after > before)
+        return PuzzleMoveResult(
+            slots: result,
+            joinedBefore: countJoined(slots, grid: grid),
+            joinedAfter: countJoined(result, grid: grid)
+        )
     }
 
     /// First misplaced cell, and the cell currently holding its correct piece.

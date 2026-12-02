@@ -45,6 +45,20 @@ final class ProgressStore: ObservableObject {
         story.pages.filter { isCompleted($0.id) }.count
     }
 
+    func bestCombo(for levelID: String) -> Int {
+        snapshot.bestComboByLevelID[levelID] ?? 0
+    }
+
+    /// Stores the result and reports whether it is a new combo record.
+    @discardableResult
+    func recordBestCombo(levelID: String, combo: Int) -> Bool {
+        guard !levelID.isEmpty, combo > 0 else { return false }
+        guard combo > self.bestCombo(for: levelID) else { return false }
+        snapshot.bestComboByLevelID[levelID] = combo
+        persist()
+        return true
+    }
+
     func recordCompletion(levelID: String, stars: Int) {
         guard !levelID.isEmpty else { return }
         let normalizedStars = min(max(stars, 1), 3)

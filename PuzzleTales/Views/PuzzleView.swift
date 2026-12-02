@@ -34,7 +34,9 @@ struct PuzzleView: View {
                 level: level,
                 imageStore: imageStore,
                 progressStore: progressStore,
-                hapticsEnabled: { settingsStore.hapticsEnabled }
+                hapticsEnabled: { settingsStore.hapticsEnabled },
+                soundEnabled: { settingsStore.soundEnabled },
+                reduceMotion: { settingsStore.reduceMotion }
             )
         )
     }
@@ -77,6 +79,9 @@ struct PuzzleView: View {
                     stars: viewModel.completionStars,
                     time: viewModel.formattedTime,
                     moves: viewModel.moveCount,
+                    bestCombo: viewModel.bestCombo,
+                    isNewComboRecord: viewModel.isNewComboRecord,
+                    isCelebrating: !viewModel.reduceMotionEnabled,
                     isExpanded: viewModel.isCompletionPresented,
                     hasNextLevel: hasNextLevel,
                     onExpand: viewModel.showCompletionPanel,
