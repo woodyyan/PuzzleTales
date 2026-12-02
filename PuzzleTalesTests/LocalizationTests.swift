@@ -1,0 +1,79 @@
+import Foundation
+import Testing
+@testable import PuzzleTales
+
+struct LocalizationTests {
+    private func text() -> LocalizedText {
+        LocalizedText(values: [
+            "en": "English",
+            "zh-Hans": "简体",
+            "zh-Hant": "繁體"
+        ])
+    }
+
+    @Test func resolvesExactLanguage() {
+        #expect(text().resolved(for: "en") == "English")
+        #expect(text().resolved(for: "zh-Hans") == "简体")
+        #expect(text().resolved(for: "zh-Hant") == "繁體")
+    }
+
+    @Test func chineseRegionsPickTheRightScript() {
+        #expect(text().resolved(for: "zh-Hans-CN") == "简体")
+        #expect(text().resolved(for: "zh-Hans-SG") == "简体")
+        #expect(text().resolved(for: "zh-Hant-TW") == "繁體")
+        #expect(text().resolved(for: "zh-Hant-HK") == "繁體")
+        #expect(text().resolved(for: "zh-HK") == "繁體")
+        #expect(text().resolved(for: "zh-MO") == "繁體")
+        #expect(text().resolved(for: "zh-TW") == "繁體")
+        #expect(text().resolved(for: "zh-CN") == "简体")
+        #expect(text().resolved(for: "zh") == "简体")
+    }
+
+    @Test func otherLanguagesFallBackToEnglish() {
+        #expect(text().resolved(for: "fr") == "English")
+        #expect(text().resolved(for: "ja-JP") == "English")
+    }
+
+    @Test func otherLanguagesMatchBaseCode() {
+        let values = LocalizedText(values: ["en": "English", "fr": "Français", "ja": "日本語"])
+        #expect(values.resolved(for: "fr-CA") == "Français")
+        #expect(values.resolved(for: "ja-JP") == "日本語")
+    }
+
+    @Test func decodesFromPlainStringOrDictionary() throws {
+        struct Payload: Decodable { let caption: LocalizedText }
+        let plain = try JSONDecoder().decode(Payload.self, from: Data(#"{"caption":"Hello"}"#.utf8))
+        #expect(plain.caption.resolved(for: "en") == "Hello")
+        #expect(plain.caption.resolved(for: "zh-Hant") == "Hello")
+
+        let dictionary = try JSONDecoder().decode(Payload.self, from: Data(#"{"caption":{"en":"Hello","zh-Hans":"你好"}}"#.utf8))
+        #expect(dictionary.caption.resolved(for: "zh-Hans") == "你好")
+        // Another Chinese script is closer than English when the exact one is missing.
+        #expect(dictionary.caption.resolved(for: "zh-Hant") == "你好")
+    }
+
+    @Test func everyBundledStoryFieldIsTranslatedIntoAllThreeLanguages() throws {
+        let url = try #require(Bundle.main.url(forResource: "stories", withExtension: "json", subdirectory: "GameContent"))
+        let json = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any]
+        let stories = try #require(json?["stories"] as? [[String: Any]])
+        #expect(!stories.isEmpty)
+
+        for story in stories {
+            for key in ["title", "subtitle"] {
+                let values = try #require(story[key] as? [String: String], "\(key) must be a language map")
+                #expect(Set(values.keys) == ["en", "zh-Hans", "zh-Hant"])
+                #expect(values.values.allSatisfy { !$0.isEmpty })
+            }
+            for page in try #require(story["pages"] as? [[String: Any]]) {
+                let captions = try #require(page["caption"] as? [String: String])
+                #expect(Set(captions.keys) == ["en", "zh-Hans", "zh-Hant"])
+                #expect(captions.values.allSatisfy { !$0.isEmpty })
+            }
+        }
+    }
+
+    @Test func appShipsAllThreeLocalizations() {
+        let localizations = Set(Bundle.main.localizations)
+        #expect(localizations.isSuperset(of: ["en", "zh-Hans", "zh-Hant"]))
+    }
+}

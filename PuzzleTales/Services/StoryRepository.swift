@@ -11,15 +11,15 @@ enum StoryRepositoryError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .missingCatalog:
-            return "The bundled story catalog could not be found."
+            return String(localized: "The bundled story catalog could not be found.")
         case .invalidCatalog:
-            return "The bundled story catalog is not valid."
+            return String(localized: "The bundled story catalog is not valid.")
         case .emptyStory(let storyID):
-            return "Story \(storyID) does not contain any puzzle pages."
+            return String(localized: "Story \(storyID) does not contain any puzzle pages.")
         case .duplicateLevelID(let levelID):
-            return "Puzzle level \(levelID) is declared more than once."
+            return String(localized: "Puzzle level \(levelID) is declared more than once.")
         case .missingImage(let path):
-            return "The image resource \(path) could not be found."
+            return String(localized: "The image resource \(path) could not be found.")
         }
     }
 }

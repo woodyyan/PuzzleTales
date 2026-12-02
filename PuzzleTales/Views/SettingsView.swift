@@ -1,9 +1,11 @@
 import SwiftUI
+import UIKit
 
 struct SettingsView: View {
     @EnvironmentObject private var settingsStore: SettingsStore
     @EnvironmentObject private var progressStore: ProgressStore
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @State private var isResetConfirmationPresented = false
 
     var body: some View {
@@ -14,6 +16,23 @@ struct SettingsView: View {
                     Toggle("Reduce motion", isOn: $settingsStore.reduceMotion)
                 }
 
+                Section {
+                    Button {
+                        if let url = URL(string: UIApplication.openSettingsURLString) {
+                            openURL(url)
+                        }
+                    } label: {
+                        LabeledContent("Language") {
+                            Text(currentLanguageName)
+                        }
+                    }
+                    .foregroundStyle(.primary)
+                } header: {
+                    Text("Language")
+                } footer: {
+                    Text("Puzzle Tales follows your device language. To use a different language for this app only, change it in Settings.")
+                }
+
                 Section("Progress") {
                     Button("Reset all progress", role: .destructive) {
                         isResetConfirmationPresented = true
@@ -21,7 +40,7 @@ struct SettingsView: View {
                 }
 
                 Section("About") {
-                    LabeledContent("Version", value: "0.1.0")
+                    LabeledContent("Version", value: appVersion)
                     Text("A cozy story puzzle game designed for offline play.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -46,5 +65,16 @@ struct SettingsView: View {
                 Text("Completed puzzles and stars will be removed from this device.")
             }
         }
+    }
+
+    private var appVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
+    }
+
+    /// The language the app is currently displayed in, named in that language.
+    private var currentLanguageName: String {
+        let code = Bundle.main.preferredLocalizations.first ?? "en"
+        let locale = Locale(identifier: code)
+        return locale.localizedString(forIdentifier: code)?.localizedCapitalized ?? code
     }
 }

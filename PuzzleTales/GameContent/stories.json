@@ -2,22 +2,150 @@
   "stories": [
     {
       "id": "mail",
-      "title": "The Last Parcel of the Cloud Post Office",
-      "subtitle": "A tiny courier discovers that the hardest delivery was meant for them.",
+      "title": {
+        "en": "The Last Parcel of the Cloud Post Office",
+        "zh-Hans": "云端邮局的最后包裹",
+        "zh-Hant": "雲端郵局的最後包裹"
+      },
+      "subtitle": {
+        "en": "A tiny courier discovers that the hardest delivery was meant for them.",
+        "zh-Hans": "一个小邮差发现，最难送达的那封信，其实是写给自己的。",
+        "zh-Hant": "一個小郵差發現，最難送達的那封信，其實是寫給自己的。"
+      },
       "coverImage": "GameContent/Images/mail/p01.webp",
       "pages": [
-        {"id":"mail-01","imageName":"GameContent/Images/mail/p01.webp","maxColumns":7,"maxRows":7,"caption":"Today, only one last parcel remains undelivered."},
-        {"id":"mail-02","imageName":"GameContent/Images/mail/p02.webp","maxColumns":7,"maxRows":7,"caption":"But its address has been blurred by the rain."},
-        {"id":"mail-03","imageName":"GameContent/Images/mail/p03.webp","maxColumns":7,"maxRows":8,"caption":"The first headwind sweeps it into Windmill Canyon."},
-        {"id":"mail-04","imageName":"GameContent/Images/mail/p04.webp","maxColumns":7,"maxRows":8,"caption":"The cloud whale says the answer lies beyond the storm."},
-        {"id":"mail-05","imageName":"GameContent/Images/mail/p05.webp","maxColumns":7,"maxRows":9,"caption":"Thunder tears the route apart, and the little courier nearly loses the parcel."},
-        {"id":"mail-06","imageName":"GameContent/Images/mail/p06.webp","maxColumns":7,"maxRows":9,"caption":"Fortunately, a rainbow thread catches them."},
-        {"id":"mail-07","imageName":"GameContent/Images/mail/p07.webp","maxColumns":8,"maxRows":10,"caption":"The old postmark points back to their own post office."},
-        {"id":"mail-08","imageName":"GameContent/Images/mail/p08.webp","maxColumns":8,"maxRows":10,"caption":"Every delivered letter remembers the little courier."},
-        {"id":"mail-09","imageName":"GameContent/Images/mail/p09.webp","maxColumns":8,"maxRows":11,"caption":"Words slowly appear on the parcel: for the most reliable little courier."},
-        {"id":"mail-10","imageName":"GameContent/Images/mail/p10.webp","maxColumns":8,"maxRows":11,"caption":"Inside is not another task, but thank-you letters from everyone."},
-        {"id":"mail-11","imageName":"GameContent/Images/mail/p11.webp","maxColumns":8,"maxRows":12,"caption":"Every letter delivered on time becomes a small lantern."},
-        {"id":"mail-12","imageName":"GameContent/Images/mail/p12.webp","maxColumns":9,"maxRows":12,"caption":"The next morning, they set out again with their very first letter."}
+        {
+          "id": "mail-01",
+          "imageName": "GameContent/Images/mail/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "Today, only one last parcel remains undelivered.",
+            "zh-Hans": "今天，只剩最后一个包裹还没有送达。",
+            "zh-Hant": "今天，只剩最後一個包裹還沒有送達。"
+          }
+        },
+        {
+          "id": "mail-02",
+          "imageName": "GameContent/Images/mail/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "But its address has been blurred by the rain.",
+            "zh-Hans": "可它的地址，被雨水冲得模糊不清。",
+            "zh-Hant": "但它的地址，被雨水沖得模糊不清。"
+          }
+        },
+        {
+          "id": "mail-03",
+          "imageName": "GameContent/Images/mail/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "The first headwind sweeps it into Windmill Canyon.",
+            "zh-Hans": "第一阵逆风，就把它卷进了风车峡谷。",
+            "zh-Hant": "第一陣逆風，就把它捲進了風車峽谷。"
+          }
+        },
+        {
+          "id": "mail-04",
+          "imageName": "GameContent/Images/mail/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "The cloud whale says the answer lies beyond the storm.",
+            "zh-Hans": "云鲸说：答案在暴雨的另一边。",
+            "zh-Hant": "雲鯨說：答案在暴雨的另一邊。"
+          }
+        },
+        {
+          "id": "mail-05",
+          "imageName": "GameContent/Images/mail/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Thunder tears the route apart, and the little courier nearly loses the parcel.",
+            "zh-Hans": "雷声撕碎了航线，它差点和包裹走散。",
+            "zh-Hant": "雷聲撕碎了航線，它差點和包裹走散。"
+          }
+        },
+        {
+          "id": "mail-06",
+          "imageName": "GameContent/Images/mail/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Fortunately, a rainbow thread catches them.",
+            "zh-Hans": "幸好，一根彩虹丝线接住了它。",
+            "zh-Hant": "幸好，一根彩虹絲線接住了它。"
+          }
+        },
+        {
+          "id": "mail-07",
+          "imageName": "GameContent/Images/mail/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "The old postmark points back to their own post office.",
+            "zh-Hans": "旧邮戳指向的地方，竟是自己的邮局。",
+            "zh-Hant": "舊郵戳指向的地方，竟是自己的郵局。"
+          }
+        },
+        {
+          "id": "mail-08",
+          "imageName": "GameContent/Images/mail/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Every delivered letter remembers the little courier.",
+            "zh-Hans": "原来，每一封送达的信都记得它。",
+            "zh-Hant": "原來，每一封送達的信都記得它。"
+          }
+        },
+        {
+          "id": "mail-09",
+          "imageName": "GameContent/Images/mail/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Words slowly appear on the parcel: for the most reliable little courier.",
+            "zh-Hans": "包裹上渐渐显出一行字：送给最可靠的小邮差。",
+            "zh-Hant": "包裹上漸漸顯出一行字：送給最可靠的小郵差。"
+          }
+        },
+        {
+          "id": "mail-10",
+          "imageName": "GameContent/Images/mail/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Inside is not another task, but thank-you letters from everyone.",
+            "zh-Hans": "里面不是任务，是大家写给它的感谢信。",
+            "zh-Hant": "裡面不是任務，是大夥寫給它的感謝信。"
+          }
+        },
+        {
+          "id": "mail-11",
+          "imageName": "GameContent/Images/mail/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "Every letter delivered on time becomes a small lantern.",
+            "zh-Hans": "每一封被准时送达的信，都变成了一盏灯。",
+            "zh-Hant": "每一封被準時送達的信，都變成了一盞燈。"
+          }
+        },
+        {
+          "id": "mail-12",
+          "imageName": "GameContent/Images/mail/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "The next morning, they set out again with their very first letter.",
+            "zh-Hans": "第二天，它带着第一封属于自己的信，再次出发。",
+            "zh-Hant": "第二天，它帶著第一封屬於自己的信，再次出發。"
+          }
+        }
       ]
     }
   ]

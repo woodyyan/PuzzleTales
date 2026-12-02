@@ -84,7 +84,7 @@ private struct StoryLevelRow: View {
                 Circle()
                     .fill(isUnlocked ? Color.accentColor : Color.secondary.opacity(0.18))
                     .frame(width: 44, height: 44)
-                Text("\(index + 1)")
+                Text(verbatim: "\(index + 1)")
                     .font(.headline)
                     .foregroundStyle(isUnlocked ? .white : .secondary)
             }
