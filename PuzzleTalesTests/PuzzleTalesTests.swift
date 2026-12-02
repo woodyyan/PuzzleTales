@@ -64,8 +64,8 @@ struct PuzzleTalesTests {
             hapticsEnabled: { false }
         )
 
-        #expect(defaultViewModel.pieces.isEmpty)
-        #expect(injectedViewModel.pieces.isEmpty)
+        #expect(defaultViewModel.slots.isEmpty)
+        #expect(injectedViewModel.slots.isEmpty)
     }
 
 }

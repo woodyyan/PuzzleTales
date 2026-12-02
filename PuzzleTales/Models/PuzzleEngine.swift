@@ -10,9 +10,23 @@ struct GridSize: Equatable, Hashable {
     }
 }
 
+/// Result of moving a connected group of pieces on the board.
+struct PuzzleMoveResult: Equatable {
+    let slots: [Int]
+    let merged: Bool
+}
+
+/// Grid-based puzzle rules, ported from the web version (PuzzleCore).
+///
+/// `slots[position] = pieceID`: every board cell always holds exactly one piece.
+/// A piece's correct cell is `position == pieceID`.
 enum PuzzleEngine {
     static let minimumGridSize = 3
     static let defaultMinimumPieceSize = CGSize(width: 54, height: 58)
+    /// Drag distance (points) below which a touch counts as a tap, not a move.
+    static let dragThreshold: CGFloat = 3
+
+    // MARK: - Board sizing
 
     static func adaptiveGrid(
         maxColumns: Int,
@@ -67,34 +81,169 @@ enum PuzzleEngine {
         )
     }
 
-    static func snapTolerance(boardSize: CGSize, grid: GridSize) -> CGFloat {
-        let size = pieceSize(boardSize: boardSize, grid: grid)
-        guard size.width > 0, size.height > 0 else { return 0 }
-        return min(size.width, size.height) * 0.48
+    // MARK: - Slots
+
+    static func isSolved(_ slots: [Int]) -> Bool {
+        slots.enumerated().allSatisfy { $0.offset == $0.element }
     }
 
-    static func shouldSnap(
-        from position: CGPoint,
-        to target: CGPoint,
-        boardSize: CGSize,
-        grid: GridSize
-    ) -> Bool {
-        let tolerance = snapTolerance(boardSize: boardSize, grid: grid)
-        guard tolerance > 0 else { return false }
-        return hypot(position.x - target.x, position.y - target.y) <= tolerance
+    /// A random arrangement that is never already solved.
+    static func shuffledSlots<G: RandomNumberGenerator>(count: Int, using generator: inout G) -> [Int] {
+        let solved = Array(0..<max(0, count))
+        guard count > 1 else { return solved }
+        var slots = solved
+        repeat {
+            slots.shuffle(using: &generator)
+        } while isSolved(slots)
+        return slots
     }
 
-    static func clampedCenter(
-        _ center: CGPoint,
-        boardSize: CGSize,
-        pieceSize: CGSize
-    ) -> CGPoint {
-        guard boardSize.width > 0, boardSize.height > 0 else { return center }
-        let halfWidth = pieceSize.width / 2
-        let halfHeight = pieceSize.height / 2
-        return CGPoint(
-            x: min(max(center.x, halfWidth), boardSize.width - halfWidth),
-            y: min(max(center.y, halfHeight), boardSize.height - halfHeight)
-        )
+    static func shuffledSlots(count: Int) -> [Int] {
+        var generator = SystemRandomNumberGenerator()
+        return shuffledSlots(count: count, using: &generator)
+    }
+
+    /// Inverse of `slots`: `result[pieceID] = position`.
+    static func positions(for slots: [Int]) -> [Int] {
+        var result = Array(repeating: 0, count: slots.count)
+        for (position, pieceID) in slots.enumerated() where pieceID >= 0 && pieceID < slots.count {
+            result[pieceID] = position
+        }
+        return result
+    }
+
+    // MARK: - Groups (relative correctness)
+
+    /// Whether two orthogonally adjacent board cells hold pieces that are also
+    /// adjacent in the same direction in the original image.
+    static func joined(_ slots: [Int], columns: Int, _ a: Int, _ b: Int) -> Bool {
+        let rowA = a / columns, columnA = a % columns
+        let rowB = b / columns, columnB = b % columns
+        let pieceA = slots[a], pieceB = slots[b]
+
+        switch (rowB - rowA, columnB - columnA) {
+        case (0, 1):
+            return pieceA % columns != columns - 1 && pieceB == pieceA + 1
+        case (0, -1):
+            return pieceA % columns != 0 && pieceB == pieceA - 1
+        case (1, 0):
+            return pieceB == pieceA + columns
+        case (-1, 0):
+            return pieceB == pieceA - columns
+        default:
+            return false
+        }
+    }
+
+    /// Connected components of correctly-joined neighbours.
+    /// Group member order matches the web DFS so moves are identical.
+    static func computeGroups(_ slots: [Int], grid: GridSize) -> (groups: [[Int]], groupID: [Int]) {
+        let columns = grid.columns, rows = grid.rows
+        let count = columns * rows
+        guard slots.count == count else { return ([], []) }
+
+        var groupID = Array(repeating: -1, count: count)
+        var groups: [[Int]] = []
+
+        for start in 0..<count where groupID[start] == -1 {
+            let id = groups.count
+            var component: [Int] = []
+            var stack = [start]
+            groupID[start] = id
+
+            while let position = stack.popLast() {
+                component.append(position)
+                let row = position / columns, column = position % columns
+                let neighbours = [(row - 1, column), (row + 1, column), (row, column - 1), (row, column + 1)]
+
+                for (neighbourRow, neighbourColumn) in neighbours {
+                    guard neighbourRow >= 0, neighbourRow < rows, neighbourColumn >= 0, neighbourColumn < columns else {
+                        continue
+                    }
+                    let neighbour = neighbourRow * columns + neighbourColumn
+                    if groupID[neighbour] == -1 && joined(slots, columns: columns, position, neighbour) {
+                        groupID[neighbour] = id
+                        stack.append(neighbour)
+                    }
+                }
+            }
+
+            groups.append(component)
+        }
+
+        return (groups, groupID)
+    }
+
+    /// Number of correctly joined adjacent edges on the board.
+    static func countJoined(_ slots: [Int], grid: GridSize) -> Int {
+        let columns = grid.columns, rows = grid.rows
+        guard slots.count == columns * rows else { return 0 }
+        var count = 0
+        for position in 0..<slots.count {
+            let row = position / columns, column = position % columns
+            if column < columns - 1 && joined(slots, columns: columns, position, position + 1) { count += 1 }
+            if row < rows - 1 && joined(slots, columns: columns, position, position + columns) { count += 1 }
+        }
+        return count
+    }
+
+    // MARK: - Moves
+
+    /// Translate a whole group by (columnOffset, rowOffset) cells. Pieces in the
+    /// destination cells are swapped into the cells the group vacates.
+    /// Returns `nil` for a zero move or when the group would leave the board.
+    static func translateGroup(
+        _ slots: [Int],
+        grid: GridSize,
+        group: [Int],
+        columnOffset: Int,
+        rowOffset: Int
+    ) -> PuzzleMoveResult? {
+        guard columnOffset != 0 || rowOffset != 0, !group.isEmpty else { return nil }
+        let columns = grid.columns, rows = grid.rows
+
+        var destinations: [Int] = []
+        destinations.reserveCapacity(group.count)
+        for position in group {
+            let row = position / columns + rowOffset
+            let column = position % columns + columnOffset
+            guard row >= 0, row < rows, column >= 0, column < columns else { return nil }
+            destinations.append(row * columns + column)
+        }
+
+        let source = Set(group)
+        let target = Set(destinations)
+        let displaced = destinations.filter { !source.contains($0) }
+        let vacated = group.filter { !target.contains($0) }
+        guard displaced.count == vacated.count else { return nil }
+
+        var mapping: [Int: Int] = [:]
+        for (index, position) in group.enumerated() { mapping[position] = destinations[index] }
+        for (index, position) in displaced.enumerated() { mapping[position] = vacated[index] }
+
+        var result = slots
+        for (from, to) in mapping { result[to] = slots[from] }
+
+        let before = countJoined(slots, grid: grid)
+        let after = countJoined(result, grid: grid)
+        return PuzzleMoveResult(slots: result, merged: after > before)
+    }
+
+    /// First misplaced cell, and the cell currently holding its correct piece.
+    static func hintPositions(_ slots: [Int]) -> [Int] {
+        for position in slots.indices where slots[position] != position {
+            if let source = slots.firstIndex(of: position) {
+                return [position, source]
+            }
+        }
+        return []
+    }
+
+    /// Same rating as the web version: moves only.
+    static func stars(moves: Int, pieceCount: Int) -> Int {
+        let count = Double(max(pieceCount, 1))
+        if Double(moves) <= count * 1.5 { return 3 }
+        if Double(moves) <= count * 2.5 { return 2 }
+        return 1
     }
 }

@@ -68,19 +68,26 @@ struct PuzzleView: View {
         .sheet(isPresented: $viewModel.isPreviewPresented) {
             PreviewSheet(image: viewModel.image, caption: level.caption)
         }
-        .sheet(isPresented: $viewModel.isCompletionPresented) {
-            CompletionSheet(
-                level: level,
-                stars: viewModel.completionStars,
-                time: viewModel.formattedTime,
-                moves: viewModel.moveCount,
-                hasNextLevel: hasNextLevel,
-                onNextLevel: onNextLevel,
-                onReplay: viewModel.restart,
-                onClose: { dismiss() }
-            )
-            .presentationDetents([.height(360)])
+        .overlay {
+            if viewModel.isCompleted {
+                CompletionOverlay(
+                    level: level,
+                    pageNumber: (story.pages.firstIndex(of: level) ?? 0) + 1,
+                    pageCount: story.pages.count,
+                    stars: viewModel.completionStars,
+                    time: viewModel.formattedTime,
+                    moves: viewModel.moveCount,
+                    isExpanded: viewModel.isCompletionPresented,
+                    hasNextLevel: hasNextLevel,
+                    onExpand: viewModel.showCompletionPanel,
+                    onCollapse: viewModel.hideCompletionPanel,
+                    onNextLevel: onNextLevel,
+                    onReplay: viewModel.restart,
+                    onClose: { dismiss() }
+                )
+            }
         }
+        .animation(.spring(response: 0.36, dampingFraction: 0.86), value: viewModel.isCompleted)
     }
 
     private func boardArea() -> some View {
@@ -139,7 +146,7 @@ private struct PuzzleHUD: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            HUDItem(title: "Pieces", value: "\(viewModel.placedCount)/\(viewModel.pieces.count)")
+            HUDItem(title: "Pieces", value: "\(viewModel.placedCount)/\(viewModel.pieceCount)")
             HUDItem(title: "Moves", value: "\(viewModel.moveCount)")
             HUDItem(title: "Time", value: viewModel.formattedTime)
         }
@@ -147,7 +154,7 @@ private struct PuzzleHUD: View {
 }
 
 private struct HUDItem: View {
-    let title: String
+    let title: LocalizedStringKey
     let value: String
 
     var body: some View {
@@ -190,5 +197,8 @@ private struct PuzzleControls: View {
         }
         .buttonStyle(.bordered)
         .controlSize(.large)
+        // After completion the floating bar takes this spot.
+        .opacity(viewModel.isCompleted ? 0 : 1)
+        .disabled(viewModel.isCompleted)
     }
 }
