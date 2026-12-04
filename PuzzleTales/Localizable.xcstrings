@@ -1,6 +1,22 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Background music": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Background music" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "背景音乐" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "背景音樂" } }
+      }
+    },
+    "A soft melody loops while you solve a puzzle.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "A soft melody loops while you solve a puzzle." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "拼图时会循环播放轻柔的旋律。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "拼圖時會循環播放輕柔的旋律。" } }
+      }
+    },
     "The puzzle image could not be converted for saving.": {
       "extractionState": "manual",
       "localizations": {

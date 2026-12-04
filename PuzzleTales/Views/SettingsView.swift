@@ -11,10 +11,15 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Gameplay") {
+                Section {
+                    Toggle("Background music", isOn: $settingsStore.musicEnabled)
                     Toggle("Sound effects", isOn: $settingsStore.soundEnabled)
                     Toggle("Haptic feedback", isOn: $settingsStore.hapticsEnabled)
                     Toggle("Reduce motion", isOn: $settingsStore.reduceMotion)
+                } header: {
+                    Text("Gameplay")
+                } footer: {
+                    Text("A soft melody loops while you solve a puzzle.")
                 }
 
                 Section {

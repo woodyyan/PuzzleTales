@@ -58,6 +58,7 @@ struct StoryLibraryView: View {
         }
         .task {
             viewModel.load()
+            SoundService.shared.prepareBackgroundMusic()
         }
     }
 }

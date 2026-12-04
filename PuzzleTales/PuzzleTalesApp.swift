@@ -10,6 +10,7 @@ import SwiftData
 
 @main
 struct PuzzleTalesApp: App {
+    @Environment(\.scenePhase) private var scenePhase
     @StateObject private var progressStore = ProgressStore()
     @StateObject private var settingsStore = SettingsStore()
     
@@ -33,6 +34,13 @@ struct PuzzleTalesApp: App {
             StoryLibraryView(imageStore: imageStore)
                 .environmentObject(progressStore)
                 .environmentObject(settingsStore)
+                .onChange(of: scenePhase) { oldPhase, newPhase in
+                    if newPhase == .background {
+                        SoundService.shared.setPlaybackActive(false)
+                    } else if newPhase == .active, oldPhase != .active {
+                        SoundService.shared.setPlaybackActive(true)
+                    }
+                }
         }
         .modelContainer(sharedModelContainer)
     }

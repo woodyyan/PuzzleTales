@@ -10,6 +10,10 @@ final class SettingsStore: ObservableObject {
         didSet { defaults.set(soundEnabled, forKey: Keys.soundEnabled) }
     }
 
+    @Published var musicEnabled: Bool {
+        didSet { defaults.set(musicEnabled, forKey: Keys.musicEnabled) }
+    }
+
     @Published var reduceMotion: Bool {
         didSet { defaults.set(reduceMotion, forKey: Keys.reduceMotion) }
     }
@@ -20,12 +24,14 @@ final class SettingsStore: ObservableObject {
         self.defaults = defaults
         self.hapticsEnabled = defaults.object(forKey: Keys.hapticsEnabled) as? Bool ?? true
         self.soundEnabled = defaults.object(forKey: Keys.soundEnabled) as? Bool ?? true
+        self.musicEnabled = defaults.object(forKey: Keys.musicEnabled) as? Bool ?? true
         self.reduceMotion = defaults.object(forKey: Keys.reduceMotion) as? Bool ?? false
     }
 
     private enum Keys {
         static let hapticsEnabled = "puzzle-tales.settings.haptics-enabled"
         static let soundEnabled = "puzzle-tales.settings.sound-enabled"
+        static let musicEnabled = "puzzle-tales.settings.music-enabled"
         static let reduceMotion = "puzzle-tales.settings.reduce-motion"
     }
 }

@@ -28,6 +28,23 @@ struct StoryPuzzleFlowView: View {
             onNextLevel: advanceToNextLevel
         )
         .id(story.pages[currentIndex].id)
+        // Owned by the flow, not the level: changing levels rebuilds PuzzleView
+        // via .id, but the melody must keep looping without a restart.
+        .onAppear(perform: updateBackgroundMusic)
+        .onDisappear {
+            SoundService.shared.stopBackgroundMusic()
+        }
+        .onChange(of: settingsStore.musicEnabled) { _, _ in
+            updateBackgroundMusic()
+        }
+    }
+
+    private func updateBackgroundMusic() {
+        if settingsStore.musicEnabled {
+            SoundService.shared.startBackgroundMusic()
+        } else {
+            SoundService.shared.stopBackgroundMusic()
+        }
     }
 
     private func advanceToNextLevel() {
