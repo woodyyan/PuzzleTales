@@ -39,6 +39,8 @@ final class PuzzleViewModel: ObservableObject {
     @Published var isCompletionPresented = false
 
     private var groups: [[Int]] = []
+    /// The unfinished board loaded at init, or written by `saveProgress()`.
+    private var activePuzzle: ActivePuzzle?
 
     var pieceSize: CGSize {
         PuzzleEngine.pieceSize(boardSize: boardSize, grid: grid)
@@ -152,6 +154,7 @@ final class PuzzleViewModel: ObservableObject {
         self.imageStore = imageStore
         self.progressStore = progressStore
         self.opensCompletedPuzzle = progressStore.isCompleted(level.id)
+        self.activePuzzle = progressStore.activePuzzle(for: level.id)
         self.hapticsService = hapticsService
         self.soundService = soundService
         self.hapticsEnabled = hapticsEnabled
@@ -164,6 +167,8 @@ final class PuzzleViewModel: ObservableObject {
     isolated deinit {
         timer?.invalidate()
         hintTask?.cancel()
+        // Last-chance save if the view is torn down without a disappear event.
+        saveProgress()
     }
 
     func configureBoard(availableSize: CGSize) {
@@ -174,10 +179,19 @@ final class PuzzleViewModel: ObservableObject {
         if fittedSize != boardSize {
             boardSize = fittedSize
             if slots.isEmpty {
-                if opensCompletedPuzzle {
-                    presentCompletedPuzzle(reviewing: true)
+                // An unfinished board wins over the completed-picture review: the
+                // player may be replaying a solved level and left mid-shuffle.
+                if let saved = activePuzzle, saved.isPlayable {
+                    restore(saved)
                 } else {
-                    startNewPuzzle()
+                    // A corrupt or stale save must never leave a stuck board.
+                    activePuzzle = nil
+                    progressStore.clearActivePuzzle(for: level.id)
+                    if opensCompletedPuzzle {
+                        presentCompletedPuzzle(reviewing: true)
+                    } else {
+                        startNewPuzzle()
+                    }
                 }
             } else if isCompleted {
                 // Rotation must not reshuffle a finished picture.
@@ -188,10 +202,27 @@ final class PuzzleViewModel: ObservableObject {
         }
     }
 
-    /// Explicit "Replay": the only way a finished puzzle starts over.
+    /// Explicit "Replay" / "Shuffle": starts over and immediately saves the new board.
     func restart() {
         isReviewingCompletion = false
         startNewPuzzle()
+    }
+
+    /// Writes the current board to disk. Called after every move, periodically
+    /// while the clock runs, and whenever the puzzle screen goes away.
+    func saveProgress() {
+        guard !isCompleted, !slots.isEmpty, !PuzzleEngine.isSolved(slots) else { return }
+        let state = ActivePuzzle(
+            columns: grid.columns,
+            rows: grid.rows,
+            slots: slots,
+            moves: moveCount,
+            seconds: elapsedSeconds,
+            combo: combo,
+            bestCombo: bestCombo
+        )
+        activePuzzle = state
+        progressStore.saveActivePuzzle(state, for: level.id)
     }
 
     // MARK: - Dragging (whole group moves together)
@@ -284,6 +315,8 @@ final class PuzzleViewModel: ObservableObject {
 
         if PuzzleEngine.isSolved(slots) {
             completePuzzle()
+        } else {
+            saveProgress()
         }
     }
 
@@ -389,6 +422,28 @@ final class PuzzleViewModel: ObservableObject {
         isReviewingCompletion = false
         isCompletionPresented = false
         startTimer()
+        // The freshly shuffled board is the new resume point.
+        saveProgress()
+    }
+
+    /// Reopen an unfinished level exactly where it was left, clock included.
+    private func restore(_ saved: ActivePuzzle) {
+        grid = GridSize(columns: saved.columns, rows: saved.rows)
+        apply(slots: saved.slots)
+        draggingPositions = []
+        dragTranslation = .zero
+        hintedPositions = []
+        moveCount = saved.moves
+        elapsedSeconds = saved.seconds
+        combo = saved.combo
+        bestCombo = saved.bestCombo
+        isNewComboRecord = false
+        mergeEvent = MergeEvent()
+        isCompleted = false
+        isReviewingCompletion = false
+        isCompletionPresented = false
+        activePuzzle = saved
+        startTimer()
     }
 
     /// Open a finished level as the assembled picture, with its saved results.
@@ -422,25 +477,21 @@ final class PuzzleViewModel: ObservableObject {
         isCompleted = true
     }
 
-    /// Rotation / split view: keep the current game if the grid is unchanged.
+    /// Rotation / split view: the grid stays fixed so no progress is lost.
+    /// Only piece sizes change, which are derived from `boardSize`.
     private func resizeKeepingProgress() {
-        let newGrid = PuzzleEngine.adaptiveGrid(
-            maxColumns: level.maxColumns,
-            maxRows: level.maxRows,
-            boardSize: boardSize
-        )
-        if newGrid != grid {
-            startNewPuzzle()
-        } else {
-            resetDrag(animated: false)
-        }
+        resetDrag(animated: false)
     }
 
     private func startTimer() {
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in
-                self?.elapsedSeconds += 1
+                guard let self else { return }
+                self.elapsedSeconds += 1
+                // Moves and screen dismissal save immediately; this only keeps
+                // the elapsed clock reasonably fresh without writing every tick.
+                if self.elapsedSeconds % 5 == 0 { self.saveProgress() }
             }
         }
     }
@@ -453,6 +504,7 @@ final class PuzzleViewModel: ObservableObject {
     private func completePuzzle() {
         isCompleted = true
         isReviewingCompletion = false
+        activePuzzle = nil
         stopTimer()
         let stars = completionStars
         progressStore.recordResult(

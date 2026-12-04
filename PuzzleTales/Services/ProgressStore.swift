@@ -54,6 +54,25 @@ final class ProgressStore: ObservableObject {
         snapshot.lastResultByLevelID[levelID]
     }
 
+    // MARK: - Unfinished boards
+
+    func activePuzzle(for levelID: String) -> ActivePuzzle? {
+        snapshot.activePuzzleByLevelID[levelID]
+    }
+
+    /// Called after every move, on a timer, and whenever the puzzle screen goes away.
+    func saveActivePuzzle(_ puzzle: ActivePuzzle, for levelID: String) {
+        guard !levelID.isEmpty else { return }
+        snapshot.activePuzzleByLevelID[levelID] = puzzle
+        persist()
+    }
+
+    /// A finished level has no run to resume; its picture is shown instead.
+    func clearActivePuzzle(for levelID: String) {
+        guard snapshot.activePuzzleByLevelID.removeValue(forKey: levelID) != nil else { return }
+        persist()
+    }
+
     /// Stores the finished run. The best star rating still only ever improves.
     func recordResult(levelID: String, stars: Int, moves: Int, seconds: Int, bestCombo: Int) {
         guard !levelID.isEmpty else { return }
@@ -65,6 +84,8 @@ final class ProgressStore: ObservableObject {
             seconds: seconds,
             bestCombo: bestCombo
         )
+        // Finishing a level retires its unfinished board.
+        snapshot.activePuzzleByLevelID.removeValue(forKey: levelID)
         if normalizedStars > self.stars(for: levelID) {
             snapshot.starsByLevelID[levelID] = normalizedStars
         }
@@ -88,6 +109,7 @@ final class ProgressStore: ObservableObject {
         guard normalizedStars > currentStars else { return }
 
         snapshot.starsByLevelID[levelID] = normalizedStars
+        snapshot.activePuzzleByLevelID.removeValue(forKey: levelID)
         persist()
     }
 

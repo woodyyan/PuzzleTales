@@ -4,6 +4,7 @@ import UIKit
 struct PuzzleView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
     @StateObject private var viewModel: PuzzleViewModel
 
     @State private var isSavingPhoto = false
@@ -74,6 +75,12 @@ struct PuzzleView: View {
         }
         .navigationTitle(LocalizedStringKey(viewModel.isReviewingCompletion ? "Puzzle Complete" : "Puzzle"))
         .navigationBarTitleDisplayMode(.inline)
+        // Cover the back button / tab switch, the app going to background, and
+        // the OS terminating the app before a move-based save happens.
+        .onDisappear { viewModel.saveProgress() }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase != .active { viewModel.saveProgress() }
+        }
         .sheet(isPresented: $viewModel.isPreviewPresented) {
             PreviewSheet(image: viewModel.image, caption: level.caption)
         }
