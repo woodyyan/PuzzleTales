@@ -1,144 +1,55 @@
 import SwiftUI
 
-// Playful, high-contrast chrome for the puzzle screen. Pure presentation: no game state.
-// Colours reuse the palette already used by the board and completion confetti.
-enum GameTint {
-    case blue
-    case amber
-    case teal
-    case pink
+// Quiet chrome for the puzzle screen. Pure presentation: no game state.
+// The board is the visual focus, so stats and actions stay small, borderless
+// and neutral; semantic colours keep them readable in both light and dark mode.
 
-    var accent: Color {
-        switch self {
-        case .blue:
-            return Color(red: 120.0 / 255.0, green: 160.0 / 255.0, blue: 235.0 / 255.0)
-        case .amber:
-            return Color(red: 240.0 / 255.0, green: 178.0 / 255.0, blue: 74.0 / 255.0)
-        case .teal:
-            return Color(red: 63.0 / 255.0, green: 174.0 / 255.0, blue: 138.0 / 255.0)
-        case .pink:
-            return Color(red: 240.0 / 255.0, green: 136.0 / 255.0, blue: 168.0 / 255.0)
-        }
-    }
-}
-
-private struct StickerShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        Path(roundedRect: rect, cornerRadius: 20, style: .continuous)
-    }
-}
-
-private struct CandyShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        Path(roundedRect: rect, cornerRadius: 22, style: .continuous)
-    }
-}
-
-// A thick-outline sticker badge with a solid "thickness" layer underneath.
+/// One line of secondary information: glyph + value + label.
 struct GameStatBadge: View {
     let title: LocalizedStringKey
     let value: String
     let systemImage: String
-    let tint: Color
-    var progress: Double? = nil
     let reduceMotion: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            HStack(spacing: 6) {
-                Image(systemName: systemImage)
-                    .font(.system(size: 13, weight: .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 24, height: 24)
-                    .background(Circle().fill(tint))
+        HStack(spacing: 5) {
+            Image(systemName: systemImage)
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(.tertiary)
 
-                Text(value)
-                    .font(.system(.headline, design: .rounded, weight: .heavy).monospacedDigit())
-                    .foregroundStyle(.primary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.65)
-                    .contentTransition(.numericText())
-                    .animation(motion, value: value)
-            }
-
-            Text(title)
-                .font(.system(.caption2, design: .rounded, weight: .semibold))
+            Text(value)
+                .font(.system(.footnote, design: .rounded, weight: .medium).monospacedDigit())
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
-                .minimumScaleFactor(0.8)
+                .minimumScaleFactor(0.7)
+                .contentTransition(.numericText())
+                .animation(motion, value: value)
 
-            if let progress {
-                GeometryReader { proxy in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(tint.opacity(0.16))
-                        Capsule()
-                            .fill(tint)
-                            .frame(width: max(4, proxy.size.width * min(max(progress, 0), 1)))
-                    }
-                }
-                .frame(height: 6)
-                .animation(motion, value: progress)
-            } else {
-                HStack(spacing: 4) {
-                    ForEach(0..<3, id: \.self) { index in
-                        Capsule()
-                            .fill(tint.opacity(index == 2 ? 0.18 : 0.55))
-                            .frame(width: 12, height: 6)
-                    }
-                }
-            }
+            Text(title)
+                .font(.system(.caption2, design: .rounded))
+                .foregroundStyle(.tertiary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 9)
-        .frame(maxWidth: .infinity, minHeight: 76, alignment: .leading)
-        .background {
-            ZStack {
-                StickerShape()
-                    .fill(tint.opacity(0.65))
-                    .offset(y: 4)
-                StickerShape()
-                    .fill(Color(uiColor: .secondarySystemBackground))
-                    .overlay { StickerShape().fill(tint.opacity(0.14)) }
-                    .overlay { StickerShape().stroke(tint, lineWidth: 2.5) }
-            }
-        }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(title))
         .accessibilityValue(Text(verbatim: value))
     }
 
     private var motion: Animation? {
-        reduceMotion ? nil : .spring(response: 0.28, dampingFraction: 0.65)
+        reduceMotion ? nil : .easeOut(duration: 0.2)
     }
 }
 
-// A two-layer candy button: the solid lower layer compresses when pressed.
-struct CandyButtonStyle: ButtonStyle {
-    let tint: Color
+/// Press feedback only: a brief dim, no scale, no candy layer.
+private struct QuietButtonStyle: ButtonStyle {
     let reduceMotion: Bool
 
     func makeBody(configuration: Configuration) -> some View {
-        let pressed = configuration.isPressed
-
-        return configuration.label
-            .scaleEffect(pressed && !reduceMotion ? 0.96 : 1)
-            .offset(y: pressed ? 3 : 0)
-            .background {
-                ZStack {
-                    CandyShape()
-                        .fill(tint.opacity(0.65))
-                        .offset(y: pressed ? 1 : 5)
-                    CandyShape()
-                        .fill(Color(uiColor: .secondarySystemBackground))
-                        .overlay { CandyShape().fill(tint.opacity(0.18)) }
-                        .overlay { CandyShape().stroke(tint, lineWidth: 2.5) }
-                }
-            }
-            .animation(motion, value: pressed)
-    }
-
-    private var motion: Animation? {
-        reduceMotion ? nil : .spring(response: 0.18, dampingFraction: 0.7)
+        configuration.label
+            .opacity(configuration.isPressed ? 0.5 : 1)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }
 
@@ -147,30 +58,26 @@ struct GameActionButton: View {
 
     let title: LocalizedStringKey
     let systemImage: String
-    let tint: Color
     let reduceMotion: Bool
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 5) {
+            HStack(spacing: 6) {
                 Image(systemName: systemImage)
-                    .font(.system(size: 19, weight: .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 34, height: 34)
-                    .background(Circle().fill(tint))
-
+                    .font(.system(size: 13, weight: .medium))
                 Text(title)
-                    .font(.system(.subheadline, design: .rounded, weight: .bold))
-                    .foregroundStyle(.primary)
+                    .font(.system(.footnote, design: .rounded, weight: .medium))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.75)
+                    .minimumScaleFactor(0.8)
             }
-            .frame(maxWidth: .infinity, minHeight: 72)
-            .contentShape(CandyShape())
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, minHeight: 34)
+            .background(Capsule().fill(Color.primary.opacity(0.045)))
+            .contentShape(Capsule())
             .opacity(isEnabled ? 1 : 0.5)
         }
-        .buttonStyle(CandyButtonStyle(tint: tint, reduceMotion: reduceMotion))
+        .buttonStyle(QuietButtonStyle(reduceMotion: reduceMotion))
         .accessibilityLabel(Text(title))
     }
 }

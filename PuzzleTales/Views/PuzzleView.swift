@@ -54,7 +54,7 @@ struct PuzzleView: View {
                 HStack(spacing: 24) {
                     StoryContextPanel(story: story, level: level, image: viewModel.image)
                         .frame(width: min(340, proxy.size.width * 0.32))
-                    VStack(spacing: 14) {
+                    VStack(spacing: 10) {
                         PuzzleHUD(viewModel: viewModel)
                         boardArea()
                         PuzzleControls(viewModel: viewModel, settingsStore: settingsStore)
@@ -62,7 +62,7 @@ struct PuzzleView: View {
                 }
                 .padding(24)
             } else {
-                VStack(spacing: 12) {
+                VStack(spacing: 8) {
                     PuzzleHUD(viewModel: viewModel)
                     boardArea()
                     PuzzleControls(viewModel: viewModel, settingsStore: settingsStore)
@@ -221,31 +221,42 @@ private struct PuzzleHUD: View {
     }
 
     var body: some View {
-        HStack(spacing: 10) {
-            GameStatBadge(
-                title: "Pieces",
-                value: "\(viewModel.placedCount)/\(viewModel.pieceCount)",
-                systemImage: "puzzlepiece.extension",
-                tint: GameTint.blue.accent,
-                progress: progress,
-                reduceMotion: viewModel.reduceMotionEnabled
-            )
-            GameStatBadge(
-                title: "Moves",
-                value: viewModel.showsRunStats ? "\(viewModel.moveCount)" : "—",
-                systemImage: "figure.walk",
-                tint: GameTint.amber.accent,
-                reduceMotion: viewModel.reduceMotionEnabled
-            )
-            GameStatBadge(
-                title: "Time",
-                value: viewModel.showsRunStats ? viewModel.formattedTime : "—",
-                systemImage: "timer",
-                tint: GameTint.teal.accent,
-                reduceMotion: viewModel.reduceMotionEnabled
-            )
+        VStack(spacing: 6) {
+            HStack(spacing: 10) {
+                GameStatBadge(
+                    title: "Pieces",
+                    value: "\(viewModel.placedCount)/\(viewModel.pieceCount)",
+                    systemImage: "puzzlepiece.extension",
+                    reduceMotion: viewModel.reduceMotionEnabled
+                )
+                GameStatBadge(
+                    title: "Moves",
+                    value: viewModel.showsRunStats ? "\(viewModel.moveCount)" : "—",
+                    systemImage: "figure.walk",
+                    reduceMotion: viewModel.reduceMotionEnabled
+                )
+                GameStatBadge(
+                    title: "Time",
+                    value: viewModel.showsRunStats ? viewModel.formattedTime : "—",
+                    systemImage: "timer",
+                    reduceMotion: viewModel.reduceMotionEnabled
+                )
+            }
+
+            // A hairline instead of the old coloured progress bar.
+            GeometryReader { proxy in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color.primary.opacity(0.07))
+                    Capsule()
+                        .fill(Color.primary.opacity(0.28))
+                        .frame(width: max(2, proxy.size.width * min(max(progress, 0), 1)))
+                }
+            }
+            .frame(height: 2)
+            .animation(viewModel.reduceMotionEnabled ? nil : .easeOut(duration: 0.25), value: progress)
         }
-        .padding(.bottom, 4)
+        .frame(maxWidth: 460)
+        .padding(.bottom, 2)
     }
 }
 
@@ -256,11 +267,10 @@ private struct PuzzleControls: View {
     private static let haptics = HapticsService()
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 8) {
             GameActionButton(
                 title: "Preview",
-                systemImage: "eye.fill",
-                tint: GameTint.blue.accent,
+                systemImage: "eye",
                 reduceMotion: viewModel.reduceMotionEnabled
             ) {
                 tap()
@@ -269,8 +279,7 @@ private struct PuzzleControls: View {
 
             GameActionButton(
                 title: "Hint",
-                systemImage: "lightbulb.fill",
-                tint: GameTint.amber.accent,
+                systemImage: "lightbulb",
                 reduceMotion: viewModel.reduceMotionEnabled
             ) {
                 tap()
@@ -280,14 +289,14 @@ private struct PuzzleControls: View {
             GameActionButton(
                 title: "Shuffle",
                 systemImage: "shuffle",
-                tint: GameTint.pink.accent,
                 reduceMotion: viewModel.reduceMotionEnabled
             ) {
                 tap()
                 viewModel.restart()
             }
         }
-        .padding(.top, 4)
+        .frame(maxWidth: 400)
+        .padding(.top, 2)
         // After completion the floating bar takes this spot.
         .opacity(viewModel.isCompleted ? 0 : 1)
         .disabled(viewModel.isCompleted)
