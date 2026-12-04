@@ -1,6 +1,94 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "The puzzle image could not be converted for saving.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The puzzle image could not be converted for saving." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "拼图图片转换失败，无法保存。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "拼圖圖片轉換失敗，無法儲存。" } }
+      }
+    },
+    "Save to Photos": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Save to Photos" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "保存到相册" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "儲存到相簿" } }
+      }
+    },
+    "Saving…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Saving…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "保存中…" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "儲存中…" } }
+      }
+    },
+    "Replay": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Replay" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "重拼" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "重拼" } }
+      }
+    },
+    "Saved to Photos": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Saved to Photos" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已保存到相册" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已儲存到相簿" } }
+      }
+    },
+    "Couldn't Save Image": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Couldn't Save Image" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "无法保存图片" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "無法儲存圖片" } }
+      }
+    },
+    "Allow photo access in Settings to save your finished puzzle.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Allow photo access in Settings to save your finished puzzle." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "请在设置中允许访问相册，以保存拼好的图片。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "請在設定中允許取用相簿，以儲存拼好的圖片。" } }
+      }
+    },
+    "The photo could not be saved. Try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The photo could not be saved. Try again." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "图片保存失败，请重试。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "圖片儲存失敗，請重試。" } }
+      }
+    },
+    "Puzzle image is unavailable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Puzzle image is unavailable." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "拼图图片不可用。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "拼圖圖片不可用。" } }
+      }
+    },
+    "Open Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Open Settings" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "打开设置" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "開啟設定" } }
+      }
+    },
+    "OK": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "OK" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "好" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "好" } }
+      }
+    },
     "%lld moves": {
       "extractionState": "manual",
       "localizations": {

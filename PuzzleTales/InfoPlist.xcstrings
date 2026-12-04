@@ -1,6 +1,48 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "NSPhotoLibraryAddUsageDescription" : {
+      "comment" : "Photo library add-only permission prompt shown before saving a finished puzzle.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save your finished puzzle to the Photos app."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save your finished puzzle to the Photos app."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用于将拼好的图片保存到相册。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用於將拼好的圖片儲存到相簿。"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用於將拼好的圖片儲存到相簿。"
+          }
+        },
+        "zh-Hant-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用於將拼好的圖片儲存到相簿。"
+          }
+        }
+      }
+    },
     "CFBundleDisplayName" : {
       "comment" : "Localized app name shown on the Home Screen and in system surfaces.",
       "extractionState" : "manual",

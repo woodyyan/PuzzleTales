@@ -31,6 +31,10 @@ final class PuzzleViewModel: ObservableObject {
     @Published var isPreviewPresented = false
     /// Puzzle solved; the board stays visible as the finished picture.
     @Published private(set) var isCompleted = false
+    /// True when this screen was opened on an already-completed level: the
+    /// finished picture is shown with no celebration, and only an explicit
+    /// replay starts a new shuffle.
+    @Published private(set) var isReviewingCompletion = false
     /// Completion panel expanded (true) or collapsed to a floating bar (false).
     @Published var isCompletionPresented = false
 
@@ -64,6 +68,16 @@ final class PuzzleViewModel: ObservableObject {
         PuzzleEngine.stars(moves: moveCount, pieceCount: pieceCount)
     }
 
+    /// In review mode the saved best rating is shown, not a recomputed one.
+    var displayStars: Int {
+        isReviewingCompletion ? progressStore.stars(for: level.id) : completionStars
+    }
+
+    /// Levels completed by older builds have no stored time / move counts.
+    var showsRunStats: Bool {
+        !isReviewingCompletion || progressStore.lastResult(for: level.id) != nil
+    }
+
     /// Motion effects are suppressed by the in-app switch or the system setting.
     var reduceMotionEnabled: Bool {
         reduceMotion() || UIAccessibility.isReduceMotionEnabled
@@ -90,6 +104,8 @@ final class PuzzleViewModel: ObservableObject {
 
     private let imageStore: StoryImageStore
     private let progressStore: ProgressStore
+    /// Captured at init so a replay in this screen never re-enters review mode.
+    private let opensCompletedPuzzle: Bool
     private let hapticsService: HapticsService
     private let soundService: SoundService
     private let hapticsEnabled: () -> Bool
@@ -135,6 +151,7 @@ final class PuzzleViewModel: ObservableObject {
         self.level = level
         self.imageStore = imageStore
         self.progressStore = progressStore
+        self.opensCompletedPuzzle = progressStore.isCompleted(level.id)
         self.hapticsService = hapticsService
         self.soundService = soundService
         self.hapticsEnabled = hapticsEnabled
@@ -156,15 +173,24 @@ final class PuzzleViewModel: ObservableObject {
 
         if fittedSize != boardSize {
             boardSize = fittedSize
-            if slots.isEmpty || isCompleted {
-                startNewPuzzle()
+            if slots.isEmpty {
+                if opensCompletedPuzzle {
+                    presentCompletedPuzzle(reviewing: true)
+                } else {
+                    startNewPuzzle()
+                }
+            } else if isCompleted {
+                // Rotation must not reshuffle a finished picture.
+                showSolvedPicture()
             } else {
                 resizeKeepingProgress()
             }
         }
     }
 
+    /// Explicit "Replay": the only way a finished puzzle starts over.
     func restart() {
+        isReviewingCompletion = false
         startNewPuzzle()
     }
 
@@ -184,8 +210,11 @@ final class PuzzleViewModel: ObservableObject {
 
     func dragEnded(position: Int, translation: CGSize) {
         if isCompleted {
-            // Tapping the finished picture brings the story panel back.
-            showCompletionPanel()
+            // Tapping the finished picture reopens the story / results panel;
+            // a drag just admires the picture.
+            let isTap = abs(translation.width) <= PuzzleEngine.dragThreshold
+                && abs(translation.height) <= PuzzleEngine.dragThreshold
+            if isTap { showCompletionPanel() }
             return
         }
         guard !draggingPositions.isEmpty, groupID.indices.contains(position) else {
@@ -357,8 +386,40 @@ final class PuzzleViewModel: ObservableObject {
         isNewComboRecord = false
         mergeEvent = MergeEvent()
         isCompleted = false
+        isReviewingCompletion = false
         isCompletionPresented = false
         startTimer()
+    }
+
+    /// Open a finished level as the assembled picture, with its saved results.
+    private func presentCompletedPuzzle(reviewing: Bool) {
+        guard boardSize.width > 0, boardSize.height > 0 else { return }
+        stopTimer()
+
+        let result = progressStore.lastResult(for: level.id)
+        moveCount = result?.moves ?? 0
+        elapsedSeconds = result?.seconds ?? 0
+        bestCombo = result?.bestCombo ?? progressStore.bestCombo(for: level.id)
+        combo = 0
+        isNewComboRecord = false
+        showSolvedPicture()
+        isReviewingCompletion = reviewing
+        isCompletionPresented = false
+    }
+
+    /// Lay out every piece in its correct cell. Used on review and after rotation.
+    private func showSolvedPicture() {
+        grid = PuzzleEngine.adaptiveGrid(
+            maxColumns: level.maxColumns,
+            maxRows: level.maxRows,
+            boardSize: boardSize
+        )
+        apply(slots: Array(0..<grid.pieceCount))
+        draggingPositions = []
+        dragTranslation = .zero
+        hintedPositions = []
+        mergeEvent = MergeEvent()
+        isCompleted = true
     }
 
     /// Rotation / split view: keep the current game if the grid is unchanged.
@@ -391,9 +452,16 @@ final class PuzzleViewModel: ObservableObject {
 
     private func completePuzzle() {
         isCompleted = true
+        isReviewingCompletion = false
         stopTimer()
         let stars = completionStars
-        progressStore.recordCompletion(levelID: level.id, stars: stars)
+        progressStore.recordResult(
+            levelID: level.id,
+            stars: stars,
+            moves: moveCount,
+            seconds: elapsedSeconds,
+            bestCombo: bestCombo
+        )
         isNewComboRecord = progressStore.recordBestCombo(levelID: level.id, combo: bestCombo)
         playSound { $0.playWin() }
         hapticsService.playCompletion(enabled: hapticsEnabled())

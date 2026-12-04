@@ -49,6 +49,28 @@ final class ProgressStore: ObservableObject {
         snapshot.bestComboByLevelID[levelID] ?? 0
     }
 
+    /// Results of the most recent completed run, used when reopening a finished puzzle.
+    func lastResult(for levelID: String) -> LevelResult? {
+        snapshot.lastResultByLevelID[levelID]
+    }
+
+    /// Stores the finished run. The best star rating still only ever improves.
+    func recordResult(levelID: String, stars: Int, moves: Int, seconds: Int, bestCombo: Int) {
+        guard !levelID.isEmpty else { return }
+        let normalizedStars = min(max(stars, 1), 3)
+
+        snapshot.lastResultByLevelID[levelID] = LevelResult(
+            stars: normalizedStars,
+            moves: moves,
+            seconds: seconds,
+            bestCombo: bestCombo
+        )
+        if normalizedStars > self.stars(for: levelID) {
+            snapshot.starsByLevelID[levelID] = normalizedStars
+        }
+        persist()
+    }
+
     /// Stores the result and reports whether it is a new combo record.
     @discardableResult
     func recordBestCombo(levelID: String, combo: Int) -> Bool {

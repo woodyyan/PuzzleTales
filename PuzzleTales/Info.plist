@@ -11,6 +11,8 @@
 		<string>zh-Hant-HK</string>
 		<string>zh-Hant-TW</string>
 	</array>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Save your finished puzzle to the Photos app.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>

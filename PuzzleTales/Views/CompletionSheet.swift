@@ -14,15 +14,20 @@ struct CompletionOverlay: View {
     let isCelebrating: Bool
     let isExpanded: Bool
     let hasNextLevel: Bool
+    /// Finished level reopened for viewing: no confetti, no auto-expanded panel.
+    let isReviewMode: Bool
+    let showsRunStats: Bool
+    let isSavingPhoto: Bool
     let onExpand: () -> Void
     let onCollapse: () -> Void
     let onNextLevel: () -> Void
     let onReplay: () -> Void
+    let onSave: () -> Void
     let onClose: () -> Void
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            if isCelebrating {
+            if isCelebrating && !isReviewMode {
                 ConfettiLayer()
                     .allowsHitTesting(false)
                     .ignoresSafeArea()
@@ -50,17 +55,23 @@ struct CompletionOverlay: View {
                     bestCombo: bestCombo,
                     isNewComboRecord: isNewComboRecord,
                     hasNextLevel: hasNextLevel,
+                    showsRunStats: showsRunStats,
+                    isSavingPhoto: isSavingPhoto,
                     onCollapse: onCollapse,
                     onNextLevel: onNextLevel,
                     onReplay: onReplay,
+                    onSave: onSave,
                     onClose: onClose
                 )
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             } else {
                 CollapsedBar(
                     hasNextLevel: hasNextLevel,
+                    isSavingPhoto: isSavingPhoto,
                     onExpand: onExpand,
                     onNextLevel: onNextLevel,
+                    onReplay: onReplay,
+                    onSave: onSave,
                     onClose: onClose
                 )
                 .padding(.bottom, 12)
@@ -81,9 +92,12 @@ private struct CompletionPanel: View {
     let bestCombo: Int
     let isNewComboRecord: Bool
     let hasNextLevel: Bool
+    let showsRunStats: Bool
+    let isSavingPhoto: Bool
     let onCollapse: () -> Void
     let onNextLevel: () -> Void
     let onReplay: () -> Void
+    let onSave: () -> Void
     let onClose: () -> Void
 
     @State private var dragOffset: CGFloat = 0
@@ -140,13 +154,15 @@ private struct CompletionPanel: View {
 
             StoryCaptionCard(caption: level.caption, pageNumber: pageNumber, pageCount: pageCount)
 
-            HStack(spacing: 6) {
-                Text(verbatim: time)
-                Text(verbatim: "·")
-                Text("\(moves) moves")
+            if showsRunStats {
+                HStack(spacing: 6) {
+                    Text(verbatim: time)
+                    Text(verbatim: "·")
+                    Text("\(moves) moves")
+                }
+                .font(.subheadline.monospacedDigit())
+                .foregroundStyle(.secondary)
             }
-            .font(.subheadline.monospacedDigit())
-            .foregroundStyle(.secondary)
 
             if bestCombo >= 2 {
                 HStack(spacing: 6) {
@@ -161,7 +177,7 @@ private struct CompletionPanel: View {
                             .foregroundStyle(Color.accentColor)
                     }
                 }
-                .padding(.top, -6)
+                .padding(.top, showsRunStats ? -6 : 0)
             }
 
             VStack(spacing: 10) {
@@ -175,9 +191,20 @@ private struct CompletionPanel: View {
                     .controlSize(.large)
                 }
 
+                Button(action: onSave) {
+                    Label(
+                        isSavingPhoto ? LocalizedStringKey("Saving…") : LocalizedStringKey("Save to Photos"),
+                        systemImage: "square.and.arrow.down"
+                    )
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.large)
+                .disabled(isSavingPhoto)
+
                 HStack(spacing: 10) {
                     Button(action: onReplay) {
-                        Text("Play Again").frame(maxWidth: .infinity)
+                        Text("Replay").frame(maxWidth: .infinity)
                     }
                     Button(action: onClose) {
                         Text("Story Map").frame(maxWidth: .infinity)
@@ -226,34 +253,57 @@ private struct StoryCaptionCard: View {
 
 private struct CollapsedBar: View {
     let hasNextLevel: Bool
+    let isSavingPhoto: Bool
     let onExpand: () -> Void
     let onNextLevel: () -> Void
+    let onReplay: () -> Void
+    let onSave: () -> Void
     let onClose: () -> Void
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 6) {
             Button(action: onExpand) {
                 Label("Story", systemImage: "chevron.up")
-                    .padding(.horizontal, 6)
+                    .labelStyle(.iconOnly)
             }
             .buttonStyle(.bordered)
+            .accessibilityLabel(Text("Story"))
             .accessibilityHint("Shows the story and results again")
+
+            Button(action: onSave) {
+                if isSavingPhoto {
+                    ProgressView()
+                        .controlSize(.small)
+                        .frame(width: 22, height: 22)
+                } else {
+                    Label("Save to Photos", systemImage: "square.and.arrow.down")
+                        .labelStyle(.iconOnly)
+                }
+            }
+            .buttonStyle(.bordered)
+            .disabled(isSavingPhoto)
+            .accessibilityLabel(Text("Save to Photos"))
+
+            Button(action: onReplay) {
+                Label("Replay", systemImage: "arrow.counterclockwise")
+            }
+            .buttonStyle(.bordered)
+            .accessibilityLabel(Text("Replay"))
 
             if hasNextLevel {
                 Button(action: onNextLevel) {
                     Label("Next Puzzle", systemImage: "arrow.right")
                         .labelStyle(TrailingIconLabelStyle())
-                        .padding(.horizontal, 6)
                 }
                 .buttonStyle(.borderedProminent)
             } else {
                 Button(action: onClose) {
-                    Text("Story Map").padding(.horizontal, 6)
+                    Text("Story Map")
                 }
                 .buttonStyle(.borderedProminent)
             }
         }
-        .controlSize(.large)
+        .controlSize(.regular)
         .padding(8)
         .background(.regularMaterial, in: Capsule())
         .shadow(color: .black.opacity(0.18), radius: 14, x: 0, y: 6)
