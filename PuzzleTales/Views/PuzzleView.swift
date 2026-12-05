@@ -73,6 +73,7 @@ struct PuzzleView: View {
                 .padding(.bottom, 12)
             }
         }
+        .appScreenBackground()
         .navigationTitle(LocalizedStringKey(viewModel.isReviewingCompletion ? "Puzzle Complete" : "Puzzle"))
         .navigationBarTitleDisplayMode(.inline)
         // Cover the back button / tab switch, the app going to background, and
@@ -214,7 +215,7 @@ private struct StoryContextPanel: View {
             Spacer()
         }
         .padding(20)
-        .background(Color(uiColor: .secondarySystemBackground))
+        .background(Color.appCard)
         .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
     }
 }

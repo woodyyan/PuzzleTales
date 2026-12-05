@@ -34,6 +34,7 @@ struct PuzzleTalesApp: App {
             StoryLibraryView(imageStore: imageStore)
                 .environmentObject(progressStore)
                 .environmentObject(settingsStore)
+                .appScreenBackground()
                 .onChange(of: scenePhase) { oldPhase, newPhase in
                     if newPhase == .background {
                         SoundService.shared.setPlaybackActive(false)

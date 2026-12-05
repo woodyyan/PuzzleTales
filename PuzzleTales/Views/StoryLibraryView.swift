@@ -38,8 +38,10 @@ struct StoryLibraryView: View {
                         .padding(.horizontal, 20)
                         .padding(.vertical, 12)
                     }
+                    .scrollContentBackground(.hidden)
                 }
             }
+            .appScreenBackground()
             .navigationTitle("Puzzle Tales")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -115,7 +117,7 @@ private struct StoryCard: View {
             .foregroundStyle(.secondary)
             .padding(16)
         }
-        .background(Color(uiColor: .secondarySystemBackground))
+        .background(Color.appCard)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay {

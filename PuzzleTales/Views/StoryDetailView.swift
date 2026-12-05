@@ -40,6 +40,8 @@ struct StoryDetailView: View {
             }
             .padding(20)
         }
+        .scrollContentBackground(.hidden)
+        .appScreenBackground()
         .navigationTitle(story.title)
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -124,7 +126,7 @@ private struct StoryLevelRow: View {
                 .foregroundStyle(.secondary)
         }
         .padding(12)
-        .background(Color(uiColor: .secondarySystemBackground))
+        .background(Color.appCard)
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .opacity(isUnlocked ? 1 : 0.72)

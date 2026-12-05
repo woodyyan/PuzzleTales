@@ -111,7 +111,7 @@ private struct CompletionPanel: View {
         .frame(maxWidth: 520)
         .background(
             RoundedRectangle(cornerRadius: 28, style: .continuous)
-                .fill(Color(uiColor: .systemBackground))
+                .fill(Color.appCard)
                 .shadow(color: .black.opacity(0.25), radius: 24, x: 0, y: -6)
                 .ignoresSafeArea(edges: .bottom)
         )
