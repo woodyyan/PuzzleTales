@@ -1,6 +1,154 @@
 {
   "stories": [
     {
+      "id": "summertrain",
+      "title": {
+        "en": "A Summer Promise at Sunset Train",
+        "zh-Hans": "晚霞列车的夏日约定",
+        "zh-Hant": "晚霞列車的夏日約定"
+      },
+      "subtitle": {
+        "en": "A girl, a comet-lit summer, and the same sky above two cities.",
+        "zh-Hans": "一个少女、一场彗星照亮的夏天，以及两座城市头顶同一片天空。",
+        "zh-Hant": "一個少女、一場彗星照亮的夏天，以及兩座城市頭頂同一片天空。"
+      },
+      "coverImage": "GameContent/Images/summertrain/p01.webp",
+      "pages": [
+        {
+          "id": "summertrain-01",
+          "imageName": "GameContent/Images/summertrain/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "On an early-summer hillside stop, Natsu waits for the first train beside blooming hydrangeas.",
+            "zh-Hans": "初夏的山坡小站，小夏在盛开的绣球花旁等着第一班列车。",
+            "zh-Hant": "初夏的山坡小站，小夏在盛開的繡球花旁等著第一班列車。"
+          }
+        },
+        {
+          "id": "summertrain-02",
+          "imageName": "GameContent/Images/summertrain/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "The train crosses golden rice fields; through the window she glimpses the distant city skyline for the first time.",
+            "zh-Hans": "列车穿过金色稻田，她隔着车窗第一次望见远处城市的天际线。",
+            "zh-Hant": "列車穿過金色稻田，她隔著車窗第一次望見遠處城市的天際線。"
+          }
+        },
+        {
+          "id": "summertrain-03",
+          "imageName": "GameContent/Images/summertrain/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "On a city footbridge an evening gust blows away her red hair clip, and a boy picks it up for her.",
+            "zh-Hans": "城市天桥上，一阵晚风吹落了红色发夹，一位少年替她捡起。",
+            "zh-Hant": "城市天橋上，一陣晚風吹落了紅色髮夾，一位少年替她撿起。"
+          }
+        },
+        {
+          "id": "summertrain-04",
+          "imageName": "GameContent/Images/summertrain/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "At a summer festival stall, the low sun shines through rows of clear glass wind chimes.",
+            "zh-Hans": "夏日祭的玻璃风铃摊前，夕阳穿过一串串清亮的小铃铛。",
+            "zh-Hant": "夏日祭的玻璃風鈴攤前，夕陽穿過一串串清亮的小鈴鐺。"
+          }
+        },
+        {
+          "id": "summertrain-05",
+          "imageName": "GameContent/Images/summertrain/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Back at the hillside shrine, she hangs a wind chime on a branch and presses her palms together with a wish.",
+            "zh-Hans": "回到山间神社，她把风铃挂上枝头，合掌许下一个愿望。",
+            "zh-Hant": "回到山間神社，她把風鈴掛上枝頭，合掌許下一個願望。"
+          }
+        },
+        {
+          "id": "summertrain-06",
+          "imageName": "GameContent/Images/summertrain/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "At the festival dusk, lanterns and stalls fill the slope as she looks up at the glowing clouds.",
+            "zh-Hans": "祭典的黄昏，灯笼与屋台铺满山坡，她抬头望着发光的云。",
+            "zh-Hant": "祭典的黃昏，燈籠與屋台鋪滿山坡，她抬頭望著發光的雲。"
+          }
+        },
+        {
+          "id": "summertrain-07",
+          "imageName": "GameContent/Images/summertrain/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "A comet streaks through violet-gold cumulus clouds, gently lighting the whole valley.",
+            "zh-Hans": "彗星划过紫金色的积雨云，整片山谷都被温柔地照亮。",
+            "zh-Hant": "彗星划過紫金色的積雨雲，整片山谷都被溫柔地照亮。"
+          }
+        },
+        {
+          "id": "summertrain-08",
+          "imageName": "GameContent/Images/summertrain/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "The next morning she boards the train to find the skyline she once saw.",
+            "zh-Hans": "第二天清晨，她坐上列车去寻找那片曾见过的天际线。",
+            "zh-Hant": "第二天清晨，她坐上列車去尋找那片曾見過的天際線。"
+          }
+        },
+        {
+          "id": "summertrain-09",
+          "imageName": "GameContent/Images/summertrain/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "A sudden afternoon shower; under the station's glass dome she watches light pass through raindrops.",
+            "zh-Hans": "午后骤雨，她在城市车站的玻璃穹顶下看雨滴透光。",
+            "zh-Hant": "午後驟雨，她在城市車站的玻璃穹頂下看雨滴透光。"
+          }
+        },
+        {
+          "id": "summertrain-10",
+          "imageName": "GameContent/Images/summertrain/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The rain stops, a double rainbow arcs over city and hills, and she stands on the observation terrace.",
+            "zh-Hans": "雨停了，双彩虹跨过城市与山丘，她站在观景台上。",
+            "zh-Hant": "雨停了，雙彩虹跨過城市與山丘，她站在觀景台上。"
+          }
+        },
+        {
+          "id": "summertrain-11",
+          "imageName": "GameContent/Images/summertrain/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "At dusk on the terrace the boy is there too; they smile at each other under the same evening glow.",
+            "zh-Hans": "黄昏的观景台，少年也在，两人在同一片晚霞下相视而笑。",
+            "zh-Hant": "黃昏的觀景台，少年也在，兩人在同一片晚霞下相視而笑。"
+          }
+        },
+        {
+          "id": "summertrain-12",
+          "imageName": "GameContent/Images/summertrain/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "At summer's end the hydrangeas bloom again at the little stop, and the train passes beneath a sky full of sunset clouds.",
+            "zh-Hans": "夏末的小站绣球花再开，列车驶过漫天晚霞，夏天留下温柔的约定。",
+            "zh-Hant": "夏末的小站繡球花再開，列車駛過漫天晚霞，夏天留下溫柔的約定。"
+          }
+        }
+      ]
+    },
+    {
       "id": "scarves",
       "title": {
         "en": "Little Bear's Cozy Scarf Shop",
