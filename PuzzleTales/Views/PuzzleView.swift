@@ -73,6 +73,7 @@ struct PuzzleView: View {
                 .padding(.bottom, 12)
             }
         }
+        .reservedRegionSafeArea()
         .appScreenBackground()
         .navigationTitle(LocalizedStringKey(viewModel.isReviewingCompletion ? "Puzzle Complete" : "Puzzle"))
         .navigationBarTitleDisplayMode(.inline)

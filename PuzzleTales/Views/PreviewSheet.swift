@@ -32,6 +32,7 @@ struct PreviewSheet: View {
                         .padding(.horizontal, 24)
                 }
                 .padding(20)
+                .reservedRegionSafeArea()
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

@@ -79,6 +79,7 @@ struct CompletionOverlay: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+        .reservedRegionSafeArea()
     }
 }
 
