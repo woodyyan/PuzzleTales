@@ -1,6 +1,302 @@
 {
   "stories": [
     {
+      "id": "moonpost",
+      "title": {
+        "en": "The Moon Post Office and the Lost Dreams",
+        "zh-Hans": "月亮邮局与遗落的梦",
+        "zh-Hant": "月亮郵局與遺落的夢"
+      },
+      "subtitle": {
+        "en": "High above the clouds, a little fox in a blue scarf delivers the dreams people have lost.",
+        "zh-Hans": "在遥远的天空中，一只戴蓝围巾的小狐狸，替人们投递遗失的梦境。",
+        "zh-Hant": "在遙遠的天空中，一隻戴藍圍巾的小狐狸，替人們投遞遺失的夢境。"
+      },
+      "coverImage": "GameContent/Images/moonpost/p01.webp",
+      "pages": [
+        {
+          "id": "moonpost-01",
+          "imageName": "GameContent/Images/moonpost/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "At dawn on the moon island, the blue-scarved little fox pushes open the glass-domed post office door, its shelves full of blank glowing dream envelopes.",
+            "zh-Hans": "破晓的月亮岛上，蓝围巾小狐狸推开玻璃圆顶邮局的门，架上摆满空白发光的梦境信封。",
+            "zh-Hant": "破曉的月亮島上，藍圍巾小狐狸推開玻璃圓頂郵局的門，架上擺滿空白發光的夢境信封。"
+          }
+        },
+        {
+          "id": "moonpost-02",
+          "imageName": "GameContent/Images/moonpost/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "At the sorting counter it lines up glass jars of dream light by color while a brass scale gently sways.",
+            "zh-Hans": "分拣台前，它把装着各色梦光的玻璃罐按颜色排好，铜天平轻轻摇晃。",
+            "zh-Hant": "分揀台前，它把裝著各色夢光的玻璃罐按顏色排好，銅天平輕輕搖晃。"
+          }
+        },
+        {
+          "id": "moonpost-03",
+          "imageName": "GameContent/Images/moonpost/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "It climbs onto a folded paper-crane glider and carries the mailbag out over the sea of clouds for the first time.",
+            "zh-Hans": "它跨上纸鹤滑翔翼，第一次带着邮袋飞向云海。",
+            "zh-Hant": "它跨上紙鶴滑翔翼，第一次帶著郵袋飛向雲海。"
+          }
+        },
+        {
+          "id": "moonpost-04",
+          "imageName": "GameContent/Images/moonpost/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "At the star-track landing, dream envelopes swim around it like little fish.",
+            "zh-Hans": "星轨渡口，梦境信封像小鱼一样绕着它游来游去。",
+            "zh-Hant": "星軌渡口，夢境信封像小魚一樣繞著它游來游去。"
+          }
+        },
+        {
+          "id": "moonpost-05",
+          "imageName": "GameContent/Images/moonpost/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "One envelope slips out of the mailbag and drifts toward a lit window in the hillside town.",
+            "zh-Hans": "一只信封溜出邮袋，飘向山坡小镇亮着灯的窗。",
+            "zh-Hant": "一只信封溜出郵袋，飄向山坡小鎮亮著燈的窗。"
+          }
+        },
+        {
+          "id": "moonpost-06",
+          "imageName": "GameContent/Images/moonpost/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "On a rainbow lane after the rain, it chases that envelope spinning inside a glass bubble.",
+            "zh-Hans": "雨后的彩虹坡道上，它追着玻璃泡里打转的那只信封。",
+            "zh-Hant": "雨後的彩虹坡道上，它追著玻璃泡裡打轉的那只信封。"
+          }
+        },
+        {
+          "id": "moonpost-07",
+          "imageName": "GameContent/Images/moonpost/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "At night it climbs Windmill Hill and strings the dreams into a glowing wind chime.",
+            "zh-Hans": "夜里它爬上风车山，把梦境串成一挂发光的风铃。",
+            "zh-Hant": "夜裡它爬上風車山，把夢境串成一掛發光的風鈴。"
+          }
+        },
+        {
+          "id": "moonpost-08",
+          "imageName": "GameContent/Images/moonpost/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "A meteor shower tears the mailbag open, scattering dreams across the whole sky.",
+            "zh-Hans": "一场流星雨划破邮袋，梦境四散飘向整片天空。",
+            "zh-Hant": "一場流星雨劃破郵袋，夢境四散飄向整片天空。"
+          }
+        },
+        {
+          "id": "moonpost-09",
+          "imageName": "GameContent/Images/moonpost/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "It takes off its blue scarf to use as a net and scoops the drifting dreams back one by one.",
+            "zh-Hans": "它解下蓝围巾当网，一颗一颗把梦境捞回怀里。",
+            "zh-Hant": "它解下藍圍巾當網，一顆一顆把夢境撈回懷裡。"
+          }
+        },
+        {
+          "id": "moonpost-10",
+          "imageName": "GameContent/Images/moonpost/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "The very last envelope it cannot bring itself to deliver turns out to be its own lost dream.",
+            "zh-Hans": "最后一只信封它没舍得投，原来那是它自己遗失的梦。",
+            "zh-Hant": "最後一只信封它沒捨得投，原來那是它自己遺失的夢。"
+          }
+        },
+        {
+          "id": "moonpost-11",
+          "imageName": "GameContent/Images/moonpost/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "At dawn the town sends freshly made blank envelopes back to the moon, piling them into a glowing little mountain.",
+            "zh-Hans": "清晨，小镇把新写的空白信封送回月亮，堆成发光的小山。",
+            "zh-Hant": "清晨，小鎮把新寫的空白信封送回月亮，堆成發光的小山。"
+          }
+        },
+        {
+          "id": "moonpost-12",
+          "imageName": "GameContent/Images/moonpost/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "At sunset the moon post office glows again, and holding its own dream it sails toward a new sea of clouds.",
+            "zh-Hans": "黄昏的月亮邮局重新亮起，它抱着自己的梦，驶向新的云海。",
+            "zh-Hant": "黃昏的月亮郵局重新亮起，它抱著自己的夢，駛向新的雲海。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "glowcart",
+      "title": {
+        "en": "The Glowcart Traveling Library",
+        "zh-Hans": "拾光号的移动图书馆",
+        "zh-Hant": "拾光號的移動圖書館"
+      },
+      "subtitle": {
+        "en": "A little salvage robot gathers forgotten things and turns them into glowing blank pages for every window in the valley.",
+        "zh-Hans": "一只回收小机器人捡起被遗忘的旧物，把它们变成照亮整条山谷的空白光页。",
+        "zh-Hant": "一隻回收小機器人撿起被遺忘的舊物，把它們變成照亮整條山谷的空白光頁。"
+      },
+      "coverImage": "GameContent/Images/glowcart/p01.webp",
+      "pages": [
+        {
+          "id": "glowcart-01",
+          "imageName": "GameContent/Images/glowcart/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "At dusk in the Valley of Forgotten Things, the little salvage robot Tietie sets off pushing the Glowcart, loaded with blank glowing picture books.",
+            "zh-Hans": "黄昏的遗忘山谷，回收小机器人小铁推着拾光号出发，车上摆着空白发光的绘本。",
+            "zh-Hant": "黃昏的遺忘山谷，回收小機器人小鐵推著拾光號出發，車上擺著空白發光的繪本。"
+          }
+        },
+        {
+          "id": "glowcart-02",
+          "imageName": "GameContent/Images/glowcart/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "Beside an abandoned railway, it picks up its first cracked glass bottle holding a little sunset light.",
+            "zh-Hans": "废弃铁道旁，它捡起第一只装着夕照的碎玻璃瓶。",
+            "zh-Hant": "廢棄鐵道旁，它撿起第一只裝著夕照的碎玻璃瓶。"
+          }
+        },
+        {
+          "id": "glowcart-03",
+          "imageName": "GameContent/Images/glowcart/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "On the town's stone steps, old bulbs, clockwork springs, buttons and brass keys go one by one into its basket.",
+            "zh-Hans": "小镇石阶上，旧灯泡、发条、纽扣和铜钥匙一件件进了背篓。",
+            "zh-Hant": "小鎮石階上，舊燈泡、發條、鈕扣和銅鑰匙一件件進了背簍。"
+          }
+        },
+        {
+          "id": "glowcart-04",
+          "imageName": "GameContent/Images/glowcart/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "On a viaduct above the sea of clouds, the cart unfurls its glass sail and gently floats for the first time.",
+            "zh-Hans": "云海高架桥上，小车展开玻璃帆，第一次轻轻飘了起来。",
+            "zh-Hant": "雲海高架橋上，小車展開玻璃帆，第一次輕輕飄了起來。"
+          }
+        },
+        {
+          "id": "glowcart-05",
+          "imageName": "GameContent/Images/glowcart/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "The salvaged trinkets are tipped into the cart's little furnace and become a sky full of blank glowing pages.",
+            "zh-Hans": "旧物倒进车里的小熔炉，化作漫天空白的发光书页。",
+            "zh-Hant": "舊物倒進車裡的小熔爐，化作漫天空白的發光書頁。"
+          }
+        },
+        {
+          "id": "glowcart-06",
+          "imageName": "GameContent/Images/glowcart/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "The first glowing page drifts through the lit window of a cottage on the hillside.",
+            "zh-Hans": "第一张光页飞进山坡小屋亮着灯的窗。",
+            "zh-Hant": "第一張光頁飛進山坡小屋亮著燈的窗。"
+          }
+        },
+        {
+          "id": "glowcart-07",
+          "imageName": "GameContent/Images/glowcart/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "On a rainbow-washed slope after the rain, glowing pages follow the cart like fireflies.",
+            "zh-Hans": "雨后的彩虹坡道，光页像萤火一样跟着小车飞。",
+            "zh-Hant": "雨後的彩虹坡道，光頁像螢火一樣跟著小車飛。"
+          }
+        },
+        {
+          "id": "glowcart-08",
+          "imageName": "GameContent/Images/glowcart/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "A glowing page comes to rest on every windowsill, and the house lights turn on one by one.",
+            "zh-Hans": "家家户户的窗台都停了一张光页，窗灯一盏盏亮起。",
+            "zh-Hant": "家家戶戶的窗台都停了一張光頁，窗燈一盞盞亮起。"
+          }
+        },
+        {
+          "id": "glowcart-09",
+          "imageName": "GameContent/Images/glowcart/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "At night it climbs Windmill Hill and hangs the largest glowing page as a small moon on the horizon.",
+            "zh-Hans": "夜里它爬上风车山，把最大的一张光页挂成天边的小月亮。",
+            "zh-Hant": "夜裡它爬上風車山，把最大的一張光頁掛成天邊的小月亮。"
+          }
+        },
+        {
+          "id": "glowcart-10",
+          "imageName": "GameContent/Images/glowcart/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "As its glow fades, it gives the last of its light to every window and quietly falls still.",
+            "zh-Hans": "光渐渐暗了，它把最后一点余光分给每扇窗，自己安静下来。",
+            "zh-Hant": "光漸漸暗了，它把最後一點餘光分給每扇窗，自己安靜下來。"
+          }
+        },
+        {
+          "id": "glowcart-11",
+          "imageName": "GameContent/Images/glowcart/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "At dawn the townspeople bring their own old treasures into a little mountain, and Tietie's eyes light up again.",
+            "zh-Hans": "清晨，大家把自家的旧物送来堆成小山，小铁的眼睛重新亮起。",
+            "zh-Hant": "清晨，大家把自家的舊物送來堆成小山，小鐵的眼睛重新亮起。"
+          }
+        },
+        {
+          "id": "glowcart-12",
+          "imageName": "GameContent/Images/glowcart/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "On the ridge at daybreak, glowing pages drift through the whole valley as the Glowcart heads for a new sea of clouds.",
+            "zh-Hans": "黎明的山脊上，整条山谷飘满发光书页，拾光号驶向新的云海。",
+            "zh-Hant": "黎明的山脊上，整條山谷飄滿發光書頁，拾光號駛向新的雲海。"
+          }
+        }
+      ]
+    },
+    {
       "id": "summertrain",
       "title": {
         "en": "A Summer Promise at Sunset Train",
