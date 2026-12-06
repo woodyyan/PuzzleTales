@@ -1,6 +1,154 @@
 {
   "stories": [
     {
+      "id": "littledragon",
+      "title": {
+        "en": "The Little Dragon Who Couldn't Breathe Fire",
+        "zh-Hans": "不会喷火的小龙",
+        "zh-Hant": "不會噴火的小龍"
+      },
+      "subtitle": {
+        "en": "A little dragon prince who never breathed fire discovers he can make ice and snow bloom with warm light.",
+        "zh-Hans": "龙族的小王子从未喷出过火焰，却发现自己能让冰雪绽放出温暖的光。",
+        "zh-Hant": "龍族的小王子從未噴出過火焰，卻發現自己能讓冰雪綻放出溫暖的光。"
+      },
+      "coverImage": "GameContent/Images/littledragon/p01.webp",
+      "pages": [
+        {
+          "id": "littledragon-01",
+          "imageName": "GameContent/Images/littledragon/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "On the dragon nest's fire-practice terrace the other young dragons breathe flames in line, while prince Yiyi opens its mouth and produces only wisps of pale mist, drawing sideways glances.",
+            "zh-Hans": "龙巢练火台上，同伴们排队喷出火焰，小王子阿熠张嘴只吐出几缕白雾气泡，被侧目打量。",
+            "zh-Hant": "龍巢練火台上，同伴們排隊噴出火焰，小王子阿熠張嘴只吐出幾縷白霧氣泡，被側目打量。"
+          }
+        },
+        {
+          "id": "littledragon-02",
+          "imageName": "GameContent/Images/littledragon/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In the ring-shaped council hall the ancient dragon king and elders watch in silence; Yiyi stands alone at the center, amber pendant hanging, with only mist drifting from its snout.",
+            "zh-Hans": "环形议事石厅里，老龙王与长老沉默环视，阿熠独自站在中央，琥珀吊坠垂落，只有白雾飘出。",
+            "zh-Hant": "環形議事石廳裡，老龍王與長老沉默環視，阿熠獨自站在中央，琥珀吊墜垂落，只有白霧飄出。"
+          }
+        },
+        {
+          "id": "littledragon-03",
+          "imageName": "GameContent/Images/littledragon/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "At the ice-glazed cliff mouth an unnatural crystal storm swallows the adult dragons' fire and freezes the forest below, while Yiyi looks up to see an ice crystal glowing faintly on its paw.",
+            "zh-Hans": "巢口冰崖上，异常的冰晶风暴吞没成年龙的火、冻住山下森林，阿熠仰头看见落在爪上的冰晶微微发亮。",
+            "zh-Hant": "巢口冰崖上，異常的冰晶風暴吞沒成年龍的火、凍住山下森林，阿熠仰頭看見落在爪上的冰晶微微發亮。"
+          }
+        },
+        {
+          "id": "littledragon-04",
+          "imageName": "GameContent/Images/littledragon/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "At the edge of the frost-bound pines, Yiyi bends down and breathes mist so a cluster of crystals blooms into the first warm-glowing ice blossom, freeing a frozen snow rabbit.",
+            "zh-Hans": "结冰的松林边缘，阿熠俯身呼出白雾，让一簇冰晶绽放成第一朵暖光花，救出冻住的雪兔。",
+            "zh-Hant": "結冰的松林邊緣，阿熠俯身呼出白霧，讓一簇冰晶綻放成第一朵暖光花，救出凍住的雪兔。"
+          }
+        },
+        {
+          "id": "littledragon-05",
+          "imageName": "GameContent/Images/littledragon/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Along the frozen stream valley Yiyi runs full tilt, its claw drawing a honey-gold crack that sprouts glowing ice blossoms while fish and reeds reappear beneath the ice.",
+            "zh-Hans": "冰封溪谷里，阿熠撒腿奔跑，爪尖划出一道暖金裂纹、沿路绽开发光冰花，冰下小鱼与芦苇重新显现。",
+            "zh-Hant": "冰封溪谷裡，阿熠撒腿奔跑，爪尖劃出一道暖金裂紋、沿路綻開發光冰花，冰下小魚與蘆葦重新顯現。"
+          }
+        },
+        {
+          "id": "littledragon-06",
+          "imageName": "GameContent/Images/littledragon/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "In the snow-laden hollow-tree village Yiyi leans down to offer a warm blossom into a hollow as a squirrel, a hedgehog and an owl family gather round.",
+            "zh-Hans": "雪压的树洞村落里，阿熠俯身把暖光花送进树洞，松鼠、刺猬与猫头鹰一家围上来。",
+            "zh-Hant": "雪壓的樹洞村落裡，阿熠俯身把暖光花送進樹洞，松鼠、刺蝟與貓頭鷹一家圍上來。"
+          }
+        },
+        {
+          "id": "littledragon-07",
+          "imageName": "GameContent/Images/littledragon/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "On the wind-eroded ice arch Yiyi climbs the crystal vines to hang a light high up, and the mountain's enormous ice core appears in the distance for the first time.",
+            "zh-Hans": "风蚀冰拱上，阿熠攀着冰晶藤蔓把光点挂到高处，远处山顶的巨大冰核第一次显现。",
+            "zh-Hant": "風蝕冰拱上，阿熠攀著冰晶藤蔓把光點掛到高處，遠處山頂的巨大冰核第一次顯現。"
+          }
+        },
+        {
+          "id": "littledragon-08",
+          "imageName": "GameContent/Images/littledragon/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "In a canyon of whirling cold wind the ice fog tears away the lit blossoms and lifts the little animals; Yiyi spreads its small wings broadside to shield them.",
+            "zh-Hans": "寒风回旋的峡谷里，冰雾吹散已点亮的花、掀起小动物，阿熠张开还不能远飞的小翼横身挡住。",
+            "zh-Hant": "寒風迴旋的峽谷裡，冰霧吹散已點亮的花、掀起小動物，阿熠張開還不能遠飛的小翼橫身擋住。"
+          }
+        },
+        {
+          "id": "littledragon-09",
+          "imageName": "GameContent/Images/littledragon/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "On the moonlit frozen lake Yiyi sees most of the forest still sunk in blue-black shadow, cups the amber pendant and turns toward the summit.",
+            "zh-Hans": "月光冰湖上，阿熠望见森林大半仍沉在蓝黑里，捧起琥珀吊坠转身朝山顶走去。",
+            "zh-Hant": "月光冰湖上，阿熠望見森林大半仍沉在藍黑裡，捧起琥珀吊墜轉身朝山頂走去。"
+          }
+        },
+        {
+          "id": "littledragon-10",
+          "imageName": "GameContent/Images/littledragon/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Inside the summit ice-core cavern Yiyi presses the amber pendant to the enormous ice core and breathes warm light instead of fire, and the core begins to burst into glowing blossoms.",
+            "zh-Hans": "山顶冰核洞里，阿熠把琥珀吊坠按向巨大冰核，张嘴吹出没有火却温暖的光，冰核开始绽出暖光花。",
+            "zh-Hant": "山頂冰核洞裡，阿熠把琥珀吊墜按向巨大冰核，張嘴吹出沒有火卻溫暖的光，冰核開始綻出暖光花。"
+          }
+        },
+        {
+          "id": "littledragon-11",
+          "imageName": "GameContent/Images/littledragon/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "Every ice crystal in the forest blooms at once into a skyful of warm light; the fog lifts and Yiyi looks up with the animals and the dragons.",
+            "zh-Hans": "整座森林的冰晶一起绽放成漫天暖光花，冰雾散去，阿熠与动物、龙群一同仰望。",
+            "zh-Hant": "整座森林的冰晶一起綻放成漫天暖光花，冰霧散去，阿熠與動物、龍群一同仰望。"
+          }
+        },
+        {
+          "id": "littledragon-12",
+          "imageName": "GameContent/Images/littledragon/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "On the restored fire-practice terrace Yiyi opens its mouth as before, but this time an ice blossom blooms on its paw while the other dragons and the ancient king gather round.",
+            "zh-Hans": "恢复光亮的练火台上，阿熠照旧张嘴，这次让一朵冰花在爪上绽放，同伴与老龙王围看。",
+            "zh-Hant": "恢復光亮的練火台上，阿熠照舊張嘴，這次讓一朵冰花在爪上綻放，同伴與老龍王圍看。"
+          }
+        }
+      ]
+    },
+    {
       "id": "toykingdom",
       "title": {
         "en": "The Forgotten Toy Kingdom",
