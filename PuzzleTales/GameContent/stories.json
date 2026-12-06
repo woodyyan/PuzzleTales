@@ -1,6 +1,154 @@
 {
   "stories": [
     {
+      "id": "underglow",
+      "title": {
+        "en": "The Great Underground Adventure",
+        "zh-Hans": "地下世界大冒险",
+        "zh-Hant": "地下世界大冒險"
+      },
+      "subtitle": {
+        "en": "A little field mouse chases a rolling glowing gem into the underground world and discovers a hidden civilization.",
+        "zh-Hans": "小田鼠追着一颗滚落的发光宝石跌入地下，找到回家的路，也发现了一个惊人的地下文明。",
+        "zh-Hant": "小田鼠追著一顆滾落的發光寶石跌入地下，找到回家的路，也發現了一個驚人的地下文明。"
+      },
+      "coverImage": "GameContent/Images/underglow/p01.webp",
+      "pages": [
+        {
+          "id": "underglow-01",
+          "imageName": "GameContent/Images/underglow/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "At dusk on a wheat-field slope, the little field mouse Ali chases a rolling glowing gem into a fissure beneath an old tree root.",
+            "zh-Hans": "黄昏的麦田坡上，小田鼠阿栗追着一颗滚落的发光宝石钻进老树根裂缝。",
+            "zh-Hant": "黃昏的麥田坡上，小田鼠阿栗追著一顆滾落的發光寶石鑽進老樹根裂縫。"
+          }
+        },
+        {
+          "id": "underglow-02",
+          "imageName": "GameContent/Images/underglow/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "Down a shaft of spiralling roots, Ali slides while hugging the gem and glimpses the underground crystal forest for the first time.",
+            "zh-Hans": "盘绕的树根竖井里，阿栗抱着宝石一路滑落，第一次望见地底的水晶森林。",
+            "zh-Hant": "盤繞的樹根豎井裡，阿栗抱著寶石一路滑落，第一次望見地底的水晶森林。"
+          }
+        },
+        {
+          "id": "underglow-03",
+          "imageName": "GameContent/Images/underglow/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "In the crystal forest Ali lifts the gem to reveal a trail of light points among the crystal sprouts and decides to follow it.",
+            "zh-Hans": "水晶森林里，阿栗举起宝石照出晶芽间一串向前的光点，决定循着光找路。",
+            "zh-Hant": "水晶森林裡，阿栗舉起寶石照出晶芽間一串向前的光點，決定循著光找路。"
+          }
+        },
+        {
+          "id": "underglow-04",
+          "imageName": "GameContent/Images/underglow/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Before an underground waterfall, Ali shields the gem and leaps across a curtain of water on a chain of glowing mushrooms.",
+            "zh-Hans": "地下瀑布前，阿栗把宝石护在怀里，踩着一顶顶发光蘑菇跳过水帘。",
+            "zh-Hant": "地下瀑布前，阿栗把寶石護在懷裡，踩著一頂頂發光蘑菇跳過水簾。"
+          }
+        },
+        {
+          "id": "underglow-05",
+          "imageName": "GameContent/Images/underglow/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Amid the spore mist of a glowing mushroom field, Ali lifts a cap off a small crystal mason and meets an underground dweller for the first time.",
+            "zh-Hans": "发光蘑菇田的孢子雾里，阿栗掀开压住小晶匠的菌盖，第一次与地下居民对视。",
+            "zh-Hant": "發光蘑菇田的孢子霧裡，阿栗掀開壓住小晶匠的菌蓋，第一次與地下居民對視。"
+          }
+        },
+        {
+          "id": "underglow-06",
+          "imageName": "GameContent/Images/underglow/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "After climbing the spiral crystal stair, Ali looks back at a layered city and waterwheels carved into a colossal rock wall.",
+            "zh-Hans": "攀上螺旋水晶阶后，阿栗回望见凿在巨大岩壁上的层叠城市与水车。",
+            "zh-Hant": "攀上螺旋水晶階後，阿栗回望見鑿在巨大岩壁上的層疊城市與水車。"
+          }
+        },
+        {
+          "id": "underglow-07",
+          "imageName": "GameContent/Images/underglow/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "On the plaza of the crystal lamp city, Ali raises the gem, a row of lamps lights up one by one, and the masons gather round.",
+            "zh-Hans": "晶灯城的灯廊广场上，阿栗举起宝石，一排晶灯依次亮起，晶匠们围拢过来。",
+            "zh-Hant": "晶燈城的燈廊廣場上，阿栗舉起寶石，一排晶燈依次亮起，晶匠們圍攏過來。"
+          }
+        },
+        {
+          "id": "underglow-08",
+          "imageName": "GameContent/Images/underglow/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "As the ground shakes and the lamp gallery goes dark, Ali grabs a vine and climbs toward the sleeping ancient creature.",
+            "zh-Hans": "大地震动、灯廊熄灭，阿栗抓住藤蔓朝沉睡的远古巨兽攀去。",
+            "zh-Hant": "大地震動、燈廊熄滅，阿栗抓住藤蔓朝沉睡的遠古巨獸攀去。"
+          }
+        },
+        {
+          "id": "underglow-09",
+          "imageName": "GameContent/Images/underglow/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "At the creature's chest, Ali sees the whole city resting on its back, the light core reduced to a dim fissure, and a row of empty homeward-light niches.",
+            "zh-Hans": "巨兽胸前，阿栗看清整座城建在它背上、光核只余暗淡的裂口，旁侧是一排空着的归途灯龛。",
+            "zh-Hant": "巨獸胸前，阿栗看清整座城建在牠背上、光核只餘暗淡的裂口，旁側是一排空著的歸途燈龕。"
+          }
+        },
+        {
+          "id": "underglow-10",
+          "imageName": "GameContent/Images/underglow/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Ali climbs into the light core and presses the gem into the fissure; warm light races along crystal veins to the city and the waterwheels turn again.",
+            "zh-Hans": "阿栗爬进光核，把宝石按进裂口，暖光沿晶脉奔向全城，水车重新转动。",
+            "zh-Hant": "阿栗爬進光核，把寶石按進裂口，暖光沿晶脈奔向全城，水車重新轉動。"
+          }
+        },
+        {
+          "id": "underglow-11",
+          "imageName": "GameContent/Images/underglow/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "The creature opens its eye, the masons relight the gallery and raise a crystal staircase, and Ali turns to wave before starting home.",
+            "zh-Hans": "巨兽睁开眼，晶匠们点亮灯廊、升起水晶阶梯，阿栗回头挥手踏上归途。",
+            "zh-Hant": "巨獸睜開眼，晶匠們點亮燈廊、升起水晶階梯，阿栗回頭揮手踏上歸途。"
+          }
+        },
+        {
+          "id": "underglow-12",
+          "imageName": "GameContent/Images/underglow/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "At dawn Ali climbs out of the root fissure into the wheat field with a tiny crystal pendant, and leaves one homeward light at the warmly glowing opening.",
+            "zh-Hans": "黎明，阿栗从树根裂缝钻出麦田，颈间多了一枚小晶体吊坠，把一颗归途灯留在透着暖光的洞口。",
+            "zh-Hant": "黎明，阿栗從樹根裂縫鑽出麥田，頸間多了一枚小晶體吊墜，把一顆歸途燈留在透著暖光的洞口。"
+          }
+        }
+      ]
+    },
+    {
       "id": "littledragon",
       "title": {
         "en": "The Little Dragon Who Couldn't Breathe Fire",
