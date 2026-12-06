@@ -1,6 +1,154 @@
 {
   "stories": [
     {
+      "id": "rooftopgarden",
+      "title": {
+        "en": "The Little Rooftop Garden",
+        "zh-Hans": "屋顶上的小花园",
+        "zh-Hant": "屋頂上的小花園"
+      },
+      "subtitle": {
+        "en": "A little cat plants the first flower on an abandoned roof in a crowded gray city, and slowly the neighbors join in until every rooftop blooms.",
+        "zh-Hans": "小猫在拥挤灰暗的城市里，于荒废屋顶种下第一朵花；邻居们渐渐加入，整座城市的屋顶都开满了花。",
+        "zh-Hant": "小貓在擁擠灰暗的城市裡，於荒廢屋頂種下第一朵花；鄰居們漸漸加入，整座城市的屋頂都開滿了花。"
+      },
+      "coverImage": "GameContent/Images/rooftopgarden/p01.webp",
+      "pages": [
+        {
+          "id": "rooftopgarden-01",
+          "imageName": "GameContent/Images/rooftopgarden/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In a crowded gray city, the little cat Azhi stands on tiptoe hugging an empty terracotta pot and spots one abandoned rooftop across the way.",
+            "zh-Hans": "拥挤灰暗的城市里，小猫阿栀抱着空陶土盆踮脚张望，发现对面有一块荒废的屋顶。",
+            "zh-Hant": "擁擠灰暗的城市裡，小貓阿梔抱著空陶土盆踮腳張望，發現對面有一塊荒廢的屋頂。"
+          }
+        },
+        {
+          "id": "rooftopgarden-02",
+          "imageName": "GameContent/Images/rooftopgarden/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "On the abandoned rooftop, Azhi crouches and uses a tiny brass trowel to turn over the first small patch of soil, pulling out a plain cloth seed pouch.",
+            "zh-Hans": "荒废屋顶上，阿栀蹲下用黄铜小铲翻开第一小块土，掏出素色种子袋。",
+            "zh-Hant": "荒廢屋頂上，阿梔蹲下用黃銅小鏟翻開第一小塊土，掏出素色種子袋。"
+          }
+        },
+        {
+          "id": "rooftopgarden-03",
+          "imageName": "GameContent/Images/rooftopgarden/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Beside the riveted water tank, Azhi tilts an old watering can over the loosened soil and presses one seed into it.",
+            "zh-Hans": "水箱旁，阿栀倾着旧洒水壶给松好的土浇水，把一粒种子按了进去。",
+            "zh-Hant": "水箱旁，阿梔傾著舊灑水壺給鬆好的土澆水，把一粒種子按了進去。"
+          }
+        },
+        {
+          "id": "rooftopgarden-04",
+          "imageName": "GameContent/Images/rooftopgarden/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "At dawn the first cream-white flower opens between the broken bricks, and Azhi bends down to touch a petal with its nose.",
+            "zh-Hans": "清晨碎石缝间绽出第一朵奶油白的小花，阿栀俯身用鼻尖轻触花瓣。",
+            "zh-Hant": "清晨碎石縫間綻出第一朵奶油白的小花，阿梔俯身用鼻尖輕觸花瓣。"
+          }
+        },
+        {
+          "id": "rooftopgarden-05",
+          "imageName": "GameContent/Images/rooftopgarden/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "A gust tangles the clotheslines and the empty wooden crate; Azhi spreads its body to shield the flower and builds a small windbreak from the crate and rope.",
+            "zh-Hans": "一阵大风把晾衣绳与空木箱吹乱，阿栀张开身体护住花，用木箱和绳子搭起小挡风。",
+            "zh-Hant": "一陣大風把晾衣繩與空木箱吹亂，阿梔張開身體護住花，用木箱和繩子搭起小擋風。"
+          }
+        },
+        {
+          "id": "rooftopgarden-06",
+          "imageName": "GameContent/Images/rooftopgarden/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Azhi turns old crates into a row of planter boxes and climbs the rusty ladder to lift the first pot up high, while faces peek from the windows below for the first time.",
+            "zh-Hans": "阿栀把旧木箱改成一排花箱，爬上锈梯把第一盆搬到高处，楼下窗里第一次有人探头。",
+            "zh-Hant": "阿梔把舊木箱改成一排花箱，爬上鏽梯把第一盆搬到高處，樓下窗裡第一次有人探頭。"
+          }
+        },
+        {
+          "id": "rooftopgarden-07",
+          "imageName": "GameContent/Images/rooftopgarden/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Across the wooden plank clothesline-bridge, the grandmother from the opposite roof offers a potted seedling, and Azhi stretches out a paw to receive it.",
+            "zh-Hans": "对面屋顶的老奶奶隔着木板晾衣桥递来一盆幼苗，阿栀伸长爪子接住了它。",
+            "zh-Hant": "對面屋頂的老奶奶隔著木板晾衣橋遞來一盆幼苗，阿梔伸長爪子接住了它。"
+          }
+        },
+        {
+          "id": "rooftopgarden-08",
+          "imageName": "GameContent/Images/rooftopgarden/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "A baker, a child and an umbrella repairer carry soil and seedlings on their own roofs while Azhi raises the little trowel, distributing seeds to everyone.",
+            "zh-Hans": "面包师、小孩与修伞匠在自家屋顶搬土递苗，阿栀举着小铲给大家分发种子。",
+            "zh-Hant": "麵包師、小孩與修傘匠在自家屋頂搬土遞苗，阿梔舉著小鏟給大家分發種子。"
+          }
+        },
+        {
+          "id": "rooftopgarden-09",
+          "imageName": "GameContent/Images/rooftopgarden/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "A rainstorm knocks the planter boxes askew; as everyone takes shelter indoors, Azhi dashes into the rain with the old watering can to tilt a box and drain it.",
+            "zh-Hans": "暴雨把花箱打得歪斜，大家躲进屋里，阿栀抱着旧洒水壶冲进雨里掀箱排水。",
+            "zh-Hant": "暴雨把花箱打得歪斜，大家躲進屋裡，阿梔抱著舊灑水壺衝進雨裡掀箱排水。"
+          }
+        },
+        {
+          "id": "rooftopgarden-10",
+          "imageName": "GameContent/Images/rooftopgarden/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "At dawn after the rain, Azhi kneels beside the puddles to replant a washed-out seedling, and a row of new sprouts appears beside the first flower.",
+            "zh-Hans": "雨停黎明，阿栀跪在积水旁把冲倒的苗重新栽回，第一朵花旁冒出一排新芽。",
+            "zh-Hant": "雨停黎明，阿梔跪在積水旁把沖倒的苗重新栽回，第一朵花旁冒出一排新芽。"
+          }
+        },
+        {
+          "id": "rooftopgarden-11",
+          "imageName": "GameContent/Images/rooftopgarden/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "Rooftop after rooftop has become a colorful garden, and Azhi climbs the tallest water tank and raises the old watering can.",
+            "zh-Hans": "一格格屋顶全变成五彩缤纷的花园，阿栀登上最高水箱举起旧洒水壶。",
+            "zh-Hant": "一格格屋頂全變成五彩繽紛的花園，阿梔登上最高水箱舉起舊灑水壺。"
+          }
+        },
+        {
+          "id": "rooftopgarden-12",
+          "imageName": "GameContent/Images/rooftopgarden/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "Back on that first rooftop, Azhi presses one more seed into the terracotta pot, with neighbors and a child sitting around.",
+            "zh-Hans": "回到最初那块屋顶，阿栀把新的一粒种子按进陶土盆，身边围坐邻居与孩子。",
+            "zh-Hant": "回到最初那塊屋頂，阿梔把新的一粒種子按進陶土盆，身邊圍坐鄰居與孩子。"
+          }
+        }
+      ]
+    },
+    {
       "id": "wishballoon",
       "title": {
         "en": "The Balloon Full of Wishes",

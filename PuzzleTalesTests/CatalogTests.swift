@@ -6,9 +6,9 @@ import Testing
 struct CatalogTests {
     @Test func bundledCatalogHasEveryStoryAndNoGallery() throws {
         let stories = try StoryRepository().loadStories()
-        #expect(stories.count == 37)
+        #expect(stories.count == 38)
         #expect(!stories.contains { $0.id == "classic" })
-        #expect(stories.reduce(0) { $0 + $1.pages.count } == 438)
+        #expect(stories.reduce(0) { $0 + $1.pages.count } == 450)
     }
 
     @Test func everyCoverAndLevelImageDecodes() throws {
