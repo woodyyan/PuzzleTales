@@ -1,6 +1,154 @@
 {
   "stories": [
     {
+      "id": "cloudwhale",
+      "title": {
+        "en": "The Whale Upon the Clouds",
+        "zh-Hans": "云朵上的鲸鱼",
+        "zh-Hant": "雲朵上的鯨魚"
+      },
+      "subtitle": {
+        "en": "A pod of whales lives in the sky, migrating between clouds and never swimming to the sea.",
+        "zh-Hans": "天空中生活着一群鲸鱼，它们从不游向大海，只在云朵之间迁徙。",
+        "zh-Hant": "天空中生活著一群鯨魚，牠們從不游向大海，只在雲朵之間遷徙。"
+      },
+      "coverImage": "GameContent/Images/cloudwhale/p01.webp",
+      "pages": [
+        {
+          "id": "cloudwhale-01",
+          "imageName": "GameContent/Images/cloudwhale/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "At dawn in the cloud harbor, Alan the little blue whale in a coral ribbon gathers loose wisps into new clouds as the pod assembles to depart, while the lighthouse on the cloud road stays dark.",
+            "zh-Hans": "晨光里的云港上，戴珊瑚缎带的小蓝鲸阿澜把散落云絮收成新云，鲸群集结待发，云路灯塔却暗着。",
+            "zh-Hant": "晨光裡的雲港上，戴珊瑚緞帶的小藍鯨阿瀾把散落雲絮收成新雲，鯨群集結待發，雲路燈塔卻暗著。"
+          }
+        },
+        {
+          "id": "cloudwhale-02",
+          "imageName": "GameContent/Images/cloudwhale/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In a crimson cloudfall canyon, a translucent sea-blue scale hiding a white wave pattern drops from the falls, and Alan catches it neatly on its tail fluke.",
+            "zh-Hans": "绯红云瀑峡谷里，一片泛着海蓝光、藏着白浪纹的透明云鳞从瀑顶坠下，阿澜用尾鳍稳稳接住。",
+            "zh-Hant": "緋紅雲瀑峽谷裡，一片泛著海藍光、藏著白浪紋的透明雲鱗從瀑頂墜下，阿瀾用尾鰭穩穩接住。"
+          }
+        },
+        {
+          "id": "cloudwhale-03",
+          "imageName": "GameContent/Images/cloudwhale/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Inside an indigo thunder-crystal cavern, Alan holds the scale up to the lead whale, whose ancient cloud markings match the wave pattern, yet it gently shakes its head.",
+            "zh-Hans": "靛蓝雷晶洞中，阿澜把云鳞举给领队鲸看，领队背上的古老云纹正与浪纹相合，它却轻轻摇头。",
+            "zh-Hant": "靛藍雷晶洞中，阿瀾把雲鱗舉給領隊鯨看，領隊背上的古老雲紋正與浪紋相合，牠卻輕輕搖頭。"
+          }
+        },
+        {
+          "id": "cloudwhale-04",
+          "imageName": "GameContent/Images/cloudwhale/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "By a moon-white mirror-cloud lake, Alan ties its little glass bell to the scale and leaves the pod alone along the shore.",
+            "zh-Hans": "月白镜云湖边，阿澜把小玻璃铃系在云鳞上，独自离队沿湖缘游走。",
+            "zh-Hant": "月白鏡雲湖邊，阿瀾把小玻璃鈴繫在雲鱗上，獨自離隊沿湖緣游走。"
+          }
+        },
+        {
+          "id": "cloudwhale-05",
+          "imageName": "GameContent/Images/cloudwhale/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Through an emerald rainbow cloud gorge, it breasts the currents past spiral air columns and colored cloud steps toward the far side of the sky.",
+            "zh-Hans": "翡翠彩虹云峡里，它顶着气流穿过螺旋气柱与彩色云阶，游向天空的另一端。",
+            "zh-Hant": "翡翠彩虹雲峽裡，牠頂著氣流穿過螺旋氣柱與彩色雲階，游向天空的另一端。"
+          }
+        },
+        {
+          "id": "cloudwhale-06",
+          "imageName": "GameContent/Images/cloudwhale/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "In a honey-orange cloud-floss forest, it parts a fibrous vine net to free a pale-blue baby whale, which brings more scales and follows.",
+            "zh-Hans": "蜜橘云絮森林里，它拨开纤维藤网救出浅蓝小鲸，小鲸衔来更多云鳞跟上。",
+            "zh-Hant": "蜜橘雲絮森林裡，牠撥開纖維藤網救出淺藍小鯨，小鯨銜來更多雲鱗跟上。"
+          }
+        },
+        {
+          "id": "cloudwhale-07",
+          "imageName": "GameContent/Images/cloudwhale/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "On an amber windmill plateau, a counter-rotating gale scatters the scales and sweeps the baby away; Alan turns broadside to shield it from the storm.",
+            "zh-Hans": "琥珀风车高原上，逆旋风卷散云鳞、卷走小鲸，阿澜横过身体挡在风暴前。",
+            "zh-Hant": "琥珀風車高原上，逆旋風捲散雲鱗、捲走小鯨，阿瀾橫過身體擋在風暴前。"
+          }
+        },
+        {
+          "id": "cloudwhale-08",
+          "imageName": "GameContent/Images/cloudwhale/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Beneath a stardust ring of clouds, the scales align along the orbit into a glowing pattern pointing to a faint azure sea below the central cloud opening.",
+            "zh-Hans": "星砂环形云环下，云鳞沿轨道拼成发光纹路，指向中央云洞下隐约的蔚蓝海面。",
+            "zh-Hant": "星砂環形雲環下，雲鱗沿軌道拼成發光紋路，指向中央雲洞下隱約的蔚藍海面。"
+          }
+        },
+        {
+          "id": "cloudwhale-09",
+          "imageName": "GameContent/Images/cloudwhale/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "On floating stairs at a coral dusk, Alan looks back at the distant pod, lifts the baby onto its back, gathers the scales and the glass bell, and turns home.",
+            "zh-Hans": "珊瑚黄昏的浮空阶梯上，阿澜回望远处鲸群，驮起小鲸、收拢云鳞与玻璃铃转身回游。",
+            "zh-Hant": "珊瑚黃昏的浮空階梯上，阿瀾回望遠處鯨群，馱起小鯨、收攏雲鱗與玻璃鈴轉身回游。"
+          }
+        },
+        {
+          "id": "cloudwhale-10",
+          "imageName": "GameContent/Images/cloudwhale/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "In an iridescent vapor workshop, it blows a jet that turns the scales into a glowing cloud bridge, and the whole pod extends the cloud road to the opening.",
+            "zh-Hans": "虹光水汽工场里，它喷水汽把云鳞吹成发光云桥，鲸群合力把云路延伸到云洞边。",
+            "zh-Hant": "虹光水汽工場裡，牠噴水汽把雲鱗吹成發光雲橋，鯨群合力把雲路延伸到雲洞邊。"
+          }
+        },
+        {
+          "id": "cloudwhale-11",
+          "imageName": "GameContent/Images/cloudwhale/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "Below the opening, the pod sees the azure sea and leaping foam for the first time; the scales become golden rain and the light travels the cloud road to relight the lighthouse.",
+            "zh-Hans": "云洞之下，鲸群第一次看清蔚蓝海面与跃起的浪花，云鳞化作金雨，光顺云路点亮灯塔。",
+            "zh-Hant": "雲洞之下，鯨群第一次看清蔚藍海面與躍起的浪花，雲鱗化作金雨，光順雲路點亮燈塔。"
+          }
+        },
+        {
+          "id": "cloudwhale-12",
+          "imageName": "GameContent/Images/cloudwhale/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "The cloud harbor sets out again at dawn; Alan gathers wisps as before, and beneath the lit lighthouse its glass bell holds a tiny piece of sea blue.",
+            "zh-Hans": "晨光里的云港重新启程，阿澜照旧收云絮，点亮的灯塔下，玻璃铃里多了一小片海蓝。",
+            "zh-Hant": "晨光裡的雲港重新啟程，阿瀾照舊收雲絮，點亮的燈塔下，玻璃鈴裡多了一小片海藍。"
+          }
+        }
+      ]
+    },
+    {
       "id": "moonpost",
       "title": {
         "en": "The Moon Post Office and the Lost Dreams",
