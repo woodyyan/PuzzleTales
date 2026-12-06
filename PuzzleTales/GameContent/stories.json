@@ -1,6 +1,154 @@
 {
   "stories": [
     {
+      "id": "toykingdom",
+      "title": {
+        "en": "The Forgotten Toy Kingdom",
+        "zh-Hans": "被遗忘的玩具王国",
+        "zh-Hant": "被遺忘的玩具王國"
+      },
+      "subtitle": {
+        "en": "Under every child's bed lives a kingdom of toys, lit only when someone remembers to look.",
+        "zh-Hans": "在每个孩子的床底下都有一个玩具王国，只有被想起时，光才会照进来。",
+        "zh-Hant": "在每個孩子的床底下都有一個玩具王國，只有被想起時，光才會照進來。"
+      },
+      "coverImage": "GameContent/Images/toykingdom/p01.webp",
+      "pages": [
+        {
+          "id": "toykingdom-01",
+          "imageName": "GameContent/Images/toykingdom/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In the block plaza under the bed, Xiaoxi the little wind-up tin robot winds up the toy soldiers while the block city's windows go dark one by one.",
+            "zh-Hans": "床底积木广场上，发条锡皮机器人小锡给玩具士兵上紧发条，远处积木城的窗灯正一盏盏熄灭。",
+            "zh-Hant": "床底積木廣場上，發條錫皮機器人小錫給玩具士兵上緊發條，遠處積木城的窗燈正一盞盞熄滅。"
+          }
+        },
+        {
+          "id": "toykingdom-02",
+          "imageName": "GameContent/Images/toykingdom/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "On a dust slope by the bed leg, Xiaoxi digs out a half-buried cloth bear and lifts a faded lake-blue glass marble from its paw.",
+            "zh-Hans": "床脚的灰尘斜坡里，小锡扒出被半埋的布偶小熊，从它掌心捧出一枚褪色的湖蓝玻璃弹珠。",
+            "zh-Hant": "床腳的灰塵斜坡裡，小錫扒出被半埋的布偶小熊，從牠掌心捧出一枚褪色的湖藍玻璃彈珠。"
+          }
+        },
+        {
+          "id": "toykingdom-03",
+          "imageName": "GameContent/Images/toykingdom/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "In the block-city council hall, Xiaoxi holds the marble high; inside it glows the child's room and the shadow of a hand reaching under the bed, as the toys gather around.",
+            "zh-Hans": "积木城议事厅里，小锡高举弹珠，珠中映出孩子房间的暖光与一只伸向床下的手影，众玩具围看。",
+            "zh-Hant": "積木城議事廳裡，小錫高舉彈珠，珠中映出孩子房間的暖光與一隻伸向床下的手影，眾玩具圍看。"
+          }
+        },
+        {
+          "id": "toykingdom-04",
+          "imageName": "GameContent/Images/toykingdom/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Xiaoxi and the bear climb the hanging folds of the bedsheet, light leaking through the gaps, the marble tucked safely in a cloth pocket.",
+            "zh-Hans": "小锡和小熊攀着垂下的床单褶皱往上爬，光从布缝间透出来，弹珠妥帖收在布兜里。",
+            "zh-Hant": "小錫和小熊攀著垂下的床單褶皺往上爬，光從布縫間透出來，彈珠妥帖收在布兜裡。"
+          }
+        },
+        {
+          "id": "toykingdom-05",
+          "imageName": "GameContent/Images/toykingdom/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Across a prairie of carpet fibres, Xiaoxi bends to push the marble through the tufts and scattered blocks while the bear follows with a thread spool.",
+            "zh-Hans": "地毯纤维草原上，小锡俯身推着弹珠穿过纤维丛与散落积木，小熊抱着线轴跟在后面。",
+            "zh-Hant": "地毯纖維草原上，小錫俯身推著彈珠穿過纖維叢與散落積木，小熊抱著線軸跟在後面。"
+          }
+        },
+        {
+          "id": "toykingdom-06",
+          "imageName": "GameContent/Images/toykingdom/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Among old keepsakes in a half-open drawer, Xiaoxi levers the jammed rail with the wind-up key on its back and frees the bear tangled in yarn.",
+            "zh-Hans": "半开的抽屉旧物堆里，小锡用背上的发条钥匙撬开卡住的滑轨，救出被绒线缠住的小熊。",
+            "zh-Hant": "半開的抽屜舊物堆裡，小錫用背上的發條鑰匙撬開卡住的滑軌，救出被絨線纏住的小熊。"
+          }
+        },
+        {
+          "id": "toykingdom-07",
+          "imageName": "GameContent/Images/toykingdom/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Between the pencil bridge and a canyon of blank pages, Xiaoxi guides the marble step by step while the bear waits on a lower paper terrace.",
+            "zh-Hans": "铅笔桥与书页峡谷间，小锡扶着弹珠一步步过桥，小熊在下层纸阶上等候。",
+            "zh-Hant": "鉛筆橋與書頁峽谷間，小錫扶著彈珠一步步過橋，小熊在下層紙階上等候。"
+          }
+        },
+        {
+          "id": "toykingdom-08",
+          "imageName": "GameContent/Images/toykingdom/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "A storm of forgotten dust blows the marble away and lifts the bear; Xiaoxi turns broadside to shield them.",
+            "zh-Hans": "遗忘之尘的风暴卷走弹珠、掀起小熊，小锡横过身体挡在尘潮前。",
+            "zh-Hant": "遺忘之塵的風暴捲走彈珠、掀起小熊，小錫橫過身體擋在塵潮前。"
+          }
+        },
+        {
+          "id": "toykingdom-09",
+          "imageName": "GameContent/Images/toykingdom/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "On the moonlit windowsill, Xiaoxi recovers the marble, watches the child pack old things into a box, and turns toward the warm desk lamp.",
+            "zh-Hans": "月光窗台上，小锡找回弹珠回望孩子把旧物收进纸箱，转身朝台灯的暖光走去。",
+            "zh-Hant": "月光窗台上，小錫找回彈珠回望孩子把舊物收進紙箱，轉身朝檯燈的暖光走去。"
+          }
+        },
+        {
+          "id": "toykingdom-10",
+          "imageName": "GameContent/Images/toykingdom/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Inside the desk lamp's pool of light, Xiaoxi strains to push the marble right up to the child's fingertip.",
+            "zh-Hans": "台灯光圈里，小锡拼尽全力把弹珠推到孩子指尖前。",
+            "zh-Hant": "檯燈光圈裡，小錫拼盡全力把彈珠推到孩子指尖前。"
+          }
+        },
+        {
+          "id": "toykingdom-11",
+          "imageName": "GameContent/Images/toykingdom/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "The child picks up the marble and lifts the sheet to look under the bed; golden light floods in, Xiaoxi raises both arms, and the block city's windows light up one by one.",
+            "zh-Hans": "孩子拾起弹珠掀开床单往床底看，金光倾泻而入，小锡仰头张开双臂，积木城窗灯一盏盏亮起。",
+            "zh-Hant": "孩子拾起彈珠掀開床單往床底看，金光傾瀉而入，小錫仰頭張開雙臂，積木城窗燈一盞盞亮起。"
+          }
+        },
+        {
+          "id": "toykingdom-12",
+          "imageName": "GameContent/Images/toykingdom/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "In the restored brightly lit plaza, Xiaoxi winds up the toy soldiers as before, the gap of light stays open, and new toys join the circle.",
+            "zh-Hans": "恢复光亮的王国广场上，小锡照旧给玩具士兵上发条，光隙常亮，新玩具加入欢聚的圆圈。",
+            "zh-Hant": "恢復光亮的王國廣場上，小錫照舊給玩具士兵上發條，光隙常亮，新玩具加入歡聚的圓圈。"
+          }
+        }
+      ]
+    },
+    {
       "id": "cloudwhale",
       "title": {
         "en": "The Whale Upon the Clouds",
