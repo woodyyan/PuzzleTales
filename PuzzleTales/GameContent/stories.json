@@ -1,6 +1,154 @@
 {
   "stories": [
     {
+      "id": "wishballoon",
+      "title": {
+        "en": "The Balloon Full of Wishes",
+        "zh-Hans": "装满愿望的气球",
+        "zh-Hant": "裝滿願望的氣球"
+      },
+      "subtitle": {
+        "en": "A little elephant who runs a balloon shop travels the world with a colorless balloon, only to find the wish it was waiting for close at hand.",
+        "zh-Hans": "小象经营气球店，带着一只没有颜色的气球走遍世界寻找愿意许愿的人，最终发现那个愿望一直就在身边。",
+        "zh-Hant": "小象經營氣球店，帶著一隻沒有顏色的氣球走遍世界尋找願意許願的人，最終發現那個願望一直就在身邊。"
+      },
+      "coverImage": "GameContent/Images/wishballoon/p01.webp",
+      "pages": [
+        {
+          "id": "wishballoon-01",
+          "imageName": "GameContent/Images/wishballoon/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "In the balloon shop at dawn, the little elephant Bobo ties a wish balloon holding a tiny star to a little girl's hand and lets it go, leaving an empty hook by the window.",
+            "zh-Hans": "清晨的气球店里，小象波波给小女孩系上一只装着小星星的愿望气球并放飞，窗边留着一枚空挂钩。",
+            "zh-Hant": "清晨的氣球店裡，小象波波給小女孩繫上一只裝著小星星的願望氣球並放飛，窗邊留著一枚空掛鉤。"
+          }
+        },
+        {
+          "id": "wishballoon-02",
+          "imageName": "GameContent/Images/wishballoon/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "At the shop door in the afternoon, a balloon with no color at all drifts in, and Bobo looks up and reaches out to catch it.",
+            "zh-Hans": "午后店门口，一只没有颜色的气球飘进来，波波仰头伸手接住了它。",
+            "zh-Hant": "午後店門口，一隻沒有顏色的氣球飄進來，波波仰頭伸手接住了它。"
+          }
+        },
+        {
+          "id": "wishballoon-03",
+          "imageName": "GameContent/Images/wishballoon/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "On the town's stone-step slope, Bobo sets off pushing a little blue tricycle loaded with luggage, the colorless balloon tied to his back.",
+            "zh-Hans": "小镇石阶坡道上，波波推着蓝色小三轮载上行李出发，把无色气球拴在背上。",
+            "zh-Hant": "小鎮石階坡道上，波波推著藍色小三輪載上行李出發，把無色氣球拴在背上。"
+          }
+        },
+        {
+          "id": "wishballoon-04",
+          "imageName": "GameContent/Images/wishballoon/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "At the seaside fishing harbor, Bobo bends down to offer the colorless balloon to a small fisher child, who points to a paper-boat balloon already risen into the sky.",
+            "zh-Hans": "海边渔港，波波俯身把无色气球递给小渔童，渔童指着自己已经升空的纸船气球。",
+            "zh-Hant": "海邊漁港，波波俯身把無色氣球遞給小漁童，漁童指著自己已經升空的紙船氣球。"
+          }
+        },
+        {
+          "id": "wishballoon-05",
+          "imageName": "GameContent/Images/wishballoon/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "At a lantern festival in snowy pine woods, Bobo holds up the colorless balloon to ask a family around the fire, each of them cradling a warm-lantern wish balloon.",
+            "zh-Hans": "雪山松林的灯笼节里，波波举着无色气球向围炉的一家人询问，众人各自捧着暖灯愿望气球。",
+            "zh-Hant": "雪山松林的燈籠節裡，波波舉著無色氣球向圍爐的一家人詢問，眾人各自捧著暖燈願望氣球。"
+          }
+        },
+        {
+          "id": "wishballoon-06",
+          "imageName": "GameContent/Images/wishballoon/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "In a desert canyon market, Bobo passes spice stalls and a camel caravan with the colorless balloon raised high, colorful wish balloons floating overhead.",
+            "zh-Hans": "沙漠峡谷的集市上，波波穿过香料摊与驼队把无色气球高高举起，头顶飘满彩色愿望气球。",
+            "zh-Hant": "沙漠峽谷的集市上，波波穿過香料攤與駝隊把無色氣球高高舉起，頭頂飄滿彩色願望氣球。"
+          }
+        },
+        {
+          "id": "wishballoon-07",
+          "imageName": "GameContent/Images/wishballoon/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "On a great city square at night, hundreds of wish balloons rise into the sky while Bobo stands alone by the fountain, holding the colorless balloon and looking up.",
+            "zh-Hans": "夜晚的大城市广场上，成百上千愿望气球升上夜空，波波独自站在喷泉边捧着无色气球仰望。",
+            "zh-Hant": "夜晚的大城市廣場上，成百上千願望氣球升上夜空，波波獨自站在噴泉邊捧著無色氣球仰望。"
+          }
+        },
+        {
+          "id": "wishballoon-08",
+          "imageName": "GameContent/Images/wishballoon/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "In a storm on a canyon suspension bridge, a gust tears the colorless balloon away; Bobo leaps to seize the string, shields it and is dragged across the swaying planks.",
+            "zh-Hans": "峡谷吊桥的风暴里，狂风卷走无色气球，波波跃起抓住细绳、被拖过摇晃的桥面并护住它。",
+            "zh-Hant": "峽谷吊橋的風暴裡，狂風捲走無色氣球，波波躍起抓住細繩、被拖過搖晃的橋面並護住它。"
+          }
+        },
+        {
+          "id": "wishballoon-09",
+          "imageName": "GameContent/Images/wishballoon/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "At dusk on a hillside after the storm, Bobo sits hugging his knees and sees in the clear balloon's surface the people and places along the way, and his own reflection.",
+            "zh-Hans": "风暴后的山坡黄昏，波波抱膝坐着，从透明气球表面看见沿途的人与地方，也看见自己的倒影。",
+            "zh-Hant": "風暴後的山坡黃昏，波波抱膝坐著，從透明氣球表面看見沿途的人與地方，也看見自己的倒影。"
+          }
+        },
+        {
+          "id": "wishballoon-10",
+          "imageName": "GameContent/Images/wishballoon/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Atop the hill, Bobo touches the balloon with his trunk and ties on a coral-red ribbon; for the first time it glows with warm color and a tiny balloon shop's light appears inside.",
+            "zh-Hans": "山坡顶上，波波用鼻尖轻触气球、系上珊瑚红丝带，气球第一次漾出暖色并浮出小小气球店的光。",
+            "zh-Hant": "山坡頂上，波波用鼻尖輕觸氣球、繫上珊瑚紅絲帶，氣球第一次漾出暖色並浮出小小氣球店的光。"
+          }
+        },
+        {
+          "id": "wishballoon-11",
+          "imageName": "GameContent/Images/wishballoon/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "The warm-colored balloon leads Bobo flying home, where the people visited along the way greet him in the square with their colorful wish balloons.",
+            "zh-Hans": "暖色气球牵着波波飞回小镇，沿途拜访过的人们举着彩色愿望气球在广场迎接。",
+            "zh-Hant": "暖色氣球牽著波波飛回小鎮，沿途拜訪過的人們舉著彩色願望氣球在廣場迎接。"
+          }
+        },
+        {
+          "id": "wishballoon-12",
+          "imageName": "GameContent/Images/wishballoon/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "In the balloon shop at dawn, Bobo ties the now-colored balloon to the empty hook by the window as friends and customers fill the little shop.",
+            "zh-Hans": "清晨的气球店里，波波把如今有颜色的气球系上窗边空挂钩，小店挤满朋友与客人。",
+            "zh-Hant": "清晨的氣球店裡，波波把如今有顏色的氣球繫上窗邊空掛鉤，小店擠滿朋友與客人。"
+          }
+        }
+      ]
+    },
+    {
       "id": "underglow",
       "title": {
         "en": "The Great Underground Adventure",
