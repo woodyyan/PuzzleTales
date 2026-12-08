@@ -1,6 +1,94 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Read Story": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Read Story" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "阅读故事" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "閱讀故事" } }
+      }
+    },
+    "Read the Full Story": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Read the Full Story" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "阅读完整故事" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "閱讀完整故事" } }
+      }
+    },
+    "%lld of %lld pages completed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%lld of %lld pages completed" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已拼完 %lld / %lld 页" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已拼完 %lld / %lld 頁" } }
+      }
+    },
+    "Finish the first puzzle to start reading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Finish the first puzzle to start reading" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "拼完第 1 关后可阅读" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "拼完第 1 關後可閱讀" } }
+      }
+    },
+    "Continue to Puzzle %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Continue to Puzzle %lld" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "继续拼第 %lld 关" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "繼續拼第 %lld 關" } }
+      }
+    },
+    "Reading page %lld of %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Page %lld of %lld" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "第 %lld 页，共 %lld 页" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "第 %lld 頁，共 %lld 頁" } }
+      }
+    },
+    "The End": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The End" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "故事读完了" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "故事讀完了" } }
+      }
+    },
+    "Read from the Start": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Read from the Start" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "从头再读" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "從頭再讀" } }
+      }
+    },
+    "Return to Story": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Return to Story" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "返回故事" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "返回故事" } }
+      }
+    },
+    "Ready to Play": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Ready to Play" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "可开始" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "可開始" } }
+      }
+    },
+    "Locked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Locked" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "未开放" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "未開放" } }
+      }
+    },
     "Background music": {
       "extractionState": "manual",
       "localizations": {

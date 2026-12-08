@@ -1,6 +1,13 @@
 import Combine
 import Foundation
 
+struct StoryReadingProgress {
+    let pages: [PuzzleLevel]
+    let nextPuzzleIndex: Int?
+
+    var isComplete: Bool { !pages.isEmpty && nextPuzzleIndex == nil }
+}
+
 final class ProgressStore: ObservableObject {
     @Published private(set) var snapshot: ProgressSnapshot
 
@@ -44,6 +51,19 @@ final class ProgressStore: ObservableObject {
 
     func completedCount(in story: Story) -> Int {
         story.pages.filter { isCompleted($0.id) }.count
+    }
+
+    func readingProgress(in story: Story) -> StoryReadingProgress {
+        var pages: [PuzzleLevel] = []
+        var nextPuzzleIndex: Int?
+        for (index, page) in story.pages.enumerated() {
+            if isCompleted(page.id) {
+                pages.append(page)
+            } else if nextPuzzleIndex == nil {
+                nextPuzzleIndex = index
+            }
+        }
+        return StoryReadingProgress(pages: pages, nextPuzzleIndex: nextPuzzleIndex)
     }
 
     func bestCombo(for levelID: String) -> Int {

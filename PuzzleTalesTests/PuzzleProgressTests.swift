@@ -184,6 +184,37 @@ struct PuzzleProgressTests {
         #expect(ProgressStore(defaults: defaults).stars(for: level.id) == 2)
     }
 
+    @Test(arguments: [0, 1, 5, 12]) func readerIncludesOnlyCompletedPages(completedCount: Int) throws {
+        let story = try #require(StoryRepository().loadStories().first { $0.id == "rooftopgarden" })
+        let store = ProgressStore(defaults: nil)
+        for page in story.pages.prefix(completedCount).reversed() {
+            store.recordCompletion(levelID: page.id, stars: 1)
+        }
+        if completedCount < story.pages.count {
+            let next = story.pages[completedCount]
+            #expect(store.isUnlocked(levelIndex: completedCount, in: story))
+            store.saveActivePuzzle(board(), for: next.id)
+        }
+
+        let reading = store.readingProgress(in: story)
+        #expect(reading.pages == Array(story.pages.prefix(completedCount)))
+        #expect(reading.nextPuzzleIndex == (completedCount == story.pages.count ? nil : completedCount))
+        #expect(reading.isComplete == (completedCount == story.pages.count))
+    }
+
+    @Test func readerKeepsCompletedPagesAcrossAReplayOrGap() throws {
+        let story = try #require(StoryRepository().loadStories().first { $0.id == "rooftopgarden" })
+        let store = ProgressStore(defaults: nil)
+        store.recordCompletion(levelID: story.pages[2].id, stars: 1)
+        store.recordCompletion(levelID: story.pages[0].id, stars: 1)
+        store.saveActivePuzzle(board(), for: story.pages[0].id)
+
+        let reading = store.readingProgress(in: story)
+        #expect(reading.pages == [story.pages[0], story.pages[2]])
+        #expect(reading.nextPuzzleIndex == 1)
+        #expect(!reading.isComplete)
+    }
+
     // MARK: - Saving
 
     @Test func newShuffleIsImmediatelySavedAsResumePoint() {

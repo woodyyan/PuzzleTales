@@ -6,10 +6,16 @@ struct StoryDetailView: View {
     let story: Story
     let imageStore: StoryImageStore
 
+    @State private var isReaderPresented = false
+    @State private var readerExit: StoryReaderExit?
+    @State private var readerPuzzleIndex: Int?
+
     var body: some View {
+        let progress = progressStore.readingProgress(in: story)
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 StoryHeader(story: story, image: imageStore.image(named: story.coverImage))
+                readerEntry(progress: progress)
 
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Story Path")
@@ -17,6 +23,7 @@ struct StoryDetailView: View {
 
                     ForEach(Array(story.pages.enumerated()), id: \.element.id) { index, level in
                         let unlocked = progressStore.isUnlocked(levelIndex: index, in: story)
+                        let stars = progressStore.stars(for: level.id)
 
                         NavigationLink {
                             StoryPuzzleFlowView(
@@ -28,13 +35,14 @@ struct StoryDetailView: View {
                             StoryLevelRow(
                                 level: level,
                                 index: index,
-                                image: imageStore.image(named: level.imageName),
-                                stars: progressStore.stars(for: level.id),
+                                image: stars > 0 ? imageStore.image(named: level.imageName) : nil,
+                                stars: stars,
                                 isUnlocked: unlocked
                             )
                         }
                         .buttonStyle(.plain)
                         .disabled(!unlocked)
+                        .accessibilityIdentifier("story-level.\(level.id)")
                     }
                 }
             }
@@ -44,6 +52,67 @@ struct StoryDetailView: View {
         .appScreenBackground()
         .navigationTitle(story.title)
         .navigationBarTitleDisplayMode(.inline)
+        .fullScreenCover(isPresented: $isReaderPresented, onDismiss: handleReaderExit) {
+            StoryReaderView(story: story, imageStore: imageStore, progressStore: progressStore) {
+                readerExit = $0
+            }
+        }
+        .navigationDestination(isPresented: isReaderPuzzlePresented) {
+            if let index = readerPuzzleIndex {
+                StoryPuzzleFlowView(story: story, startIndex: index, imageStore: imageStore)
+            }
+        }
+    }
+
+    private func readerEntry(progress: StoryReadingProgress) -> some View {
+        Button {
+            isReaderPresented = true
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "book")
+                    .font(.title3)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Read Story")
+                        .font(.headline)
+                    if progress.pages.isEmpty {
+                        Text("Finish the first puzzle to start reading")
+                            .font(.subheadline)
+                    } else {
+                        Text("\(progress.pages.count) of \(story.pages.count) pages completed")
+                            .font(.subheadline)
+                    }
+                }
+                Spacer(minLength: 8)
+                if !progress.pages.isEmpty {
+                    Image(systemName: "chevron.right")
+                        .font(.subheadline.weight(.semibold))
+                        .accessibilityHidden(true)
+                }
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(progress.pages.isEmpty ? Color.appCard : Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 18))
+            .contentShape(RoundedRectangle(cornerRadius: 18))
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(progress.pages.isEmpty ? Color.secondary : Color.accentColor)
+        .disabled(progress.pages.isEmpty)
+        .accessibilityIdentifier("story-detail.read")
+    }
+
+    private var isReaderPuzzlePresented: Binding<Bool> {
+        Binding(
+            get: { readerPuzzleIndex != nil },
+            set: { if !$0 { readerPuzzleIndex = nil } }
+        )
+    }
+
+    private func handleReaderExit() {
+        defer { readerExit = nil }
+        if case .puzzle(let index)? = readerExit, progressStore.isUnlocked(levelIndex: index, in: story) {
+            readerPuzzleIndex = index
+        }
     }
 }
 
@@ -94,17 +163,23 @@ private struct StoryLevelRow: View {
             }
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(level.caption)
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.primary)
-                    .lineLimit(2)
+                if stars > 0 {
+                    Text(level.caption)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.primary)
+                        .lineLimit(2)
 
-                HStack(spacing: 4) {
-                    ForEach(0..<3, id: \.self) { starIndex in
-                        Image(systemName: starIndex < stars ? "star.fill" : "star")
-                            .font(.caption)
-                            .foregroundStyle(starIndex < stars ? .yellow : .secondary)
+                    HStack(spacing: 4) {
+                        ForEach(0..<3, id: \.self) { starIndex in
+                            Image(systemName: starIndex < stars ? "star.fill" : "star")
+                                .font(.caption)
+                                .foregroundStyle(starIndex < stars ? .yellow : .secondary)
+                        }
                     }
+                } else {
+                    Text(LocalizedStringKey(isUnlocked ? "Ready to Play" : "Locked"))
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
                 }
             }
 

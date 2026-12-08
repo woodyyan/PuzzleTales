@@ -14,6 +14,8 @@ struct CompletionOverlay: View {
     let isCelebrating: Bool
     let isExpanded: Bool
     let hasNextLevel: Bool
+    let canReadCompleteStory: Bool
+    let onReadStory: () -> Void
     /// Finished level reopened for viewing: no confetti, no auto-expanded panel.
     let isReviewMode: Bool
     let showsRunStats: Bool
@@ -55,6 +57,8 @@ struct CompletionOverlay: View {
                     bestCombo: bestCombo,
                     isNewComboRecord: isNewComboRecord,
                     hasNextLevel: hasNextLevel,
+                    canReadCompleteStory: canReadCompleteStory,
+                    onReadStory: onReadStory,
                     showsRunStats: showsRunStats,
                     isSavingPhoto: isSavingPhoto,
                     onCollapse: onCollapse,
@@ -67,6 +71,8 @@ struct CompletionOverlay: View {
             } else {
                 CollapsedBar(
                     hasNextLevel: hasNextLevel,
+                    canReadCompleteStory: canReadCompleteStory,
+                    onReadStory: onReadStory,
                     isSavingPhoto: isSavingPhoto,
                     onExpand: onExpand,
                     onNextLevel: onNextLevel,
@@ -93,6 +99,8 @@ private struct CompletionPanel: View {
     let bestCombo: Int
     let isNewComboRecord: Bool
     let hasNextLevel: Bool
+    let canReadCompleteStory: Bool
+    let onReadStory: () -> Void
     let showsRunStats: Bool
     let isSavingPhoto: Bool
     let onCollapse: () -> Void
@@ -192,6 +200,16 @@ private struct CompletionPanel: View {
                     .controlSize(.large)
                 }
 
+                if canReadCompleteStory {
+                    readStoryButton("Read the Full Story")
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
+                } else {
+                    readStoryButton("Read Story")
+                        .buttonStyle(.bordered)
+                        .controlSize(.large)
+                }
+
                 Button(action: onSave) {
                     Label(
                         isSavingPhoto ? LocalizedStringKey("Saving…") : LocalizedStringKey("Save to Photos"),
@@ -217,6 +235,14 @@ private struct CompletionPanel: View {
         }
         .padding(.horizontal, 20)
         .padding(.bottom, 20)
+    }
+
+    private func readStoryButton(_ title: LocalizedStringKey) -> some View {
+        Button(action: onReadStory) {
+            Label(title, systemImage: "book")
+                .frame(maxWidth: .infinity)
+        }
+        .accessibilityIdentifier("puzzle.read-story")
     }
 }
 
@@ -254,6 +280,8 @@ private struct StoryCaptionCard: View {
 
 private struct CollapsedBar: View {
     let hasNextLevel: Bool
+    let canReadCompleteStory: Bool
+    let onReadStory: () -> Void
     let isSavingPhoto: Bool
     let onExpand: () -> Void
     let onNextLevel: () -> Void
@@ -297,6 +325,14 @@ private struct CollapsedBar: View {
                         .labelStyle(TrailingIconLabelStyle())
                 }
                 .buttonStyle(.borderedProminent)
+            } else if canReadCompleteStory {
+                Button(action: onReadStory) {
+                    Label("Read the Full Story", systemImage: "book")
+                        .labelStyle(.iconOnly)
+                }
+                .buttonStyle(.borderedProminent)
+                .accessibilityLabel("Read the Full Story")
+                .accessibilityIdentifier("puzzle.read-full-story")
             } else {
                 Button(action: onClose) {
                     Text("Story Map")

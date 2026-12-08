@@ -48,6 +48,79 @@ final class PuzzleTalesUITests: XCTestCase {
     }
 
     @MainActor
+    func testStoryReaderIsDisabledBeforeFirstCompletion() {
+        let app = launchStoryReader(with: 0)
+        let entry = app.buttons["story-detail.read"]
+        XCTAssertTrue(entry.waitForExistence(timeout: 10))
+        XCTAssertFalse(entry.isEnabled)
+        XCTAssertTrue(app.buttons["story-level.rooftopgarden-01"].isEnabled)
+    }
+
+    @MainActor
+    func testStoryReaderStopsAtFiveAndContinuesToPuzzleSix() {
+        let app = launchStoryReader(with: 5)
+        let entry = app.buttons["story-detail.read"]
+        XCTAssertTrue(entry.waitForExistence(timeout: 10))
+        entry.tap()
+        let close = app.buttons["story-reader.close"]
+        XCTAssertTrue(close.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["story-reader.caption.rooftopgarden-01"].exists)
+        let continueButton = app.buttons["story-reader.continue"]
+        XCTAssertFalse(continueButton.exists)
+
+        for page in 2...5 {
+            swipeReaderLeft(in: app)
+            let id = "story-reader.caption.rooftopgarden-0\(page)"
+            XCTAssertTrue(app.staticTexts[id].waitForExistence(timeout: 4))
+        }
+        XCTAssertTrue(continueButton.waitForExistence(timeout: 4))
+        swipeReaderLeft(in: app)
+        XCTAssertTrue(continueButton.exists)
+        XCTAssertFalse(app.staticTexts["story-reader.caption.rooftopgarden-06"].exists)
+        continueButton.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["puzzle.piece-count"].firstMatch.waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    func testFinalPuzzleOpensFullStoryFromTheBeginning() {
+        let app = launchStoryReader(with: 12)
+        let finalLevel = app.buttons["story-level.rooftopgarden-12"]
+        for _ in 0..<8 where !finalLevel.isHittable { app.swipeUp() }
+        XCTAssertTrue(finalLevel.isHittable)
+        finalLevel.tap()
+
+        let readFull = app.buttons["puzzle.read-full-story"]
+        XCTAssertTrue(readFull.waitForExistence(timeout: 10))
+        readFull.tap()
+        XCTAssertTrue(app.staticTexts["story-reader.caption.rooftopgarden-01"].waitForExistence(timeout: 10))
+        for page in 2...12 {
+            swipeReaderLeft(in: app)
+            let id = String(format: "story-reader.caption.rooftopgarden-%02d", page)
+            XCTAssertTrue(app.staticTexts[id].waitForExistence(timeout: 4))
+        }
+        XCTAssertTrue(app.staticTexts["story-reader.end"].exists)
+        XCTAssertFalse(app.buttons["story-reader.continue"].exists)
+        app.buttons["story-reader.restart"].tap()
+        XCTAssertTrue(app.staticTexts["story-reader.caption.rooftopgarden-01"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    private func launchStoryReader(with completedCount: Int) -> XCUIApplication {
+        XCUIDevice.shared.orientation = .portrait
+        let app = XCUIApplication()
+        app.launchArguments = ["--story-reader-progress", "\(completedCount)"]
+        app.launch()
+        return app
+    }
+
+    @MainActor
+    private func swipeReaderLeft(in app: XCUIApplication) {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.84, dy: 0.44))
+        let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.16, dy: 0.44))
+        start.press(forDuration: 0.04, thenDragTo: end, withVelocity: .fast, thenHoldForDuration: 0)
+    }
+
+    @MainActor
     func testLaunchPerformance() throws {
         // This measures how long it takes to launch your application.
         measure(metrics: [XCTApplicationLaunchMetric()]) {

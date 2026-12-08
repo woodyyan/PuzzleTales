@@ -18,7 +18,9 @@ struct PuzzleView: View {
     let progressStore: ProgressStore
     let settingsStore: SettingsStore
     let hasNextLevel: Bool
+    let canReadCompleteStory: Bool
     let onNextLevel: () -> Void
+    let onReadStory: () -> Void
 
     init(
         story: Story,
@@ -27,7 +29,9 @@ struct PuzzleView: View {
         progressStore: ProgressStore,
         settingsStore: SettingsStore,
         hasNextLevel: Bool,
-        onNextLevel: @escaping () -> Void
+        canReadCompleteStory: Bool,
+        onNextLevel: @escaping () -> Void,
+        onReadStory: @escaping () -> Void
     ) {
         self.story = story
         self.level = level
@@ -35,7 +39,9 @@ struct PuzzleView: View {
         self.progressStore = progressStore
         self.settingsStore = settingsStore
         self.hasNextLevel = hasNextLevel
+        self.canReadCompleteStory = canReadCompleteStory
         self.onNextLevel = onNextLevel
+        self.onReadStory = onReadStory
         _viewModel = StateObject(
             wrappedValue: PuzzleViewModel(
                 story: story,
@@ -100,6 +106,8 @@ struct PuzzleView: View {
                     isCelebrating: !viewModel.reduceMotionEnabled,
                     isExpanded: viewModel.isCompletionPresented,
                     hasNextLevel: hasNextLevel,
+                    canReadCompleteStory: canReadCompleteStory,
+                    onReadStory: onReadStory,
                     isReviewMode: viewModel.isReviewingCompletion,
                     showsRunStats: viewModel.showsRunStats,
                     isSavingPhoto: isSavingPhoto,

@@ -3,12 +3,19 @@ import SwiftUI
 struct StoryPuzzleFlowView: View {
     @EnvironmentObject private var progressStore: ProgressStore
     @EnvironmentObject private var settingsStore: SettingsStore
+    @Environment(\.dismiss) private var dismiss
 
     let story: Story
     let startIndex: Int
     let imageStore: StoryImageStore
 
     @State private var currentIndex: Int
+    @State private var isReaderPresented = false
+    @State private var readerExit: StoryReaderExit?
+
+    private var canReadCompleteStory: Bool {
+        currentIndex == story.pages.count - 1 && progressStore.readingProgress(in: story).isComplete
+    }
 
     init(story: Story, startIndex: Int, imageStore: StoryImageStore) {
         self.story = story
@@ -25,9 +32,20 @@ struct StoryPuzzleFlowView: View {
             progressStore: progressStore,
             settingsStore: settingsStore,
             hasNextLevel: currentIndex + 1 < story.pages.count,
-            onNextLevel: advanceToNextLevel
+            canReadCompleteStory: canReadCompleteStory,
+            onNextLevel: advanceToNextLevel,
+            onReadStory: { isReaderPresented = true }
         )
         .id(story.pages[currentIndex].id)
+        .fullScreenCover(isPresented: $isReaderPresented, onDismiss: handleReaderExit) {
+            StoryReaderView(
+                story: story,
+                imageStore: imageStore,
+                progressStore: progressStore,
+                initialPageID: canReadCompleteStory ? nil : story.pages[currentIndex].id,
+                onExit: { readerExit = $0 }
+            )
+        }
         // Owned by the flow, not the level: changing levels rebuilds PuzzleView
         // via .id, but the melody must keep looping without a restart.
         .onAppear(perform: updateBackgroundMusic)
@@ -44,6 +62,19 @@ struct StoryPuzzleFlowView: View {
             SoundService.shared.startBackgroundMusic()
         } else {
             SoundService.shared.stopBackgroundMusic()
+        }
+    }
+
+    private func handleReaderExit() {
+        let destination = readerExit
+        readerExit = nil
+        switch destination {
+        case .puzzle(let index):
+            if progressStore.isUnlocked(levelIndex: index, in: story) { currentIndex = index }
+        case .story:
+            dismiss()
+        case nil:
+            break
         }
     }
 
