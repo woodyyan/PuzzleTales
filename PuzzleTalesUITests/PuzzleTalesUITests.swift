@@ -34,6 +34,20 @@ final class PuzzleTalesUITests: XCTestCase {
     }
 
     @MainActor
+    func testEndgameOpensAsSeventyPieces() throws {
+        XCUIDevice.shared.orientation = .portrait
+        let app = XCUIApplication()
+        app.launchArguments = ["--puzzle-endgame", "11"]
+        app.launch()
+
+        try XCTSkipIf(app.frame.width < 360 || app.frame.height < 720, "Requires a full-size portrait window")
+        let pieces = app.descendants(matching: .any)["puzzle.piece-count"].firstMatch
+        XCTAssertTrue(pieces.waitForExistence(timeout: 12))
+        let expected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value ENDSWITH %@", "/70"), object: pieces)
+        XCTAssertEqual(XCTWaiter.wait(for: [expected], timeout: 5), .completed, "Got \(pieces.value ?? "no HUD value")")
+    }
+
+    @MainActor
     func testLaunchPerformance() throws {
         // This measures how long it takes to launch your application.
         measure(metrics: [XCTApplicationLaunchMetric()]) {

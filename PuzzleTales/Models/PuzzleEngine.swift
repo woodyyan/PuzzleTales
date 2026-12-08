@@ -29,6 +29,8 @@ struct PuzzleMoveResult: Equatable {
 enum PuzzleEngine {
     static let minimumGridSize = 3
     static let defaultMinimumPieceSize = CGSize(width: 54, height: 58)
+    /// Lets a 7 × 10 board fit a portrait iPhone without using undersized cells.
+    static let storyMinimumPieceSize = CGSize(width: 48, height: 52)
     /// Drag distance (points) below which a touch counts as a tap, not a move.
     static let dragThreshold: CGFloat = 3
 
@@ -54,6 +56,39 @@ enum PuzzleEngine {
         let columns = max(minimumGridSize, min(max(1, maxColumns), widthFit))
         let rows = max(minimumGridSize, min(max(1, maxRows), heightFit))
         return GridSize(columns: columns, rows: rows)
+    }
+
+    /// Twelve-page stories share one curve. Retreat through whole tiers so a
+    /// constrained board plateaus rather than showing arbitrary piece counts.
+    static func storyGrid(levelIndex: Int, boardSize: CGSize) -> GridSize? {
+        let targetTier: Int
+        switch levelIndex {
+        case 0...1: targetTier = 0
+        case 2...5: targetTier = 1
+        case 6...7: targetTier = 2
+        case 8...9: targetTier = 3
+        case 10...11: targetTier = 4
+        default: return nil
+        }
+
+        let tiers = [
+            GridSize(columns: 6, rows: 7),
+            GridSize(columns: 7, rows: 7),
+            GridSize(columns: 7, rows: 8),
+            GridSize(columns: 7, rows: 9),
+            GridSize(columns: 7, rows: 10)
+        ]
+        let minimum = storyMinimumPieceSize
+        let fittingTier = tiers[...targetTier].last { grid in
+            boardSize.width >= CGFloat(grid.columns) * minimum.width
+                && boardSize.height >= CGFloat(grid.rows) * minimum.height
+        }
+        return fittingTier ?? adaptiveGrid(
+            maxColumns: tiers[0].columns,
+            maxRows: tiers[0].rows,
+            boardSize: boardSize,
+            minimumPieceSize: minimum
+        )
     }
 
     static func fittedBoardSize(

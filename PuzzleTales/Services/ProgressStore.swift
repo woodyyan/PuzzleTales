@@ -4,20 +4,21 @@ import Foundation
 final class ProgressStore: ObservableObject {
     @Published private(set) var snapshot: ProgressSnapshot
 
-    private let defaults: UserDefaults
+    private let defaults: UserDefaults?
     private let storageKey: String
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
 
+    /// Pass nil for a session that must not read or write saved progress.
     init(
-        defaults: UserDefaults = .standard,
+        defaults: UserDefaults? = .standard,
         storageKey: String = "puzzle-tales.progress.v1"
     ) {
         self.defaults = defaults
         self.storageKey = storageKey
 
         guard
-            let data = defaults.data(forKey: storageKey),
+            let data = defaults?.data(forKey: storageKey),
             let snapshot = try? decoder.decode(ProgressSnapshot.self, from: data)
         else {
             self.snapshot = .empty
@@ -115,11 +116,11 @@ final class ProgressStore: ObservableObject {
 
     func resetAll() {
         snapshot = .empty
-        defaults.removeObject(forKey: storageKey)
+        defaults?.removeObject(forKey: storageKey)
     }
 
     private func persist() {
-        guard let data = try? encoder.encode(snapshot) else { return }
+        guard let defaults, let data = try? encoder.encode(snapshot) else { return }
         defaults.set(data, forKey: storageKey)
     }
 }

@@ -238,6 +238,7 @@ private struct PuzzleHUD: View {
                     systemImage: "puzzlepiece.extension",
                     reduceMotion: viewModel.reduceMotionEnabled
                 )
+                .accessibilityIdentifier("puzzle.piece-count")
                 GameStatBadge(
                     title: "Moves",
                     value: viewModel.showsRunStats ? "\(viewModel.moveCount)" : "—",

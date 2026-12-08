@@ -400,14 +400,23 @@ final class PuzzleViewModel: ObservableObject {
         groupID = result.groupID
     }
 
-    private func startNewPuzzle() {
-        guard boardSize.width > 0, boardSize.height > 0 else { return }
-
-        grid = PuzzleEngine.adaptiveGrid(
+    private func gridForNewBoard() -> GridSize {
+        if story.pages.count == 12,
+           let levelIndex = story.pages.firstIndex(where: { $0.id == level.id }),
+           let grid = PuzzleEngine.storyGrid(levelIndex: levelIndex, boardSize: boardSize) {
+            return grid
+        }
+        return PuzzleEngine.adaptiveGrid(
             maxColumns: level.maxColumns,
             maxRows: level.maxRows,
             boardSize: boardSize
         )
+    }
+
+    private func startNewPuzzle() {
+        guard boardSize.width > 0, boardSize.height > 0 else { return }
+
+        grid = gridForNewBoard()
         apply(slots: PuzzleEngine.shuffledSlots(count: grid.pieceCount))
         draggingPositions = []
         dragTranslation = .zero
@@ -462,13 +471,12 @@ final class PuzzleViewModel: ObservableObject {
         isCompletionPresented = false
     }
 
-    /// Lay out every piece in its correct cell. Used on review and after rotation.
+    /// Lay out every piece for review. Resizing a just-finished run keeps
+    /// its original grid so the move-to-piece ratio and star rating stay fixed.
     private func showSolvedPicture() {
-        grid = PuzzleEngine.adaptiveGrid(
-            maxColumns: level.maxColumns,
-            maxRows: level.maxRows,
-            boardSize: boardSize
-        )
+        if slots.isEmpty {
+            grid = gridForNewBoard()
+        }
         apply(slots: Array(0..<grid.pieceCount))
         draggingPositions = []
         dragTranslation = .zero

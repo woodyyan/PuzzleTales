@@ -21,9 +21,11 @@ struct PuzzleProgressTests {
         ProgressStore(defaults: defaults, storageKey: key)
     }
 
-    private func makeViewModel(_ store: ProgressStore, level: PuzzleLevel? = nil) -> PuzzleViewModel {
+    private func makeViewModel(
+        _ store: ProgressStore, level: PuzzleLevel? = nil, story existingStory: Story? = nil
+    ) -> PuzzleViewModel {
         let page = level ?? self.level
-        let story = Story(
+        let story = existingStory ?? Story(
             id: "progress-story",
             title: "Progress story",
             subtitle: "Subtitle",
@@ -132,6 +134,54 @@ struct PuzzleProgressTests {
         #expect(viewModel.isCompleted)
         #expect(viewModel.isReviewingCompletion)
         #expect(PuzzleEngine.isSolved(viewModel.slots))
+    }
+
+    @Test func endgameResumesLegacyBoardButReplayUsesSeventyPieces() throws {
+        let story = try #require(StoryRepository().loadStories().first { $0.id == "rooftopgarden" })
+        let page = story.pages[10]
+        let store = makeStore()
+        store.recordResult(levelID: page.id, stars: 3, moves: 50, seconds: 120, bestCombo: 4)
+        let legacy = board(columns: 6, rows: 9)
+        store.saveActivePuzzle(legacy, for: page.id)
+
+        let viewModel = makeViewModel(store, level: page, story: story)
+        viewModel.configureBoard(availableSize: CGSize(width: 360, height: 540))
+        #expect(viewModel.pieceCount == 54)
+        #expect(viewModel.slots == legacy.slots)
+        #expect(viewModel.moveCount == legacy.moves)
+
+        viewModel.restart()
+        #expect(viewModel.grid == GridSize(columns: 7, rows: 10))
+        #expect(viewModel.pieceCount == 70)
+        #expect(store.activePuzzle(for: page.id)?.slots.count == 70)
+        #expect(store.lastResult(for: page.id)?.moves == 50)
+        #expect(store.stars(for: page.id) == 3)
+
+        let shuffled = viewModel.slots
+        viewModel.configureBoard(availableSize: CGSize(width: 280, height: 360))
+        #expect(viewModel.slots == shuffled)
+        #expect(viewModel.pieceCount == 70)
+    }
+
+    @Test func tenPageStoriesKeepTheLegacyGrid() throws {
+        let story = try #require(StoryRepository().loadStories().first { $0.id == "deep" })
+        let page = try #require(story.pages.last)
+        let viewModel = makeViewModel(makeStore(), level: page, story: story)
+        viewModel.configureBoard(availableSize: boardSize)
+        #expect(viewModel.grid == PuzzleEngine.adaptiveGrid(
+            maxColumns: page.maxColumns, maxRows: page.maxRows, boardSize: viewModel.boardSize
+        ))
+    }
+
+    @Test func debugProgressDoesNotTouchNormalSaves() {
+        let defaults = UserDefaults(suiteName: UUID().uuidString)!
+        let regular = ProgressStore(defaults: defaults)
+        regular.recordResult(levelID: level.id, stars: 2, moves: 50, seconds: 120, bestCombo: 4)
+        let scratch = ProgressStore(defaults: nil)
+        #expect(scratch.stars(for: level.id) == 0)
+        scratch.recordResult(levelID: level.id, stars: 3, moves: 35, seconds: 100, bestCombo: 6)
+        #expect(scratch.stars(for: level.id) == 3)
+        #expect(ProgressStore(defaults: defaults).stars(for: level.id) == 2)
     }
 
     // MARK: - Saving

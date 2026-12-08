@@ -6,6 +6,41 @@ import Testing
 struct PuzzleEngineTests {
     private let grid3 = GridSize(columns: 3, rows: 3)
 
+    @Test func twelvePageDifficultyCurveFitsAnIPhoneSizedBoard() {
+        let board = CGSize(width: 360, height: 540)
+        let grids = (0..<12).compactMap { PuzzleEngine.storyGrid(levelIndex: $0, boardSize: board) }
+        #expect(grids.map(\.pieceCount) == [42, 42, 49, 49, 49, 49, 56, 56, 63, 63, 70, 70])
+        #expect(grids.first == GridSize(columns: 6, rows: 7))
+        #expect(grids.last == GridSize(columns: 7, rows: 10))
+    }
+
+    @Test func constrainedBoardsFallBackWithoutReversingTheCurve() {
+        let cases: [(CGSize, Int)] = [
+            (CGSize(width: 336, height: 520), 70),
+            (CGSize(width: 336, height: 519), 63),
+            (CGSize(width: 336, height: 467), 56),
+            (CGSize(width: 336, height: 415), 49),
+            (CGSize(width: 335, height: 520), 42),
+            (CGSize(width: 280, height: 300), 25)
+        ]
+        for (board, expectedCap) in cases {
+            let counts = (0..<12).compactMap { PuzzleEngine.storyGrid(levelIndex: $0, boardSize: board)?.pieceCount }
+            #expect(counts.count == 12)
+            #expect(counts == counts.sorted())
+            #expect(counts.last == expectedCap)
+        }
+    }
+
+    @Test func adjacentSwapSolvesASeventyPieceBoard() {
+        let grid = GridSize(columns: 7, rows: 10)
+        var slots = Array(0..<grid.pieceCount)
+        slots.swapAt(0, 1)
+        let groups = PuzzleEngine.computeGroups(slots, grid: grid)
+        let group = groups.groups[groups.groupID[0]]
+        let moved = PuzzleEngine.translateGroup(slots, grid: grid, group: group, columnOffset: 1, rowOffset: 0)
+        #expect(moved.map { PuzzleEngine.isSolved($0.slots) } == true)
+    }
+
     @Test func shuffledSlotsIsAPermutationAndNeverSolved() {
         for _ in 0..<200 {
             let slots = PuzzleEngine.shuffledSlots(count: 9)
