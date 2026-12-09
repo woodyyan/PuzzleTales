@@ -1,6 +1,154 @@
 {
   "stories": [
     {
+      "id": "lastseed",
+      "title": {
+        "en": "The Last Seed",
+        "zh-Hans": "最后一颗种子",
+        "zh-Hant": "最後一顆種子"
+      },
+      "subtitle": {
+        "en": "After humanity leaves Earth, a forgotten robot uses the last of its space station's power to nurture a single seed and discovers what it can still care for.",
+        "zh-Hans": "人类离开地球后，被遗忘的小机器人用空间站最后一点电照料一颗种子，也找到了自己的新使命。",
+        "zh-Hant": "人類離開地球後，被遺忘的小機器人用太空站最後一點電照料一顆種子，也找到了自己的新使命。"
+      },
+      "coverImage": "GameContent/Images/lastseed/p01.webp",
+      "pages": [
+        {
+          "id": "lastseed-01",
+          "imageName": "GameContent/Images/lastseed/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "After humanity leaves Earth, A-Shuan still wipes the docking window every day and keeps the beacon lit for ships that never return.",
+            "zh-Hans": "人类离开后，小机器人阿栓还每天擦拭码头舷窗，让泊位灯为再没回来的飞船亮着。",
+            "zh-Hant": "人類離開後，小機器人阿栓還每天擦拭碼頭舷窗，讓泊位燈為再沒回來的太空船亮著。"
+          }
+        },
+        {
+          "id": "lastseed-02",
+          "imageName": "GameContent/Images/lastseed/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "A clear little case rolls out from under an inspection panel, and A-Shuan spots the wrinkled seed inside.",
+            "zh-Hans": "检修板下滚出一枚透明小盒，阿栓第一次看见里面那颗皱皱的种子。",
+            "zh-Hant": "檢修板下滾出一個透明小盒，阿栓第一次看見裡面那顆皺皺的種子。"
+          }
+        },
+        {
+          "id": "lastseed-03",
+          "imageName": "GameContent/Images/lastseed/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "A-Shuan takes the seed to the abandoned nursery and finds a small growing tray just right for it.",
+            "zh-Hans": "阿栓把种子带进废弃育苗舱，找到一个正好能容下它的小育苗槽。",
+            "zh-Hant": "阿栓把種子帶進廢棄的育苗艙，找到一個正好能容下它的小育苗槽。"
+          }
+        },
+        {
+          "id": "lastseed-04",
+          "imageName": "GameContent/Images/lastseed/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "A-Shuan catches a small cup of condensation from the recovery pipe to moisten the dry growing mat.",
+            "zh-Hans": "阿栓在回收管下接住一小杯冷凝水，给干硬的育苗垫留下一点湿气。",
+            "zh-Hant": "阿栓在回收管下接住一小杯冷凝水，給乾硬的育苗墊留下一點濕氣。"
+          }
+        },
+        {
+          "id": "lastseed-05",
+          "imageName": "GameContent/Images/lastseed/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "A-Shuan softens the growing mat with water and gently presses the seed into a shallow hollow.",
+            "zh-Hans": "阿栓润开育苗垫，把那颗种子轻轻按进浅浅的小窝。",
+            "zh-Hant": "阿栓潤開育苗墊，把那顆種子輕輕按進淺淺的小窩。"
+          }
+        },
+        {
+          "id": "lastseed-06",
+          "imageName": "GameContent/Images/lastseed/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "A-Shuan tries the grow light, but it flickers once and the damp tray cools again.",
+            "zh-Hans": "阿栓试着点亮育苗灯，灯管却只闪了一下，潮湿的育苗槽又凉了下来。",
+            "zh-Hant": "阿栓試著點亮育苗燈，燈管卻只閃了一下，潮濕的育苗槽又涼了下來。"
+          }
+        },
+        {
+          "id": "lastseed-07",
+          "imageName": "GameContent/Images/lastseed/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "A-Shuan follows the conduits to the power bay and finds that the last of the power is reserved for the empty dock's beacon.",
+            "zh-Hans": "阿栓循着导管找到储能舱，发现最后那点电还留给空泊位的灯。",
+            "zh-Hant": "阿栓循著導管找到儲能艙，發現最後那點電還留給空泊位的燈。"
+          }
+        },
+        {
+          "id": "lastseed-08",
+          "imageName": "GameContent/Images/lastseed/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "A-Shuan cranks open the nursery shade, but the station is still in Earth's shadow.",
+            "zh-Hans": "阿栓用手轮打开育苗舱的光闸，舷窗外却还在地球的阴影里。",
+            "zh-Hant": "阿栓用手輪打開育苗艙的遮光閘，舷窗外卻還在地球的陰影裡。"
+          }
+        },
+        {
+          "id": "lastseed-09",
+          "imageName": "GameContent/Images/lastseed/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "A-Shuan pulls the lever to send the beacon's last bit of power to the nursery, saving it for the seed.",
+            "zh-Hans": "阿栓扳开通往育苗舱的电路，把泊位灯的最后一份电留给了种子。",
+            "zh-Hant": "阿栓扳開通往育苗艙的電路，把泊位燈的最後一份電留給了種子。"
+          }
+        },
+        {
+          "id": "lastseed-10",
+          "imageName": "GameContent/Images/lastseed/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Several days and nights pass; the grow light fades bit by bit, and A-Shuan stays beside the still, damp soil.",
+            "zh-Hans": "几个昼夜过去，育苗灯一点点变暗，阿栓仍守在还没有动静的湿土旁。",
+            "zh-Hant": "幾個晝夜過去，育苗燈一點點變暗，阿栓仍守在還沒有動靜的濕土旁。"
+          }
+        },
+        {
+          "id": "lastseed-11",
+          "imageName": "GameContent/Images/lastseed/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "As the grow light goes out for good, the soil lifts and two tender green seed leaves appear.",
+            "zh-Hans": "育苗灯彻底熄灭时，泥土轻轻拱开，露出两片嫩绿的子叶。",
+            "zh-Hant": "育苗燈徹底熄滅時，泥土輕輕拱開，露出兩片嫩綠的子葉。"
+          }
+        },
+        {
+          "id": "lastseed-12",
+          "imageName": "GameContent/Images/lastseed/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "The first ray of sunlight reaches the nursery, and A-Shuan wipes the glass, this time so the seedling can have a little more sun.",
+            "zh-Hans": "第一缕日光穿进育苗舱，阿栓擦亮玻璃，这一次是为了让小苗多晒一点太阳。",
+            "zh-Hant": "第一縷日光穿進育苗艙，阿栓擦亮玻璃，這一次是為了讓小苗多曬一點太陽。"
+          }
+        }
+      ]
+    },
+    {
       "id": "rooftopgarden",
       "title": {
         "en": "The Little Rooftop Garden",
