@@ -5,8 +5,8 @@ import Foundation
 /// pitch can follow the combo streak. Tones are rendered offline into PCM
 /// buffers and played through a small pool of player nodes so effects overlap.
 ///
-/// A dedicated player node carries the background music: one gently looping
-/// 24-second bed, rendered once and cached. Music and effects share the same
+/// A dedicated player node carries the background music: one looping
+/// 16-second upbeat bed, rendered once and cached. Music and effects share the same
 /// engine, audio session, and serial queue, so there is never a session fight.
 ///
 /// Not main-actor bound: audio session activation, engine start, and synthesis
@@ -128,7 +128,7 @@ nonisolated final class SoundService: @unchecked Sendable {
         }
     }
 
-    /// Starts a soft, endlessly looping bed of music. Repeated calls are no-ops,
+    /// Starts an endlessly looping bed of music. Repeated calls are no-ops,
     /// so moving between levels never restarts the melody.
     func startBackgroundMusic() {
         queue.async { [self] in
@@ -231,36 +231,83 @@ nonisolated final class SoundService: @unchecked Sendable {
 
     // MARK: - Music synthesis
 
-    /// Four open, unresolved seventh/sixth chords. No leading tone, no minor
-    /// seconds: the progression never demands an ending, so looping feels calm.
+    /// An upbeat 16-second loop at 120 BPM: C -> Am -> F -> G, one bar each.
+    /// Short plucks, an eighth-note arpeggio, and a music-box melody replace a
+    /// sustained pad bed, so there is a pulse and a hook instead of a drone.
     private enum Music {
-        static let loopSeconds = 24.0
-        static let chordSeconds = 6.0
-        static let bellInterval = 0.75
+        static let loopSeconds = 16.0
+        static let barSeconds = 4.0
+        static let beat = 0.5
+        static let eighth = 0.25
 
+        /// Root plus four chord tones, low to high.
         static let chords: [[Double]] = [
-            [174.61, 220.00, 261.63, 329.63], // Fmaj7
-            [130.81, 164.81, 196.00, 246.94], // Cmaj7
-            [110.00, 130.81, 164.81, 196.00], // Am7
-            [98.00, 123.47, 146.83, 164.81]   // G6
+            [130.81, 164.81, 196.00, 261.63, 329.63], // C
+            [110.00, 164.81, 220.00, 261.63, 329.63], // Am
+            [174.61, 220.00, 261.63, 349.23, 440.00], // F
+            [196.00, 246.94, 293.66, 392.00, 493.88]  // G
         ]
+
+        /// One note per beat, eight per bar. Zero is a rest, so each bar breathes.
+        static let melody: [[Double]] = [
+            [659.25, 587.33, 523.25, 587.33, 659.25, 783.99, 659.25, 0],
+            [659.25, 523.25, 440.00, 523.25, 659.25, 880.00, 659.25, 0],
+            [698.46, 659.25, 587.33, 523.25, 587.33, 698.46, 880.00, 0],
+            [783.99, 698.46, 587.33, 659.25, 783.99, 880.00, 783.99, 0]
+        ]
+
+        /// Chord-tone indices, repeated twice per bar for an up/down bounce.
+        static let arpeggio: [Int] = [2, 3, 4, 3, 1, 2, 3, 4]
+
+        static let padDuration = 2.6
+        static let pluckDuration = 0.28
+        static let bassDuration = 0.35
+        static let leadDuration = 0.7
+
+        static let padVolume: Float = 0.010
+        static let bassVolume: Float = 0.055
+        static let arpVolume: Float = 0.038
+        static let arpAccent: Float = 0.055
+        static let leadVolume: Float = 0.062
+
+        /// Short plucks carry far less RMS than a sustained bed; keep the loop
+        /// at roughly the same loudness as the old music.
+        static let gain: Float = 1.9
     }
 
-    /// Renders exactly one cycle. Notes are written with wrap-around indexing,
-    /// so pad releases and bell echoes that run past 24s land at the start. The
-    /// result is periodic by construction: no seam, no doubled notes, no fade
-    /// at the loop point. Rendered once, then cached for the whole session.
-    private func renderMusicLoop() -> AVAudioPCMBuffer? {
+    /// Renders exactly one cycle. Every note is written with wrap-around
+    /// indexing, so pluck tails and the lead echo that run past 16s land at the
+    /// start. The result is periodic by construction: no seam, no doubled
+    /// notes, no fade at the loop point. Rendered once, then cached.
+    /// Internal rather than private so tests can check length and headroom.
+    func renderMusicLoop() -> AVAudioPCMBuffer? {
         let loopFrames = Int(Music.loopSeconds * sampleRate)
         guard loopFrames > 0 else { return nil }
         var loop = [Float](repeating: 0, count: loopFrames)
 
-        func addPad(start: Double, frequency: Double, duration: Double, volume: Float) {
+        /// A decaying tone with a click-free attack; `harmonics` shapes timbre.
+        func addTone(start: Double, frequency: Double, duration: Double,
+                     harmonics: [(Double, Double)], attack: Double,
+                     decay: Double, volume: Float) {
             let first = Int(start * sampleRate)
             let frames = Int(duration * sampleRate)
-            let attack = 1.4
-            let release = 2.0
+            for offset in 0..<frames {
+                let t = Double(offset) / sampleRate
+                let phase = 2 * .pi * frequency * t
+                var wave = sin(phase)
+                for (ratio, gain) in harmonics { wave += gain * sin(ratio * phase) }
+                let envelope = min(1, t / attack) * exp(-decay * t)
+                loop[(first + offset) % loopFrames] += Float(wave * envelope) * volume
+            }
+        }
 
+        /// Thin chord glue: fast cosine attack, no detune, no lingering drone.
+        func addPad(start: Double, frequency: Double, volume: Float) {
+            let duration = Music.padDuration
+            let first = Int(start * sampleRate)
+            let frames = Int(duration * sampleRate)
+            let attack = 0.10
+            let release = 0.8
             for offset in 0..<frames {
                 let t = Double(offset) / sampleRate
                 let envelope: Double
@@ -271,53 +318,53 @@ nonisolated final class SoundService: @unchecked Sendable {
                 } else {
                     envelope = 1
                 }
-
                 let phase = 2 * .pi * frequency * t
-                let wave = sin(phase)
-                    + 0.22 * sin(2 * phase)
-                    + 0.18 * sin(phase * 1.003)
+                let wave = sin(phase) + 0.20 * sin(2 * phase)
                 loop[(first + offset) % loopFrames] += Float(wave * envelope) * volume
             }
         }
 
-        func addBell(start: Double, frequency: Double, volume: Float) {
-            // Short echoes give a music-box tail without a reverb unit.
-            let taps: [(Double, Float)] = [(0, 1), (0.29, 0.22), (0.58, 0.08)]
-            for (delay, gain) in taps {
-                let first = Int((start + delay) * sampleRate)
-                let frames = Int(1.2 * sampleRate)
+        let pluckHarmonics = [(2.0, 0.35), (3.0, 0.08)]
+        let bassHarmonics = [(2.0, 0.25)]
+        let leadHarmonics = [(2.0, 0.30), (3.01, 0.08), (4.02, 0.02)]
 
-                for offset in 0..<frames {
-                    let t = Double(offset) / sampleRate
-                    let attack = min(1, t / 0.006)
-                    let decay = exp(-4.2 * t)
-                    let phase = 2 * .pi * frequency * t
-                    let wave = sin(phase)
-                        + 0.32 * sin(2 * phase)
-                        + 0.12 * sin(3.01 * phase)
-                        + 0.05 * sin(4.02 * phase)
-                    loop[(first + offset) % loopFrames] += Float(wave * attack * decay) * volume * gain
-                }
+        for bar in 0..<Int(Music.loopSeconds / Music.barSeconds) {
+            let chord = Music.chords[bar % Music.chords.count]
+            let start = Double(bar) * Music.barSeconds
+
+            // Glue: only the upper three chord tones, one octave up.
+            for index in 1...3 {
+                addPad(start: start, frequency: chord[index] * 2, volume: Music.padVolume)
             }
-        }
 
-        // Four chords, each pad slightly overlapping the next for a soft change.
-        for chordIndex in 0..<4 {
-            let chord = Music.chords[chordIndex]
-            let start = Double(chordIndex) * Music.chordSeconds
-            for note in chord {
-                addPad(start: start, frequency: note, duration: 7.8, volume: 0.038)
+            // Oom-pah: a short root pluck on every beat.
+            for beatIndex in 0..<Int(Music.barSeconds / Music.beat) {
+                addTone(start: start + Double(beatIndex) * Music.beat,
+                        frequency: chord[0], duration: Music.bassDuration,
+                        harmonics: bassHarmonics, attack: 0.004, decay: 9,
+                        volume: Music.bassVolume)
             }
-            addPad(start: start, frequency: chord[0] * 0.5, duration: 7.0, volume: 0.045)
-        }
 
-        // One bell every 0.75s, with an occasional rest so the loop can breathe.
-        for step in 0..<Int(Music.loopSeconds / Music.bellInterval) {
-            guard step % 8 != 6 else { continue }
-            let start = Double(step) * Music.bellInterval
-            let chord = Music.chords[min(3, Int(start / Music.chordSeconds))]
-            let note = chord[step % 4] * 2
-            addBell(start: start, frequency: note, volume: step % 4 == 0 ? 0.085 : 0.055)
+            // Marimba eighth notes, accented on every second beat.
+            for step in 0..<Int(Music.barSeconds / Music.eighth) {
+                let at = start + Double(step) * Music.eighth
+                let note = chord[Music.arpeggio[step % Music.arpeggio.count]] * 2
+                addTone(start: at, frequency: note, duration: Music.pluckDuration,
+                        harmonics: pluckHarmonics, attack: 0.004, decay: 14,
+                        volume: step % 4 == 0 ? Music.arpAccent : Music.arpVolume)
+            }
+
+            // Melodic hook with one short echo; no reverb-like tail.
+            let phrase = Music.melody[bar % Music.melody.count]
+            for (index, frequency) in phrase.enumerated() where frequency > 0 {
+                let at = start + Double(index) * Music.beat
+                addTone(start: at, frequency: frequency, duration: Music.leadDuration,
+                        harmonics: leadHarmonics, attack: 0.003, decay: 7,
+                        volume: Music.leadVolume)
+                addTone(start: at + 0.18, frequency: frequency, duration: Music.leadDuration,
+                        harmonics: leadHarmonics, attack: 0.003, decay: 7,
+                        volume: Music.leadVolume * 0.10)
+            }
         }
 
         guard
@@ -327,7 +374,7 @@ nonisolated final class SoundService: @unchecked Sendable {
 
         buffer.frameLength = AVAudioFrameCount(loopFrames)
         for index in 0..<loopFrames {
-            samples[index] = min(max(loop[index], -0.95), 0.95)
+            samples[index] = min(max(loop[index] * Music.gain, -0.95), 0.95)
         }
         return buffer
     }

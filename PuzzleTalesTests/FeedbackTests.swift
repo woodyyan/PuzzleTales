@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 import Testing
 @testable import PuzzleTales
@@ -68,5 +69,17 @@ struct FeedbackTests {
         sound.playBreak()
         for combo in 1...12 { sound.playMerge(combo: combo) }
         sound.playWin()
+    }
+
+    @Test func backgroundMusicLoopIsCompleteAndHasHeadroom() throws {
+        let buffer = try #require(SoundService.shared.renderMusicLoop())
+        #expect(buffer.frameLength == AVAudioFrameCount(16 * 44_100))
+        let samples = try #require(buffer.floatChannelData?[0])
+        var peak: Float = 0
+        for index in 0..<Int(buffer.frameLength) {
+            peak = max(peak, abs(samples[index]))
+        }
+        #expect(peak > 0.1)     // not silent
+        #expect(peak <= 0.95)   // no clipping
     }
 }
