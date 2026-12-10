@@ -1,6 +1,154 @@
 {
   "stories": [
     {
+      "id": "desertlamp",
+      "title": {
+        "en": "The Lighthouse at the End of the Desert",
+        "zh-Hans": "沙漠尽头的灯塔",
+        "zh-Hant": "沙漠盡頭的燈塔"
+      },
+      "subtitle": {
+        "en": "A little cactus moves into an abandoned lighthouse to light the way for falling stars, and learns that company means honoring where someone wants to stay.",
+        "zh-Hans": "小仙人掌住进沙漠尽头的废弃灯塔，每晚为坠落的星星点灯，也终于明白陪伴是尊重它想去的地方。",
+        "zh-Hant": "小仙人掌住進沙漠盡頭的廢棄燈塔，每晚為墜落的星星點燈，也終於明白陪伴是尊重它想去的地方。"
+      },
+      "coverImage": "GameContent/Images/desertlamp/p01.webp",
+      "pages": [
+        {
+          "id": "desertlamp-01",
+          "imageName": "GameContent/Images/desertlamp/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "At the end of the desert stands an abandoned lighthouse; a little cactus named Xiao Rong arrives with a small lantern and sees that the light at the top has long gone out.",
+            "zh-Hans": "沙漠尽头有一座废弃的灯塔，小仙人掌小绒带着一盏小灯走到塔下，看见塔顶的灯早就熄了。",
+            "zh-Hant": "沙漠盡頭有一座廢棄的燈塔，小仙人掌小絨帶著一盞小燈走到塔下，看見塔頂的燈早就熄了。"
+          }
+        },
+        {
+          "id": "desertlamp-02",
+          "imageName": "GameContent/Images/desertlamp/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "At night a lost star falls onto a dune, leaving a small still-glowing crater; Xiao Rong lowers his lantern and goes to look.",
+            "zh-Hans": "夜里，一颗迷路的星星落在沙丘上，砸出一个还亮着的小坑，小绒提灯走过去看它。",
+            "zh-Hant": "夜裡，一顆迷路的星星落在沙丘上，砸出一個還亮著的小坑，小絨提燈走過去看它。"
+          }
+        },
+        {
+          "id": "desertlamp-03",
+          "imageName": "GameContent/Images/desertlamp/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Xiao Rong decides to live in the lighthouse, sweeps out the sand and sets his little lantern on the windowsill, lighting the first lamp.",
+            "zh-Hans": "小绒决定住进灯塔，扫净塔里的沙，把随身的小灯放在窗台上，点亮第一盏灯。",
+            "zh-Hant": "小絨決定住進燈塔，掃淨塔裡的沙，把隨身的小燈放在窗台上，點亮第一盞燈。"
+          }
+        },
+        {
+          "id": "desertlamp-04",
+          "imageName": "GameContent/Images/desertlamp/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Climbing into the lamp room, he polishes the dusty bronze mirror and discovers the tower once cast its light toward the sky.",
+            "zh-Hans": "小绒爬上灯室，擦亮蒙尘的凹面铜镜，才发现这座塔从前是把光射向天空的。",
+            "zh-Hant": "小絨爬上燈室，擦亮蒙塵的凹面銅鏡，才發現這座塔從前是把光射向天空的。"
+          }
+        },
+        {
+          "id": "desertlamp-05",
+          "imageName": "GameContent/Images/desertlamp/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "Each night he lights the little lantern; through the mirror the light lays a road into the sky, and a few lost stars follow it home.",
+            "zh-Hans": "小绒每晚点亮小灯，光顺着铜镜铺成一条朝天的路，几颗迷路的星星沿着它回到天上。",
+            "zh-Hant": "小絨每晚點亮小燈，光順著銅鏡鋪成一條朝天的路，幾顆迷路的星星沿著它回到天上。"
+          }
+        },
+        {
+          "id": "desertlamp-06",
+          "imageName": "GameContent/Images/desertlamp/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "But the brightest star always falls last and rests on the step nearest the tower; Xiao Rong looks up and points at the sky.",
+            "zh-Hans": "可是最亮的那颗星星总落得最晚，停在最靠近灯塔的石阶上，小绒抬头指给它看天空。",
+            "zh-Hant": "可是最亮的那顆星星總落得最晚，停在最靠近燈塔的石階上，小絨抬頭指給它看天空。"
+          }
+        },
+        {
+          "id": "desertlamp-07",
+          "imageName": "GameContent/Images/desertlamp/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "He lays an arrow of white pebbles pointing skyward; the stars queue along it, but the brightest one goes around.",
+            "zh-Hans": "小绒在沙地上用白石子排出朝天的箭头，星星们排队顺着走，最亮的那颗却绕开了。",
+            "zh-Hant": "小絨在沙地上用白石子排出朝天的箭頭，星星們排隊順著走，最亮的那顆卻繞開了。"
+          }
+        },
+        {
+          "id": "desertlamp-08",
+          "imageName": "GameContent/Images/desertlamp/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Thinking the light is not bright enough, he hangs the lantern on the iron frame at the top, and the beam grows straighter and higher.",
+            "zh-Hans": "小绒以为是灯不够亮，把小灯挂上塔顶铁架，光带变得又直又高。",
+            "zh-Hant": "小絨以為是燈不夠亮，把小燈掛上塔頂鐵架，光帶變得又直又高。"
+          }
+        },
+        {
+          "id": "desertlamp-09",
+          "imageName": "GameContent/Images/desertlamp/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "On a sandstorm night the beam is scattered; the stars crowd in through the tower door, and the brightest one warms the room with its glow.",
+            "zh-Hans": "沙暴夜里光带被吹散，星星们挤进塔门避风，最亮的那颗把塔内照得暖暖的。",
+            "zh-Hant": "沙暴夜裡光帶被吹散，星星們擠進塔門避風，最亮的那顆把塔內照得暖暖的。"
+          }
+        },
+        {
+          "id": "desertlamp-10",
+          "imageName": "GameContent/Images/desertlamp/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "At dawn he cleans the mirror to point the way again, then stops: the brightest star is resting quietly in the empty lamp cradle.",
+            "zh-Hans": "清晨，小绒擦净铜镜准备再指一次路，却看见最亮的星星安静停在空灯座里。",
+            "zh-Hant": "清晨，小絨擦淨銅鏡準備再指一次路，卻看見最亮的星星安靜停在空燈座裡。"
+          }
+        },
+        {
+          "id": "desertlamp-11",
+          "imageName": "GameContent/Images/desertlamp/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "He turns the mirror away from the sky and toward the dunes; warm light spreads out, and each star finds a place it wants to stay.",
+            "zh-Hans": "小绒把铜镜从天上转向沙丘，暖光铺开一片，星星们各自找了想停的地方。",
+            "zh-Hant": "小絨把銅鏡從天上轉向沙丘，暖光鋪開一片，星星們各自找了想停的地方。"
+          }
+        },
+        {
+          "id": "desertlamp-12",
+          "imageName": "GameContent/Images/desertlamp/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "One day the brightest star tells Xiao Rong that it never wanted to go back to the sky — it wants to stay here.",
+            "zh-Hans": "有一天，最亮的那颗星星告诉小绒：自己其实并不想回到天空，而是想留在这里。",
+            "zh-Hant": "有一天，最亮的那顆星星告訴小絨：自己其實並不想回到天空，而是想留在這裡。"
+          }
+        }
+      ]
+    },
+    {
       "id": "lastseed",
       "title": {
         "en": "The Last Seed",
