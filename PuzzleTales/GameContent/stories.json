@@ -1,6 +1,154 @@
 {
   "stories": [
     {
+      "id": "fadinglibrary",
+      "title": {
+        "en": "The Last Page of the Library",
+        "zh-Hans": "最后一页的图书馆",
+        "zh-Hant": "最後一頁的圖書館"
+      },
+      "subtitle": {
+        "en": "A girl finds that every book in a quiet library opens into a real world, and that worlds fade when no one is left to turn their pages.",
+        "zh-Hans": "女孩阿澄走进一座没有人的图书馆，发现每本书都通往一个真实的世界，而世界会因为没有人再翻开而褪成空白。",
+        "zh-Hant": "女孩阿澄走進一座沒有人的圖書館，發現每本書都通往一個真實的世界，而世界會因爲沒有人再翻開而褪成空白。"
+      },
+      "coverImage": "GameContent/Images/fadinglibrary/p01.webp",
+      "pages": [
+        {
+          "id": "fadinglibrary-01",
+          "imageName": "GameContent/Images/fadinglibrary/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "On a rainy day, Acheng pushes open a door she has never seen and steps into a library with no one in it.",
+            "zh-Hans": "下雨天，阿澄推开一扇没见过的木门，走进一座安静得没有人的图书馆。",
+            "zh-Hant": "下雨天，阿澄推開一扇沒見過的木門，走進一座安靜得沒有人的圖書館。"
+          }
+        },
+        {
+          "id": "fadinglibrary-02",
+          "imageName": "GameContent/Images/fadinglibrary/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "She pulls out a book; the moment its pages open they become a doorway, and the air of a whole sea drifts in.",
+            "zh-Hans": "她抽出一本书，书页翻开的瞬间变成一道门，一整片海的气息扑了过来。",
+            "zh-Hant": "她抽出一本書，書頁翻開的瞬間變成一道門，一整片海的氣息撲了過來。"
+          }
+        },
+        {
+          "id": "fadinglibrary-03",
+          "imageName": "GameContent/Images/fadinglibrary/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Acheng steps through the page-door into an undersea kingdom, and the fish part to make a path for her.",
+            "zh-Hans": "阿澄跨过书页门，落进一座海底王国，鱼群从她身边让开一条路。",
+            "zh-Hant": "阿澄跨過書頁門，落進一座海底王國，魚羣從她身邊讓開一條路。"
+          }
+        },
+        {
+          "id": "fadinglibrary-04",
+          "imageName": "GameContent/Images/fadinglibrary/p04.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "She finds that the end of the stone stairs has faded into blank white, as if a corner of the paper were torn away.",
+            "zh-Hans": "她发现王国的阶梯尽头褪成了一片空白，像纸被撕掉了一角。",
+            "zh-Hant": "她發現王國的階梯盡頭褪成了一片空白，像紙被撕掉了一角。"
+          }
+        },
+        {
+          "id": "fadinglibrary-05",
+          "imageName": "GameContent/Images/fadinglibrary/p05.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "A second book leads her into a giant's garden, where a single flower stands taller than she is.",
+            "zh-Hans": "第二本书带她走进巨人的花园，一朵花就比她还高。",
+            "zh-Hant": "第二本書帶她走進巨人的花園，一朵花就比她還高。"
+          }
+        },
+        {
+          "id": "fadinglibrary-06",
+          "imageName": "GameContent/Images/fadinglibrary/p06.webp",
+          "maxColumns": 7,
+          "maxRows": 9,
+          "caption": {
+            "en": "She climbs the huge table leg and sees another blank book lying on the tabletop.",
+            "zh-Hans": "她顺着巨大的桌腿爬上去，看见桌面上摆着一本同样空白的书。",
+            "zh-Hant": "她順着巨大的桌腿爬上去，看見桌面上擺着一本同樣空白的書。"
+          }
+        },
+        {
+          "id": "fadinglibrary-07",
+          "imageName": "GameContent/Images/fadinglibrary/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "The flower's petals are turning white too, and Acheng finally understands: these worlds are disappearing.",
+            "zh-Hans": "花园的花瓣也在发白，阿澄终于明白，这些世界正在消失。",
+            "zh-Hant": "花園的花瓣也在發白，阿澄終於明白，這些世界正在消失。"
+          }
+        },
+        {
+          "id": "fadinglibrary-08",
+          "imageName": "GameContent/Images/fadinglibrary/p08.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "Behind the third book's door is an upside-down city, its eaves hanging downward while its lamps still burn.",
+            "zh-Hans": "第三本书的门后是倒悬城市，屋檐朝下，灯却还亮着。",
+            "zh-Hant": "第三本書的門後是倒懸城市，屋檐朝下，燈卻還亮着。"
+          }
+        },
+        {
+          "id": "fadinglibrary-09",
+          "imageName": "GameContent/Images/fadinglibrary/p09.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "Street after street fades to blank before her eyes, leaving only the lamps hanging in the white.",
+            "zh-Hans": "整条街在她眼前一段段褪成空白，只剩灯还悬在白里。",
+            "zh-Hant": "整條街在她眼前一段段褪成空白，只剩燈還懸在白裏。"
+          }
+        },
+        {
+          "id": "fadinglibrary-10",
+          "imageName": "GameContent/Images/fadinglibrary/p10.webp",
+          "maxColumns": 8,
+          "maxRows": 11,
+          "caption": {
+            "en": "She runs back to the deepest part of the library and opens the Master Catalog, where she learns the secret: when a page turns white, so does a world.",
+            "zh-Hans": "她跑回图书馆最深处，翻到那本《总目录》，才看见秘密：书页一白，世界就跟着白。",
+            "zh-Hant": "她跑回圖書館最深處，翻到那本《總目錄》，纔看見祕密：書頁一白，世界就跟着白。"
+          }
+        },
+        {
+          "id": "fadinglibrary-11",
+          "imageName": "GameContent/Images/fadinglibrary/p11.webp",
+          "maxColumns": 8,
+          "maxRows": 12,
+          "caption": {
+            "en": "She leaves the sea, the flower and the lamps she has seen on the blank pages, and the white slowly retreats.",
+            "zh-Hans": "她把一路见过的海、花和灯留在空白页上，白色一点点退了回去。",
+            "zh-Hant": "她把一路見過的海、花和燈留在空白頁上，白色一點點退了回去。"
+          }
+        },
+        {
+          "id": "fadinglibrary-12",
+          "imageName": "GameContent/Images/fadinglibrary/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "The rain has stopped; she closes the book and walks out of the hall, and the shelves behind her have their colors again.",
+            "zh-Hans": "雨停了，她合上书走出门厅，身后的书架重新有了颜色。",
+            "zh-Hant": "雨停了，她合上書走出門廳，身後的書架重新有了顏色。"
+          }
+        }
+      ]
+    },
+    {
       "id": "desertlamp",
       "title": {
         "en": "The Lighthouse at the End of the Desert",
