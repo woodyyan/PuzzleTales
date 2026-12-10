@@ -9,12 +9,16 @@ struct StoryReadingProgress {
 }
 
 final class ProgressStore: ObservableObject {
+    /// UI-visible progress only. Publishing invalidates every observing view.
     @Published private(set) var snapshot: ProgressSnapshot
+
+    /// Resume boards are persistence-only. Board saves run inside SwiftUI view
+    /// updates (onAppear / onChange / onDisappear / deinit), so they must never publish.
+    private var activePuzzles: [String: ActivePuzzle]
 
     private let defaults: UserDefaults?
     private let storageKey: String
     private let encoder = JSONEncoder()
-    private let decoder = JSONDecoder()
 
     /// Pass nil for a session that must not read or write saved progress.
     init(
@@ -24,15 +28,18 @@ final class ProgressStore: ObservableObject {
         self.defaults = defaults
         self.storageKey = storageKey
 
-        guard
-            let data = defaults?.data(forKey: storageKey),
-            let snapshot = try? decoder.decode(ProgressSnapshot.self, from: data)
-        else {
-            self.snapshot = .empty
-            return
-        }
-
-        self.snapshot = snapshot
+        // Local decoder: a closure capturing self here runs before init completes.
+        let decoder = JSONDecoder()
+        let loaded = defaults?.data(forKey: storageKey)
+            .flatMap { try? decoder.decode(ProgressSnapshot.self, from: $0) }
+        self.activePuzzles = loaded?.activePuzzleByLevelID ?? [:]
+        self.snapshot = loaded.map {
+            ProgressSnapshot(
+                starsByLevelID: $0.starsByLevelID,
+                bestComboByLevelID: $0.bestComboByLevelID,
+                lastResultByLevelID: $0.lastResultByLevelID
+            )
+        } ?? .empty
     }
 
     func stars(for levelID: String) -> Int {
@@ -78,19 +85,19 @@ final class ProgressStore: ObservableObject {
     // MARK: - Unfinished boards
 
     func activePuzzle(for levelID: String) -> ActivePuzzle? {
-        snapshot.activePuzzleByLevelID[levelID]
+        activePuzzles[levelID]
     }
 
     /// Called after every move, on a timer, and whenever the puzzle screen goes away.
     func saveActivePuzzle(_ puzzle: ActivePuzzle, for levelID: String) {
         guard !levelID.isEmpty else { return }
-        snapshot.activePuzzleByLevelID[levelID] = puzzle
+        activePuzzles[levelID] = puzzle
         persist()
     }
 
     /// A finished level has no run to resume; its picture is shown instead.
     func clearActivePuzzle(for levelID: String) {
-        guard snapshot.activePuzzleByLevelID.removeValue(forKey: levelID) != nil else { return }
+        guard activePuzzles.removeValue(forKey: levelID) != nil else { return }
         persist()
     }
 
@@ -106,7 +113,7 @@ final class ProgressStore: ObservableObject {
             bestCombo: bestCombo
         )
         // Finishing a level retires its unfinished board.
-        snapshot.activePuzzleByLevelID.removeValue(forKey: levelID)
+        activePuzzles.removeValue(forKey: levelID)
         if normalizedStars > self.stars(for: levelID) {
             snapshot.starsByLevelID[levelID] = normalizedStars
         }
@@ -130,17 +137,22 @@ final class ProgressStore: ObservableObject {
         guard normalizedStars > currentStars else { return }
 
         snapshot.starsByLevelID[levelID] = normalizedStars
-        snapshot.activePuzzleByLevelID.removeValue(forKey: levelID)
+        activePuzzles.removeValue(forKey: levelID)
         persist()
     }
 
     func resetAll() {
         snapshot = .empty
+        activePuzzles = [:]
         defaults?.removeObject(forKey: storageKey)
     }
 
     private func persist() {
-        guard let defaults, let data = try? encoder.encode(snapshot) else { return }
+        guard let defaults else { return }
+        // Disk format is unchanged: merge the unpublished resume boards on write.
+        var disk = snapshot
+        disk.activePuzzleByLevelID = activePuzzles
+        guard let data = try? encoder.encode(disk) else { return }
         defaults.set(data, forKey: storageKey)
     }
 }

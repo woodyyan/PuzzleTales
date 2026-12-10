@@ -182,11 +182,18 @@ struct PuzzleView: View {
         GeometryReader { proxy in
             ZStack {
                 Color.clear
+                    // These callbacks run inside a SwiftUI view update; deferring
+                    // one turn keeps the viewModel's @Published writes out of it.
                     .onAppear {
-                        viewModel.configureBoard(availableSize: proxy.size)
+                        let size = proxy.size
+                        Task { @MainActor in
+                            viewModel.configureBoard(availableSize: size)
+                        }
                     }
                     .onChange(of: proxy.size) { _, newSize in
-                        viewModel.configureBoard(availableSize: newSize)
+                        Task { @MainActor in
+                            viewModel.configureBoard(availableSize: newSize)
+                        }
                     }
 
                 PuzzleBoardView(viewModel: viewModel)
