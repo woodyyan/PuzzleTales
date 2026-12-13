@@ -4591,14 +4591,14 @@
     {
       "id": "candy",
       "title": {
-        "en": "The Bitter Mystery of the Candy Shop",
-        "zh-Hans": "糖果工坊的苦味谜团",
-        "zh-Hant": "糖果工坊的苦味謎團"
+        "en": "The Valley of Candy Lanterns",
+        "zh-Hans": "糖灯山谷",
+        "zh-Hant": "糖燈山谷"
       },
       "subtitle": {
-        "en": "Every candy has turned bitter, and the reason is closer to home than anyone thinks.",
-        "zh-Hans": "所有糖果都变苦了，原因比任何人想的都近。",
-        "zh-Hant": "所有糖果都變苦了，原因比任何人想的都近。"
+        "en": "Grandpa's candy lantern has gone dark, and a little journey brings the valley's light back home.",
+        "zh-Hans": "爷爷留下的糖灯熄了，一场小小的旅程把山谷的光重新带回家。",
+        "zh-Hant": "爺爺留下的糖燈熄了，一場小小的旅程把山谷的光重新帶回家。"
       },
       "coverImage": "GameContent/Images/candy/p01.webp",
       "pages": [
@@ -4608,9 +4608,9 @@
           "maxColumns": 7,
           "maxRows": 7,
           "caption": {
-            "en": "In the valley town's candy workshop, Honey and Grandma bake rainbow candies while children line up outside the window.",
-            "zh-Hans": "山谷小镇的糖果工坊里，小甜和奶奶烤出彩虹色的糖果，孩子们在窗外排着长队。",
-            "zh-Hant": "山谷小鎮的糖果工坊裡，小甜和奶奶烤出彩虹色的糖果，孩子們在窗外排著長隊。"
+            "en": "Under the candy workshop's lintel, Grandpa's lantern has gone dark. Honey shoulders her candy-jar backpack and sets off with the little yellow bird Tangdou to find light.",
+            "zh-Hans": "糖果工坊门楣下，爷爷留下的糖灯熄了。小甜背上糖罐背包，带着小黄鸟糖豆出发去找光。",
+            "zh-Hant": "糖果工坊門楣下，爺爺留下的糖燈熄了。小甜背上糖罐背包，帶著小黃鳥糖豆出發去找光。"
           }
         },
         {
@@ -4619,9 +4619,9 @@
           "maxColumns": 7,
           "maxRows": 7,
           "caption": {
-            "en": "Honey learns to make a new flavor. Syrup bubbles in the copper pot, and the whole shop smells sweet.",
-            "zh-Hans": "小甜学做新口味的糖，糖浆在铜锅里咕嘟咕嘟冒泡，满屋子都是甜甜的香气。",
-            "zh-Hant": "小甜學做新口味的糖，糖漿在銅鍋裡咕嘟咕嘟冒泡，滿屋子都是甜甜的香氣。"
+            "en": "The candy-wrapper windmill at the town entrance spins round, bringing the first pink glow. Honey tucks it carefully into the lantern.",
+            "zh-Hans": "镇口的糖纸风车转呀转，吹来第一片粉色的糖纸光，小甜小心地把它收进灯里。",
+            "zh-Hant": "鎮口的糖紙風車轉呀轉，吹來第一片粉色的糖紙光，小甜小心地把它收進燈裡。"
           }
         },
         {
@@ -4630,9 +4630,9 @@
           "maxColumns": 7,
           "maxRows": 8,
           "caption": {
-            "en": "But the next morning she lifts the lid for a taste: every candy has turned bitter! The children wrinkle their noses and stick out their tongues.",
-            "zh-Hans": "可第二天清晨，她揭开锅盖一尝——所有的糖果都变苦了！孩子们皱着眉直吐舌头。",
-            "zh-Hant": "可第二天清晨，她揭開鍋蓋一嘗——所有的糖果都變苦了！孩子們皺著眉直吐舌頭。"
+            "en": "In the honey-gold wheat field, bees lead her to a grain of golden light while Tangdou wobbles on a bent wheat ear.",
+            "zh-Hans": "蜂蜜色的麦田里，蜜蜂领着她找到一粒金色的光，糖豆在麦穗上摇摇晃晃。",
+            "zh-Hant": "蜂蜜色的麥田裡，蜜蜂領著她找到一粒金色的光，糖豆在麥穗上搖搖晃晃。"
           }
         },
         {
@@ -4641,9 +4641,9 @@
           "maxColumns": 7,
           "maxRows": 8,
           "caption": {
-            "en": "Orders are canceled one after another. The counter empties, Grandma sighs at the door, and the shop falls quiet.",
-            "zh-Hans": "订单一张张被退掉，柜台空了，奶奶坐在门口叹气，工坊冷清了下来。",
-            "zh-Hant": "訂單一張張被退掉，櫃檯空了，奶奶坐在門口嘆氣，工坊冷清了下來。"
+            "en": "A rainbow candy-wrapper kite carries her up the grassy hill, where a sky-blue light falls through a gap in the clouds.",
+            "zh-Hans": "草坡上放起彩虹糖纸风筝，风把她带到坡顶，云缝里落下一点天蓝色的光。",
+            "zh-Hant": "草坡上放起彩虹糖紙風箏，風把她帶到坡頂，雲縫裡落下一點天藍色的光。"
           }
         },
         {
@@ -4652,9 +4652,9 @@
           "maxColumns": 7,
           "maxRows": 9,
           "caption": {
-            "en": "At night, Honey slips into the workshop and adds something to the candy jar, looking nervous. Grandma, passing by, sees it all.",
-            "zh-Hans": "夜里，小甜悄悄溜进工坊，往糖罐里加了什么，神情紧张——这一幕被路过的奶奶看见了。",
-            "zh-Hant": "夜裡，小甜悄悄溜進工坊，往糖罐裡加了什麼，神情緊張——這一幕被路過的奶奶看見了。"
+            "en": "At the jam-river crossing, Honey rides a round-log raft as a berry-red light leaps from the reflection into her lantern.",
+            "zh-Hans": "果酱河渡口，小甜坐着圆木筏过河，莓果红的光从水面的倒影里跳进灯中。",
+            "zh-Hant": "果醬河渡口，小甜坐著圓木筏過河，莓果紅的光從水面的倒影裡跳進燈中。"
           }
         },
         {
@@ -4663,9 +4663,9 @@
           "maxColumns": 7,
           "maxRows": 9,
           "caption": {
-            "en": "Grandma confronts her. Honey can't explain, they have a big fight, and Honey runs out in tears.",
-            "zh-Hans": "奶奶质问她，小甜支支吾吾说不清楚，两人大吵一架，小甜哭着跑了出去。",
-            "zh-Hant": "奶奶質問她，小甜支支吾吾說不清楚，兩人大吵一架，小甜哭著跑了出去。"
+            "en": "Dewdrops sparkle in the mint grove; she stretches up to catch a mint-green light while Tangdou glows in a leaf-tip dewdrop.",
+            "zh-Hans": "薄荷林里露珠闪闪，她踮脚接住一片薄荷绿的光，糖豆被叶尖的露珠照得亮晶晶。",
+            "zh-Hant": "薄荷林裡露珠閃閃，她踮腳接住一片薄荷綠的光，糖豆被葉尖的露珠照得亮晶晶。"
           }
         },
         {
@@ -4674,9 +4674,9 @@
           "maxColumns": 8,
           "maxRows": 10,
           "caption": {
-            "en": "A merchant from the city wants to buy the old recipe. Grandma hesitates with the pen while the merchant opens his money box.",
-            "zh-Hans": "城里来的商人要收购老配方，奶奶犹豫着拿起笔，商人在一旁打开了钱箱。",
-            "zh-Hant": "城裡來的商人要收購老配方，奶奶猶豫著拿起筆，商人在一旁開啟了錢箱。"
+            "en": "At the dusk pumpkin-lantern market, between striped awnings and wooden stalls, the last orange-yellow light falls into her palm.",
+            "zh-Hans": "黄昏的南瓜灯集市，彩色布棚与木摊之间，最后一缕橙黄的光落到她手心。",
+            "zh-Hant": "黃昏的南瓜燈集市，彩色布棚與木攤之間，最後一縷橙黃的光落到她手心。"
           }
         },
         {
@@ -4685,9 +4685,9 @@
           "maxColumns": 8,
           "maxRows": 10,
           "caption": {
-            "en": "Honey rushes back, snatches the contract, and cries out the truth: she made the candy bitter on purpose because she didn't want Grandma to sell the shop, their home.",
-            "zh-Hans": "小甜冲了回来，一把抢走合同，喊出真相：是她故意让糖变苦，因为她不想奶奶卖掉工坊、卖掉这个家。",
-            "zh-Hant": "小甜衝了回來，一把搶走合同，喊出真相：是她故意讓糖變苦，因為她不想奶奶賣掉工坊、賣掉這個家。"
+            "en": "On the windy ridge a gust scatters every color from the lantern; candy-wrapper lights fly off and Tangdou chases after them.",
+            "zh-Hans": "风口山脊上，一阵大风把灯里的颜色全吹散了，糖纸光片四散飞走，糖豆追了上去。",
+            "zh-Hant": "風口山脊上，一陣大風把燈裡的顏色全吹散了，糖紙光片四散飛走，糖豆追了上去。"
           }
         },
         {
@@ -4696,9 +4696,9 @@
           "maxColumns": 8,
           "maxRows": 11,
           "caption": {
-            "en": "Grandma freezes, then pulls Grandpa's old ledger from under the counter. On the first page, in Grandpa's hand: candy should be sweet, home should be warm.",
-            "zh-Hans": "奶奶愣住了，从柜底翻出爷爷留下的旧账本，扉页上写着爷爷的字：糖要甜，家要暖。",
-            "zh-Hant": "奶奶愣住了，從櫃底翻出爺爺留下的舊賬本，扉頁上寫著爺爺的字：糖要甜，家要暖。"
+            "en": "In the misty morning valley, Tangdou brings back the first pink candy-wrapper light and Honey relights the lantern a little.",
+            "zh-Hans": "晨雾谷地里，糖豆叼回第一片粉色糖纸光，小甜把灯重新点亮了一点点。",
+            "zh-Hant": "晨霧谷地裡，糖豆叼回第一片粉色糖紙光，小甜把燈重新點亮了一點點。"
           }
         },
         {
@@ -4707,9 +4707,9 @@
           "maxColumns": 8,
           "maxRows": 11,
           "caption": {
-            "en": "The merchant closes his money box and tears up the contract in front of everyone. He'll pay to renovate the shop instead of buying it.",
-            "zh-Hans": "商人合上钱箱，当着大家的面撕掉合同，决定出钱帮工坊翻新，而不是买走它。",
-            "zh-Hant": "商人合上錢箱，當著大家的面撕掉合同，決定出錢幫工坊翻新，而不是買走它。"
+            "en": "On a starry hillside the town's children arrive with their own little lanterns, and together they put the colors back.",
+            "zh-Hans": "星夜山坡上，镇里的孩子们举着自己的小灯赶来，大家把颜色一片片补回糖灯。",
+            "zh-Hant": "星夜山坡上，鎮裡的孩子們舉著自己的小燈趕來，大家把顏色一片片補回糖燈。"
           }
         },
         {
@@ -4718,9 +4718,9 @@
           "maxColumns": 8,
           "maxRows": 12,
           "caption": {
-            "en": "On Candy Lantern Day, candy lanterns line the streets, and Honey leads the parade with the biggest one.",
-            "zh-Hans": "糖果灯节那天，糖果做的灯笼挂满街道，小甜举着最大的糖灯笼走在队伍最前面。",
-            "zh-Hant": "糖果燈節那天，糖果做的燈籠掛滿街道，小甜舉著最大的糖燈籠走在隊伍最前面。"
+            "en": "On the cobblestone road home, twelve candy lanterns light up one by one, with Honey leading and holding the largest.",
+            "zh-Hans": "回镇的石板路上，十二盏糖灯一盏接一盏亮起，小甜举着最大的那盏走在最前面。",
+            "zh-Hant": "回鎮的石板路上，十二盞糖燈一盞接一盞亮起，小甜舉著最大的那盞走在最前面。"
           }
         },
         {
@@ -4729,9 +4729,9 @@
           "maxColumns": 9,
           "maxRows": 12,
           "caption": {
-            "en": "The workshop reopens with a longer line than ever. Grandma and Honey hand out candy at the door, Grandpa's photo smiling from the wall.",
-            "zh-Hans": "工坊重新开业，队伍排得比以前更长，奶奶和小甜在门口笑着分糖，爷爷的照片挂在墙上。",
-            "zh-Hant": "工坊重新開業，隊伍排得比以前更長，奶奶和小甜在門口笑著分糖，爺爺的照片掛在牆上。"
+            "en": "The largest rainbow lantern hangs back above the workshop door, the valley's lamp road reaches the far mountains, and Grandpa's little picture is by the door.",
+            "zh-Hans": "最大的彩虹糖灯重新挂回工坊门楣，整条山谷的灯路亮到远山，爷爷的小画挂在门边。",
+            "zh-Hant": "最大的彩虹糖燈重新掛回工坊門楣，整條山谷的燈路亮到遠山，爺爺的小畫掛在門邊。"
           }
         }
       ]
