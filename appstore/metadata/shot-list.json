@@ -1,0 +1,127 @@
+{
+  "note": "10 张截屏的叙事顺序（前 3 张会出现在搜索结果，决定转化率）= ASC 每个设备尺寸的上限。首页 1 + 故事路线 1 + 拼图中 4 种画风 + 拼图完成 3 种画风 + 阅读故事 1。ui 字段决定渲染哪个界面，theme/page 决定用哪张真实插画；文案叠加在顶部文案带，界面本身按设备 pt 宽度自适应（>= 840pt 走左右分栏）。",
+  "shots": [
+    {
+      "id": 1,
+      "ui": "library",
+      "theme": "moonpost",
+      "page": 1,
+      "screen": "StoryLibraryView 首页故事书库（卡片网格、进度数字、设置齿轮）",
+      "purpose": "Hero Shot：立刻说明这是「有故事的拼图」，不是普通拼图",
+      "zh-Hans": {"headline": "一本本温柔故事，等你拼完", "subline": "一关一幅画，拼好一页故事"},
+      "zh-Hant": {"headline": "一本本溫柔故事，等你拼完", "subline": "一關一幅畫，拼好一頁故事"},
+      "en-US": {"headline": "Cozy stories, waiting to be pieced together", "subline": "One puzzle, one page of the story"}
+    },
+    {
+      "id": 2,
+      "ui": "story-path",
+      "theme": "moonpost",
+      "page": 1,
+      "screen": "StoryDetailView 故事路径（章节缩略图、进度条、已完成星标）",
+      "purpose": "展示内容体量与进度感",
+      "zh-Hans": {"headline": "一路拼，一路读到结局", "subline": "网格从 7×7 慢慢升到 9×12"},
+      "zh-Hant": {"headline": "一路拼，一路讀到結局", "subline": "網格從 7×7 慢慢升到 9×12"},
+      "en-US": {"headline": "Puzzle your way to the ending", "subline": "From 7x7 to 9x12, gently harder"}
+    },
+    {
+      "id": 3,
+      "ui": "puzzle",
+      "theme": "moonpost",
+      "page": 5,
+      "screen": "PuzzleView 拼图进行中（月亮邮局 · 青绿夜色，碎片 / HUD / 操作按钮可见）",
+      "purpose": "核心玩法实拍，前 3 张里必须有真实游戏画面",
+      "zh-Hans": {"headline": "拖动碎片，把画面拼回来", "subline": "自动保存，随时退出随时继续"},
+      "zh-Hant": {"headline": "拖動碎片，把畫面拼回來", "subline": "自動保存，隨時退出隨時繼續"},
+      "en-US": {"headline": "Swap the pieces, restore the art", "subline": "Auto-saved. Pick up right where you left off"}
+    },
+    {
+      "id": 4,
+      "ui": "puzzle",
+      "theme": "glowcart",
+      "page": 4,
+      "screen": "PuzzleView 拼图进行中（拾光号的移动图书馆 · 暖金灯光）",
+      "purpose": "不同画风 1：证明每个故事都有独立插画风格",
+      "zh-Hans": {"headline": "换个故事，换个天空", "subline": "每本绘本都有自己的配色"},
+      "zh-Hant": {"headline": "換個故事，換個天空", "subline": "每本繪本都有自己的配色"},
+      "en-US": {"headline": "A new story, a new palette", "subline": "Every book is drawn in its own style"}
+    },
+    {
+      "id": 5,
+      "ui": "puzzle",
+      "theme": "tidegarden",
+      "page": 3,
+      "screen": "PuzzleView 拼图进行中（潮汐花园 · 蓝紫夜访）",
+      "purpose": "不同画风 2 + 无压力定位",
+      "zh-Hans": {"headline": "不必赶时间，慢慢拼", "subline": "无广告、无计时压力、无内购"},
+      "zh-Hant": {"headline": "不必趕時間，慢慢拼", "subline": "無廣告、無計時壓力、無內購"},
+      "en-US": {"headline": "No rush, just piece by piece", "subline": "No ads, no timer pressure, no in-app purchases"}
+    },
+    {
+      "id": 6,
+      "ui": "puzzle",
+      "theme": "amberwood",
+      "page": 7,
+      "screen": "PuzzleView 拼图进行中（琥珀林 · 橙棕秋色，预览 / 提示 / 重排按钮可见）",
+      "purpose": "不同画风 3 + 辅助功能，降低难度顾虑",
+      "zh-Hans": {"headline": "卡住了？看一眼原图", "subline": "提示、重排，随时切换"},
+      "zh-Hant": {"headline": "卡住了？看一眼原圖", "subline": "提示、重排，隨時切換"},
+      "en-US": {"headline": "A gentle hint when you need one", "subline": "Preview or shuffle, anytime"}
+    },
+    {
+      "id": 7,
+      "ui": "complete",
+      "theme": "summertrain",
+      "page": 11,
+      "screen": "CompletionSheet 完成面板（晚霞列车 · 橘粉晚霞，完整插画 + 星级 + 步数/用时/连击）",
+      "purpose": "情绪高点，展示成就感与精美插画",
+      "zh-Hans": {"headline": "拼好的那一刻，故事亮起来", "subline": "星级、步数、最佳连击都替你记着"},
+      "zh-Hant": {"headline": "拼好的那一刻，故事亮起來", "subline": "星級、步數、最佳連擊都替你記著"},
+      "en-US": {"headline": "The moment the picture comes alive", "subline": "Stars, moves and best combo, all remembered"}
+    },
+    {
+      "id": 8,
+      "ui": "complete",
+      "theme": "scarves",
+      "page": 9,
+      "screen": "CompletionSheet 完成面板（小熊的暖围巾铺 · 暖黄油彩，含保存到相册按钮）",
+      "purpose": "不同画风完成图 1 + 唯一系统权限的用途",
+      "zh-Hans": {"headline": "每一幅完成图，都值得收藏", "subline": "点一下，就能留进相册"},
+      "zh-Hant": {"headline": "每一幅完成圖，都值得收藏", "subline": "點一下，就能留進相簿"},
+      "en-US": {"headline": "Every finished picture is worth keeping", "subline": "One tap to save it to Photos"}
+    },
+    {
+      "id": 9,
+      "ui": "complete",
+      "theme": "cloudwhale",
+      "page": 6,
+      "screen": "CompletionSheet 完成面板（云朵上的鲸鱼 · 淡蓝云海，含阅读故事入口）",
+      "purpose": "不同画风完成图 2 + 引出阅读页",
+      "zh-Hans": {"headline": "拼完一页，读一页故事", "subline": "完整绘本在书页里等你"},
+      "zh-Hant": {"headline": "拼完一頁，讀一頁故事", "subline": "完整繪本在書頁裡等你"},
+      "en-US": {"headline": "Finish a page, read a page", "subline": "The full storybook is waiting"}
+    },
+    {
+      "id": 10,
+      "ui": "reader",
+      "theme": "moonpost",
+      "page": 3,
+      "screen": "StoryReaderView 阅读故事（黑色全屏、插画、页码与一句话剧情）",
+      "purpose": "收尾：说明「拼图」只是入口，绘本才是终点",
+      "zh-Hans": {"headline": "把拼好的画，读成故事", "subline": "一页插画，一句话剧情"},
+      "zh-Hant": {"headline": "把拼好的畫，讀成故事", "subline": "一頁插畫，一句話劇情"},
+      "en-US": {"headline": "Turn the pictures into a story", "subline": "One illustration, one line of the tale"}
+    }
+  ],
+  "appPreview": {
+    "duration": "20 秒",
+    "format": "H.264 .mp4, 886 x 1920（竖屏）, 30 fps, 10-12 Mbps, AAC 256 kbps / 44.1 kHz 立体声, <= 500 MB",
+    "posterFrame": "第 5 秒",
+    "scenes": [
+      "0-3s：首页故事卡片缓缓滑过，出现故事数量与进度数字（无声也能看懂）",
+      "3-7s：点开《月亮邮局与遗落的梦》，故事路径上 12 个缩略图依次亮起",
+      "7-13s：进入拼图板，手指拖动交换碎片，连击提示与进度线变化",
+      "13-17s：最后一块归位，完整插画亮起，完成面板与星级浮现",
+      "17-20s：点「保存到相册」→ 成功提示 → 回到书库，淡出到品牌收尾"
+    ]
+  }
+}

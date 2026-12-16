@@ -1,0 +1,70 @@
+{
+  "app": {
+    "name_in_app": "Puzzle Tales / 拼图故事 / 拼圖故事",
+    "bundle_id": "com.woodystudio.PuzzleTales",
+    "sku_suggested": "PUZZLETALES-IOS-001",
+    "version": "1.0",
+    "build": "4",
+    "min_os": "iOS 26.0",
+    "devices": "iPhone + iPad (TARGETED_DEVICE_FAMILY = 1,2)，另适配 iPhone Duo 折叠屏",
+    "primary_language_recommended": "English (U.S.)",
+    "additional_localizations": ["Chinese (Simplified)", "Chinese (Traditional)"],
+    "in_app_languages": ["en", "en-US", "zh-Hans", "zh-Hant", "zh-Hant-HK", "zh-Hant-TW"],
+    "content": "32 个故事 / 378 关 / 三语标题、副标题与逐页剧情文案 / 800×1200 WebP 插画"
+  },
+  "locales": {
+    "en-US": {
+      "name": "Puzzle Tales: Cozy Jigsaw",
+      "name_alt": "Puzzle Tales: Story Jigsaw",
+      "subtitle": "Offline Brain Teasers, No Ads",
+      "promotional_text": "New: The Moon Post Office and the Lost Dreams — 12 new pages to piece together. 32 stories, 378 puzzles, fully offline, no ads, no sign-in. Turn on the music and unwind.",
+      "keywords": "storybook,illustration,picture,art,relax,calm,mindful,chapter,tile,swap,hint,star,family,kids,photo",
+      "support_url": "https://woodyyan.github.io/PuzzleTales/support/",
+      "privacy_policy_url": "https://woodyyan.github.io/PuzzleTales/privacy/",
+      "marketing_url": "https://woodyyan.github.io/PuzzleTales/",
+      "copyright": "© 2026 Woody Studio. All rights reserved."
+    },
+    "zh-Hans": {
+      "name": "拼图故事：治愈系绘本解谜",
+      "name_alt_for_mainland_china": "拼图故事",
+      "subtitle": "离线单机·无广告·益智解谜",
+      "promotional_text": "新增《月亮邮局与遗落的梦》12 页温柔故事。32 个故事、378 关，插画拼图 + 一句话剧情；完全离线、无广告、无需登录。打开背景音乐，慢慢拼。",
+      "keywords": "插画,益智,休闲,放松,静心,图画,碎片,闯关,星级,相册,儿童,亲子,脑力,单机",
+      "support_url": "https://woodyyan.github.io/PuzzleTales/support/",
+      "privacy_policy_url": "https://woodyyan.github.io/PuzzleTales/privacy/",
+      "marketing_url": "https://woodyyan.github.io/PuzzleTales/",
+      "copyright": "© 2026 Woody Studio. 保留所有权利。"
+    },
+    "zh-Hant": {
+      "name": "拼圖故事：療癒系繪本解謎",
+      "subtitle": "離線單機·無廣告·益智解謎",
+      "promotional_text": "新增《月亮郵局與遺落的夢》12 頁溫柔故事。32 個故事、378 關，插畫拼圖 + 一句話劇情；完全離線、無廣告、無需登入。打開背景音樂，慢慢拼。",
+      "keywords": "插畫,益智,休閒,放鬆,靜心,圖畫,碎片,闖關,星級,相簿,兒童,親子,腦力,單機",
+      "support_url": "https://woodyyan.github.io/PuzzleTales/support/",
+      "privacy_policy_url": "https://woodyyan.github.io/PuzzleTales/privacy/",
+      "marketing_url": "https://woodyyan.github.io/PuzzleTales/",
+      "copyright": "© 2026 Woody Studio. 保留所有權利。"
+    }
+  },
+  "descriptions": {
+    "_note": "完整描述见 metadata/<locale>.md 的「描述」段落；此处仅标注字段位置。"
+  },
+  "compliance": {
+    "app_privacy": "不收集任何数据（No data collected）。无网络请求、无第三方 SDK、无广告、无分析；UserDefaults 进度与设置仅存本机；Photos 仅 add-only 写入，不读取相册。",
+    "export_compliance": "Info.plist 已含 ITSAppUsesNonExemptEncryption = NO → App Store Connect 不再弹出出口合规问卷；若仍询问，选择「否 / 未使用非豁免加密」。",
+    "age_rating": "4+（问卷全部回答「无」：无暴力、无恐怖、无成人主题、无赌博/开箱、无 UGC、无社交功能、无消息聊天、无广告、无不受限网页访问、无医疗健康主题、无应用内控制需求）。2026 年 9 月起必答的「社交媒体功能」题选「否」。",
+    "content_rights": "所有插画为本项目自有 AI 生成素材，故事与文案为原创，不含第三方 IP、音乐版权或受保护内容；商店文案不得出现「你的名字 / 新海诚」等第三方作品名称。",
+    "categories": "主类别：游戏 > 益智解谜；次要类别：游戏 > 家庭（可选）。",
+    "game_center": "不启用（代码未集成）。",
+    "in_app_purchases": "无。",
+    "price": "免费（Price Tier 0）。",
+    "availability": "建议首发勾选除中国大陆外的所有国家/地区；中国大陆上架需额外资质，见手册「合规信息」。",
+    "mainland_china": "游戏类 App 在中国大陆供应需：① App ICP 备案号（末尾带 A，且简体中文 App 名称须与备案名完全一致）② 网络游戏出版物号（版号 / ISBN）及批复文件、营业执照。无资质时须在「定价与供应范围」取消中国大陆勾选。",
+    "review": {
+      "sign_in_required": "否（无账号体系）",
+      "contact": "姓名 / 电话（+86 …）/ 邮箱：需用户填写",
+      "notes": "见 metadata/review-notes.md（中英两版，≤4000 字节）",
+      "attachments": "可选：插画版权与 AI 生成素材权利说明（1 页 PDF）"
+    }
+  }
+}

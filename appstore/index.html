@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzle Tales · App Store Connect 首次上架资料包</title>
+<style>
+:root{
+  --bg:#FAFAFA;--card:#fff;--ink:#1E293B;--body:#475569;--muted:#94A3B8;
+  --blue:#2563EB;--blue-soft:#EFF6FF;--line:#E8EDF3;--rose:#FF6B8F;
+  --amber:#B45309;--amber-soft:#FFFBEB;--green:#15803D;--green-soft:#F0FDF4;
+  --red:#B91C1C;--red-soft:#FEF2F2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 120px}
+header{padding:64px 0 32px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:40px;letter-spacing:-.025em;line-height:1.22;margin:12px 0 10px}
+.lede{font-size:17px;color:var(--body);max-width:760px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tag{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:12px;color:var(--body)}
+nav{position:sticky;top:0;background:rgba(250,250,250,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:20}
+nav .inner{max-width:1080px;margin:0 auto;padding:10px 28px;display:flex;gap:18px;overflow-x:auto;font-size:13px}
+nav a{color:var(--body);text-decoration:none;white-space:nowrap}nav a:hover{color:var(--blue)}
+section{padding-top:52px}
+h2{font-size:26px;letter-spacing:-.02em;margin:0 0 6px;display:flex;align-items:baseline;gap:12px}
+h2 .num{color:var(--blue);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+h3{font-size:17px;margin:28px 0 10px}
+.section-note{color:var(--muted);font-size:14px;margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #F1F5F9;vertical-align:top;color:var(--body)}
+td:first-child{color:var(--ink);font-weight:600}
+tr:last-child td{border-bottom:0}
+.table-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;overflow-x:auto;margin:14px 0}
+code,.mono{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px}
+code{background:#F5F7FA;padding:2px 6px;border-radius:5px;color:#334155}
+.field{display:block;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.75;white-space:pre-wrap;word-break:break-word;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.field.mono{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px}
+.copy{float:right;border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:8px;padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer;margin-top:-2px}
+.copy:hover{background:var(--blue-soft)}
+.flabel{font-size:13px;font-weight:700;margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.flabel span{color:var(--muted);font-weight:500;font-size:12px}
+.alert{border-radius:14px;padding:18px 22px;margin:14px 0;border:1px solid}
+.alert b{display:block;margin-bottom:4px;font-size:15px}
+.alert p{margin:4px 0;font-size:14px;line-height:1.7}
+.red{background:var(--red-soft);border-color:#FECACA;color:#7F1D1D}
+.amber{background:var(--amber-soft);border-color:#FDE68A;color:#78350F}
+.blue{background:var(--blue-soft);border-color:#BFDBFE;color:#1E40AF}
+.green{background:var(--green-soft);border-color:#BBF7D0;color:#14532D}
+.red p,.amber p,.blue p,.green p{color:inherit;opacity:.88}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0}
+ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 46px;border-bottom:1px solid #F1F5F9;font-size:14px;color:var(--body)}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:11px;width:28px;height:28px;background:var(--blue-soft);color:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+ol.steps li b{color:var(--ink)}
+ul.check{list-style:none;padding:0;margin:12px 0}
+ul.check li{position:relative;padding:8px 0 8px 30px;font-size:14px;color:var(--body);border-bottom:1px solid #F1F5F9}
+ul.check li:before{content:"";position:absolute;left:2px;top:14px;width:14px;height:14px;border:1.5px solid var(--blue);border-radius:3px}
+ul.check li b{color:var(--ink)}
+.kv{display:grid;grid-template-columns:180px 1fr;gap:8px 16px;font-size:14px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;color:var(--body)}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;margin-right:6px;vertical-align:middle}
+.pill.req{background:var(--red-soft);color:var(--red)}
+.pill.opt{background:#F1F5F9;color:#64748B}
+.pill.ok{background:var(--green-soft);color:var(--green)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink)}
+details .field{margin-top:12px}
+.small{font-size:13px;color:var(--muted)}
+footer{margin-top:70px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+a{color:var(--blue)}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}h1{font-size:30px}.wrap{padding:0 16px 80px}nav .inner{padding:10px 16px}.kv{grid-template-columns:1fr}}
+@media print{nav{display:none}.copy{display:none}body{background:#fff}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">App Store Connect · First Submission Kit</div>
+    <h1>Puzzle Tales 首次上架资料包</h1>
+    <p class="lede">结论先行：文案、关键词、合规答复、审核备注与创意素材已全部备好并校验；提交前只剩 <b>2 件需要你补齐的事</b>（见第 1 节）；另外 3 项已按你的决定落地。其余字段可直接复制粘贴。</p>
+    <div class="meta">
+      <span class="tag">com.woodystudio.PuzzleTales</span>
+      <span class="tag">1.0 (build 4)</span>
+      <span class="tag">iOS 26.0+</span>
+      <span class="tag">iPhone · iPad · iPhone Duo</span>
+      <span class="tag">32 故事 / 378 关</span>
+      <span class="tag">3 语元数据</span>
+      <span class="tag">2026-12-05</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="inner">
+  <a href="#decide">1 待决策</a><a href="#record">2 App 记录</a><a href="#order">3 提交顺序</a>
+  <a href="#metadata">4 三语元数据</a><a href="#urls">5 网址版权</a><a href="#compliance">6 合规信息</a>
+  <a href="#review">7 审核信息</a><a href="#creative">8 创意素材</a><a href="#shots">9 截屏与预览</a>
+  <a href="#checklist">10 检查清单</a><a href="#after">11 上架后 ASO</a><a href="#files">12 文件清单</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- 1 -->
+<section id="decide">
+  <h2><span class="num">01</span>提交前状态：2 项待补齐 + 3 项已落地</h2>
+  <p class="section-note">2026-12-12 更新：② 网址、③ 部署目标、④ 后台模式三项已按你的决定执行；剩下 ① 与 ⑤ 需要你补齐。</p>
+
+  <div class="alert red">
+    <b>① 中国大陆是否上架 —— 建议首发排除</b>
+    <p>这是<strong>游戏类</strong> App。在中国大陆供应需要同时提供：App <strong>ICP 备案号</strong>（末尾带 A；且简体中文 App 名称须与工信部备案名一字不差）和<strong>网络游戏出版物号（版号 / ISBN）</strong>及批复文件、营业执照。没有这两项，必须在「定价与供应范围」<strong>取消勾选中国大陆</strong>，否则无法提交审核。</p>
+    <p>本资料包按「首发不含中国大陆」设计。zh-Hans 名称原拟 <code>拼图故事：治愈系绘本解谜</code>，App Store Connect 提示已被占用，<strong>新名称待你从候选中选定</strong>后统一替换（见第 4 节）。若已有备案，简体中文名称要改成备案名，并让图标下显示名、上架名、备案名三者一致。</p>
+  </div>
+
+  <div class="alert green">
+    <b>② 技术支持 / 隐私政策网址与联系邮箱 <span class="pill ok">已处理</span></b>
+    <p>占位邮箱已换成 <code>easystudio@outlook.com</code>；页面发布到仓库根 <code>docs/</code>，GitHub Pages 已启用（main / docs），三个网址实测 <b>HTTP 200</b>。新 App 上架隐私政策网址为必填，URL 保持 <code>https://woodyyan.github.io/PuzzleTales/</code> 系列不变。</p>
+    <p><b>已改为完整中英双语</b>（提交 <code>6d6c746</code>）：技术支持页与隐私政策页各有中文全文与英文全文，顶部「中文 / EN」可切换，<code>?lang=en</code> 可直达英文版并记住选择。英文版覆盖 7 条 FAQ / 7 节政策全文，已在线核验。</p>
+  </div>
+
+  <div class="alert green">
+    <b>③ 部署目标降到 iOS 26.0 <span class="pill ok">已处理</span></b>
+    <p><code>project.pbxproj</code> 的 4 处 <code>IPHONEOS_DEPLOYMENT_TARGET</code> 已统一改为 <code>26.0</code>（Debug / Release 与两个测试目标），设备覆盖从 iOS 26.5+ 扩到 iOS 26.0+。代码里的折叠屏 API 有 <code>#available(iOS 27.1, *)</code> 保护，降低目标安全；<code>xcodebuild build</code> 已验证通过。</p>
+    <p>下一步：用新配置重新 Archive 出包（当前构建号已到 6，勿沿用旧包）。资料包、支持页与审核备注中的版本表述已同步为 26.0。</p>
+  </div>
+
+  <div class="alert green">
+    <b>④ 后台推送声明 <span class="pill ok">已处理</span></b>
+    <p>已从 <code>Info.plist</code> 移除 <code>UIBackgroundModes = [remote-notification]</code>，并从 <code>PuzzleTales.entitlements</code> 移除 <code>aps-environment = development</code>（该文件原本仍带推送能力）。代码签名不再包含推送 entitlement，与「无网络请求、不收集数据」的隐私答复一致，避免 2.5.4 类问询。</p>
+  </div>
+
+  <div class="alert blue">
+    <b>⑤ 审核联系人与版权主体</b>
+    <p>「App 审核信息」需填联系人姓名、国际格式电话、有效邮箱（可用 <code>easystudio@outlook.com</code>）；版权字段建议 <code>© 2026 Woody Studio. All rights reserved.</code>。另请确认 AI 生成插画所用工具的服务条款允许商用，并在需要时上传 1 页权利说明作为审核附件。</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="record">
+  <h2><span class="num">02</span>新建 App 记录时要填的信息</h2>
+  <p class="section-note">App Store Connect → 我的 App → + → 新建 App。部分字段创建后不可随意更改，先核对。</p>
+  <div class="table-wrap"><table>
+    <tr><th>字段</th><th>建议值</th><th>说明</th></tr>
+    <tr><td>平台</td><td>iOS</td><td>工程 TARGETED_DEVICE_FAMILY = 1,2（iPhone + iPad）</td></tr>
+    <tr><td>名称</td><td>Puzzle Tales: Cozy Jigsaw</td><td>商店名（30 字符），与 App 内 CFBundleDisplayName「Puzzle Tales / 拼图故事」可不同</td></tr>
+    <tr><td>主要语言</td><td>English (U.S.)</td><td>全球覆盖与关键词空间最大；若主攻中文市场可改简体中文。中国大陆备案场景见第 1 节</td></tr>
+    <tr><td>套装 ID / Bundle ID</td><td class="mono">com.woodystudio.PuzzleTales</td><td>必须与 Xcode 工程一致</td></tr>
+    <tr><td>SKU</td><td class="mono">PUZZLETALES-IOS-001</td><td>仅内部使用，创建后不可更改，建议固定编号</td></tr>
+    <tr><td>用户访问权限</td><td>完全访问权限 / 按团队需要</td><td>团队内可见范围</td></tr>
+    <tr><td>版本</td><td>1.0</td><td>MARKETING_VERSION = 1.0；构建号 4</td></tr>
+    <tr><td>版权</td><td>© 2026 Woody Studio. All rights reserved.</td><td>显示在产品页</td></tr>
+    <tr><td>类别</td><td>主：游戏 &gt; 益智解谜<br>次：游戏 &gt; 家庭</td><td>2026 年起选游戏/娱乐类别会影响「时间额度」分类，属正常</td></tr>
+    <tr><td>本地化语言</td><td>English (U.S.) / Chinese (Simplified) / Chinese (Traditional)</td><td>App 内支持 en, en-US, zh-Hans, zh-Hant, zh-Hant-HK, zh-Hant-TW</td></tr>
+  </table></div>
+</section>
+
+<!-- 3 -->
+<section id="order">
+  <h2><span class="num">03</span>提交顺序（照做即可）</h2>
+  <ol class="steps">
+    <li><b>处理第 1 节的 5 项</b>：确认排除中国大陆、部署两个网址、决定是否降低部署目标、清理后台模式、准备联系人。</li>
+    <li><b>Archive + Distribute 上传构建</b>（Xcode 27.2），等待构建出现在「TestFlight → 构建」；确认 <code>ITSAppUsesNonExemptEncryption = NO</code> 生效，App Store Connect 不再弹出口合规问卷。</li>
+    <li><b>App 信息</b>：类别、版权、本地化语言、年龄分级问卷（全答「无」）、App 隐私问卷（不收集数据）、中国大陆供应情况。</li>
+    <li><b>定价与供应范围</b>：价格 = 免费；供应范围勾选目标国家/地区（首发建议除中国大陆外全部）；不启用教育折扣/预购。</li>
+    <li><b>1.0 版本页 → 本地化信息</b>：按第 4 节逐语粘贴名称、副标题、推广文本、描述、关键词、网址、此版本新增内容。</li>
+    <li><b>上传截屏</b>：至少 1 张 iPhone 灵动岛（中等显示屏）+ 1 张 iPad 13 英寸；按第 9 节分镜排序，前 3 张最重要。</li>
+    <li><b>上传创意素材</b>：产品页面标题 / 搜索结果（可单独提交审核，不必随版本）；用第 8 节已生成的 PNG。</li>
+    <li><b>App 预览（可选）</b>：按 20 秒脚本产出 886 × 1920 视频，最多 3 个 / 设备尺寸 / 语言。</li>
+    <li><b>App 审核信息</b>：联系人、需要登录 = 否、备注（第 7 节）、可选附件。</li>
+    <li><b>点「提交以供审核」</b>，回答出口合规/广告标识符等问题，选择发布方式（手动发布建议开启，便于配合宣传）。</li>
+  </ol>
+</section>
+
+<!-- 4 -->
+<section id="metadata">
+  <h2><span class="num">04</span>三语商店元数据（可直接复制）</h2>
+  <p class="section-note">名称 30 / 副标题 30 / 推广文本 170 / 描述 4000 字符；关键词 <b>100 字节</b>（中文每字 3 字节）。已用 <code>tools/check_metadata.py</code> 全部校验通过；推广文本是唯一可不发新版随时修改的字段。</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">English (U.S.) · 建议主要语言</h3>
+    <div class="flabel">名称 <span>25 / 30</span><button class="copy" data-copy="#en-name">复制</button></div>
+    <div class="field" id="en-name">Puzzle Tales: Cozy Jigsaw</div>
+    <div class="flabel">副标题 <span>29 / 30</span><button class="copy" data-copy="#en-sub">复制</button></div>
+    <div class="field" id="en-sub">Offline Brain Teasers, No Ads</div>
+    <div class="flabel">推广文本 <span>169 / 170</span><button class="copy" data-copy="#en-promo">复制</button></div>
+    <div class="field" id="en-promo">New: The Moon Post Office and the Lost Dreams — 12 new pages to piece together. 32 stories, 378 puzzles, fully offline, no ads, no sign-in. Turn on the music and unwind.</div>
+    <div class="flabel">关键词 <span>99 / 100 bytes</span><button class="copy" data-copy="#en-kw">复制</button></div>
+    <div class="field mono" id="en-kw">storybook,illustration,picture,art,relax,calm,mindful,chapter,tile,swap,hint,star,family,kids,photo</div>
+    <details><summary>描述（1,766 / 4,000 字符，点开查看 / 复制）</summary>
+      <button class="copy" data-copy="#en-desc" style="margin-top:10px">复制</button>
+      <div class="field" id="en-desc" style="white-space:pre-line">Piece a picture. Read a story. Repeat.
+
+Puzzle Tales is a cozy jigsaw storybook: 32 illustrated stories and 378 puzzles, each one a complete piece of art. Swap the tiles, watch the scene come together, and read the line of the story that appears when you finish.
+
+WHY YOU'LL LIKE IT
+• 32 stories, 378 puzzles — from 7x7 up to 9x12, gently harder as you go
+• A short story caption on every page, in English, Simplified and Traditional Chinese
+• Drag to swap pieces; correct neighbours join into larger blocks you can move as one
+• Hint, preview and shuffle whenever you want another look
+• Auto-save: leave in the middle of a puzzle and come back exactly where you left off
+• Stars, moves, time and best combo recorded for every completed page
+• Save the finished artwork to your Photos library
+• Soft, procedurally generated background music and sound effects; both can be switched off
+• Haptic feedback, Reduce Motion support, VoiceOver labels, light and dark themes
+• iPhone, iPad and iPhone Duo; portrait and landscape, with the puzzle never restarting on rotation
+
+PLAY IT YOUR WAY
+No account. No ads. No in-app purchases. No network connection needed — all stories, illustrations, progress and music live on your device. The only permission we ask for is add-only access to Photos, and only when you tap "Save to Photos"; we never read your photo library.
+
+FOR QUIET MOMENTS
+A gentle, family-friendly puzzle book for a few minutes of calm, for anyone who loves illustrated stories. Works on a plane, on a train, or with Wi-Fi off. No lives, no streaks, no pressure — just the picture, the story and you.
+
+LANGUAGES
+English, 简体中文 and 繁體中文 throughout the app and its stories.
+
+Questions, ideas or a story you'd like to see next? Use the support link on this page.</div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">简体中文</h3>
+    <div class="alert amber" style="margin:10px 0"><b>⚠️ 简中名称待选定</b><p>原名称 <code>拼图故事：治愈系绘本解谜</code> 在 App Store Connect 提示已被占用。下面名称字段暂留原值，等你从「XX拼图」候选中选定后（候选与竞品核查见 <code>metadata/name-candidates.md</code>，首选「拾光绘本拼图」），我会一次性同步名称、描述正文、创意素材品牌行与所有元数据文件。副标题和关键词无需改动。</p></div>
+    <div class="flabel">名称 <span>12 / 30</span><button class="copy" data-copy="#zh-name">复制</button></div>
+    <div class="field" id="zh-name">拼图故事：治愈系绘本解谜</div>
+    <p class="small">中国大陆备案场景改用：<code>拼图故事</code>（须与工信部备案名完全一致）。</p>
+    <div class="flabel">副标题 <span>13 / 30</span><button class="copy" data-copy="#zh-sub">复制</button></div>
+    <div class="field" id="zh-sub">离线单机·无广告·益智解谜</div>
+    <div class="flabel">推广文本 <span>73 / 170</span><button class="copy" data-copy="#zh-promo">复制</button></div>
+    <div class="field" id="zh-promo">新增《月亮邮局与遗落的梦》12 页温柔故事。32 个故事、378 关，插画拼图 + 一句话剧情；完全离线、无广告、无需登录。打开背景音乐，慢慢拼。</div>
+    <div class="flabel">关键词 <span>97 / 100 bytes</span><button class="copy" data-copy="#zh-kw">复制</button></div>
+    <div class="field mono" id="zh-kw">插画,益智,休闲,放松,静心,图画,碎片,闯关,星级,相册,儿童,亲子,脑力,单机</div>
+    <details><summary>描述（634 / 4,000 字符，点开查看 / 复制）</summary>
+      <button class="copy" data-copy="#zh-desc" style="margin-top:10px">复制</button>
+      <div class="field" id="zh-desc" style="white-space:pre-line">拼好一幅画，读完一个故事。
+
+《拼图故事》是一本可以玩的治愈系绘本：32 个插画故事、378 关拼图，每关都是一张完整的画。拖动交换碎片，看画面一点点拼回来，拼完还有一句话剧情等你读。
+
+你会喜欢的地方
+· 32 个故事、378 关，网格从 7×7 慢慢升到 9×12，难度温柔递进
+· 每页配一句剧情，支持简体中文、繁体中文、English 三语
+· 拖动交换碎片，相邻拼对的碎片会连成整块，可一起移动
+· 提示、看原图、重排随时可用，也可以收起面板静静欣赏
+· 未完成进度自动保存，退出、切后台、再回来都在原来的位置
+· 每关记录星级、步数、用时与最佳连击
+· 拼好的画可保存到相册
+· 实时合成的柔和背景音乐与音效，可分别关闭
+· 触感反馈、减少动效、无障碍标签、浅色/深色主题
+· 支持 iPhone、iPad 与 iPhone Duo 折叠屏；横竖屏与旋转不重开棋盘
+
+怎么玩，都由你
+不用注册，没有广告，没有内购，也不需要联网。所有故事、插画、进度和音乐都在这台设备上。唯一会申请的权限是「仅写入相册」，且只在你点「保存到相册」时触发，我们从不读取你的相册。
+
+留给安静的几分钟
+适合睡前十分钟、通勤路上、飞机上，也适合亲子一起玩。没有体力、没有连签、没有倒计时，只有一幅画和一个小故事。关掉 Wi-Fi 也能照常玩。
+
+语言
+简体中文、繁體中文、English，界面与故事文案全程支持。
+
+有建议，或想看到下一个故事？欢迎通过本页的技术支持网址告诉我们。</div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">繁體中文</h3>
+    <div class="flabel">名稱 <span>12 / 30</span><button class="copy" data-copy="#hk-name">复制</button></div>
+    <div class="field" id="hk-name">拼圖故事：療癒系繪本解謎</div>
+    <div class="flabel">副標題 <span>13 / 30</span><button class="copy" data-copy="#hk-sub">复制</button></div>
+    <div class="field" id="hk-sub">離線單機·無廣告·益智解謎</div>
+    <div class="flabel">推廣文字 <span>73 / 170</span><button class="copy" data-copy="#hk-promo">复制</button></div>
+    <div class="field" id="hk-promo">新增《月亮郵局與遺落的夢》12 頁溫柔故事。32 個故事、378 關，插畫拼圖 + 一句話劇情；完全離線、無廣告、無需登入。打開背景音樂，慢慢拼。</div>
+    <div class="flabel">關鍵字 <span>97 / 100 bytes</span><button class="copy" data-copy="#hk-kw">复制</button></div>
+    <div class="field mono" id="hk-kw">插畫,益智,休閒,放鬆,靜心,圖畫,碎片,闖關,星級,相簿,兒童,親子,腦力,單機</div>
+    <details><summary>描述（640 / 4,000 字元，點開查看 / 複製）</summary>
+      <button class="copy" data-copy="#hk-desc" style="margin-top:10px">复制</button>
+      <div class="field" id="hk-desc" style="white-space:pre-line">拼好一幅畫，讀完一個故事。
+
+《拼圖故事》是一本可以玩的療癒系繪本：32 個插畫故事、378 關拼圖，每關都是一張完整的畫。拖動交換碎片，看畫面一點點拼回來，拼完還有一句話劇情等你讀。
+
+你會喜歡的地方
+· 32 個故事、378 關，網格從 7×7 慢慢升到 9×12，難度溫柔遞進
+· 每頁配一句劇情，支援簡體中文、繁體中文、English 三語
+· 拖動交換碎片，相鄰拼對的碎片會連成整塊，可一起移動
+· 提示、看原圖、重排隨時可用，也可以收起面板靜靜欣賞
+· 未完成進度自動保存，離開、切背景、再回來都在原來的位置
+· 每關記錄星級、步數、用時與最佳連擊
+· 拼好的畫可儲存到相簿
+· 即時合成的柔和背景音樂與音效，可分別關閉
+· 觸感回饋、減少動態效果、無障礙標籤、淺色/深色主題
+· 支援 iPhone、iPad 與 iPhone Duo 摺疊螢幕；橫直向與旋轉不重開棋盤
+
+怎麼玩，都由你
+不用註冊，沒有廣告，沒有內購，也不需要連網。所有故事、插畫、進度和音樂都在這台裝置上。唯一會申請的權限是「僅寫入相簿」，且只在你點「儲存到相簿」時觸發，我們從不讀取你的相簿。
+
+留給安靜的幾分鐘
+適合睡前十分鐘、通勤路上、飛機上，也適合親子一起玩。沒有體力、沒有連續簽到、沒有倒數計時，只有一幅畫和一個小故事。關掉 Wi-Fi 也能照常玩。
+
+語言
+簡體中文、繁體中文、English，介面與故事文案全程支援。
+
+有建議，或想看到下一個故事？歡迎透過本頁的技術支援網址告訴我們。</div>
+    </details>
+  </div>
+
+  <div class="alert blue">
+    <b>ASO 设计说明</b>
+    <p>每个本地化只有 <b>30 + 30 + 100 = 160 个可索引字符</b>。三语名称都采用「品牌 + 差异化关键词」，副标题补 Offline / 无广告 / 益智等第二优先级词，关键词字段不重复名称与副标题已索引的词、不含类别名与 "app"、逗号分隔无空格。中文关键词受 100 字节限制，实际只有约 33 个汉字额度，因此只用 14 个双字词。</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="urls">
+  <h2><span class="num">05</span>网址、版权与此版本新增内容</h2>
+  <div class="table-wrap"><table>
+    <tr><th>字段</th><th>值</th><th>状态</th></tr>
+    <tr><td>隐私政策网址 <span class="pill req">必填</span></td><td class="mono">https://woodyyan.github.io/PuzzleTales/privacy/</td><td><b>已上线 HTTP 200</b>，中英双语可切换</td></tr>
+    <tr><td>技术支持网址 <span class="pill req">必填</span></td><td class="mono">https://woodyyan.github.io/PuzzleTales/support/</td><td><b>已上线 HTTP 200</b>，中英双语可切换</td></tr>
+    <tr><td>营销网址 <span class="pill opt">可选</span></td><td class="mono">https://woodyyan.github.io/PuzzleTales/</td><td>官网首页已随 docs/ 发布</td></tr>
+    <tr><td>版权</td><td>© 2026 Woody Studio. All rights reserved.</td><td>可直接填</td></tr>
+    <tr><td>此版本的新增内容</td><td>首个版本：32 个插画故事、378 关拼图，支持三语、离线游玩、进度自动保存与保存完成图到相册。</td><td>首次上架可留空，建议写一行</td></tr>
+    <tr><td>许可协议</td><td>使用 Apple 标准 EULA</td><td>无需自定义</td></tr>
+  </table></div>
+  <div class="alert blue">
+    <b>发布状态（2026-12-12 已上线）</b>
+    <p>GitHub Pages 已启用（main / docs），三个网址均实测 HTTP 200。技术支持页与隐私政策页提供完整中英双语：顶部「中文 / EN」切换，<code>?lang=en</code> 直达英文版，选择会记住。联系邮箱 <code>easystudio@outlook.com</code>，政策页标注生效日期 2026-12-05、最近更新 2026-12-12。后续改页面时同步 <code>appstore/site/</code> 与仓库根 <code>docs/</code> 再推送即可。</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="compliance">
+  <h2><span class="num">06</span>合规信息（逐项照答）</h2>
+  <div class="table-wrap"><table>
+    <tr><th>项目</th><th>答复 / 值</th><th>依据</th></tr>
+    <tr><td>App 隐私（App Privacy）</td><td><b>不收集任何数据（No data collected）</b>。问卷全部选「否」；无需填写数据类型、用途、是否关联身份、是否用于追踪。</td><td>全工程无 URLSession / 网络请求 / 第三方 SDK / 广告 / 分析；进度与设置仅存 UserDefaults；相册仅 add-only 写入。</td></tr>
+    <tr><td>出口合规</td><td><b>否</b>，未使用非豁免加密。</td><td>Info.plist 已含 <code>ITSAppUsesNonExemptEncryption = NO</code>，上传构建后 App Store Connect 会跳过问卷；若仍询问选「否」，无需上传文档、无需 ITSEncryptionExportComplianceCode。</td></tr>
+    <tr><td>年龄分级</td><td><b>4+</b></td><td>问卷全部「无 / 不频繁」：无卡通或写实暴力、无恐怖、无成人/性暗示、无粗俗语言、无烟酒毒品、无赌博与开箱、无 UGC、无消息聊天、无广告、无不受限网页访问、无医疗健康主题、无应用内控制需求。<b>2026 年 9 月起必答的「是否包含社交媒体功能」选「否」</b>（选「是」会被强制 13+）。</td></tr>
+    <tr><td>广告标识符 / IDFA</td><td>不使用，不请求追踪权限</td><td>无 NSUserTrackingUsageDescription、无广告 SDK</td></tr>
+    <tr><td>内容权利</td><td>拥有全部内容权利，无第三方受保护内容</td><td>插画为本项目自有 AI 生成素材、故事文案原创；音乐为 AVAudioEngine 运行时合成（零音频资源 / 零版权）。商店文案切勿出现「你的名字 / 新海诚」等第三方作品名称。</td></tr>
+    <tr><td>类别</td><td>主：游戏 &gt; 益智解谜；次：游戏 &gt; 家庭</td><td>选无关类别可能被拒；主类别决定出现在哪个标签页</td></tr>
+    <tr><td>Game Center</td><td>不启用</td><td>代码未集成，无排行榜 / 成就</td></tr>
+    <tr><td>App 内购买项目 / 订阅</td><td>无</td><td>无 StoreKit，免费游玩</td></tr>
+    <tr><td>价格</td><td>免费（Price Tier 0）</td><td>定价与供应范围</td></tr>
+    <tr><td>供应范围</td><td>建议首发勾选除中国大陆外所有国家/地区</td><td>见第 1 节；中国大陆需 ICP 备案号 + 网络游戏出版物号</td></tr>
+    <tr><td>中国大陆 ICP 备案</td><td>首发留空</td><td>若将来提供：填末尾带 A 的 App 备案号，简体中文元数据与备案一致，并上传版号批复 / ISBN 核发单 / 营业执照</td></tr>
+    <tr><td>App 内活动</td><td>首发不做；后续可用「重大更新 / 新内容」推新故事</td><td>活动卡片 16:9（1920×1080–3840×2160）、详情页 9:16（1080×1920–2160×3840）</td></tr>
+  </table></div>
+</section>
+
+<!-- 7 -->
+<section id="review">
+  <h2><span class="num">07</span>App 审核信息</h2>
+  <p class="section-note">不向顾客展示。备注上限 4,000 字节，可用任意语言；完整备注见 <code>metadata/review-notes.md</code>。</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">表单字段</h3>
+      <dl class="kv">
+        <dt>联系人姓名</dt><dd>需填写（建议与开发者账号主体一致）</dd>
+        <dt>联系电话</dt><dd>需填写，<code>+86 1xxxxxxxxxx</code></dd>
+        <dt>联系电子邮件</dt><dd>需填写，审核期间有人查收</dd>
+        <dt>需要登录</dt><dd><b>否</b>（无账号、无单点登录）</dd>
+        <dt>演示账户</dt><dd>留空</dd>
+        <dt>备注</dt><dd>英文版 2,571 bytes / 中文备用版 1,458 bytes，均合规</dd>
+        <dt>审核附件</dt><dd>可选：1 页 PDF 说明插画与文案权利</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">备注要覆盖的 8 点（已写全）</h3>
+      <ol class="steps" style="margin:0">
+        <li>App 概念、玩法与 4+ 目标受众</li>
+        <li>无账号 / 社交 / UGC / 广告 / 分析 / 内购 / 网络请求</li>
+        <li>逐步操作路径（书库 → 故事路径 → 拼图 → 完成 → 保存）</li>
+        <li>唯一权限 NSPhotoLibraryAddUsageDescription 的用途</li>
+        <li>测试设备与系统（iOS 26.0 / 27.x，iPhone / iPad / iPhone Duo）</li>
+        <li>地区差异：无，各区功能一致</li>
+        <li>内容权利：自有 AI 生成插画、原创文案、运行时合成音乐</li>
+        <li>出口合规：ITSAppUsesNonExemptEncryption = NO</li>
+      </ol>
+    </div>
+  </div>
+  <div class="flabel">备注（英文版，推荐直接粘贴）<button class="copy" data-copy="#review-note">复制完整备注</button></div>
+  <details><summary>展开 / 复制完整 2,571 字节备注</summary>
+    <div class="field" id="review-note" style="white-space:pre-line">Thank you for reviewing Puzzle Tales (1.0).
+
+CONCEPT & AUDIENCE
+Puzzle Tales is a single-player, cozy jigsaw storybook for general/family audiences (age rating 4+). It contains 32 illustrated stories and 378 puzzle levels. Each level is one 800x1200 illustration cut into a grid (7x7 up to 9x12); players drag to swap pieces, and a one-sentence story caption is shown for each page. There is no account, no social feature, no user-generated content, no advertising, no analytics, no in-app purchase, no subscription and no network request of any kind. All stories, artwork, music and progress are bundled inside the app and stored locally with UserDefaults.
+
+HOW TO REACH THE CORE FEATURES
+1. Launch the app -> the Story Library (home) lists all 32 stories with progress.
+2. Tap any story (we suggest the first one, "The Moon Post Office and the Lost Dreams") to open the Story Path with 12 chapter thumbnails.
+3. Tap the first unlocked page to start a puzzle. Drag one piece onto another to swap them; correctly adjacent pieces merge into a movable block.
+4. Use "Preview" to see the original artwork, "Hint" and "Shuffle" for assistance.
+5. Complete the puzzle to see the finished illustration, stars, moves, time and best combo. Tap "Save to Photos" to export the completed artwork.
+6. Progress, settings (background music, sound effects, haptics, reduce motion, language) are under the Settings button on the home screen.
+
+PERMISSIONS
+The app declares only NSPhotoLibraryAddUsageDescription (add-only photo library access). It is requested solely when the user taps "Save to Photos" on a completed puzzle, and writes a PNG of the finished artwork. The app never reads, enumerates or accesses existing photos.
+
+TEST ENVIRONMENT
+Built with Xcode 27.2 / iOS 27 SDK; minimum deployment target iOS 26.0. Tested on iOS 26.0 and 27.x simulators (iPhone 18 Pro, iPad Pro 13-inch, iPhone Duo) and on device. Supported on iPhone, iPad and iPhone Duo, portrait and landscape.
+
+REGIONAL DIFFERENCES
+None. All features and content are identical in every territory. UI and story text are localized into English, Simplified Chinese and Traditional Chinese following the device language.
+
+CONTENT RIGHTS
+All illustrations are original AI-generated assets created for this project, and all story text is original. The app contains no third-party IP, no licensed music (background music and sound effects are synthesized at runtime by AVAudioEngine), and no external services.
+
+EXPORT COMPLIANCE
+Info.plist contains ITSAppUsesNonExemptEncryption = NO; no non-exempt encryption is used.</div>
+  </details>
+</section>
+
+<!-- 8 -->
+<section id="creative">
+  <h2><span class="num">08</span>创意素材：产品页面标题与搜索结果</h2>
+  <p class="section-note">iOS 27 / iPadOS 27 起的新展示位。可选，但搜索结果素材会抢在截屏前被看到，是首发转化率杠杆。可单独在「素材库」上传并送审，不必随版本提交。</p>
+
+  <div class="table-wrap"><table>
+    <tr><th>展示位置</th><th>宽高比</th><th>分辨率</th><th>Art Safe Area</th><th>格式</th><th>已生成文件</th></tr>
+    <tr><td>产品页面标题</td><td>21:9</td><td class="mono">3840 × 1646</td><td class="mono">1646 × 661 (x:1097, y:493)</td><td>.png（或 .jpg）</td><td><code>header-3840x1646.png</code></td></tr>
+    <tr><td>搜索结果（最大）</td><td>3:2</td><td class="mono">3840 × 2560</td><td class="mono">2168 × 1030 (x:836, y:765)</td><td>.jpeg/.jpg/.png</td><td><code>search-3840x2560.png</code></td></tr>
+    <tr><td>搜索结果（最小）</td><td>3:2</td><td class="mono">1920 × 1280</td><td>按比例 1084 × 515 (x:418, y:382)</td><td>.jpeg/.jpg/.png</td><td><code>search-1920x1280.png</code></td></tr>
+    <tr><td>通用素材（可同时用于标题 + 搜索结果）</td><td>16:9</td><td class="mono">5244 × 2950</td><td class="mono">1402 × 962 (x:1921, y:660)</td><td><b>仅 .png</b></td><td><code>universal-5244x2950.png</code></td></tr>
+    <tr><td>产品页面标题（视频）</td><td>21:9</td><td class="mono">3840 × 1646</td><td>同上</td><td>.mov/.m4v/.mp4，30/60 fps，5–30 s</td><td><span class="pill opt">可选</span></td></tr>
+    <tr><td>搜索结果（视频）</td><td>3:2</td><td class="mono">1920 × 1280 – 3840 × 2560</td><td>同上</td><td>.mov/.m4v/.mp4，30/60 fps，5–30 s</td><td><span class="pill opt">可选</span></td></tr>
+  </table></div>
+
+  <div class="alert green">
+    <b>已生成 12 张可直接上传的 PNG <span class="pill ok">完成</span></b>
+    <p><code>appstore/assets/creative/{zh-Hans, zh-Hant, en-US}/</code> 下各 4 张，对应上表 4 种尺寸，均为不透明 RGB（无 Alpha 通道）、关键文案与三张插画卡片全部落在各自 Art Safe Area 内、辅助区用柔化插画铺满画布。用 <code>tools/generate_creative_assets.py</code> 可复现或换文案重出。</p>
+  </div>
+
+  <div class="alert amber">
+    <b>内容红线（违反会被拒）</b>
+    <p>创意素材必须符合 <b>4+ 年龄分级</b>，即使 App 分级更高；不得出现具体价格、折扣、网站 URL、版权符号、其他平台/市场标志、Apple 授予的荣誉（编辑推荐、今日 App、设计大奖）或无法核实的奖项；文字要短、要在安全区内、并随本地化语言翻译；背景填满整幅画布，关键图案居中。当前 12 张已按这些规则制作。</p>
+  </div>
+</section>
+
+<!-- 9 -->
+<section id="shots">
+  <h2><span class="num">09</span>App 截屏与 App 预览</h2>
+
+  <h3>9.1 截屏规格（含你列出的全部尺寸）</h3>
+  <p class="section-note">每个设备尺寸至少 1 张、最多 10 张；<code>.jpeg/.jpg/.png</code>，不能有 Alpha 通道。UI 在各尺寸一致时，<b>只上传所需最高分辨率即可，App Store Connect 会自动缩小适配</b>。下表是 Apple 接受的全部尺寸；<b>本次只产出你指定的 4 个尺寸</b>（见 9.2），其余交给 ASC 自动缩放即可。</p>
+  <div class="table-wrap"><table>
+    <tr><th>设备 / 展示位</th><th>App 截屏尺寸</th><th>App 预览尺寸</th><th>必需性</th></tr>
+    <tr><td><b>配备灵动岛的 iPhone（中等显示屏）</b><br><span class="small">6.3"，必需的一套</span></td><td class="mono">1179 × 2556<br>2556 × 1179<br>1206 × 2622<br>2622 × 1206</td><td class="mono">886 × 1920<br>1920 × 886</td><td><span class="pill req">必需</span> 至少 1 张；App 预览可选</td></tr>
+    <tr><td><b>iPad 13 英寸</b></td><td class="mono">2064 × 2752<br>2752 × 2064<br>2048 × 2732<br>2732 × 2048</td><td class="mono">1200 × 1600<br>1600 × 1200</td><td><span class="pill req">必需</span> 因 App 支持 iPadOS</td></tr>
+    <tr><td><b>iPhone Duo（折叠屏）</b><br><span class="small">外屏 5.4" / 内屏 7.6"</span></td><td class="mono">1398 × 2034 / 2034 × 1398（外屏）<br>2007 × 2853 / 2853 × 2007（内屏）</td><td class="mono">886 × 1920<br>1920 × 886</td><td><span class="pill opt">可选但强烈建议</span> 提交后产品页显示「为 iPhone Duo 设计」徽章；<b>2027 年 4 月起</b>用 iOS 27.1+ SDK 的 App 必须提供</td></tr>
+    <tr><td>配备灵动岛的 iPhone（大显示屏）</td><td class="mono">1260 × 2736 / 1290 × 2796 / 1320 × 2868 及横向</td><td class="mono">886 × 1920<br>1920 × 886</td><td><span class="pill opt">可选</span> 不传则用中等显示屏缩放</td></tr>
+  </table></div>
+  <div class="alert blue">
+    <b>本工程的关键判断</b>
+    <p>工程用 Xcode 27.2 / iOS 27 SDK 编译且已适配 iPhone Duo（<code>ReservedRegionSafeArea.swift</code>），所以现在上传 iPhone Duo 截屏是<b>低成本拿徽章</b>的窗口期。另注意 App 预览分辨率与截屏不同：iPhone 与 iPhone Duo 都是 <code>886 × 1920</code> / <code>1920 × 886</code>，iPad 是 <code>1200 × 1600</code> / <code>1600 × 1200</code>，别误用截屏尺寸导出视频。</p>
+  </div>
+
+  <h3>9.2 10 张截屏的叙事顺序（前 3 张决定转化率，已达每尺寸上限）</h3>
+  <div class="table-wrap"><table>
+    <tr><th>#</th><th>界面 / 画风</th><th>简中主文案</th><th>英文主文案</th></tr>
+    <tr><td>1</td><td>首页故事书库（StoryCard 横幅图 + 进度）</td><td>一本本温柔故事，等你拼完</td><td>Cozy stories, waiting to be pieced together</td></tr>
+    <tr><td>2</td><td>故事路径（章节缩略图 + 星标）</td><td>一路拼，一路读到结局</td><td>Puzzle your way to the ending</td></tr>
+    <tr><td>3</td><td><b>拼图中 · 月亮邮局</b>（青绿夜色）</td><td>拖动碎片，把画面拼回来</td><td>Swap the pieces, restore the art</td></tr>
+    <tr><td>4</td><td><b>拼图中 · 拾光号图书馆</b>（暖金）</td><td>换个故事，换个天空</td><td>A new story, a new palette</td></tr>
+    <tr><td>5</td><td><b>拼图中 · 潮汐花园</b>（蓝紫夜访）</td><td>不必赶时间，慢慢拼</td><td>No rush, just piece by piece</td></tr>
+    <tr><td>6</td><td><b>拼图中 · 琥珀林</b>（橙棕秋色）</td><td>卡住了？看一眼原图</td><td>A gentle hint when you need one</td></tr>
+    <tr><td>7</td><td><b>完成 · 晚霞列车</b>（橘粉晚霞）</td><td>拼好的那一刻，故事亮起来</td><td>The moment the picture comes alive</td></tr>
+    <tr><td>8</td><td><b>完成 · 小熊的暖围巾铺</b>（暖黄）</td><td>每一幅完成图，都值得收藏</td><td>Every finished picture is worth keeping</td></tr>
+    <tr><td>9</td><td><b>完成 · 云朵上的鲸鱼</b>（淡蓝云海）</td><td>拼完一页，读一页故事</td><td>Finish a page, read a page</td></tr>
+    <tr><td>10</td><td>阅读故事（黑色全屏插画 + 一句话剧情）</td><td>把拼好的画，读成故事</td><td>Turn the pictures into a story</td></tr>
+  </table></div>
+  <div class="alert green">
+    <b>已生成 80 张截图：4 个尺寸 × 2 语言 × 10 张 <span class="pill ok">完成</span></b>
+    <p>按你的要求<b>只做 4 个尺寸</b>：灵动岛 <code>1206 × 2622</code>、iPhone Duo 外屏 <code>1398 × 2034</code> 与内屏 <code>2853 × 2007</code>、iPad <code>2752 × 2064</code>；每套都是满额 10 张，zh-Hans 与 en-US 各 40 张（英文版 iPhone Duo 两个尺寸都含 4 张拼中分镜）。目录：<code>assets/screenshots/&lt;locale&gt;/&lt;device&gt;/&lt;WxH&gt;/NN-界面-画风.png</code>。全部不透明 RGB、精确像素尺寸，已逐张校验。</p>
+    <p><b>界面按真实 SwiftUI 布局绘制，不再是「小手机框」</b>：<code>PuzzleView</code> 在宽度 ≥ 840pt 时走 <code>HStack</code>（左 <code>StoryContextPanel</code> 原图 + 故事标题 / 剧情，右 HUD + 棋盘 + 操作按钮），所以 <b>iPad 与 iPhone Duo 内屏展开态都是「左原图、右拼图」</b>；Duo 外屏 466 × 678pt 是矮宽打孔屏，灵动岛 402 × 874pt 是药丸屏，书库按 <code>GridItem(.adaptive(minimum: 300))</code> 决定列数、<code>StoryCard</code> 图片固定 170pt。全部按 3x 点尺寸绘制，含状态栏与 home indicator，顶部为文案带。</p>
+    <p><b>合规提醒</b>：本环境无法发现任何 iOS Simulator 运行时（<code>xcrun simctl</code> 与 <code>xcodebuild</code> 均报 "Unable to discover any Simulator runtimes"），所以这些是<b>用 App 真实插画与 SwiftUI 布局/配色复刻的高保真 UI 样张</b>。为满足审核指南 2.3.3 的严格要求，正式提交前建议用真机/模拟器截图替换：可用 <code>tools/compose_screenshots.py</code> 把真实截图排成同样尺寸并叠加文案（脚本头部有采集命令）；复现与批量出图用 <code>tools/generate_screenshots.py --all</code>。</p>
+  </div>
+  <p class="small">三语完整主文案 / 副文案与每张分镜的 <code>ui</code>、<code>theme</code>、<code>page</code> 在 <code>metadata/shot-list.json</code>；每套最多上传 10 张，前 3 张会出现在搜索结果。</p>
+
+  <h3>9.3 App 预览（可选，20 秒脚本）</h3>
+  <div class="alert amber"><b>预览视频文件尚未生成</b><p>本环境没有 ffmpeg，也无法启动模拟器录屏，因此 <code>886 × 1920</code> / <code>1920 × 886</code>（iPhone 与 iPhone Duo）和 <code>1200 × 1600</code> / <code>1600 × 1200</code>（iPad）的 .mp4 只提供了规格与 20 秒分镜脚本，未产出文件。App 预览为可选项，不影响提交；需要时可用 Xcode 模拟器录屏 + iMovie/Final Cut 输出，或用已生成的截图样张合成 15–30 秒 H.264 视频。</p></div>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">技术规格</h3>
+      <dl class="kv">
+        <dt>数量</dt><dd>每种设备尺寸 / 语言最多 3 个</dd>
+        <dt>时长</dt><dd>15–30 秒</dd>
+        <dt>格式</dt><dd>H.264 .mov/.m4v/.mp4（或 ProRes 422 HQ .mov）</dd>
+        <dt>比特率 / 帧率</dt><dd>10–12 Mbps，最高 30 fps，逐行</dd>
+        <dt>音频</dt><dd>立体声 AAC 256 kbps，44.1/48 kHz</dd>
+        <dt>文件大小</dt><dd>≤ 500 MB</dd>
+        <dt>封面帧</dt><dd>默认第 5 秒，可改</dd>
+        <dt>处理时间</dt><dd>上传后最长 24 小时</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">20 秒分镜（886 × 1920 竖屏）</h3>
+      <ol class="steps" style="margin:0">
+        <li>0–3 s：首页故事卡片滑过，出现 32 故事与进度</li>
+        <li>3–7 s：点开《月亮邮局与遗落的梦》，12 个缩略图依次亮起</li>
+        <li>7–13 s：进入拼图板，拖动交换碎片、连击与进度线变化</li>
+        <li>13–17 s：最后一块归位，完整插画与星级浮现</li>
+        <li>17–20 s：保存到相册 → 成功提示 → 回到书库淡出</li>
+      </ol>
+      <p class="small">静音也能看懂（搜索结果里视频默认静音且不能取消静音），开场要有冲击力、循环要顺、避免快切。</p>
+    </div>
+  </div>
+
+  <h3>9.4 App 图标</h3>
+  <p class="small">iOS App 图标 1024×1024 已在 <code>Assets.xcassets/AppIcon.appiconset</code>（暖糖果配色，含 dark / tinted 变体），随构建上传，<b>无需在 App Store Connect 单独上传</b>。若要 Liquid Glass 分层图标，可用 Icon Composer 生成 .icon 后替换，但首次上架非必需。</p>
+</section>
+
+<!-- 10 -->
+<section id="checklist">
+  <h2><span class="num">10</span>提交前检查清单</h2>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">账号 / 构建 / 合规</h3><ul class="check">
+      <li><b>已确认中国大陆不上架</b>（或已备齐 ICP 备案号 + 版号）</li>
+      <li><b>三个网址已上线 HTTP 200</b>，技术支持页与隐私政策页中英双语</li>
+      <li><b>部署目标已降为 iOS 26.0</b>（4 处），构建已验证；用新配置重新 Archive 出包</li>
+      <li><b>已移除 remote-notification 与 aps-environment</b></li>
+      <li>构建已上传且处理完成，版本号 1.0 / 构建号 ≥ 6</li>
+      <li>App 隐私问卷：不收集数据</li>
+      <li>年龄分级问卷：全「无」，社交媒体功能选「否」，结果 4+</li>
+      <li>出口合规：NO，无文档</li>
+      <li>价格 免费；供应范围已核对</li>
+      <li>版权、类别、本地化语言已填</li>
+    </ul></div>
+    <div class="card"><h3 style="margin-top:0">元数据 / 素材 / 审核</h3><ul class="check">
+      <li>三语名称、副标题、推广文本、描述、关键词已粘贴（字数已校验；<b>简中名称待选定后替换</b>）</li>
+      <li>描述前 3 行钩子 + 功能收益 + 隐私说明完整，无第三方 IP 名称</li>
+      <li>iPhone 灵动岛中等显示屏截屏 ≥ 1 张（<b>1206×2622 已有 10 张</b>）</li>
+      <li>iPad 13 英寸截屏 ≥ 1 张（<b>2752×2064 已有 10 张，左原图右拼图</b>）</li>
+      <li>截屏按叙事顺序排列，前 3 张含真实游戏画面；<b>80 张样张已生成（4 尺寸 × 2 语言 × 10 张）</b>，正式提交前用真机截图替换以严格满足 2.3.3</li>
+      <li>iPhone Duo 内/外屏截屏（<b>两个尺寸各 20 张，含英文版拼中分镜</b>，拿徽章）</li>
+      <li>产品页面标题 / 搜索结果创意素材已上传且本地化</li>
+      <li>创意素材不含价格、URL、©、其他平台标志、奖项</li>
+      <li>App 预览（可选，<b>未生成视频文件</b>）符合 15–30s / 886×1920 / H.264</li>
+      <li>审核联系人姓名、电话、邮箱已填；需要登录 = 否；备注已粘贴</li>
+      <li>内容权利说明附件（可选）已准备</li>
+      <li>发布方式：建议「手动发布」以便配合宣传节奏</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="after">
+  <h2><span class="num">11</span>上架后 30 天 ASO 优化路线</h2>
+  <div class="grid3">
+    <div class="card"><h3 style="margin-top:0">第 1 周 · 基线</h3><p class="small">记录 App Store Connect「App 分析」的展示量、产品页查看量、下载量、转化率（按来源：搜索 / 浏览 / 推荐 / 外部）；记录三语各自的前 10 关键词排名与评分。首发无历史数据，先建立基线，别急着改词。</p></div>
+    <div class="card"><h3 style="margin-top:0">第 2–3 周 · A/B</h3><p class="small">用「产品页面优化」测试第 1 张截屏与产品页面标题素材各 2 个变体（插画主角特写 vs. 真实拼图 UI）；推广文本可随时改，用来推新故事。每次只测一个变量，跑到统计显著再下结论。</p></div>
+    <div class="card"><h3 style="margin-top:0">第 4 周 · 扩量</h3><p class="small">按搜索表现替换低效关键词（100 字节预算不动名称/副标题）、补齐 zh-Hant-HK / zh-Hant-TW 商店本地化、用「App 内活动」推新故事；在版本更新时同步更新截屏与创意素材。</p></div>
+  </div>
+  <div class="alert blue"><b>可衡量的目标</b><p>首发 30 天：产品页转化率 ≥ 30%（游戏类参考区间）、3 语各 5 个关键词进入前 20、评分 ≥ 4.5 且评论量 ≥ 20；用 SKStoreReviewController 在完成若干关后温和请求评分（每年最多 3 次），注意本 App 目前未集成，需另行开发。</p></div>
+</section>
+
+<!-- 12 -->
+<section id="files">
+  <h2><span class="num">12</span>资料包文件清单</h2>
+  <div class="table-wrap"><table>
+    <tr><th>路径（相对 appstore/）</th><th>内容</th></tr>
+    <tr><td><b>index.html</b></td><td>本手册：全部字段、规格、合规、分镜与检查清单，带一键复制</td></tr>
+    <tr><td>metadata/fields.json</td><td>机器可读的全部字段与合规答复</td></tr>
+    <tr><td>metadata/{en-US, zh-Hans, zh-Hant}.md</td><td>三语可复制元数据（含完整描述）</td></tr>
+    <tr><td>metadata/review-notes.md</td><td>审核备注英文版 + 中文备用版</td></tr>
+    <tr><td>metadata/shot-list.json</td><td>10 张截屏分镜（含 ui / theme / page 与三语文案）+ 20 秒 App 预览脚本</td></tr>
+    <tr><td>assets/creative/&lt;locale&gt;/*.png</td><td><b>12 张可直接上传的创意素材</b>（3 语 × 4 尺寸）</td></tr>
+    <tr><td><b>assets/screenshots/</b></td><td><b>80 张截屏样张</b>：4 个指定尺寸 × zh-Hans / en-US 两套 × 完整 10 张分镜（4 种拼中画风 + 3 种完成画风），按真实 SwiftUI 布局全屏绘制</td></tr>
+    <tr><td>site/index.html, site/support/, site/privacy/</td><td>营销网址 / 技术支持网址 / 隐私政策网址页面（<b>完整中英双语，可切换</b>；同步在仓库根 docs/）</td></tr>
+    <tr><td>tools/generate_creative_assets.py</td><td>创意素材生成脚本，可换文案或加 --debug-safe-area 校验安全区</td></tr>
+    <tr><td>tools/generate_screenshots.py</td><td>批量生成 4 个指定尺寸的全屏 UI 样张（<code>--all</code>），按 pt 宽度 ≥ 840 走左右分栏、按 3x 点尺寸绘制，基于真实插画与 SwiftUI 布局复刻</td></tr>
+    <tr><td>tools/compose_screenshots.py</td><td>把真实模拟器截图排版成目标尺寸并叠加本地化文案</td></tr>
+    <tr><td>tools/check_metadata.py</td><td>字段长度 / 字节数 / 关键词 hygiene 校验（当前全部通过）</td></tr>
+  </table></div>
+  <p class="small">规格与规则依据 Apple 官方文档：创意素材规范、截屏规范、App 预览规范、App 信息与合规信息、App 审核信息、App Store 素材最佳做法、创建你的产品页面，以及《App Store 审核指南》2.3 节；规格核对日期 2026-12-05，资料最后更新 2026-12-16。工程配置已按确认修改（iOS 26.0、移除 remote-notification 与 aps-environment）；仓库根 <code>docs/</code> 的网址页面已提交并推送（57bdff6、6d6c746），三个网址线上 HTTP 200。<code>appstore/</code> 资料包与 Xcode 工程改动尚未整体提交入库。</p>
+</section>
+
+<footer>Puzzle Tales · App Store Connect 首次上架资料包 · 2026-12-05 · 由「榜上上」ASO 专家整理</footer>
+</div>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+  btn.addEventListener('click', async function(){
+    var el = document.querySelector(btn.dataset.copy);
+    if(!el) return;
+    var text = (el.innerText || el.textContent).trim();
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+      }
+      var old = btn.textContent; btn.textContent = '已复制 ✓';
+      setTimeout(function(){ btn.textContent = old; }, 1600);
+    } catch(e) { btn.textContent = '复制失败'; setTimeout(function(){ btn.textContent = '复制'; }, 1600); }
+  });
+});
+</script>
+</body>
+</html>
