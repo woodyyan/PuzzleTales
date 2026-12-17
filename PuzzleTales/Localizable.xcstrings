@@ -1,6 +1,126 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Default · Three Sections": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Default · Three Sections" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "默认 · 三段排序" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "預設 · 三段排序" } }
+      }
+    },
+    "Catalog Order": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Catalog Order" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "目录顺序" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "目錄順序" } }
+      }
+    },
+    "By Title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "By Title" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "按标题" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "按標題" } }
+      }
+    },
+    "Automatic": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Automatic" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "自动" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "自動" } }
+      }
+    },
+    "Single Column": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Single Column" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "单列" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "單欄" } }
+      }
+    },
+    "Two Columns": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Two Columns" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "双列" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "雙欄" } }
+      }
+    },
+    "Continue": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Continue" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "继续玩" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "繼續玩" } }
+      }
+    },
+    "Not Started": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Not Started" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "还没开始" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "還沒開始" } }
+      }
+    },
+    "Completed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Completed" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已完成" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已完成" } }
+      }
+    },
+    "All Stories · Catalog Order": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "All Stories · Catalog Order" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "全部故事 · 目录顺序" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "全部故事 · 目錄順序" } }
+      }
+    },
+    "All Stories · By Title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "All Stories · By Title" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "全部故事 · 按标题" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "全部故事 · 按標題" } }
+      }
+    },
+    "Sorting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Sorting" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "排序" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "排序" } }
+      }
+    },
+    "Display": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Display" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "显示" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "顯示" } }
+      }
+    },
+    "Sort & Display": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Sort & Display" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "排序与显示" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "排序與顯示" } }
+      }
+    },
+    "Wide screens need at least two columns.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Wide screens need at least two columns." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "宽屏至少显示两列" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "寬螢幕至少顯示兩欄" } }
+      }
+    },
     "Read Story": {
       "extractionState": "manual",
       "localizations": {

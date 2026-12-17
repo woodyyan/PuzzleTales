@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 A+ · 三段排序 × 多设备列布局 · 原型设计</title>
+<style>
+:root{--ink:#16181d;--muted:#636b78;--line:#e5e8ee;--blue:#1a56db;--blue-soft:#eef3ff;
+--app-bg:#fff3e2;--app-card:#fff;--accent:#ff6b8f;--accent-soft:#fff0f4;--ok:#1f8a5b;--shadow:0 8px 30px rgba(20,28,48,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:#fafafa;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1440px;margin:0 auto;padding:34px 40px 80px}
+header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+h1{font-size:29px;line-height:1.25;margin:8px 0 6px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.meta{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap;line-height:1.9}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.lead{background:var(--blue-soft);border:1px solid #d8e4ff;border-radius:14px;padding:16px 20px;margin-bottom:20px}
+.lead h3{margin:0 0 6px;font-size:16px}
+.lead ul{margin:0;padding-left:18px;font-size:13.5px;color:#2b3b60}.lead li{margin:4px 0}
+/* prototype stage */
+.proto{display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;padding:18px;margin-bottom:22px}
+.ctrl .grp{margin-bottom:18px}
+.ctrl .lbl{font-size:10.5px;font-weight:700;letter-spacing:.09em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.devbtn{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;margin-bottom:7px;cursor:pointer;transition:.15s}
+.devbtn:hover{border-color:var(--blue)}
+.devbtn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.devbtn b{font-size:12.5px;display:block}.devbtn span{font-size:10.5px;opacity:.72}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 11px;font-size:12px;font-weight:600;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.primary:hover{background:#1446b8;color:#fff}
+.btn.ghost{color:var(--muted)}
+.ctrl .btn{width:100%;margin-bottom:7px}
+.status{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#f4f6fa;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:10.5px;font-weight:600;color:#454c58}
+.chip.hot{background:var(--accent-soft);border-color:#ffd3df;color:#c43d63}
+.stagewrap{background:#f3f5f9;border:1px dashed #d7dde8;border-radius:13px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:720px}
+.stagehead{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:11px;color:var(--muted);margin-bottom:10px;font-weight:600}
+.stagehead b{color:var(--ink);font-size:12px}
+.stage{position:relative;background:#fff;border-radius:8px}
+.bezel{position:absolute;top:0;left:0;background:#1c1c1e;border-radius:46px;padding:9px;transform-origin:top left;box-shadow:0 20px 44px rgba(20,25,40,.22)}
+.bezel.ipad{border-radius:24px;padding:7px}
+.bezel.duoInner{border-radius:26px;padding:7px}
+.inner{height:100%;width:100%;border-radius:38px;overflow:hidden;background:var(--app-bg);position:relative}
+.ipad .inner{border-radius:18px}.duoInner .inner{border-radius:20px}
+.statusbar{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:13px;font-weight:700;position:absolute;top:0;left:0;right:0;z-index:20;pointer-events:none}
+.statusbar .dots{display:flex;gap:4px;align-items:center;font-size:11px}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:105px;height:27px;background:#1c1c1e;border-radius:99px;z-index:21}
+.hole{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:11px;height:11px;background:#1c1c1e;border-radius:50%;z-index:21}
+.foldline{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:linear-gradient(to bottom,rgba(120,110,100,.0),rgba(120,110,100,.16),rgba(120,110,100,.0));z-index:22;pointer-events:none}
+.foldline::after{content:'FOLD · 折痕';position:absolute;top:52px;left:7px;font-size:9px;font-weight:700;letter-spacing:.06em;color:#a89b8a;white-space:nowrap}
+.screen{height:100%;overflow-y:auto;overflow-x:hidden;padding-top:46px;scrollbar-width:thin}
+.screen::-webkit-scrollbar{width:5px}.screen::-webkit-scrollbar-thumb{background:#d9cbb8;border-radius:9px}
+.nav{display:flex;align-items:flex-end;justify-content:space-between;padding:10px var(--pad) 12px;position:sticky;top:0;z-index:15;background:rgba(255,243,226,.94);backdrop-filter:blur(12px)}
+.nav h2{font-size:26px;margin:0;letter-spacing:-.02em;font-weight:700}
+.nav .acts{display:flex;gap:6px;padding-bottom:3px;position:relative}
+.compact .nav{padding:5px var(--pad) 7px}.compact .nav h2{font-size:19px}
+.iconbtn{width:32px;height:32px;border-radius:50%;border:none;background:rgba(0,0,0,.05);color:#333;display:grid;place-items:center;cursor:pointer;font-size:15px}
+.iconbtn:hover{background:rgba(0,0,0,.1)}.iconbtn.on{background:var(--accent);color:#fff}
+.menu{position:absolute;right:0;top:38px;width:230px;background:#fff;border-radius:13px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px;z-index:40;border:1px solid rgba(0,0,0,.06)}
+.menu .mh{font-size:10px;font-weight:700;letter-spacing:.08em;color:#8b93a0;text-transform:uppercase;padding:8px 10px 5px}
+.menu .sep{height:1px;background:#eef0f4;margin:5px 0}
+.menu button{width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:#222}
+.menu button:hover{background:#f3f5f9}.menu button.sel{color:var(--accent);font-weight:700}
+.menu button:disabled{color:#b9bfc9;cursor:not-allowed;background:none}
+.menu button small{font-size:10px;color:#9aa1ad;font-weight:500}
+.menu .hint{font-size:10px;color:#8b93a0;padding:7px 10px 6px;border-top:1px solid #eef0f4;margin-top:4px;line-height:1.5;background:#fafbfd;border-radius:0 0 8px 8px}
+.banner{margin:0 var(--pad) 10px;background:#fff;border:1px dashed #f1b7c7;border-radius:11px;padding:9px 11px;font-size:11.5px;color:#a83c5e;line-height:1.5}
+.sec{margin:14px var(--pad) 0}
+.compact .sec{margin-top:10px}
+.sec-head{display:flex;align-items:center;gap:8px;margin:0 0 10px;position:sticky;top:0;z-index:5;padding:5px 0;background:linear-gradient(to bottom,var(--app-bg) 82%,rgba(255,243,226,0))}
+.dot{width:8px;height:8px;border-radius:50%}
+.sec-title{font-size:14px;font-weight:700}.sec-count{font-size:11px;font-weight:700;color:#8a7b68;background:rgba(0,0,0,.05);border-radius:999px;padding:1px 8px}
+.cards{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:var(--rowgap) var(--gap)}
+.card{background:var(--app-card);border-radius:20px;overflow:hidden;border:1px solid rgba(0,0,0,.055);cursor:pointer;transition:transform .16s,box-shadow .16s;min-width:0}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.10)}
+.card.flash{outline:3px solid var(--accent);outline-offset:2px}
+.cover{height:var(--cover-h);position:relative;background:#e9e2d7}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .grad{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 38%,rgba(0,0,0,.66))}
+.cover .txt{position:absolute;left:13px;right:13px;bottom:10px;color:#fff}
+.cover .t{font-size:16px;font-weight:700;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.cover .s{font-size:11px;opacity:.88;line-height:1.35;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.narrow .cover .t{font-size:12px}.narrow .cover .s,.narrow .foot span{display:none}
+.narrow .cover .txt{left:9px;right:9px;bottom:7px}
+.narrow .foot{padding:9px 10px;font-size:11px}
+.tight .cover .s{-webkit-line-clamp:1}
+.badge{position:absolute;top:9px;left:9px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:3px 9px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.badge.done{background:rgba(30,30,30,.62)}
+.foot{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;font-size:12.5px;color:#8a7b68}
+.foot b{color:var(--accent);font-size:13px}.foot b.done{color:var(--ok)}
+/* detail */
+.detail{position:absolute;inset:0;background:var(--app-bg);z-index:30;overflow-y:auto;padding-top:46px}
+.detail-nav{display:flex;align-items:center;gap:10px;padding:6px 16px 10px;font-size:13px;font-weight:700}
+.detail-nav button{border:0;background:none;cursor:pointer;font-size:15px;color:var(--accent);padding:6px}
+.dcover{height:210px;position:relative;margin:0 16px;border-radius:18px;overflow:hidden}
+.dcover img{width:100%;height:100%;object-fit:cover}
+.dcover .grad{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.65))}
+.dcover .t{position:absolute;bottom:14px;left:16px;right:16px;color:#fff;font-size:20px;font-weight:700}
+.dbody{padding:16px;max-width:520px;margin:0 auto}
+.pbar{height:8px;background:rgba(0,0,0,.08);border-radius:9px;overflow:hidden;margin:10px 0 6px}.pbar i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.dactions{display:flex;flex-direction:column;gap:9px;margin-top:16px}.dactions .btn{padding:12px;font-size:13.5px}
+.note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:10px;padding:11px 12px;font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:14px}
+.toast{position:absolute;left:24px;right:24px;bottom:26px;background:rgba(28,30,36,.93);color:#fff;font-size:12px;font-weight:600;text-align:center;padding:11px 14px;border-radius:12px;z-index:50;opacity:0;transform:translateY(10px);transition:.22s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+/* specs */
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.spec section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:0;height:100%}
+.spec h3{font-size:15.5px;margin:0 0 4px}
+.kicker{font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.spec p{font-size:13px;color:#424956;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+th{text-align:left;font-size:10.5px;letter-spacing:.04em;color:var(--muted);font-weight:700;background:#f7f8fb;padding:8px 9px;border-bottom:1px solid var(--line)}
+td{padding:9px;border-bottom:1px solid #eef0f4;vertical-align:top;color:#333c49}tr:last-child td{border-bottom:0}
+code{background:#f2f4f8;border-radius:4px;padding:1px 5px;font:11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#334}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:5px;padding:2px 7px;background:#eef3ff;color:var(--blue)}
+.tag.pink{background:var(--accent-soft);color:#c43d63}.tag.gray{background:#f1f3f6;color:#6b7380}.tag.green{background:#eaf7f0;color:var(--ok)}
+.flow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px}
+.flow .node{background:#f7f8fb;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:11.5px;font-weight:600}.flow .arw{color:var(--muted);font-size:12px}
+ul.check{list-style:none;padding:0;margin:8px 0 0}
+ul.check li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;padding:5px 0;color:#333c49;border-bottom:1px dashed #eef0f4}
+ul.check li:last-child{border:0}ul.check input{margin-top:4px;accent-color:var(--blue)}
+.mini{background:#f7f8fb;border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-top:9px}
+.mini b{font-size:12.5px;display:block;margin-bottom:3px}.mini span{font-size:12px;color:var(--muted);line-height:1.55}
+/* fold diagram */
+.diagram{margin-top:12px}
+.drow{display:flex;gap:8px;align-items:stretch;position:relative;height:92px;padding:0 6px}
+.dcard{flex:1;background:#e9eef8;border:1px solid #d5e0f5;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#6b7fa6}
+.dcard.bad{background:#ffe9ef;border-color:#ffc4d3;color:#c43d63}
+.dfold{position:absolute;left:50%;top:-6px;bottom:-6px;width:2px;background:var(--blue);margin-left:-1px}
+.dfold::before{content:'折痕';position:absolute;top:-17px;left:-14px;font-size:10px;color:var(--blue);font-weight:700}
+.dlabel{font-size:11.5px;font-weight:700;margin:14px 0 0}.dnote{font-size:11.5px;color:var(--muted);margin:2px 0 0}
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:1100px){.specs{grid-template-columns:1fr}.proto{grid-template-columns:1fr}.stagewrap{min-height:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div><div class="eyebrow">PuzzleTales · Library / Prototype v2</div>
+  <h1>方案 A+：三段排序 × 多设备列布局</h1>
+  <p class="sub">排序按钮合并排序与单/双列切换 · 4 种设备可切 · Duo 展开折痕安全布局</p></div>
+  <div class="meta">原型设计 v2 · 2026-12-17<br>状态：待评审，未改工程代码</div>
+</header>
+
+<div class="lead"><h3>本轮三个结论</h3><ul>
+<li><b>iPad 不支持单列</b>（硬性禁用，非仅默认）：805×1200 竖版插画在 ~1300pt 宽 × 170pt 高的卡片里会被裁成横条，且白白放弃宽屏密度。</li>
+<li><b>排序按钮改为「排序 + 显示」两组菜单</b>：排序三档不变；显示 = 自动 / 单列 / 双列，宽屏设备里「单列」置灰。</li>
+<li><b>Duo 展开内屏固定偶数 2 列</b>：折痕在 951pt 正中间，奇数 3 列必然让折痕穿过中间那张卡的插画；2 列把折痕对齐列间隙。</li>
+</ul></div>
+
+<div class="panel proto">
+  <div class="ctrl">
+    <div class="grp"><div class="lbl">设备</div><div id="devBtns"></div></div>
+    <div class="grp"><div class="lbl">演示控制</div>
+      <button class="btn primary" onclick="reenter()">模拟下次进入首页</button>
+      <button class="btn" onclick="toggleFold()">开关折痕标注</button>
+      <button class="btn ghost" onclick="seed();recompute('演示数据已重置')">重置数据</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+  <div class="stagewrap">
+    <div class="stagehead"><span id="devLabel"></span><span id="scaleLabel"></span></div>
+    <div class="stage" id="stage">
+      <div class="bezel" id="bezel"><div class="inner">
+        <div class="statusbar" id="statusbar"><span>9:41</span><span class="dots">●●● ▮▮▮</span></div>
+        <div id="chrome"></div>
+        <div class="screen" id="screen"><div id="content"></div></div>
+        <div id="fold"></div><div id="detailLayer"></div><div class="toast" id="toast"></div>
+      </div></div>
+    </div>
+    <div class="stagehead" style="margin-top:10px"><span>点卡片进详情；点设备 nav 右上 ⇅ 切换排序与列数</span><span id="geomLabel"></span></div>
+  </div>
+</div>
+
+<div class="specs spec">
+  <div>
+    <section>
+      <div class="kicker">01 · 设备布局矩阵</div><h3>列数、单列可用性与封面高度</h3>
+      <table>
+        <tr><th>设备（视图 pt）</th><th>自动</th><th>单列</th><th>双列</th></tr>
+        <tr><td>iPhone 402×874</td><td><span class="tag">1 列</span></td><td>✓</td><td>✓ 172pt/列</td></tr>
+        <tr><td>Duo 外屏 466×678</td><td><span class="tag">1 列</span></td><td>✓</td><td>✓ 204pt/列</td></tr>
+        <tr><td>Duo 内屏 951×669</td><td><span class="tag pink">2 列</span></td><td>✗</td><td>✓ = 自动</td></tr>
+        <tr><td>iPad 1376×1032</td><td><span class="tag">4 列</span></td><td>✗</td><td>✓ 647pt/列</td></tr>
+      </table>
+      <p>自动列数 = <code>floor((可用宽 + 间距) / (280 + 间距))</code>，即把现有 <code>GridItem(.adaptive(minimum: 300))</code> 下限调到 <b>280</b>；Duo 内屏因折痕约束特判为 2 列、间距 32pt。宽屏（≥800pt）下限 2 列，菜单里「单列」禁用并说明原因。</p>
+    </section>
+    <section>
+      <div class="kicker">02 · Duo 展开内屏</div><h3>折痕必须落在列间隙</h3>
+      <div class="diagram">
+        <div class="dlabel">✗ 3 列：折痕穿过中间卡片</div>
+        <div class="drow"><div class="dcard">卡片 1</div><div class="dcard bad">卡片 2 · 插画被折痕切开</div><div class="dcard">卡片 3</div><div class="dfold"></div></div>
+        <div class="dlabel" style="margin-top:22px">✓ 2 列：折痕居中于 32pt 列间隙</div>
+        <div class="drow"><div class="dcard" style="flex:1">卡片 1</div><div style="width:38px"></div><div class="dcard" style="flex:1">卡片 2</div><div class="dfold"></div></div>
+        <p class="dnote">等宽奇数分栏时，屏幕中线必然落在中间那列；偶数分栏可让中线与间隙重合。</p>
+      </div>
+      <div class="mini"><b>宽扁屏的配套压缩（高 669pt，纵向稀缺）</b><span>导航大标题改 inline、段头吸顶、行间距 14pt、副标题限 1 行、封面高度按列宽算出 209pt（不放大到 240）。一屏可见 2 行卡片 + 段头，避免只看到 2 张大图。</span></div>
+      <div class="mini"><b>不推荐的分栏替代</b><span>左侧段导航 + 右侧网格会让折痕落在内容区中间，且右侧只剩 ~600pt，退化成窄 iPad 布局。2 列等宽更简洁，无需新增 NavigationSplitView。</span></div>
+    </section>
+    <section>
+      <div class="kicker">03 · 卡片高度联动</div><h3>封面高度随列宽变化，避免横向裁切</h3>
+      <p><code>coverHeight = clamp(columnWidth × 0.48, 120, 240)</code>。系数 0.48 在 iPhone 单列（362pt）算出 <b>174pt</b>，与现状固定 170pt 几乎一致，不改变现有观感。</p>
+      <table><tr><th>场景</th><th>列宽</th><th>封面高</th></tr>
+      <tr><td>iPhone 单列</td><td>362pt</td><td>174pt</td></tr>
+      <tr><td>iPhone 双列</td><td>172pt</td><td>120pt（下限）</td></tr>
+      <tr><td>Duo 内屏 2 列</td><td>436pt</td><td>209pt</td></tr>
+      <tr><td>iPad 4 列</td><td>315pt</td><td>151pt</td></tr>
+      <tr><td>iPad 2 列</td><td>647pt</td><td>240pt（上限）</td></tr></table>
+    </section>
+  </div>
+  <div>
+    <section>
+      <div class="kicker">04 · 菜单结构</div><h3>一个按钮，两组选项</h3>
+      <div class="mini" style="margin-top:0"><b>排序（单选，持久化）</b><span>默认 · 三段 / 目录顺序 / 按标题 <span class="tag gray">沿用 v1</span></span></div>
+      <div class="mini"><b>显示（单选，持久化）</b><span>自动 / 单列 / 双列。单列在宽屏置灰并带说明「宽屏最少 2 列」；自动 = 按设备宽度算列数。</span></div>
+      <div class="mini"><b>菜单底部</b><span>实时标注「当前：设备名 · N 列 · 封面 XXXpt」，让用户理解为什么同一台设备切到别的模式看起来不同。</span></div>
+      <p>切换显示模式属于用户主动操作，允许立即重排并带动画；进度变化仍遵循会话内冻结。</p>
+    </section>
+    <section>
+      <div class="kicker">05 · 会话稳定（沿用 v1）</div><h3>什么时候允许重排</h3>
+      <div class="flow"><span class="node">拼完最后一页</span><span class="arw">→</span><span class="node">返回首页 <span class="tag pink">不重算</span></span><span class="arw">→</span><span class="node">卡片原位 12/12</span><span class="arw">→</span><span class="node">冷启动 / 回前台 <span class="tag">重算</span></span></div>
+      <p><code>scenePhase.active</code> 触发 <code>recompute()</code>，而非 <code>onAppear</code>；切换排序、切换显示、重置进度立即重算。<code>ProgressStore.snapshot</code> 仍是唯一进度真源。</p>
+    </section>
+    <section>
+      <div class="kicker">06 · 改动面与验收</div><h3>在 v1 的 5 文件上追加</h3>
+      <table><tr><th style="width:190px">文件</th><th>新增</th></tr>
+      <tr><td><code>SettingsStore.swift</code></td><td>再加一个 <code>libraryViewMode</code> 偏好 key（auto / single / double）</td></tr>
+      <tr><td><code>LibraryViewModel.swift</code></td><td>列数计算 <code>columnCount(for width:)</code>、<code>coverHeight</code>、宽屏单列回落逻辑</td></tr>
+      <tr><td><code>StoryLibraryView.swift</code></td><td><code>GeometryReader</code> 取可用宽、菜单加「显示」分组、封面高度按列宽、紧凑屏 nav/段头样式</td></tr>
+      <tr><td><code>LibrarySortOrderTests.swift</code></td><td>补列数矩阵、封面高度、单列回落、折痕偶数列断言</td></tr></table>
+      <p><b>仍不改</b>：<code>stories.json</code>、<code>ProgressStore</code> 磁盘格式、<code>StoryDetailView</code> 及任何付费相关代码。</p>
+      <ul class="check">
+        <li><input type="checkbox"><span>4 设备自动列数 = 1 / 1 / 2 / 4，与矩阵一致</span></li>
+        <li><input type="checkbox"><span>iPhone 与外屏可切单/双列；内屏与 iPad 单列置灰</span></li>
+        <li><input type="checkbox"><span>Duo 内屏列数为偶数、折痕居中于 32pt 间隙</span></li>
+        <li><input type="checkbox"><span>各设备封面高度符合 clamp 公式，无竖版插画被裁成横条</span></li>
+        <li><input type="checkbox"><span>拼完最后一页返回不跳位；下次进入首页才重排</span></li>
+        <li><input type="checkbox"><span>排序与显示偏好重启后保留；暗色模式、VoiceOver 段头正常</span></li>
+      </ul>
+    </section>
+  </div>
+</div>
+<footer>方案 A+ 原型设计 v2 · 三段排序 + 列布局 + 折痕安全 · 待评审通过后实施</footer>
+</div>
+<script>
+const STORIES = [{"id": "fadinglibrary", "title": "最后一页的图书馆", "subtitle": "女孩阿澄走进一座没有人的图书馆，发现每本书都通往一个真实的世界，而世界会因为没有人再翻开而褪成空白。", "cover": "prototype-assets/covers/fadinglibrary.webp", "n": 12}, {"id": "desertlamp", "title": "沙漠尽头的灯塔", "subtitle": "小仙人掌住进沙漠尽头的废弃灯塔，每晚为坠落的星星点灯，也终于明白陪伴是尊重它想去的地方。", "cover": "prototype-assets/covers/desertlamp.webp", "n": 12}, {"id": "lastseed", "title": "最后一颗种子", "subtitle": "人类离开地球后，被遗忘的小机器人用空间站最后一点电照料一颗种子，也找到了自己的新使命。", "cover": "prototype-assets/covers/lastseed.webp", "n": 12}, {"id": "rooftopgarden", "title": "屋顶上的小花园", "subtitle": "小猫在拥挤灰暗的城市里，于荒废屋顶种下第一朵花；邻居们渐渐加入，整座城市的屋顶都开满了花。", "cover": "prototype-assets/covers/rooftopgarden.webp", "n": 12}, {"id": "wishballoon", "title": "装满愿望的气球", "subtitle": "小象经营气球店，带着一只没有颜色的气球走遍世界寻找愿意许愿的人，最终发现那个愿望一直就在身边。", "cover": "prototype-assets/covers/wishballoon.webp", "n": 12}, {"id": "underglow", "title": "地下世界大冒险", "subtitle": "小田鼠追着一颗滚落的发光宝石跌入地下，找到回家的路，也发现了一个惊人的地下文明。", "cover": "prototype-assets/covers/underglow.webp", "n": 12}, {"id": "littledragon", "title": "不会喷火的小龙", "subtitle": "龙族的小王子从未喷出过火焰，却发现自己能让冰雪绽放出温暖的光。", "cover": "prototype-assets/covers/littledragon.webp", "n": 12}, {"id": "toykingdom", "title": "被遗忘的玩具王国", "subtitle": "在每个孩子的床底下都有一个玩具王国，只有被想起时，光才会照进来。", "cover": "prototype-assets/covers/toykingdom.webp", "n": 12}, {"id": "cloudwhale", "title": "云朵上的鲸鱼", "subtitle": "天空中生活着一群鲸鱼，它们从不游向大海，只在云朵之间迁徙。", "cover": "prototype-assets/covers/cloudwhale.webp", "n": 12}, {"id": "moonpost", "title": "月亮邮局与遗落的梦", "subtitle": "在遥远的天空中，一只戴蓝围巾的小狐狸，替人们投递遗失的梦境。", "cover": "prototype-assets/covers/moonpost.webp", "n": 12}, {"id": "glowcart", "title": "拾光号的移动图书馆", "subtitle": "一只回收小机器人捡起被遗忘的旧物，把它们变成照亮整条山谷的空白光页。", "cover": "prototype-assets/covers/glowcart.webp", "n": 12}, {"id": "summertrain", "title": "晚霞列车的夏日约定", "subtitle": "一个少女、一场彗星照亮的夏天，以及两座城市头顶同一片天空。", "cover": "prototype-assets/covers/summertrain.webp", "n": 12}, {"id": "scarves", "title": "小熊的暖围巾铺", "subtitle": "小熊为整片森林织出温暖，森林也把温暖织还给了它。", "cover": "prototype-assets/covers/scarves.webp", "n": 12}, {"id": "tidegarden", "title": "潮汐花园的夜访客", "subtitle": "是谁趁大家睡着时修好了海边花园？水獭侦探要查个明白。", "cover": "prototype-assets/covers/tidegarden.webp", "n": 12}, {"id": "amberwood", "title": "琥珀林失影谜案", "subtitle": "琥珀森林的影子接连消失，小獾侦探沿着银色脚印追查。", "cover": "prototype-assets/covers/amberwood.webp", "n": 12}, {"id": "moonclock", "title": "月光星灯塔谜案", "subtitle": "星灯塔突然熄灭，小狐狸侦探循着星尘寻找真相。", "cover": "prototype-assets/covers/moonclock.webp", "n": 12}, {"id": "paintbrush", "title": "失踪的画笔", "subtitle": "画笔接连失踪，日出画却越画越美——小兔侦探要找出答案。", "cover": "prototype-assets/covers/paintbrush.webp", "n": 12}, {"id": "scarecrow", "title": "稻草人的神秘夜行", "subtitle": "稻草人会自己转身、草帽会消失——麦田真的闹鬼了吗？", "cover": "prototype-assets/covers/scarecrow.webp", "n": 12}, {"id": "raccoon", "title": "小浣熊洗星星", "subtitle": "爱洗东西的小浣熊在河里捞到星星，也发现了缺了一角的月亮。", "cover": "prototype-assets/covers/raccoon.webp", "n": 12}, {"id": "hood", "title": "小红帽与点心篮", "subtitle": "去外婆家的路、一篮点心，还有一只不太像狼的「大灰狼」。", "cover": "prototype-assets/covers/hood.webp", "n": 12}, {"id": "whale", "title": "小女孩与彩虹鲸", "subtitle": "一头害羞的小鲸鱼、一张旧渔网，和一份迟到多年的报恩。", "cover": "prototype-assets/covers/whale.webp", "n": 12}, {"id": "starfox", "title": "小星狐的星球旅行", "subtitle": "十颗奇妙星球、一只小星狐，和最终最想回去的地方。", "cover": "prototype-assets/covers/starfox.webp", "n": 12}, {"id": "cat", "title": "小猫种鱼", "subtitle": "种瓜得瓜、种豆得豆——那种下一条鱼，会长出什么呢？", "cover": "prototype-assets/covers/cat.webp", "n": 12}, {"id": "chameleon", "title": "小变色龙的心情色", "subtitle": "总是变错颜色的小变色龙，发现了颜色背后的秘密。", "cover": "prototype-assets/covers/chameleon.webp", "n": 12}, {"id": "snail", "title": "小蜗牛上学", "subtitle": "最慢的上学路，原来也是最温暖的路。", "cover": "prototype-assets/covers/snail.webp", "n": 12}, {"id": "ant", "title": "蚂蚁与西瓜", "subtitle": "一块搬不动的大西瓜，原来是河对岸送来的礼物。", "cover": "prototype-assets/covers/ant.webp", "n": 12}, {"id": "mill", "title": "水车磨坊的水獭朋友", "subtitle": "磨坊的水车突然停了，原因是一家需要安身的水獭。", "cover": "prototype-assets/covers/mill.webp", "n": 12}, {"id": "bamboo", "title": "熊猫与麻雀的飞行梦", "subtitle": "想飞的熊猫、不放弃它的麻雀，和一种不一样的飞法。", "cover": "prototype-assets/covers/bamboo.webp", "n": 12}, {"id": "owl", "title": "猫头鹰与松鼠的黄昏约定", "subtitle": "一个白天醒、一个夜里醒，两个邻居能见上一面吗？", "cover": "prototype-assets/covers/owl.webp", "n": 12}, {"id": "bridge", "title": "心愿桥", "subtitle": "小镇的老桥要拆了，直到它露出了几百年来承载的东西。", "cover": "prototype-assets/covers/bridge.webp", "n": 12}, {"id": "robot", "title": "铁皮机器人的发条曲", "subtitle": "一台快被卖掉的老机器人，心里一直藏着一首歌。", "cover": "prototype-assets/covers/robot.webp", "n": 12}, {"id": "candy", "title": "糖灯山谷", "subtitle": "爷爷留下的糖灯熄了，一场小小的旅程把山谷的光重新带回家。", "cover": "prototype-assets/covers/candy.webp", "n": 12}, {"id": "library", "title": "会走路的图书馆", "subtitle": "会走路的图书馆病倒了，它丢失的心脏是一本多年未还的书。", "cover": "prototype-assets/covers/library.webp", "n": 12}, {"id": "balloon", "title": "草原热气球邮差", "subtitle": "一封没写名字的信，带着热气球邮差找回多年前的约定。", "cover": "prototype-assets/covers/balloon.webp", "n": 12}, {"id": "mail", "title": "云端邮局的最后包裹", "subtitle": "一个小邮差发现，最难送达的那封信，其实是写给自己的。", "cover": "prototype-assets/covers/mail.webp", "n": 12}, {"id": "jungle", "title": "雨林清晨音乐会", "subtitle": "失踪的百灵鸟、小小的鼓手，和一场被朋友们救回来的音乐会。", "cover": "prototype-assets/covers/jungle.webp", "n": 12}, {"id": "toys", "title": "玩具店午夜失踪案", "subtitle": "一支小小的搜救队，找到了泰迪失踪的原因。", "cover": "prototype-assets/covers/toys.webp", "n": 12}, {"id": "desert", "title": "沙海驼铃", "subtitle": "全村最后的希望，循着星星和勇气穿越沙海。", "cover": "prototype-assets/covers/desert.webp", "n": 12}, {"id": "deep", "title": "深海灯火", "subtitle": "一条勇敢的小鱼游进黑暗，为大海重新点亮灯火。", "cover": "prototype-assets/covers/deep.webp", "n": 10}, {"id": "bakery", "title": "森林面包房的四季", "subtitle": "四季的麦子、温暖，和与朋友们分享的面包。", "cover": "prototype-assets/covers/bakery.webp", "n": 10}, {"id": "sky", "title": "天空岛寻宝记", "subtitle": "一艘会飞的船、一张残缺的地图，和会长出新故事的宝藏。", "cover": "prototype-assets/covers/sky.webp", "n": 10}];
+const DEVICES = [{"key": "iphone", "label": "iPhone 灵动岛", "pt": "402 × 874 pt", "px": "1206 × 2622 @3x", "w": 402, "h": 874, "pad": 20, "chrome": "island", "single": true, "auto": 1, "gap": 18}, {"key": "duoOuter", "label": "Duo 外屏", "pt": "466 × 678 pt", "px": "1398 × 2034 @3x", "w": 466, "h": 678, "pad": 20, "chrome": "hole", "single": true, "auto": 1, "gap": 18}, {"key": "duoInner", "label": "Duo 内屏 · 展开", "pt": "951 × 669 pt", "px": "2853 × 2007 @3x", "w": 951, "h": 669, "pad": 24, "chrome": "fold", "single": false, "auto": 2, "gap": 32}, {"key": "ipad", "label": "iPad 横屏", "pt": "1376 × 1032 pt", "px": "2752 × 2064 @2x", "w": 1376, "h": 1032, "pad": 32, "chrome": "plain", "single": false, "auto": 4, "gap": 18}];
+const BY = Object.fromEntries(STORIES.map(s=>[s.id,s]));
+const DEV = Object.fromEntries(DEVICES.map(d=>[d.key,d]));
+const DEFS=[{key:'ongoing',title:'继续玩',cls:'pink'},{key:'todo',title:'还没开始',cls:'gray'},{key:'done',title:'已完成',cls:'green'}];
+const MODE_LABEL={default:'默认 · 三段',catalog:'目录顺序',title:'按标题'};
+const VIEW_LABEL={auto:'自动',single:'单列',double:'双列'};
+let progress={},activeSet=new Set(),sortMode='default',viewMode='auto',sections=[],pending=new Set();
+let device='iphone',foldOn=true,view='library',detailId=null,menuOpen=false,flashId=null,toastTimer=null;
+const $=id=>document.getElementById(id);
+
+function seed(){
+  progress={};activeSet=new Set();pending=new Set();
+  STORIES.forEach(s=>progress[s.id]=0);
+  const ids=STORIES.map(s=>s.id);
+  progress[ids[3]]=4;progress[ids[11]]=8;progress[ids[27]]=2;
+  activeSet.add(ids[18]);
+  progress[ids[1]]=BY[ids[1]].n;progress[ids[24]]=BY[ids[24]].n;
+}
+function bucket(id){const n=progress[id],t=BY[id].n;if(n>=t)return'done';if(n>0||activeSet.has(id))return'ongoing';return'todo';}
+function compute(){
+  if(sortMode==='catalog')return[{key:'catalog',title:'全部故事 · 目录顺序',ids:STORIES.map(s=>s.id)}];
+  if(sortMode==='title'){
+    const ids=STORIES.map(s=>s.id).sort((a,b)=>BY[a].title.localeCompare(BY[b].title,'zh-Hans-CN'));
+    return[{key:'title',title:'全部故事 · 按标题',ids}];
+  }
+  const g={ongoing:[],todo:[],done:[]};STORIES.forEach(s=>g[bucket(s.id)].push(s.id));
+  return DEFS.filter(d=>g[d.key].length).map(d=>({...d,ids:g[d.key]}));
+}
+function geometry(){
+  const d=DEV[device],gap=d.gap,avail=d.w-2*d.pad;
+  let cols;
+  if(viewMode==='single')cols=d.single?1:2;
+  else if(viewMode==='double')cols=2;
+  else cols=d.chrome==='fold'?2:Math.max(1,Math.min(4,Math.floor((avail+gap)/(280+gap))));
+  const colW=(avail-(cols-1)*gap)/cols;
+  const coverH=Math.round(Math.min(240,Math.max(120,colW*0.48)));
+  return{d,gap,avail,cols,colW,coverH,compact:d.h<720,narrow:colW<230,tight:d.h<720};
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function recompute(msg){sections=compute();pending.clear();render();if(msg)toast(msg);}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);}
+
+function setupDevice(){
+  const d=DEV[device],g=geometry();
+  const s=Math.min(940/d.w,720/d.h,1);
+  $('bezel').className='bezel '+d.chrome;
+  $('bezel').style.width=d.w+'px';$('bezel').style.height=d.h+'px';
+  $('bezel').style.transform='scale('+s+')';
+  $('stage').style.width=Math.round(d.w*s)+'px';$('stage').style.height=Math.round(d.h*s)+'px';
+  const root=$('content');
+  root.style.setProperty('--cols',g.cols);root.style.setProperty('--gap',g.gap+'px');
+  root.style.setProperty('--rowgap',g.compact?'14px':'16px');
+  root.style.setProperty('--cover-h',g.coverH+'px');root.style.setProperty('--pad',d.pad+'px');
+  root.className=(g.compact?'compact ':'')+(g.narrow?'narrow ':'')+(g.tight?'tight':'');
+  $('chrome').innerHTML=d.chrome==='island'?'<div class="island"></div>':d.chrome==='hole'?'<div class="hole"></div>':'';
+  $('fold').innerHTML=(d.chrome==='fold'&&foldOn)?'<div class="foldline"></div>':'';
+  $('devLabel').innerHTML='<b>'+d.label+'</b> · '+d.pt+' · '+d.px;
+  $('scaleLabel').textContent='缩放 '+(Math.round(s*100)/100)+'×';
+  $('geomLabel').textContent=g.cols+' 列 · 列宽 '+Math.round(g.colW)+'pt · 封面 '+g.coverH+'pt · 间距 '+g.gap+'pt';
+}
+function cardHTML(id){
+  const s=BY[id],n=progress[id],t=s.n,b=bucket(id);
+  const isDone=n>=t,isOng=b==='ongoing'&&!isDone;
+  const badge=isDone?'<span class="badge done">已完成</span>':(isOng?'<span class="badge">继续玩</span>':'');
+  return `<div class="card ${flashId===id?'flash':''}" onclick="openDetail('${id}')">
+    <div class="cover"><img src="${s.cover}" alt="" loading="lazy"><div class="grad"></div>${badge}
+    <div class="txt"><div class="t">${esc(s.title)}</div><div class="s">${esc(s.subtitle)}</div></div></div>
+    <div class="foot"><span>◻ ${t} 个拼图</span><b class="${isDone?'done':''}">${n}/${t}</b></div></div>`;
+}
+function menuHTML(){
+  if(!menuOpen)return'';
+  const d=DEV[device],g=geometry();
+  const sortBtns=Object.keys(MODE_LABEL).map(k=>`<button class="${sortMode===k?'sel':''}" onclick="setMode('${k}')">${MODE_LABEL[k]}<span>${sortMode===k?'✓':''}</span></button>`).join('');
+  const viewBtns=Object.keys(VIEW_LABEL).map(k=>{
+    const disabled=k==='single'&&!d.single;
+    return `<button class="${viewMode===k?'sel':''}" ${disabled?'disabled':''} onclick="${disabled?'':`setView('${k}')`}">${VIEW_LABEL[k]}<small>${disabled?'宽屏最少 2 列':k==='auto'?'按屏幕宽度':''}</small></button>`;
+  }).join('');
+  return `<div class="menu"><div class="mh">排序</div>${sortBtns}<div class="sep"></div><div class="mh">显示</div>${viewBtns}
+  <div class="hint">当前：${d.label} · ${g.cols} 列 · 封面 ${g.coverH}pt。${d.single?'':'宽屏不支持单列，避免竖版插画被裁成横条。'}</div></div>`;
+}
+function render(keepScroll){
+  const sc=$('screen'),top=keepScroll===false?0:sc.scrollTop;
+  setupDevice();
+  if(view==='library'){
+    const banner=pending.size?`<div class="banner">有 ${pending.size} 处进度变化尚未应用顺序；卡片留在原位，下次进入首页再重排。</div>`:'';
+    $('content').innerHTML=`<div class="nav"><h2>Puzzle Tales</h2><div class="acts">
+      <button class="iconbtn ${menuOpen?'on':''}" onclick="toggleMenu()" title="排序与显示">⇅</button>
+      <button class="iconbtn" onclick="toast('设置页原型略')" title="设置">⚙</button>${menuHTML()}</div></div>`+banner+
+      sections.map(sec=>`<div class="sec"><div class="sec-head"><span class="dot" style="background:${sec.key==='ongoing'?'var(--accent)':sec.key==='done'?'var(--ok)':'#b9ad9b'}"></span>
+      <span class="sec-title">${sec.title}</span><span class="sec-count">${sec.ids.length}</span></div>
+      <div class="cards">${sec.ids.map(cardHTML).join('')}</div></div>`).join('')+'<div style="height:34px"></div>';
+    $('detailLayer').innerHTML='';
+  }
+  sc.scrollTop=top;renderStatus();
+}
+function renderStatus(){
+  const g=geometry();
+  $('status').innerHTML=`<span class="chip">排序：${MODE_LABEL[sortMode]}</span><span class="chip">显示：${VIEW_LABEL[viewMode]} → ${g.cols} 列</span>`+
+    `<span class="chip">快照：${sections.reduce((n,s)=>n+s.ids.length,0)} 卡 / ${sections.length} 段</span>`+
+    `<span class="chip ${pending.size?'hot':''}">待应用变更：${pending.size}</span>`;
+  $('devBtns').innerHTML=DEVICES.map(d=>`<button class="devbtn ${device===d.key?'on':''}" onclick="setDevice('${d.key}')"><b>${d.label}</b><span>${d.pt}</span></button>`).join('');
+}
+function setDevice(k){device=k;menuOpen=false;view='library';render(false);toast('已切到 '+DEV[k].label);}
+function toggleMenu(){menuOpen=!menuOpen;render(true);}
+function setMode(m){sortMode=m;menuOpen=false;recompute('已切换为「'+MODE_LABEL[m]+'」');$('screen').scrollTop=0;}
+function setView(v){viewMode=v;menuOpen=false;render(false);toast('显示：'+VIEW_LABEL[v]+' → '+geometry().cols+' 列');}
+function toggleFold(){foldOn=!foldOn;setupDevice();toast(foldOn?'折痕标注已显示':'折痕标注已隐藏');}
+function reenter(){view='library';flashId=null;recompute('已按最新进度重排 · 下次进入首页生效');$('screen').scrollTop=0;}
+function openDetail(id){detailId=id;view='detail';renderDetail();}
+function back(){view='library';render(true);if(pending.size)toast('本次会话位置保持 · 下次进入首页生效');}
+function finishOne(){const s=BY[detailId];if(progress[detailId]<s.n)progress[detailId]++;if(bucket(detailId)==='done')pending.add(detailId);renderDetail();}
+function finishAll(){progress[detailId]=BY[detailId].n;activeSet.delete(detailId);pending.add(detailId);renderDetail();}
+function renderDetail(){
+  const s=BY[detailId],n=progress[detailId];
+  $('content').innerHTML='';
+  $('detailLayer').innerHTML=`<div class="detail"><div class="detail-nav"><button onclick="back()">‹ 书库</button><span>故事详情</span></div>
+    <div class="dcover"><img src="${s.cover}" alt=""><div class="grad"></div><div class="t">${esc(s.title)}</div></div>
+    <div class="dbody"><div style="font-size:13px;font-weight:700">故事路线 · ${n}/${s.n} 页</div>
+    <div class="pbar"><i style="width:${Math.round(n/s.n*100)}%"></i></div>
+    <div style="font-size:11.5px;color:#8a7b68">${esc(s.subtitle)}</div>
+    <div class="dactions"><button class="btn" onclick="finishOne()">完成下一页（${Math.min(n+1,s.n)}/${s.n}）</button>
+    <button class="btn" style="border-color:#ffd3df;color:#c43d63" onclick="finishAll()">直接拼完这个故事</button>
+    <button class="btn ghost" onclick="back()">返回书库</button></div>
+    <div class="note">拼完后返回书库，卡片<b>留在当前段</b>，仅进度变成 ${s.n}/${s.n}。点左上「模拟下次进入首页」才迁入「已完成」段。</div></div></div>`;
+  $('screen').scrollTop=0;renderStatus();
+}
+const q=new URLSearchParams(location.search);
+if(q.get('device')&&DEV[q.get('device')])device=q.get('device');
+if(q.get('view')&&VIEW_LABEL[q.get('view')])viewMode=q.get('view');
+if(q.get('sort')&&MODE_LABEL[q.get('sort')])sortMode=q.get('sort');
+seed();recompute();
+</script>
+</body></html>

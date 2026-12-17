@@ -67,7 +67,7 @@ struct PuzzleTalesApp: App {
     }
 
     private var storyLibrary: some View {
-        StoryLibraryView(imageStore: imageStore)
+        StoryLibraryView(imageStore: imageStore, progressStore: progressStore)
             .environmentObject(progressStore)
     }
 

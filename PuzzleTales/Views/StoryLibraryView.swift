@@ -1,66 +1,203 @@
 import SwiftUI
 
 struct StoryLibraryView: View {
-    @StateObject private var viewModel = LibraryViewModel()
+    @StateObject private var viewModel: LibraryViewModel
     @EnvironmentObject private var progressStore: ProgressStore
+    @EnvironmentObject private var settingsStore: SettingsStore
+    @Environment(\.scenePhase) private var scenePhase
     @State private var isSettingsPresented = false
 
     let imageStore: StoryImageStore
 
+    init(imageStore: StoryImageStore, progressStore: ProgressStore) {
+        self.imageStore = imageStore
+        _viewModel = StateObject(wrappedValue: LibraryViewModel(progressStore: progressStore))
+    }
+
     var body: some View {
-        NavigationStack {
-            Group {
-                if let loadError = viewModel.loadError {
-                    ContentUnavailableView(
-                        "Stories Unavailable",
-                        systemImage: "exclamationmark.triangle",
-                        description: Text(loadError)
-                    )
-                } else {
-                    ScrollView {
-                        LazyVGrid(
-                            columns: [GridItem(.adaptive(minimum: 300), spacing: 18)],
-                            spacing: 18
-                        ) {
-                            ForEach(viewModel.stories) { story in
-                                NavigationLink {
-                                    StoryDetailView(story: story, imageStore: imageStore)
-                                } label: {
-                                    StoryCard(
-                                        story: story,
-                                        image: imageStore.image(named: story.coverImage),
-                                        completedCount: progressStore.completedCount(in: story)
-                                    )
-                                }
-                                .buttonStyle(.plain)
-                            }
+        GeometryReader { proxy in
+            let layout = LibraryLayout.make(
+                availableWidth: proxy.size.width,
+                height: proxy.size.height,
+                viewMode: settingsStore.libraryViewMode
+            )
+
+            NavigationStack {
+                Group {
+                    if let loadError = viewModel.loadError {
+                        ContentUnavailableView(
+                            "Stories Unavailable",
+                            systemImage: "exclamationmark.triangle",
+                            description: Text(loadError)
+                        )
+                    } else {
+                        ScrollView {
+                            // One lazy container only. Nesting a LazyVGrid inside
+                            // a LazyVStack makes the scroll content height change
+                            // while scrolling and bounces the user back.
+                            LibraryGrid(
+                                sections: viewModel.sections,
+                                layout: layout,
+                                viewModel: viewModel,
+                                imageStore: imageStore
+                            )
+                            .padding(.horizontal, layout.horizontalPadding)
+                            .padding(.vertical, 12)
                         }
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 12)
+                        .scrollContentBackground(.hidden)
                     }
-                    .scrollContentBackground(.hidden)
+                }
+                .appScreenBackground()
+                .navigationTitle("Puzzle Tales")
+                .navigationBarTitleDisplayMode(layout.isCompact ? .inline : .large)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Menu {
+                            Section("Sorting") {
+                                Picker("Sorting", selection: $settingsStore.librarySortMode) {
+                                    ForEach(LibrarySortMode.allCases) { mode in
+                                        Text(mode.title).tag(mode)
+                                    }
+                                }
+                            }
+                            Section("Display") {
+                                Picker("Display", selection: $settingsStore.libraryViewMode) {
+                                    ForEach(LibraryViewMode.allCases.filter { $0 != .single || layout.allowsSingleColumn }) { mode in
+                                        Text(mode.title).tag(mode)
+                                    }
+                                }
+                                if !layout.allowsSingleColumn {
+                                    Text("Wide screens need at least two columns.")
+                                }
+                            }
+                        } label: {
+                            Image(systemName: "arrow.up.arrow.down")
+                        }
+                        .accessibilityLabel("Sort & Display")
+                    }
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            isSettingsPresented = true
+                        } label: {
+                            Image(systemName: "gearshape")
+                        }
+                        .accessibilityLabel("Settings")
+                    }
+                }
+                .sheet(isPresented: $isSettingsPresented) {
+                    SettingsView()
+                        .presentationDetents([.medium])
                 }
             }
-            .appScreenBackground()
-            .navigationTitle("Puzzle Tales")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        isSettingsPresented = true
-                    } label: {
-                        Image(systemName: "gearshape")
-                    }
-                    .accessibilityLabel("Settings")
-                }
+            .task {
+                viewModel.apply(sort: settingsStore.librarySortMode)
+                viewModel.load()
+                SoundService.shared.prepareBackgroundMusic()
             }
-            .sheet(isPresented: $isSettingsPresented) {
-                SettingsView()
-                    .presentationDetents([.medium])
+            .onChange(of: settingsStore.librarySortMode) { _, mode in
+                viewModel.apply(sort: mode)
+            }
+            // Only a cold start or a return from background may reshuffle cards.
+            // Display mode changes only recompute `LibraryLayout` in body.
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { viewModel.recompute() }
             }
         }
-        .task {
-            viewModel.load()
-            SoundService.shared.prepareBackgroundMusic()
+    }
+}
+
+private struct LibrarySectionHeader: View {
+    let section: StorySection
+    let layout: LibraryLayout
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Circle()
+                .fill(accent)
+                .frame(width: 8, height: 8)
+            Text(section.kind.title)
+                .font(layout.isCompact ? .subheadline.weight(.bold) : .headline)
+            Text(verbatim: "\(section.storyIDs.count)")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 1)
+                .background(Color.primary.opacity(0.06), in: Capsule())
+            Spacer()
+        }
+        .padding(.vertical, layout.isCompact ? 5 : 7)
+        .background(Color.appBackground.opacity(0.94))
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    private var accent: Color {
+        switch section.kind {
+        case .ongoing: return Color.accentColor
+        case .completed: return .green
+        default: return .secondary
+        }
+    }
+}
+
+private struct LibraryGrid: View {
+    @EnvironmentObject private var progressStore: ProgressStore
+
+    let sections: [StorySection]
+    let layout: LibraryLayout
+    let viewModel: LibraryViewModel
+    let imageStore: StoryImageStore
+
+    var body: some View {
+        LazyVGrid(
+            columns: Array(
+                repeating: GridItem(.flexible(), spacing: layout.spacing),
+                count: layout.columnCount
+            ),
+            spacing: layout.rowSpacing,
+            pinnedViews: layout.isCompact ? [.sectionHeaders] : []
+        ) {
+            ForEach(sections) { section in
+                Section {
+                    ForEach(section.storyIDs, id: \.self) { id in
+                        if let story = viewModel.story(withID: id) {
+                            NavigationLink {
+                                StoryDetailView(story: story, imageStore: imageStore)
+                            } label: {
+                                StoryCard(
+                                    story: story,
+                                    image: imageStore.image(named: story.coverImage),
+                                    completedCount: progressStore.completedCount(in: story),
+                                    layout: layout,
+                                    badge: badge(for: section)
+                                )
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                } header: {
+                    LibrarySectionHeader(section: section, layout: layout)
+                }
+            }
+        }
+    }
+
+    private func badge(for section: StorySection) -> StoryCardBadge? {
+        switch section.kind {
+        case .ongoing: return .ongoing
+        case .completed: return .completed
+        default: return nil
+        }
+    }
+}
+
+private enum StoryCardBadge {
+    case ongoing
+    case completed
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .ongoing: return "Continue"
+        case .completed: return "Completed"
         }
     }
 }
@@ -69,6 +206,8 @@ private struct StoryCard: View {
     let story: Story
     let image: UIImage?
     let completedCount: Int
+    let layout: LibraryLayout
+    let badge: StoryCardBadge?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -78,13 +217,13 @@ private struct StoryCard: View {
                         .resizable()
                         .scaledToFill()
                         .frame(maxWidth: .infinity)
-                        .frame(height: 170)
+                        .frame(height: layout.coverHeight)
                         .clipped()
                         // scaledToFill overflows; keep touches inside the frame.
                         .contentShape(Rectangle())
                 } else {
                     Color.secondary.opacity(0.12)
-                        .frame(height: 170)
+                        .frame(height: layout.coverHeight)
                 }
 
                 LinearGradient(
@@ -92,30 +231,45 @@ private struct StoryCard: View {
                     startPoint: .center,
                     endPoint: .bottom
                 )
-                .frame(height: 170)
+                .frame(height: layout.coverHeight)
+
+                if let badge {
+                    Text(badge.title)
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 4)
+                        .background(badge == .completed ? Color.black.opacity(0.6) : Color.accentColor, in: Capsule())
+                        .padding(layout.isNarrow ? 8 : 10)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                }
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(story.title)
-                        .font(.headline)
+                        .font(layout.isNarrow ? .subheadline.weight(.semibold) : .headline)
                         .foregroundStyle(.white)
-                    Text(story.subtitle)
-                        .font(.subheadline)
-                        .foregroundStyle(.white.opacity(0.86))
-                        .lineLimit(2)
+                    if !layout.isNarrow {
+                        Text(story.subtitle)
+                            .font(.subheadline)
+                            .foregroundStyle(.white.opacity(0.86))
+                            .lineLimit(layout.isCompact ? 1 : 2)
+                    }
                 }
-                .padding(16)
+                .padding(layout.isNarrow ? 10 : 16)
             }
 
             HStack {
-                Label("\(story.pages.count) puzzles", systemImage: "puzzlepiece.extension")
+                if !layout.isNarrow {
+                    Label("\(story.pages.count) puzzles", systemImage: "puzzlepiece.extension")
+                }
                 Spacer()
                 Text(verbatim: "\(completedCount)/\(story.pages.count)")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.tint)
+                    .foregroundStyle(completedCount == story.pages.count ? Color.green : Color.accentColor)
             }
             .font(.subheadline)
             .foregroundStyle(.secondary)
-            .padding(16)
+            .padding(layout.isNarrow ? 10 : 16)
         }
         .background(Color.appCard)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
