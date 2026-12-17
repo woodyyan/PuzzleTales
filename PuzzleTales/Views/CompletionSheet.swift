@@ -1,9 +1,23 @@
 import SwiftUI
 
-/// Story-first completion panel. Collapses to a floating bar so the finished
-/// picture can be admired, and can be reopened at any time.
+/// Story-first completion stage.
+///
+/// One-shot three-act reveal, played once per completion:
+///   ① 0.35s  warm light pulses from the last merge and travels along the seams
+///   ② 0.85s  the puzzle board settles into a framed picture card with even side
+///            margins, one soft band of light crosses the painting
+///   ③ 1.00s  the story beat rises under the picture on the cream background
+/// Then it freezes. No panel interrupts the view; the action bar fades in at the
+/// bottom and can be toggled by tapping the picture.
 struct CompletionOverlay: View {
-    let level: PuzzleLevel
+    let image: UIImage?
+    let caption: String
+    let columns: Int
+    let rows: Int
+    /// Board-space centre of the final merge, for the seam light.
+    let lastPoint: CGPoint?
+    /// Live frame of the puzzle board in global coordinates.
+    let boardFrame: CGRect
     let pageNumber: Int
     let pageCount: Int
     let stars: Int
@@ -11,86 +25,582 @@ struct CompletionOverlay: View {
     let moves: Int
     let bestCombo: Int
     let isNewComboRecord: Bool
-    let isCelebrating: Bool
-    let isExpanded: Bool
     let hasNextLevel: Bool
     let canReadCompleteStory: Bool
-    let onReadStory: () -> Void
-    /// Finished level reopened for viewing: no confetti, no auto-expanded panel.
-    let isReviewMode: Bool
     let showsRunStats: Bool
     let isSavingPhoto: Bool
-    let onExpand: () -> Void
-    let onCollapse: () -> Void
+    let isReviewMode: Bool
+    let reduceMotion: Bool
+    let animationToken: Int
+    let isChromeVisible: Bool
+    let onReadStory: () -> Void
+    let onOpenDetails: () -> Void
     let onNextLevel: () -> Void
     let onReplay: () -> Void
     let onSave: () -> Void
     let onClose: () -> Void
+    let onSettled: () -> Void
+
+    @State private var expand: CGFloat = 0
+    @State private var wave: CGFloat = 0
+    @State private var sweepProgress: CGFloat = 0
+    @State private var showsBackdrop = false
+    @State private var showsCaption = false
+    @State private var isSettled = false
+    /// Invalidates an in-flight reveal when the player skips it by tapping.
+    @State private var generation = 0
 
     var body: some View {
-        ZStack(alignment: .bottom) {
-            if isCelebrating && !isReviewMode {
-                ConfettiLayer()
-                    .allowsHitTesting(false)
+        GeometryReader { proxy in
+            let geometry = StageGeometry(
+                size: proxy.size,
+                image: image,
+                boardFrame: boardFrame,
+                overlayOrigin: proxy.frame(in: .global).origin,
+                expand: expand
+            )
+            ZStack(alignment: .topLeading) {
+                Color.clear
+                    .contentShape(Rectangle())
+                    .onTapGesture(perform: handleBackgroundTap)
+
+                Color.appBackground
+                    .opacity(showsBackdrop ? 1 : 0)
                     .ignoresSafeArea()
-                    .transition(.opacity)
-            }
+                    .allowsHitTesting(false)
 
-            if isExpanded {
-                LinearGradient(
-                    colors: [.black.opacity(0), .black.opacity(0.45)],
-                    startPoint: .center,
-                    endPoint: .bottom
-                )
-                .ignoresSafeArea()
-                .contentShape(Rectangle())
-                .onTapGesture(perform: onCollapse)
-                .transition(.opacity)
-
-                CompletionPanel(
-                    level: level,
-                    pageNumber: pageNumber,
-                    pageCount: pageCount,
-                    stars: stars,
-                    time: time,
-                    moves: moves,
-                    bestCombo: bestCombo,
-                    isNewComboRecord: isNewComboRecord,
-                    hasNextLevel: hasNextLevel,
-                    canReadCompleteStory: canReadCompleteStory,
-                    onReadStory: onReadStory,
-                    showsRunStats: showsRunStats,
-                    isSavingPhoto: isSavingPhoto,
-                    onCollapse: onCollapse,
-                    onNextLevel: onNextLevel,
-                    onReplay: onReplay,
-                    onSave: onSave,
-                    onClose: onClose
-                )
-                .transition(.move(edge: .bottom).combined(with: .opacity))
-            } else {
-                CollapsedBar(
-                    hasNextLevel: hasNextLevel,
-                    canReadCompleteStory: canReadCompleteStory,
-                    onReadStory: onReadStory,
-                    isSavingPhoto: isSavingPhoto,
-                    onExpand: onExpand,
-                    onNextLevel: onNextLevel,
-                    onReplay: onReplay,
-                    onSave: onSave,
-                    onClose: onClose
-                )
-                .padding(.bottom, 12)
-                .transition(.move(edge: .bottom).combined(with: .opacity))
+                artwork(geometry)
+                if !reduceMotion {
+                    glowLayer(geometry)
+                    rippleLayer(geometry)
+                    sweepLayer(geometry)
+                }
+                captionBlock(geometry, containerHeight: proxy.size.height)
+                chromeBlock(containerHeight: proxy.size.height)
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-        .reservedRegionSafeArea()
+        .task(id: animationToken) { await runReveal() }
+    }
+
+    // MARK: - Artwork
+
+    private func artwork(_ geometry: StageGeometry) -> some View {
+        let rect = geometry.current
+        let radius = geometry.cornerRadius
+        return Group {
+            if let image {
+                Image(uiImage: image)
+                    .resizable()
+                    .interpolation(.high)
+                    .frame(width: rect.width, height: rect.height)
+            } else {
+                Color.secondary.opacity(0.2)
+                    .frame(width: rect.width, height: rect.height)
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+        .shadow(
+            color: .black.opacity(0.16),
+            radius: 10 + 8 * expand,
+            x: 0,
+            y: 5 + 5 * expand
+        )
+        .offset(x: rect.minX, y: rect.minY)
+        .allowsHitTesting(false)
+    }
+
+    /// ① Warm contact glow at the last merge point.
+    private func glowLayer(_ geometry: StageGeometry) -> some View {
+        let point = geometry.contactPoint(lastPoint: lastPoint)
+        return Circle()
+            .fill(
+                RadialGradient(
+                    stops: [
+                        .init(color: Color(red: 1, green: 0.95, blue: 0.78).opacity(1), location: 0),
+                        .init(color: Color(red: 1, green: 0.86, blue: 0.52).opacity(0.7), location: 0.32),
+                        .init(color: Color(red: 1, green: 0.8, blue: 0.42).opacity(0), location: 0.72)
+                    ],
+                    center: .center,
+                    startRadius: 0,
+                    endRadius: 78
+                )
+            )
+            .frame(width: 156, height: 156)
+            .scaleEffect(0.15 + wave * 2.9)
+            .modifier(BellOpacity(progress: wave, peak: 1))
+            .position(x: geometry.start.minX + point.x, y: geometry.start.minY + point.y)
+            .allowsHitTesting(false)
+    }
+
+    /// ① Light travels outward along the grid seams as a single expanding ring.
+    private func rippleLayer(_ geometry: StageGeometry) -> some View {
+        let point = geometry.contactPoint(lastPoint: lastPoint)
+        let size = geometry.start.size
+        let ring = ExpandingRing(
+            progress: wave,
+            center: point,
+            maxRadius: maxRadius(from: point, in: size),
+            band: min(size.width, size.height) * 0.32
+        )
+        return SeamGridShape(columns: columns, rows: rows)
+            .stroke(Color(red: 1, green: 0.88, blue: 0.58), lineWidth: 2.5)
+            .frame(width: size.width, height: size.height)
+            .mask(ring.fill(style: FillStyle(eoFill: true)))
+            .modifier(BellOpacity(progress: wave, peak: 1))
+            .offset(x: geometry.start.minX, y: geometry.start.minY)
+            .allowsHitTesting(false)
+    }
+
+    /// ② One soft diagonal band of light crosses the painting.
+    private func sweepLayer(_ geometry: StageGeometry) -> some View {
+        let rect = geometry.current
+        return SweepBand(progress: sweepProgress)
+            .frame(width: rect.width, height: rect.height)
+            .clipped()
+            .offset(x: rect.minX, y: rect.minY)
+            .blendMode(.screen)
+            .allowsHitTesting(false)
+    }
+
+    private func maxRadius(from point: CGPoint, in size: CGSize) -> CGFloat {
+        let dx = max(point.x, size.width - point.x)
+        let dy = max(point.y, size.height - point.y)
+        return sqrt(dx * dx + dy * dy) * 1.05
+    }
+
+    // MARK: - Caption (under the picture, on the cream background)
+
+    private func captionBlock(_ geometry: StageGeometry, containerHeight: CGFloat) -> some View {
+        // Fixed slot between the card and the action bar: a long caption shrinks
+        // its type instead of pushing the page / stars capsule under the buttons.
+        let top = geometry.end.maxY + 16
+        let chromeReserve: CGFloat = 134
+        let slotHeight = max(72, containerHeight - top - chromeReserve)
+        return VStack(spacing: 10) {
+            Button(action: onReadStory) {
+                Text(verbatim: "\u{201C}\(caption)\u{201D}")
+                    .font(.system(size: 20, weight: .semibold, design: .serif))
+                    .foregroundStyle(Color.primary)
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(4)
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.7)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Opens the story")
+            .accessibilityIdentifier("puzzle.completion.caption")
+            .layoutPriority(0)
+
+            Button(action: onOpenDetails) {
+                HStack(spacing: 8) {
+                    Text("PAGE \(pageNumber) OF \(pageCount)")
+                    captionStars
+                    Image(systemName: "chevron.up")
+                        .font(.system(size: 10, weight: .bold))
+                        .opacity(0.6)
+                }
+                .font(.system(size: 12.5, weight: .semibold))
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 13)
+                .padding(.vertical, 6)
+                .background(Capsule().fill(Color.primary.opacity(0.055)))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("puzzle.completion.details")
+            .layoutPriority(1)
+        }
+        .padding(.horizontal, 26)
+        .frame(maxWidth: .infinity)
+        .frame(height: slotHeight, alignment: .top)
+        .padding(.top, top)
+        .opacity(showsCaption ? 1 : 0)
+        .offset(y: showsCaption ? 0 : 10)
+        .allowsHitTesting(showsCaption && isSettled)
+    }
+
+    private var captionStars: some View {
+        HStack(spacing: 2) {
+            ForEach(0..<3, id: \.self) { index in
+                Image(systemName: index < stars ? "star.fill" : "star")
+                    .font(.system(size: 10.5, weight: .semibold))
+                    .foregroundStyle(index < stars ? Color(red: 1, green: 0.73, blue: 0.2) : Color.primary.opacity(0.16))
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(stars) of 3 stars")
+    }
+
+    // MARK: - Action bar
+
+    private enum PrimaryKind { case next, fullStory, storyMap }
+
+    private struct PrimarySpec {
+        let title: LocalizedStringKey
+        let icon: String
+        let action: () -> Void
+    }
+
+    private var primaryKind: PrimaryKind {
+        if hasNextLevel { return .next }
+        if canReadCompleteStory { return .fullStory }
+        return .storyMap
+    }
+
+    private var primarySpec: PrimarySpec {
+        switch primaryKind {
+        case .next:
+            return PrimarySpec(title: "Next Puzzle", icon: "arrow.right", action: onNextLevel)
+        case .fullStory:
+            return PrimarySpec(title: "Read the Full Story", icon: "book", action: onReadStory)
+        case .storyMap:
+            return PrimarySpec(title: "Story Map", icon: "map", action: onClose)
+        }
+    }
+
+    private func chromeBlock(containerHeight: CGFloat) -> some View {
+        VStack(spacing: 10) {
+            primaryButton
+            // Three equal slots, side by side: Story Map / Save / Replay.
+            HStack(spacing: 8) {
+                secondaryButton("Story Map", icon: "map", identifier: "puzzle.story-map", action: onClose)
+                secondaryButton(
+                    isSavingPhoto ? "Saving…" : "Save to Photos",
+                    icon: "arrow.down.to.line",
+                    identifier: "puzzle.save-photo",
+                    action: onSave
+                )
+                .disabled(isSavingPhoto)
+                secondaryButton("Replay", icon: "arrow.counterclockwise", identifier: "puzzle.replay", action: onReplay)
+            }
+        }
+        .padding(.horizontal, 24)
+        .padding(.bottom, 20)
+        .frame(maxWidth: .infinity)
+        .frame(maxHeight: .infinity, alignment: .bottom)
+        .opacity(isChromeVisible ? 1 : 0)
+        .offset(y: isChromeVisible ? 0 : 8)
+        .allowsHitTesting(isChromeVisible)
+        .animation(.easeOut(duration: 0.45), value: isChromeVisible)
+    }
+
+    private var primaryButton: some View {
+        let spec = primarySpec
+        return Button(action: spec.action) {
+            HStack(spacing: 8) {
+                Text(spec.title)
+                if primaryKind == .next {
+                    Text(verbatim: "\(pageNumber + 1) / \(pageCount)")
+                        .font(.system(size: 13, weight: .semibold))
+                        .opacity(0.85)
+                }
+                Image(systemName: spec.icon)
+                    .font(.system(size: 16, weight: .semibold))
+            }
+            .font(.system(size: 17, weight: .bold))
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity)
+            .frame(height: 52)
+            .background(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(Color.accentColor)
+            )
+            .shadow(color: Color.accentColor.opacity(0.32), radius: 10, x: 0, y: 5)
+        }
+        .buttonStyle(PressableButtonStyle())
+        .accessibilityIdentifier(primaryIdentifier)
+    }
+
+    private var primaryIdentifier: String {
+        switch primaryKind {
+        case .next: return "puzzle.next-level"
+        case .fullStory: return "puzzle.read-full-story"
+        case .storyMap: return "puzzle.story-map"
+        }
+    }
+
+    private func secondaryButton(
+        _ title: LocalizedStringKey,
+        icon: String,
+        identifier: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            HStack(spacing: 5) {
+                Image(systemName: icon)
+                    .font(.system(size: 14, weight: .semibold))
+                Text(title)
+                    .font(.system(size: 13.5, weight: .semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
+            .foregroundStyle(Color.primary.opacity(0.9))
+            .frame(maxWidth: .infinity)
+            .frame(height: 44)
+            .background(
+                RoundedRectangle(cornerRadius: 15, style: .continuous)
+                    .fill(Color.primary.opacity(0.07))
+            )
+        }
+        .buttonStyle(PressableButtonStyle())
+        .accessibilityIdentifier(identifier)
+    }
+
+    // MARK: - Timeline
+
+    @MainActor
+    private func runReveal() async {
+        generation += 1
+        let token = generation
+
+        if isReviewMode {
+            // Reopened finished level: no motion at all, straight to the still picture.
+            settleImmediately(token: token)
+            return
+        }
+
+        if reduceMotion {
+            // Cross-fade only.
+            withAnimation(.easeInOut(duration: 0.3)) {
+                expand = 1
+                showsBackdrop = true
+                showsCaption = true
+            }
+            try? await Task.sleep(nanoseconds: 320_000_000)
+            guard token == generation, !Task.isCancelled else { return }
+            finish(token: token)
+            return
+        }
+
+        // ① 落笔 0 – 0.35s
+        withAnimation(.easeOut(duration: 0.22)) { showsBackdrop = true }
+        withAnimation(.easeOut(duration: 0.62)) { wave = 1 }
+        try? await Task.sleep(nanoseconds: 350_000_000)
+        guard token == generation, !Task.isCancelled else { return }
+
+        // ② 入画 0.35 – 1.2s
+        withAnimation(.easeInOut(duration: 0.85)) { expand = 1 }
+        withAnimation(.easeInOut(duration: 1.0)) { sweepProgress = 1 }
+        try? await Task.sleep(nanoseconds: 850_000_000)
+        guard token == generation, !Task.isCancelled else { return }
+
+        // ③ 落字 1.2 – 2.2s
+        withAnimation(.easeOut(duration: 0.55)) { showsCaption = true }
+        try? await Task.sleep(nanoseconds: 1_000_000_000)
+        guard token == generation, !Task.isCancelled else { return }
+
+        // ④ 定格
+        finish(token: token)
+    }
+
+    /// Jump straight to the frozen picture (tap during the reveal skips it).
+    private func settleImmediately(token: Int) {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            expand = 1
+            wave = 1
+            sweepProgress = 1
+            showsBackdrop = true
+            showsCaption = true
+        }
+        finish(token: token)
+    }
+
+    private func finish(token: Int) {
+        guard token == generation else { return }
+        withAnimation(.easeOut(duration: 0.3)) { isSettled = true }
+        onSettled()
+    }
+
+    private func handleBackgroundTap() {
+        guard !isSettled else { return }
+        // Skip the reveal; the picture freezes immediately.
+        generation += 1
+        settleImmediately(token: generation)
     }
 }
 
-private struct CompletionPanel: View {
-    let level: PuzzleLevel
+// MARK: - Geometry
+
+private struct StageGeometry {
+    let start: CGRect
+    let end: CGRect
+    let current: CGRect
+    let cornerRadius: CGFloat
+
+    init(size: CGSize, image: UIImage?, boardFrame: CGRect, overlayOrigin: CGPoint, expand: CGFloat) {
+        let fallbackAspect = PuzzleLevel.defaultImageAspect.height / PuzzleLevel.defaultImageAspect.width
+        let aspect = image.map { $0.size.height / max($0.size.width, 1) } ?? fallbackAspect
+        let expand = min(max(expand, 0), 1)
+
+        // Final card: even side margins, room kept above for the caption and below for the action bar.
+        let sideMargin: CGFloat = 24
+        let topInset: CGFloat = 14
+        let captionReserve: CGFloat = 132
+        let chromeReserve: CGFloat = 118
+        let availableHeight = max(0, size.height - topInset - captionReserve - chromeReserve - 12)
+        let maxWidth = max(0, size.width - sideMargin * 2)
+        let width = min(maxWidth, availableHeight / max(aspect, 0.01))
+        let height = width * aspect
+        end = CGRect(
+            x: (size.width - width) / 2,
+            y: topInset + max(0, (availableHeight - height) / 2),
+            width: width,
+            height: height
+        )
+
+        let localBoard = CGRect(
+            x: boardFrame.minX - overlayOrigin.x,
+            y: boardFrame.minY - overlayOrigin.y,
+            width: boardFrame.width,
+            height: boardFrame.height
+        )
+        start = localBoard.width > 0 && localBoard.height > 0 ? localBoard : end
+        current = Self.lerp(start, end, expand)
+        cornerRadius = 12 + 8 * expand
+    }
+
+    /// The final merge point in board-local coordinates.
+    func contactPoint(lastPoint: CGPoint?) -> CGPoint {
+        guard let lastPoint,
+              lastPoint.x.isFinite, lastPoint.y.isFinite,
+              start.width > 0, start.height > 0 else {
+            return CGPoint(x: start.width / 2, y: start.height / 2)
+        }
+        return CGPoint(
+            x: min(max(lastPoint.x, 0), start.width),
+            y: min(max(lastPoint.y, 0), start.height)
+        )
+    }
+
+    private static func lerp(_ a: CGRect, _ b: CGRect, _ t: CGFloat) -> CGRect {
+        CGRect(
+            x: a.minX + (b.minX - a.minX) * t,
+            y: a.minY + (b.minY - a.minY) * t,
+            width: a.width + (b.width - a.width) * t,
+            height: a.height + (b.height - a.height) * t
+        )
+    }
+}
+
+// MARK: - Animatable helpers
+
+/// Animates opacity as a bell curve over progress: hidden at both ends, visible
+/// mid-way. Computed inside an Animatable modifier so it actually interpolates
+/// (values derived from an animated state in the view body jump to the target).
+private struct BellOpacity: Animatable, ViewModifier {
+    var progress: CGFloat
+    let peak: Double
+
+    var animatableData: CGFloat {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    func body(content: Content) -> some View {
+        let clamped = min(max(progress, 0), 1)
+        content.opacity(peak * sin(Double(clamped) * .pi))
+    }
+}
+
+// MARK: - Shapes
+
+/// The grid seams of the board as a stroked path (internal boundaries only).
+private struct SeamGridShape: Shape {
+    let columns: Int
+    let rows: Int
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        let columns = max(columns, 1)
+        let rows = max(rows, 1)
+        if columns > 1 {
+            for column in 1..<columns {
+                let x = rect.minX + rect.width * CGFloat(column) / CGFloat(columns)
+                path.move(to: CGPoint(x: x, y: rect.minY))
+                path.addLine(to: CGPoint(x: x, y: rect.maxY))
+            }
+        }
+        if rows > 1 {
+            for row in 1..<rows {
+                let y = rect.minY + rect.height * CGFloat(row) / CGFloat(rows)
+                path.move(to: CGPoint(x: rect.minX, y: y))
+                path.addLine(to: CGPoint(x: rect.maxX, y: y))
+            }
+        }
+        return path
+    }
+}
+
+/// Annulus that expands from the contact point; used as an even-odd mask.
+private struct ExpandingRing: Shape {
+    var progress: CGFloat
+    let center: CGPoint
+    let maxRadius: CGFloat
+    let band: CGFloat
+
+    var animatableData: CGFloat {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        let outer = max(1, maxRadius * progress)
+        let inner = max(0, outer - band * (0.5 + 0.5 * progress))
+        var path = Path()
+        path.addEllipse(in: CGRect(x: center.x - outer, y: center.y - outer, width: outer * 2, height: outer * 2))
+        if inner > 0.5 {
+            path.addEllipse(in: CGRect(x: center.x - inner, y: center.y - inner, width: inner * 2, height: inner * 2))
+        }
+        return path
+    }
+}
+
+// MARK: - Light sweep
+
+private struct SweepBand: View {
+    let progress: CGFloat
+
+    var body: some View {
+        GeometryReader { proxy in
+            let width = proxy.size.width
+            let height = proxy.size.height
+            let band = width * 0.62
+            LinearGradient(
+                stops: [
+                    .init(color: .white.opacity(0), location: 0),
+                    .init(color: Color(red: 1, green: 0.95, blue: 0.82).opacity(0.3), location: 0.25),
+                    .init(color: Color(red: 1, green: 0.99, blue: 0.93).opacity(0.8), location: 0.5),
+                    .init(color: Color(red: 1, green: 0.95, blue: 0.82).opacity(0.3), location: 0.75),
+                    .init(color: .white.opacity(0), location: 1)
+                ],
+                startPoint: .leading,
+                endPoint: .trailing
+            )
+            .frame(width: band, height: height * 1.35)
+            .rotationEffect(.degrees(8))
+            .position(x: -band * 0.6 + (width + band * 1.2) * progress, y: height / 2)
+            .modifier(BellOpacity(progress: progress, peak: 1))
+        }
+    }
+}
+
+// MARK: - Buttons
+
+private struct PressableButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .opacity(configuration.isPressed ? 0.75 : 1)
+            .scaleEffect(configuration.isPressed ? 0.98 : 1)
+            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+    }
+}
+
+// MARK: - Details drawer
+
+/// Stars and run stats, opened from the page capsule under the caption.
+struct CompletionDetailsSheet: View {
     let pageNumber: Int
     let pageCount: Int
     let stars: Int
@@ -98,322 +608,88 @@ private struct CompletionPanel: View {
     let moves: Int
     let bestCombo: Int
     let isNewComboRecord: Bool
-    let hasNextLevel: Bool
-    let canReadCompleteStory: Bool
-    let onReadStory: () -> Void
     let showsRunStats: Bool
-    let isSavingPhoto: Bool
-    let onCollapse: () -> Void
-    let onNextLevel: () -> Void
-    let onReplay: () -> Void
-    let onSave: () -> Void
     let onClose: () -> Void
 
-    @State private var dragOffset: CGFloat = 0
-
     var body: some View {
-        ViewThatFits(in: .vertical) {
-            content
-            ScrollView { content }
-                .scrollBounceBehavior(.basedOnSize)
-        }
-        .frame(maxWidth: 520)
-        .background(
-            RoundedRectangle(cornerRadius: 28, style: .continuous)
-                .fill(Color.appCard)
-                .shadow(color: .black.opacity(0.25), radius: 24, x: 0, y: -6)
-                .ignoresSafeArea(edges: .bottom)
-        )
-        .padding(.horizontal, 8)
-        .offset(y: max(0, dragOffset))
-        .gesture(
-            DragGesture()
-                .onChanged { dragOffset = $0.translation.height }
-                .onEnded { value in
-                    if value.translation.height > 80 || value.predictedEndTranslation.height > 160 {
-                        onCollapse()
-                    }
-                    withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) { dragOffset = 0 }
-                }
-        )
-    }
-
-    private var content: some View {
-        VStack(spacing: 16) {
-            Button(action: onCollapse) {
-                Label("Hide to view picture", systemImage: "chevron.down")
-                    .font(.footnote.weight(.semibold))
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 7)
-                    .background(Capsule().fill(Color(uiColor: .secondarySystemBackground)))
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(.secondary)
-            .padding(.top, 10)
-
-            HStack(spacing: 6) {
+        VStack(spacing: 10) {
+            HStack(spacing: 8) {
                 ForEach(0..<3, id: \.self) { index in
                     Image(systemName: index < stars ? "star.fill" : "star")
-                        .font(.title)
-                        .foregroundStyle(index < stars ? Color.yellow : Color.secondary.opacity(0.4))
+                        .font(.system(size: 32, weight: .semibold))
+                        .foregroundStyle(index < stars ? Color(red: 1, green: 0.77, blue: 0.24) : Color.primary.opacity(0.14))
                 }
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(stars) of 3 stars")
+            .padding(.top, 18)
 
-            StoryCaptionCard(caption: level.caption, pageNumber: pageNumber, pageCount: pageCount)
-
-            if showsRunStats {
-                HStack(spacing: 6) {
-                    Text(verbatim: time)
-                    Text(verbatim: "·")
-                    Text("\(moves) moves")
-                }
-                .font(.subheadline.monospacedDigit())
-                .foregroundStyle(.secondary)
-            }
-
-            if bestCombo >= 2 {
-                HStack(spacing: 6) {
-                    Text("Best combo ×\(bestCombo)")
-                        .font(.subheadline.weight(.semibold))
-                    if isNewComboRecord {
-                        Text("New record")
-                            .font(.caption.weight(.bold))
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 3)
-                            .background(Capsule().fill(Color.accentColor.opacity(0.16)))
-                            .foregroundStyle(Color.accentColor)
-                    }
-                }
-                .padding(.top, showsRunStats ? -6 : 0)
-            }
-
-            VStack(spacing: 10) {
-                if hasNextLevel {
-                    Button(action: onNextLevel) {
-                        Label("Next Puzzle", systemImage: "arrow.right")
-                            .labelStyle(TrailingIconLabelStyle())
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                }
-
-                if canReadCompleteStory {
-                    readStoryButton("Read the Full Story")
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(.large)
-                } else {
-                    readStoryButton("Read Story")
-                        .buttonStyle(.bordered)
-                        .controlSize(.large)
-                }
-
-                Button(action: onSave) {
-                    Label(
-                        isSavingPhoto ? LocalizedStringKey("Saving…") : LocalizedStringKey("Save to Photos"),
-                        systemImage: "square.and.arrow.down"
-                    )
-                    .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.large)
-                .disabled(isSavingPhoto)
-
-                HStack(spacing: 10) {
-                    Button(action: onReplay) {
-                        Text("Replay").frame(maxWidth: .infinity)
-                    }
-                    Button(action: onClose) {
-                        Text("Story Map").frame(maxWidth: .infinity)
-                    }
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.large)
-            }
-        }
-        .padding(.horizontal, 20)
-        .padding(.bottom, 20)
-    }
-
-    private func readStoryButton(_ title: LocalizedStringKey) -> some View {
-        Button(action: onReadStory) {
-            Label(title, systemImage: "book")
-                .frame(maxWidth: .infinity)
-        }
-        .accessibilityIdentifier("puzzle.read-story")
-    }
-}
-
-/// The one-line story beat, presented as the hero of the panel.
-private struct StoryCaptionCard: View {
-    let caption: String
-    let pageNumber: Int
-    let pageCount: Int
-
-    var body: some View {
-        VStack(spacing: 10) {
             Text("PAGE \(pageNumber) OF \(pageCount)")
-                .font(.caption.weight(.bold))
-                .tracking(1.2)
-                .foregroundStyle(Color.accentColor)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(.secondary)
 
-            Text(verbatim: "\u{201C}\(caption)\u{201D}")
-                .font(.system(.title2, design: .serif).weight(.semibold))
-                .foregroundStyle(.primary)
-                .multilineTextAlignment(.center)
-                .lineSpacing(4)
-                .fixedSize(horizontal: false, vertical: true)
-                .minimumScaleFactor(0.85)
+            HStack(spacing: 8) {
+                if showsRunStats {
+                    statTile(value: time, label: "Time")
+                    statTile(value: "\(moves)", label: "Moves")
+                }
+                if bestCombo >= 2 {
+                    statTile(
+                        value: "×\(bestCombo)",
+                        label: "Best combo",
+                        badge: isNewComboRecord ? "New record" : nil
+                    )
+                }
+            }
+            .padding(.top, 6)
+
+            Spacer(minLength: 0)
+
+            Button(action: onClose) {
+                Text("Close")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(Color.primary.opacity(0.9))
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 46)
+                    .background(
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .fill(Color.primary.opacity(0.07))
+                    )
+            }
+            .buttonStyle(PressableButtonStyle())
+            .accessibilityIdentifier("puzzle.details.close")
+        }
+        .padding(.horizontal, 22)
+        .padding(.bottom, 18)
+        .accessibilityIdentifier("puzzle.details")
+    }
+
+    private func statTile(value: String, label: LocalizedStringKey, badge: LocalizedStringKey? = nil) -> some View {
+        VStack(spacing: 4) {
+            Text(verbatim: value)
+                .font(.system(size: 22, weight: .bold, design: .rounded).monospacedDigit())
+            HStack(spacing: 4) {
+                Text(label)
+                if let badge {
+                    Text(badge)
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(Color.accentColor)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Capsule().fill(Color.accentColor.opacity(0.14)))
+                }
+            }
+            .font(.system(size: 11.5, weight: .semibold))
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 20)
-        .padding(.horizontal, 18)
+        .padding(.vertical, 14)
         .background(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(Color.accentColor.opacity(0.10))
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color(uiColor: .secondarySystemBackground))
         )
         .accessibilityElement(children: .combine)
-    }
-}
-
-private struct CollapsedBar: View {
-    let hasNextLevel: Bool
-    let canReadCompleteStory: Bool
-    let onReadStory: () -> Void
-    let isSavingPhoto: Bool
-    let onExpand: () -> Void
-    let onNextLevel: () -> Void
-    let onReplay: () -> Void
-    let onSave: () -> Void
-    let onClose: () -> Void
-
-    var body: some View {
-        HStack(spacing: 6) {
-            Button(action: onExpand) {
-                Label("Story", systemImage: "chevron.up")
-                    .labelStyle(.iconOnly)
-            }
-            .buttonStyle(.bordered)
-            .accessibilityLabel(Text("Story"))
-            .accessibilityHint("Shows the story and results again")
-
-            Button(action: onSave) {
-                if isSavingPhoto {
-                    ProgressView()
-                        .controlSize(.small)
-                        .frame(width: 22, height: 22)
-                } else {
-                    Label("Save to Photos", systemImage: "square.and.arrow.down")
-                        .labelStyle(.iconOnly)
-                }
-            }
-            .buttonStyle(.bordered)
-            .disabled(isSavingPhoto)
-            .accessibilityLabel(Text("Save to Photos"))
-
-            Button(action: onReplay) {
-                Label("Replay", systemImage: "arrow.counterclockwise")
-            }
-            .buttonStyle(.bordered)
-            .accessibilityLabel(Text("Replay"))
-
-            if hasNextLevel {
-                Button(action: onNextLevel) {
-                    Label("Next Puzzle", systemImage: "arrow.right")
-                        .labelStyle(TrailingIconLabelStyle())
-                }
-                .buttonStyle(.borderedProminent)
-            } else if canReadCompleteStory {
-                Button(action: onReadStory) {
-                    Label("Read the Full Story", systemImage: "book")
-                        .labelStyle(.iconOnly)
-                }
-                .buttonStyle(.borderedProminent)
-                .accessibilityLabel("Read the Full Story")
-                .accessibilityIdentifier("puzzle.read-full-story")
-            } else {
-                Button(action: onClose) {
-                    Text("Story Map")
-                }
-                .buttonStyle(.borderedProminent)
-            }
-        }
-        .controlSize(.regular)
-        .padding(8)
-        .background(.regularMaterial, in: Capsule())
-        .shadow(color: .black.opacity(0.18), radius: 14, x: 0, y: 6)
-    }
-}
-
-/// Falling confetti for the completion celebration.
-private struct ConfettiLayer: View {
-    private struct Flake: Identifiable {
-        let id: Int
-        let x: CGFloat
-        let delay: Double
-        let duration: Double
-        let drift: CGFloat
-        let size: CGFloat
-        let color: Color
-        let spin: Double
-    }
-
-    @State private var isFalling = false
-
-    private static let colors: [Color] = [
-        Color(red: 240 / 255, green: 178 / 255, blue: 74 / 255),
-        Color(red: 231 / 255, green: 106 / 255, blue: 58 / 255),
-        Color(red: 63 / 255, green: 174 / 255, blue: 138 / 255),
-        Color(red: 120 / 255, green: 160 / 255, blue: 235 / 255)
-    ]
-
-    private var flakes: [Flake] {
-        (0..<36).map { index in
-            let jitter = Double(index) * 0.137
-            return Flake(
-                id: index,
-                x: CGFloat((jitter.truncatingRemainder(dividingBy: 1))),
-                delay: jitter.truncatingRemainder(dividingBy: 0.6),
-                duration: 1.5 + (jitter * 1.7).truncatingRemainder(dividingBy: 0.9),
-                drift: CGFloat(((index % 5) - 2)) * 14,
-                size: CGFloat(6 + index % 4 * 2),
-                color: Self.colors[index % Self.colors.count],
-                spin: 360 * (index % 2 == 0 ? 1 : -1)
-            )
-        }
-    }
-
-    var body: some View {
-        GeometryReader { proxy in
-            ZStack(alignment: .top) {
-                ForEach(flakes) { flake in
-                    RoundedRectangle(cornerRadius: 2, style: .continuous)
-                        .fill(flake.color)
-                        .frame(width: flake.size, height: flake.size * 1.6)
-                        .rotationEffect(.degrees(isFalling ? flake.spin : 0))
-                        .position(
-                            x: proxy.size.width * flake.x + (isFalling ? flake.drift : 0),
-                            y: isFalling ? proxy.size.height + 40 : -40
-                        )
-                        .opacity(isFalling ? 0 : 1)
-                        .animation(
-                            .easeIn(duration: flake.duration).delay(flake.delay),
-                            value: isFalling
-                        )
-                }
-            }
-            .onAppear { isFalling = true }
-        }
-    }
-}
-
-private struct TrailingIconLabelStyle: LabelStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: 6) {
-            configuration.title
-            configuration.icon
-        }
     }
 }

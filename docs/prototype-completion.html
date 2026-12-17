@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PuzzleTales · 「画醒」完成交互原型</title>
+<style>
+:root{
+  --bg:#FFF3E2; --card:#fff; --accent:#FF6B8F; --accent-deep:#f04f7a;
+  --seam:#E6E0D6; --ink:#1c1c1e; --muted:#8a8a8e; --line:#e8e8ed;
+  --gold:#FFD98A; --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+}
+@property --r{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#f4f5f7;color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.app{max-width:1180px;margin:0 auto;padding:30px 28px 60px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:26px;align-items:start}
+@media (max-width:920px){.app{grid-template-columns:1fr}}
+
+/* ---------- side panel ---------- */
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px 20px;box-shadow:0 10px 30px rgba(20,28,48,.05);position:sticky;top:20px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.panel h1{font-size:22px;line-height:1.3;margin:6px 0 6px;letter-spacing:-.01em}
+.panel .sub{margin:0 0 16px;font-size:12.5px;color:var(--muted)}
+.grp{margin-bottom:16px}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.lbl span{letter-spacing:0;text-transform:none;font-weight:600;color:var(--accent)}
+.ctl{width:100%;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s;text-align:center;font-family:inherit}
+.ctl:hover{border-color:var(--accent);color:var(--accent-deep);background:#fff5f8}
+.ctl.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(255,107,143,.28)}
+.ctl.primary:hover{background:var(--accent-deep);color:#fff;border-color:var(--accent-deep)}
+.ctl:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;margin-top:8px}
+.toggles label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;font-size:13px;font-weight:600}
+.toggles input{margin-top:4px;accent-color:var(--accent)}
+.toggles em{display:block;font-style:normal;font-weight:400;font-size:11.5px;color:var(--muted);line-height:1.45}
+.track{height:4px;border-radius:999px;background:#eeeef2;overflow:hidden;margin-bottom:10px}
+.track i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px}
+.phases{list-style:none;margin:0;padding:0}
+.phases li{position:relative;padding:8px 10px 8px 12px;border-radius:10px;margin-bottom:4px;border-left:3px solid transparent;transition:.2s}
+.phases li b{font-size:12.5px;display:inline-block;margin-right:6px}
+.phases li span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.phases li em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.phases li.on{background:#fff3f6;border-left-color:var(--accent)}
+.phases li.on em{color:#5b5b60}
+.notes ul{margin:0;padding-left:16px;font-size:12px;color:#4a4a4f;line-height:1.6}
+.notes li{margin-bottom:4px}
+
+/* ---------- stage ---------- */
+.stagewrap{display:flex;flex-direction:column;align-items:center}
+.stagehead{width:100%;max-width:412px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:12px}
+.stagehead b{color:var(--ink);font-size:12.5px}
+.phone{width:412px;padding:11px;border-radius:62px;background:#141416;box-shadow:0 30px 70px rgba(0,0,0,.28),inset 0 0 0 2px #2c2c30}
+.screen{position:relative;width:390px;height:844px;border-radius:51px;overflow:hidden;background:var(--bg);isolation:isolate;user-select:none;-webkit-user-select:none;cursor:default;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+
+/* status bar */
+.statusbar{position:absolute;z-index:10;left:0;right:0;top:0;height:54px;padding:17px 32px 0;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:#1c1c1e;pointer-events:none;transition:color .5s ease,text-shadow .5s ease}
+.sb-right{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.sb-bat{width:24px;height:12px;border:1.5px solid currentColor;border-radius:3.5px;position:relative;opacity:.9}
+.sb-bat::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:5px;border-radius:0 2px 2px 0;background:currentColor}
+.sb-bat i{position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:65%;border-radius:1.5px;background:currentColor}
+.screen[data-phase="grow"] .statusbar,.screen[data-phase="caption"] .statusbar,.screen[data-phase="settled"] .statusbar{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+
+/* puzzle-phase chrome */
+.playUI{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .22s ease}
+.screen:not([data-phase="puzzle"]) .playUI{opacity:0}
+.navbar{position:absolute;top:54px;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600}
+.navbar i{position:absolute;left:22px;font-style:normal;font-size:24px;font-weight:400;color:var(--accent);top:-2px}
+.hud{position:absolute;top:102px;left:30px;right:30px}
+.hud-row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.hud-row b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.hairline{height:2px;border-radius:2px;background:rgba(0,0,0,.07)}
+.hairline i{display:block;height:100%;width:98%;border-radius:2px;background:rgba(0,0,0,.3)}
+.dock{position:absolute;left:22px;right:22px;bottom:26px;display:flex;gap:8px}
+.dock span{flex:1;height:36px;border-radius:999px;background:rgba(0,0,0,.045);color:#6f6f74;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px}
+
+/* the artwork */
+.art{position:absolute;z-index:1;left:30px;top:150px;width:330px;height:495px;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.15);
+  transition:left .85s cubic-bezier(.25,.85,.3,1),top .85s cubic-bezier(.25,.85,.3,1),width .85s cubic-bezier(.25,.85,.3,1),height .85s cubic-bezier(.25,.85,.3,1),border-radius .85s cubic-bezier(.25,.85,.3,1),box-shadow .85s cubic-bezier(.25,.85,.3,1)}
+.art.grown{left:0;top:0;width:390px;height:585px;border-radius:0;box-shadow:0 0 0 rgba(0,0,0,0)}
+.artClip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:var(--seam)}
+
+.tiles{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:2px;background:var(--seam);transition:gap .35s ease,background-color .35s ease}
+.tile{background-repeat:no-repeat;background-size:700% 700%;min-width:0;min-height:0}
+.tile.last{z-index:3;transform:translate(-172px,-214px) rotate(-5deg) scale(1.07);box-shadow:0 16px 30px rgba(0,0,0,.28);transition:transform .26s cubic-bezier(.34,1.42,.64,1),box-shadow .26s ease}
+.tiles.landed .tile.last{transform:translate(0,0) rotate(0) scale(1);box-shadow:0 0 0 rgba(0,0,0,0)}
+.artClip.done .tiles{gap:0;background-color:transparent}
+
+.base-img{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .35s ease;pointer-events:none}
+.artClip.done .base-img{opacity:1}
+
+/* ① seam ripple + contact glow */
+.seam-ripple{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;
+  background-image:repeating-linear-gradient(to right,rgba(255,222,150,.95) 0 2px,transparent 2px calc(100%/7)),
+                   repeating-linear-gradient(to bottom,rgba(255,222,150,.95) 0 2px,transparent 2px calc(100%/7));
+  -webkit-mask-image:radial-gradient(circle at 92.8% 92.8%,transparent calc(var(--r) - 26%),#000 calc(var(--r) - 9%),#000 var(--r),transparent calc(var(--r) + 3%));
+  mask-image:radial-gradient(circle at 92.8% 92.8%,transparent calc(var(--r) - 26%),#000 calc(var(--r) - 9%),#000 var(--r),transparent calc(var(--r) + 3%))}
+@keyframes seamWave{0%{--r:0%;opacity:0}10%{opacity:1}72%{opacity:.92}100%{--r:170%;opacity:0}}
+.artClip.wave .seam-ripple{animation:seamWave .62s ease-out forwards}
+
+.glow{position:absolute;left:92.8%;top:92.8%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;z-index:4;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,238,186,.96) 0%,rgba(255,214,130,.55) 30%,rgba(255,200,110,0) 70%)}
+@keyframes glowPop{0%{transform:scale(.12);opacity:0}12%{opacity:1}100%{transform:scale(3);opacity:0}}
+.artClip.wave .glow{animation:glowPop .62s ease-out forwards}
+
+/* ② diagonal light sweep */
+.lightSweep{position:absolute;top:-12%;bottom:-12%;left:0;width:62%;z-index:5;opacity:0;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,238,200,.22) 25%,rgba(255,250,232,.62) 50%,rgba(255,238,200,.22) 75%,rgba(255,255,255,0) 100%);
+  transform:translateX(-140%) skewX(-10deg);mix-blend-mode:screen;filter:blur(2px)}
+@keyframes sweepMove{0%{transform:translateX(-140%) skewX(-10deg);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateX(270%) skewX(-10deg);opacity:0}}
+.artClip.sweeping .lightSweep{animation:sweepMove 1s cubic-bezier(.3,.15,.3,1) forwards}
+
+/* ③ scrim + caption */
+.scrim{position:absolute;z-index:2;left:0;right:0;bottom:259px;height:340px;pointer-events:none;opacity:0;transition:opacity .6s ease;
+  background:linear-gradient(to top,rgba(26,17,10,.84) 0%,rgba(26,17,10,.66) 38%,rgba(26,17,10,.3) 70%,rgba(26,17,10,0) 100%)}
+.scrim.show{opacity:1}
+.caption{position:absolute;z-index:3;left:18px;right:18px;bottom:281px;text-align:center;opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.caption.show{opacity:1;transform:none;pointer-events:auto}
+.cap-text{font-family:var(--serif);font-size:19.5px;line-height:1.62;text-wrap:balance;font-weight:600;color:#FFF8EC;letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.45);cursor:pointer}
+.cap-meta{margin-top:12px;display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;cursor:pointer;font:inherit;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:rgba(255,246,232,.94);
+  font-size:12.5px;font-weight:600;letter-spacing:.04em;opacity:0;transform:translateY(6px);transition:opacity .4s ease .18s,transform .4s ease .18s}
+.caption.show .cap-meta{opacity:1;transform:none}
+.cap-meta .stars{color:#FFD166;letter-spacing:2px;font-size:13px}
+.cap-meta svg{opacity:.7}
+
+/* chrome */
+.chrome{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:0 20px 26px;opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.chrome.show{opacity:1;transform:none;pointer-events:auto}
+.screen.chrome-hidden .chrome{opacity:0;transform:translateY(8px);pointer-events:none}
+.btn-primary{width:100%;height:54px;border:0;border-radius:18px;background:var(--accent);color:#fff;font:inherit;font-size:17px;font-weight:700;letter-spacing:.02em;
+  display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(255,107,143,.35);cursor:pointer;transition:transform .12s ease,background .15s ease}
+.btn-primary:active{transform:scale(.98);background:var(--accent-deep)}
+.btn-primary small{font-size:13px;font-weight:600;opacity:.85;letter-spacing:0}
+.btn-primary svg{width:18px;height:18px}
+.sec-row{display:flex;gap:8px;margin-top:10px}
+.btn-sec{flex:1;height:46px;border:0;border-radius:16px;background:rgba(0,0,0,.055);color:#3a3a3c;font:inherit;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:background .15s ease}
+.btn-sec:active{background:rgba(0,0,0,.1)}
+.btn-sec svg{width:16px;height:16px}
+.btn-more{flex:none;width:46px;padding:0}
+
+/* more menu */
+.menu{position:absolute;z-index:6;right:20px;bottom:146px;width:190px;background:#fff;border-radius:16px;padding:6px;box-shadow:0 16px 44px rgba(0,0,0,.22);opacity:0;transform:translateY(6px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .16s ease,transform .16s ease}
+.menu.open{opacity:1;transform:none;pointer-events:auto}
+.menu button{width:100%;height:44px;border:0;background:transparent;border-radius:11px;display:flex;align-items:center;gap:10px;padding:0 12px;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);cursor:pointer}
+.menu button:hover{background:#f5f5f7}
+.menu button svg{width:17px;height:17px;color:#6f6f74}
+.menu .sep{height:1px;background:var(--line);margin:4px 8px}
+
+/* details drawer */
+.drawer-dim{position:absolute;inset:0;z-index:7;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.drawer-dim.open{opacity:1;pointer-events:auto}
+.drawer{position:absolute;z-index:8;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:10px 22px 34px;box-shadow:0 -12px 44px rgba(0,0,0,.2);transform:translateY(104%);transition:transform .4s cubic-bezier(.2,.85,.25,1);text-align:center}
+.drawer.open{transform:none}
+.handle{width:38px;height:5px;border-radius:3px;background:rgba(0,0,0,.16);margin:0 auto 14px}
+.d-stars{display:flex;justify-content:center;gap:8px;font-size:36px;line-height:1;color:#FFC53D}
+.d-stars .off{color:rgba(0,0,0,.14)}
+.d-sub{margin-top:8px;font-size:13px;color:var(--muted);font-weight:600}
+.d-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.d-stats div{background:#f6f6f8;border-radius:16px;padding:12px 6px}
+.d-stats b{display:block;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.d-stats span{font-size:11.5px;color:var(--muted);font-weight:600}
+.d-stats i{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:var(--accent);background:#ffe9ef;border-radius:999px;padding:1px 6px;margin-left:3px;vertical-align:1px}
+.d-close{margin-top:16px;width:100%;height:46px;border:0;border-radius:16px;background:rgba(0,0,0,.055);font:inherit;font-size:15px;font-weight:600;color:#3a3a3c;cursor:pointer}
+
+/* toast */
+.toast{position:absolute;z-index:9;left:50%;top:92px;transform:translate(-50%,-6px);background:rgba(28,28,30,.92);color:#fff;font-size:13.5px;font-weight:600;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;white-space:nowrap;max-width:94%}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* special modes */
+.screen.instant *,.screen.instant *::before,.screen.instant *::after{transition:none!important;animation:none!important}
+.screen.reduced .art{transition-duration:.3s!important}
+.screen.reduced .tiles{transition-duration:.3s!important}
+.screen.reduced .base-img,.screen.reduced .scrim,.screen.reduced .caption,.screen.reduced .chrome{transition-duration:.3s!important}
+.screen.reduced .lightSweep,.screen.reduced .glow,.screen.reduced .seam-ripple{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <div class="eyebrow">PuzzleTales · 完成交互原型</div>
+    <h1>「画醒」：拼完一张图之后</h1>
+    <p class="sub">拼完 → 2.2s 三幕 → 定格欣赏态（全图 + 字幕 + 轻操作条）</p>
+
+    <div class="grp">
+      <button id="btnPlay" class="ctl primary">▶ 落最后一块，播放完成动画</button>
+      <div class="row">
+        <button id="btnSkip" class="ctl">跳到欣赏态</button>
+        <button id="btnReset" class="ctl">重置为拼图中</button>
+      </div>
+    </div>
+
+    <div class="grp toggles">
+      <label><input type="checkbox" id="tgReduce"><span>减少动态效果<em>0.3s 交叉淡入，无扫光 / 拼缝光</em></span></label>
+      <label><input type="checkbox" id="tgReview"><span>复习模式<em>从已通关关卡进入：直达欣赏态，不播动画</em></span></label>
+    </div>
+
+    <div class="grp">
+      <div class="lbl">时间轴 <span id="phaseNow">拼图中</span></div>
+      <div class="track"><i id="trackFill"></i></div>
+      <ol class="phases" id="phases">
+        <li data-p="wave"><b>① 落笔</b><span>0 – 0.35s</span><em>最后一块落位，暖光从落点沿残余拼缝扩散一圈后熄灭</em></li>
+        <li data-p="grow"><b>② 入画</b><span>0.35 – 1.2s</span><em>圆角 / 投影 / 边距淡出，画面长到屏幕边缘，一束柔光扫过</em></li>
+        <li data-p="caption"><b>③ 落字</b><span>1.2 – 2.2s</span><em>底部渐变压暗，一句剧情上浮淡入，页码星级随后</em></li>
+        <li data-p="settled"><b>④ 定格</b><span>2.2s 起</span><em>画面定住不动；操作条淡入，5 秒无操作自动隐去</em></li>
+      </ol>
+    </div>
+
+    <div class="grp notes">
+      <div class="lbl">已按你的确认</div>
+      <ul>
+        <li>时长 2.2s，结束后<strong>完成定格</strong>：无循环呼吸、无飘浮粒子</li>
+        <li>保存到相册默认存<strong>纯图</strong>；重拼收进 <strong>⋯</strong></li>
+        <li>点画面切换操作条；点台词进阅读器；点页码/星级拉起详情</li>
+      </ul>
+    </div>
+  </aside>
+
+  <div class="stagewrap">
+    <div class="stagehead"><b>iPhone · 390 × 844</b><span id="hint">点左侧「落最后一块」开始</span></div>
+    <div class="phone">
+      <div class="screen" id="screen" data-phase="puzzle">
+
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="sb-right"><span>5G</span><span class="sb-bat"><i></i></span></span>
+        </div>
+
+        <!-- 拼图阶段 UI -->
+        <div class="playUI">
+          <div class="navbar"><i>‹</i>Puzzle</div>
+          <div class="hud">
+            <div class="hud-row"><span>拼块 <b>48/49</b></span><span><b>38</b> 步</span><span><b>2:14</b></span></div>
+            <div class="hairline"><i></i></div>
+          </div>
+          <div class="dock"><span>预览</span><span>提示</span><span>打乱</span></div>
+        </div>
+
+        <!-- 画 -->
+        <div class="art" id="art">
+          <div class="artClip" id="artClip">
+            <img class="base-img" id="baseImg" src="../PuzzleTales/GameContent/Images/library/p03.webp" alt="">
+            <div class="tiles" id="tiles"></div>
+            <div class="seam-ripple"></div>
+            <div class="glow"></div>
+            <div class="lightSweep"></div>
+          </div>
+        </div>
+
+        <!-- ③ 字幕 -->
+        <div class="scrim" id="scrim"></div>
+        <div class="caption" id="caption">
+          <div class="cap-text" id="capText">“图书馆过桥时脚下一滑，书页从窗户里飞了出来，阿狸紧紧抓住栏杆。”</div>
+          <button class="cap-meta" id="capMeta">
+            <span>第 3 / 12 页</span><span class="stars">★★★</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+          </button>
+        </div>
+
+        <!-- 操作条 -->
+        <div class="chrome" id="chrome">
+          <button class="btn-primary" id="btnNext">
+            <span>下一页</span><small>4 / 12</small>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <div class="sec-row">
+            <button class="btn-sec" id="btnRead">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 013 3v13a2.5 2.5 0 00-2.5-2.5H2zM22 4h-7a3 3 0 00-3 3v13a2.5 2.5 0 012.5-2.5H22z"/></svg>
+              阅读故事
+            </button>
+            <button class="btn-sec" id="btnSave">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+              保存
+            </button>
+            <button class="btn-sec btn-more" id="btnMore" aria-label="更多">
+              <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ⋯ 菜单 -->
+        <div class="menu" id="menu">
+          <button id="miReplay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 103-6.7L3 8M3 3v5h5"/></svg>重拼</button>
+          <div class="sep"></div>
+          <button id="miMap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>故事地图</button>
+        </div>
+
+        <!-- 详情抽屉 -->
+        <div class="drawer-dim" id="drawerDim"></div>
+        <div class="drawer" id="drawer">
+          <div class="handle"></div>
+          <div class="d-stars"><span>★</span><span>★</span><span>★</span></div>
+          <div class="d-sub">第 3 页 · 共 12 页 · 已完成</div>
+          <div class="d-stats">
+            <div><b>2:14</b><span>用时</span></div>
+            <div><b>38</b><span>步数</span></div>
+            <div><b>×4</b><span>最佳连击<i>新纪录</i></span></div>
+          </div>
+          <button class="d-close" id="drawerClose">收起</button>
+        </div>
+
+        <div class="toast" id="toast"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var IMG = "../PuzzleTales/GameContent/Images/library/p03.webp";
+  var N = 7, LAST = N*N - 1;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var screenEl=$("screen"), art=$("art"), artClip=$("artClip"), tilesEl=$("tiles");
+  var scrim=$("scrim"), caption=$("caption"), chrome=$("chrome"), menu=$("menu");
+  var drawer=$("drawer"), drawerDim=$("drawerDim"), toastEl=$("toast");
+  var phasesEl=$("phases"), trackFill=$("trackFill"), phaseNow=$("phaseNow");
+  var btnPlay=$("btnPlay"), btnSkip=$("btnSkip"), btnReset=$("btnReset");
+  var tgReduce=$("tgReduce"), tgReview=$("tgReview");
+
+  var PHASE_TEXT={puzzle:"拼图中",landing:"落位中…",wave:"① 落笔",grow:"② 入画",caption:"③ 落字",settled:"④ 定格 · 欣赏态"};
+
+  var phase="puzzle";
+  var anim={active:false, landAt:0, raf:0, done:{wave:false,grow:false,cap:false,settled:false}, running:false};
+  var idleTimer=null, toastTimer=null, reviewMode=false;
+
+  /* ---------- tiles ---------- */
+  function buildTiles(){
+    var frag=document.createDocumentFragment();
+    for(var r=0;r<N;r++){
+      for(var c=0;c<N;c++){
+        var d=document.createElement("div");
+        d.className="tile"+(r*N+c===LAST?" last":"");
+        d.style.backgroundImage='url("'+IMG+'")';
+        d.style.backgroundPosition=(c*100/(N-1))+"% "+(r*100/(N-1))+"%";
+        frag.appendChild(d);
+      }
+    }
+    tilesEl.innerHTML="";
+    tilesEl.appendChild(frag);
+  }
+
+  /* ---------- phase readout ---------- */
+  function setPhase(p){
+    phase=p; screenEl.dataset.phase=p;
+    phaseNow.textContent=PHASE_TEXT[p]||p;
+    var items=phasesEl.querySelectorAll("li");
+    for(var i=0;i<items.length;i++) items[i].classList.toggle("on", items[i].dataset.p===p);
+    btnPlay.disabled = anim.running;
+  }
+  function setTrack(ratio){ trackFill.style.width=Math.max(0,Math.min(1,ratio))*100+"%"; }
+
+  /* ---------- clearing ---------- */
+  function clearTimers(){ if(anim.raf){ cancelAnimationFrame(anim.raf); clearTimeout(anim.raf); } anim.raf=0; if(idleTimer){clearTimeout(idleTimer);idleTimer=null;} }
+  function closeMenu(){ menu.classList.remove("open"); }
+  function closeDrawer(){ drawer.classList.remove("open"); drawerDim.classList.remove("open"); }
+  function hideToast(){ toastEl.classList.remove("show"); }
+
+  function resetAll(){
+    clearTimers();
+    anim.active=false; anim.running=false; anim.landAt=0;
+    anim.done={wave:false,grow:false,cap:false,settled:false};
+    screenEl.classList.remove("instant","reduced","chrome-hidden");
+    artClip.classList.remove("done","wave","sweeping");
+    art.classList.remove("grown");
+    scrim.classList.remove("show"); caption.classList.remove("show"); chrome.classList.remove("show");
+    closeMenu(); closeDrawer(); hideToast();
+    buildTiles(); void tilesEl.offsetWidth;
+    setTrack(0); setPhase("puzzle");
+  }
+
+  /* ---------- acts ---------- */
+  function doWave(){
+    artClip.classList.add("done","wave");
+    setPhase("wave"); setTrack(0);
+  }
+  function doGrow(){
+    art.classList.add("grown"); artClip.classList.add("sweeping");
+    setPhase("grow");
+  }
+  function doCaption(){
+    scrim.classList.add("show"); caption.classList.add("show");
+    setPhase("caption");
+  }
+  function doSettled(){
+    chrome.classList.add("show");
+    setTrack(1); setPhase("settled"); armIdle();
+  }
+
+  /* ---------- main animation (2.2s after piece lands) ---------- */
+  function playSequence(){
+    if(anim.running) return;
+    resetAll();
+    if(tgReduce.checked){ playReduced(); return; }
+    anim.running=true; anim.active=true;
+    requestAnimationFrame(function(){ tilesEl.classList.add("landed"); });
+    setPhase("landing");
+    anim.landAt=performance.now()+250;
+    tick();
+  }
+
+  function tick(){
+    var e=performance.now()-anim.landAt;
+    if(e>=0 && !anim.done.wave){ anim.done.wave=true; doWave(); }
+    if(e>=350 && !anim.done.grow){ anim.done.grow=true; doGrow(); }
+    if(e>=1200 && !anim.done.cap){ anim.done.cap=true; doCaption(); }
+    if(e>=2200 && !anim.done.settled){ anim.done.settled=true; anim.running=false; anim.active=false; doSettled(); return; }
+    if(e>=0) setTrack(e/2200);
+    if(anim.active) anim.raf=requestAnimationFrame(tick);
+  }
+
+  /* ---------- reduced motion: 0.3s crossfade ---------- */
+  function playReduced(){
+    anim.running=true;
+    screenEl.classList.add("reduced");
+    artClip.classList.add("done","wave");
+    tilesEl.classList.add("landed");
+    requestAnimationFrame(function(){ art.classList.add("grown"); scrim.classList.add("show"); });
+    anim.raf=setTimeout(function(){
+      caption.classList.add("show"); chrome.classList.add("show");
+      setTrack(1); anim.running=false; anim.active=false; setPhase("settled"); armIdle();
+    },340);
+  }
+
+  /* ---------- review mode: straight to settled, no motion ---------- */
+  function instantSettled(){
+    resetAll();
+    screenEl.classList.add("instant");
+    tilesEl.classList.add("landed");
+    artClip.classList.add("done");
+    art.classList.add("grown"); scrim.classList.add("show"); caption.classList.add("show"); chrome.classList.add("show");
+    void screenEl.offsetWidth;
+    setTrack(1); setPhase("settled");
+    screenEl.classList.remove("instant");
+    armIdle();
+  }
+
+  /* ---------- idle chrome ---------- */
+  function armIdle(){
+    if(idleTimer) clearTimeout(idleTimer);
+    idleTimer=setTimeout(function(){
+      if(phase==="settled"){ screenEl.classList.add("chrome-hidden"); closeMenu(); }
+    },5000);
+  }
+  function toggleChrome(){
+    if(phase!=="settled") return;
+    if(screenEl.classList.contains("chrome-hidden")){
+      screenEl.classList.remove("chrome-hidden"); armIdle();
+    }else{
+      screenEl.classList.add("chrome-hidden"); closeMenu();
+      if(idleTimer){ clearTimeout(idleTimer); idleTimer=null; }
+    }
+  }
+
+  /* ---------- toast ---------- */
+  function showToast(msg){
+    toastEl.textContent=msg; toastEl.classList.add("show");
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer=setTimeout(hideToast,1900);
+  }
+
+  /* ---------- wire up ---------- */
+  btnPlay.addEventListener("click", playSequence);
+  btnSkip.addEventListener("click", function(){ instantSettled(); });
+  btnReset.addEventListener("click", function(){ resetAll(); });
+
+  tgReduce.addEventListener("change", function(){ /* applies to next play */ if(tgReduce.checked) tgReview.checked=false; });
+  tgReview.addEventListener("change", function(){
+    reviewMode=tgReview.checked;
+    if(reviewMode){ if(tgReduce.checked) tgReduce.checked=false; instantSettled(); }
+    else resetAll();
+  });
+
+  $("capText").addEventListener("click", function(e){ e.stopPropagation(); showToast("打开阅读器 ·《会走路的图书馆》第 3 页"); armIdle(); });
+  $("capMeta").addEventListener("click", function(e){ e.stopPropagation(); if(phase!=="settled") return; closeMenu(); drawer.classList.add("open"); drawerDim.classList.add("open"); });
+  drawerDim.addEventListener("click", closeDrawer);
+  $("drawerClose").addEventListener("click", closeDrawer);
+
+  $("btnNext").addEventListener("click", function(){ showToast("进入下一页（4 / 12）→"); armIdle(); });
+  $("btnRead").addEventListener("click", function(){ showToast("打开阅读器 ·《会走路的图书馆》第 3 页"); armIdle(); });
+  $("btnSave").addEventListener("click", function(){ showToast("已保存成品图到相册（纯图）"); armIdle(); });
+  $("btnMore").addEventListener("click", function(e){ e.stopPropagation(); menu.classList.toggle("open"); armIdle(); });
+
+  $("miReplay").addEventListener("click", function(){ closeMenu(); resetAll(); showToast("重拼：重新打乱本页"); });
+  $("miMap").addEventListener("click", function(){ closeMenu(); showToast("返回故事地图"); armIdle(); });
+
+  document.addEventListener("click", function(e){
+    if(menu.classList.contains("open") && !e.target.closest("#menu") && !e.target.closest("#btnMore")) closeMenu();
+  });
+
+  screenEl.addEventListener("click", function(e){
+    if(phase!=="settled") return;
+    if(e.target.closest("button, .menu, .drawer, .drawer-dim, .caption")) return;
+    toggleChrome();
+  });
+
+  /* ---------- init ---------- */
+  resetAll();
+})();
+</script>
+</body>
+</html>

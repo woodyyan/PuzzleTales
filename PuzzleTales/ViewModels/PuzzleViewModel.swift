@@ -35,8 +35,14 @@ final class PuzzleViewModel: ObservableObject {
     /// finished picture is shown with no celebration, and only an explicit
     /// replay starts a new shuffle.
     @Published private(set) var isReviewingCompletion = false
-    /// Completion panel expanded (true) or collapsed to a floating bar (false).
-    @Published var isCompletionPresented = false
+    /// Action bar visible under the settled, frozen picture. Toggled by tapping
+    /// the picture and hidden automatically after a few idle seconds.
+    @Published var isCompletionChromeVisible = false
+    /// Run details (stars, time, moves, combo) drawer, opened from the caption.
+    @Published var isCompletionDetailsPresented = false
+    /// Bumped only when a puzzle is solved by the player, so the reveal plays
+    /// once per completion and never on rotation or while reviewing.
+    @Published private(set) var completionAnimationToken = 0
 
     private var groups: [[Int]] = []
     /// The unfinished board loaded at init, or written by `saveProgress()`.
@@ -241,11 +247,8 @@ final class PuzzleViewModel: ObservableObject {
 
     func dragEnded(position: Int, translation: CGSize) {
         if isCompleted {
-            // Tapping the finished picture reopens the story / results panel;
-            // a drag just admires the picture.
-            let isTap = abs(translation.width) <= PuzzleEngine.dragThreshold
-                && abs(translation.height) <= PuzzleEngine.dragThreshold
-            if isTap { showCompletionPanel() }
+            // The finished picture is for admiring: taps and drags do nothing,
+            // the action bar stays put.
             return
         }
         guard !draggingPositions.isEmpty, groupID.indices.contains(position) else {
@@ -349,19 +352,27 @@ final class PuzzleViewModel: ObservableObject {
         effect(soundService)
     }
 
-    // MARK: - Completion panel
+    // MARK: - Completion chrome
 
-    func showCompletionPanel() {
+    /// Called once the reveal has settled (or immediately when reviewing an
+    /// already-finished picture). The action bar then stays visible.
+    func revealCompletionChrome() {
         guard isCompleted else { return }
-        withAnimation(.spring(response: 0.36, dampingFraction: 0.86)) {
-            isCompletionPresented = true
-        }
+        isCompletionChromeVisible = true
     }
 
-    func hideCompletionPanel() {
-        withAnimation(.spring(response: 0.36, dampingFraction: 0.86)) {
-            isCompletionPresented = false
-        }
+    func openCompletionDetails() {
+        guard isCompleted else { return }
+        isCompletionDetailsPresented = true
+    }
+
+    func closeCompletionDetails() {
+        isCompletionDetailsPresented = false
+    }
+
+    private func resetCompletionChrome() {
+        isCompletionChromeVisible = false
+        isCompletionDetailsPresented = false
     }
 
     // MARK: - Hint
@@ -429,7 +440,7 @@ final class PuzzleViewModel: ObservableObject {
         mergeEvent = MergeEvent()
         isCompleted = false
         isReviewingCompletion = false
-        isCompletionPresented = false
+        resetCompletionChrome()
         startTimer()
         // The freshly shuffled board is the new resume point.
         saveProgress()
@@ -450,7 +461,7 @@ final class PuzzleViewModel: ObservableObject {
         mergeEvent = MergeEvent()
         isCompleted = false
         isReviewingCompletion = false
-        isCompletionPresented = false
+        resetCompletionChrome()
         activePuzzle = saved
         startTimer()
     }
@@ -466,9 +477,11 @@ final class PuzzleViewModel: ObservableObject {
         bestCombo = result?.bestCombo ?? progressStore.bestCombo(for: level.id)
         combo = 0
         isNewComboRecord = false
-        showSolvedPicture()
+        resetCompletionChrome()
+        // Set before the picture is shown so the view sees both flags together
+        // and skips the reveal animation for a reopened level.
         isReviewingCompletion = reviewing
-        isCompletionPresented = false
+        showSolvedPicture()
     }
 
     /// Lay out every piece for review. Resizing a just-finished run keeps
@@ -523,10 +536,9 @@ final class PuzzleViewModel: ObservableObject {
             bestCombo: bestCombo
         )
         isNewComboRecord = progressStore.recordBestCombo(levelID: level.id, combo: bestCombo)
+        resetCompletionChrome()
+        completionAnimationToken += 1
         playSound { $0.playWin() }
         hapticsService.playCompletion(enabled: hapticsEnabled())
-        withAnimation(.spring(response: 0.42, dampingFraction: 0.86).delay(0.25)) {
-            isCompletionPresented = true
-        }
     }
 }

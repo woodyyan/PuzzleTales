@@ -7,6 +7,7 @@ struct PuzzleView: View {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var viewModel: PuzzleViewModel
 
+    @State private var boardFrame: CGRect = .zero
     @State private var isSavingPhoto = false
     @State private var didSavePhoto = false
     @State private var saveToastID = 0
@@ -83,6 +84,11 @@ struct PuzzleView: View {
         .appScreenBackground()
         .navigationTitle(LocalizedStringKey(viewModel.isReviewingCompletion ? "Puzzle Complete" : "Puzzle"))
         .navigationBarTitleDisplayMode(.inline)
+        // The finished picture takes the whole screen; Story Map stays reachable from the menu.
+        .toolbar(viewModel.isCompleted ? .hidden : .visible, for: .navigationBar)
+        .onPreferenceChange(PuzzleBoardFrameKey.self) { frame in
+            boardFrame = frame
+        }
         // Cover the back button / tab switch, the app going to background, and
         // the OS terminating the app before a move-based save happens.
         .onDisappear { viewModel.saveProgress() }
@@ -95,7 +101,12 @@ struct PuzzleView: View {
         .overlay {
             if viewModel.isCompleted {
                 CompletionOverlay(
-                    level: level,
+                    image: viewModel.image,
+                    caption: level.caption,
+                    columns: viewModel.grid.columns,
+                    rows: viewModel.grid.rows,
+                    lastPoint: viewModel.mergeEvent.token > 0 ? viewModel.mergeEvent.point : nil,
+                    boardFrame: boardFrame,
                     pageNumber: (story.pages.firstIndex(of: level) ?? 0) + 1,
                     pageCount: story.pages.count,
                     stars: viewModel.displayStars,
@@ -103,21 +114,41 @@ struct PuzzleView: View {
                     moves: viewModel.moveCount,
                     bestCombo: viewModel.bestCombo,
                     isNewComboRecord: viewModel.isNewComboRecord,
-                    isCelebrating: !viewModel.reduceMotionEnabled,
-                    isExpanded: viewModel.isCompletionPresented,
                     hasNextLevel: hasNextLevel,
                     canReadCompleteStory: canReadCompleteStory,
-                    onReadStory: onReadStory,
-                    isReviewMode: viewModel.isReviewingCompletion,
                     showsRunStats: viewModel.showsRunStats,
                     isSavingPhoto: isSavingPhoto,
-                    onExpand: viewModel.showCompletionPanel,
-                    onCollapse: viewModel.hideCompletionPanel,
+                    isReviewMode: viewModel.isReviewingCompletion,
+                    reduceMotion: viewModel.reduceMotionEnabled,
+                    animationToken: viewModel.completionAnimationToken,
+                    isChromeVisible: viewModel.isCompletionChromeVisible,
+                    onReadStory: onReadStory,
+                    onOpenDetails: viewModel.openCompletionDetails,
                     onNextLevel: onNextLevel,
                     onReplay: viewModel.restart,
                     onSave: savePhoto,
-                    onClose: { dismiss() }
+                    onClose: { dismiss() },
+                    onSettled: viewModel.revealCompletionChrome
                 )
+                // iPhone Duo fold / camera regions: keep the caption capsule and
+                // action bar out of reserved regions.
+                .reservedRegionSafeArea()
+                .sheet(isPresented: isShowingDetails) {
+                    CompletionDetailsSheet(
+                        pageNumber: (story.pages.firstIndex(of: level) ?? 0) + 1,
+                        pageCount: story.pages.count,
+                        stars: viewModel.displayStars,
+                        time: viewModel.formattedTime,
+                        moves: viewModel.moveCount,
+                        bestCombo: viewModel.bestCombo,
+                        isNewComboRecord: viewModel.isNewComboRecord,
+                        showsRunStats: viewModel.showsRunStats,
+                        onClose: viewModel.closeCompletionDetails
+                    )
+                    .presentationDetents([.height(340)])
+                    .presentationDragIndicator(.visible)
+                    .presentationCornerRadius(28)
+                }
             }
         }
         .overlay(alignment: .top) {
@@ -139,8 +170,14 @@ struct PuzzleView: View {
         } message: {
             Text(photoSaveError?.errorDescription ?? "")
         }
-        .animation(.spring(response: 0.36, dampingFraction: 0.86), value: viewModel.isCompleted)
         .animation(.spring(response: 0.32, dampingFraction: 0.86), value: didSavePhoto)
+    }
+
+    private var isShowingDetails: Binding<Bool> {
+        Binding(
+            get: { viewModel.isCompletionDetailsPresented },
+            set: { if !$0 { viewModel.closeCompletionDetails() } }
+        )
     }
 
     private var isShowingSaveError: Binding<Bool> {
@@ -196,13 +233,34 @@ struct PuzzleView: View {
                         }
                     }
 
+                // Once solved, the completion stage draws the picture itself from
+                // this exact frame, so the raw board is hidden to avoid double art.
                 PuzzleBoardView(viewModel: viewModel)
                     .frame(width: viewModel.boardSize.width, height: viewModel.boardSize.height)
+                    .opacity(viewModel.isCompleted ? 0 : 1)
                     .position(x: proxy.size.width / 2, y: proxy.size.height / 2)
+                    .background(
+                        GeometryReader { boardProxy in
+                            // Where the reveal grows from; followed live so rotation stays right.
+                            Color.clear.preference(
+                                key: PuzzleBoardFrameKey.self,
+                                value: boardProxy.frame(in: .global)
+                            )
+                        }
+                    )
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .accessibilityElement(children: .contain)
+    }
+}
+
+/// Global frame of the puzzle board, read by the completion reveal.
+private struct PuzzleBoardFrameKey: PreferenceKey {
+    static var defaultValue: CGRect = .zero
+    static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
+        let next = nextValue()
+        if next.width > 0, next.height > 0 { value = next }
     }
 }
 

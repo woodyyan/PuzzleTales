@@ -72,7 +72,8 @@ struct CompletionReviewTests {
 
         #expect(viewModel.isCompleted)
         #expect(viewModel.isReviewingCompletion)
-        #expect(!viewModel.isCompletionPresented)
+        #expect(!viewModel.isCompletionChromeVisible)
+        #expect(!viewModel.isCompletionDetailsPresented)
         #expect(PuzzleEngine.isSolved(viewModel.slots))
         #expect(viewModel.displayStars == 3)
         #expect(viewModel.moveCount == 12)
