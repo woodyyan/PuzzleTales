@@ -2,11 +2,16 @@ import SwiftUI
 
 /// Story-first completion stage.
 ///
-/// One-shot three-act reveal, played once per completion:
-///   ① 0.35s  warm light pulses from the last merge and travels along the seams
-///   ② 0.85s  the puzzle board settles into a framed picture card with even side
-///            margins, one soft band of light crosses the painting
-///   ③ 1.00s  the story beat rises under the picture on the cream background
+/// One-shot three-act reveal, played once per completion. The picture never
+/// changes size: enlarging it moved the player's visual anchor away from the
+/// piece they just placed and read as a jump, so the reward is carried by
+/// stillness and light instead.
+///   ① 0.35s  stillness — the finished picture simply rests where it was solved
+///   ② 0.62s  warm light pulses from the last merge and travels along the seams
+///   ③ 0.90s  a gold frame draws itself around the painting, the picture takes
+///            one barely-there breath (1.5%), one soft band of light crosses it,
+///            then it glides — translate only, no scaling — to the upper stage
+///   ④ 1.00s  the story beat rises under the picture on the cream background
 /// Then it freezes. No panel interrupts the view; the action bar fades in at the
 /// bottom and can be toggled by tapping the picture.
 struct CompletionOverlay: View {
@@ -41,7 +46,13 @@ struct CompletionOverlay: View {
     let onClose: () -> Void
     let onSettled: () -> Void
 
+    /// Glide progress: 0 = solved board position, 1 = upper stage. Position
+    /// only — the picture keeps the board's exact size the whole way.
     @State private var expand: CGFloat = 0
+    /// One gentle breath, 0 → 1 → 0, peaking at +1.5% scale.
+    @State private var breath: CGFloat = 0
+    /// Gold frame stroke drawing itself around the painting, 0 → 1.
+    @State private var frameProgress: CGFloat = 0
     @State private var wave: CGFloat = 0
     @State private var sweepProgress: CGFloat = 0
     @State private var showsBackdrop = false
@@ -99,6 +110,18 @@ struct CompletionOverlay: View {
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+        .overlay {
+            // The frame grows around the painting instead of the painting
+            // growing: same reward, no jump.
+            RoundedRectangle(cornerRadius: radius, style: .continuous)
+                .trim(from: 0, to: frameProgress)
+                .stroke(
+                    Color(red: 0.85, green: 0.66, blue: 0.32).opacity(0.85),
+                    lineWidth: 2
+                )
+                .padding(1)
+        }
+        .scaleEffect(1 + 0.015 * breath)
         .shadow(
             color: .black.opacity(0.16),
             radius: 10 + 8 * expand,
@@ -363,6 +386,7 @@ struct CompletionOverlay: View {
             // Cross-fade only.
             withAnimation(.easeInOut(duration: 0.3)) {
                 expand = 1
+                frameProgress = 1
                 showsBackdrop = true
                 showsCaption = true
             }
@@ -372,24 +396,36 @@ struct CompletionOverlay: View {
             return
         }
 
-        // ① 落笔 0 – 0.35s
-        withAnimation(.easeOut(duration: 0.22)) { showsBackdrop = true }
-        withAnimation(.easeOut(duration: 0.62)) { wave = 1 }
+        // ① 定格 0 – 0.35s: nothing moves. The pause is the reward — the
+        // player confirms "it's finished" on the exact picture they solved.
         try? await Task.sleep(nanoseconds: 350_000_000)
         guard token == generation, !Task.isCancelled else { return }
 
-        // ② 入画 0.35 – 1.2s
-        withAnimation(.easeInOut(duration: 0.85)) { expand = 1 }
+        // ② 落笔 0.35 – 0.97s: light from the last merge along the seams,
+        // backdrop fading at the same pace instead of snapping in.
+        withAnimation(.easeOut(duration: 0.62)) { showsBackdrop = true }
+        withAnimation(.easeOut(duration: 0.62)) { wave = 1 }
+        try? await Task.sleep(nanoseconds: 620_000_000)
+        guard token == generation, !Task.isCancelled else { return }
+
+        // ③ 入画 0.97 – 1.87s: gold frame draws itself, one breath, light
+        // sweep, then a translate-only glide to the upper stage.
+        withAnimation(.easeInOut(duration: 0.9)) { frameProgress = 1 }
+        withAnimation(.easeInOut(duration: 0.45)) { breath = 1 }
         withAnimation(.easeInOut(duration: 1.0)) { sweepProgress = 1 }
+        try? await Task.sleep(nanoseconds: 450_000_000)
+        guard token == generation, !Task.isCancelled else { return }
+        withAnimation(.easeInOut(duration: 0.55)) { breath = 0 }
+        withAnimation(.easeInOut(duration: 0.85)) { expand = 1 }
         try? await Task.sleep(nanoseconds: 850_000_000)
         guard token == generation, !Task.isCancelled else { return }
 
-        // ③ 落字 1.2 – 2.2s
+        // ④ 落字 2.27 – 3.27s
         withAnimation(.easeOut(duration: 0.55)) { showsCaption = true }
         try? await Task.sleep(nanoseconds: 1_000_000_000)
         guard token == generation, !Task.isCancelled else { return }
 
-        // ④ 定格
+        // ⑤ 定格
         finish(token: token)
     }
 
@@ -399,6 +435,8 @@ struct CompletionOverlay: View {
         transaction.disablesAnimations = true
         withTransaction(transaction) {
             expand = 1
+            breath = 0
+            frameProgress = 1
             wave = 1
             sweepProgress = 1
             showsBackdrop = true
@@ -434,31 +472,45 @@ private struct StageGeometry {
         let aspect = image.map { $0.size.height / max($0.size.width, 1) } ?? fallbackAspect
         let expand = min(max(expand, 0), 1)
 
-        // Final card: even side margins, room kept above for the caption and below for the action bar.
-        let sideMargin: CGFloat = 24
-        let topInset: CGFloat = 14
-        let captionReserve: CGFloat = 132
-        let chromeReserve: CGFloat = 118
-        let availableHeight = max(0, size.height - topInset - captionReserve - chromeReserve - 12)
-        let maxWidth = max(0, size.width - sideMargin * 2)
-        let width = min(maxWidth, availableHeight / max(aspect, 0.01))
-        let height = width * aspect
-        end = CGRect(
-            x: (size.width - width) / 2,
-            y: topInset + max(0, (availableHeight - height) / 2),
-            width: width,
-            height: height
-        )
-
         let localBoard = CGRect(
             x: boardFrame.minX - overlayOrigin.x,
             y: boardFrame.minY - overlayOrigin.y,
             width: boardFrame.width,
             height: boardFrame.height
         )
-        start = localBoard.width > 0 && localBoard.height > 0 ? localBoard : end
+
+        // Final stage: the picture keeps the board's exact size and only
+        // glides up to make room for the caption and action bar. Resizing it
+        // here is what made the old reveal feel like a jump.
+        let topInset: CGFloat = 14
+        let captionReserve: CGFloat = 132
+        let chromeReserve: CGFloat = 118
+        let availableHeight = max(0, size.height - topInset - captionReserve - chromeReserve - 12)
+        if localBoard.width > 0, localBoard.height > 0 {
+            start = localBoard
+            end = CGRect(
+                x: localBoard.minX,
+                y: topInset + max(0, (availableHeight - localBoard.height) / 2),
+                width: localBoard.width,
+                height: localBoard.height
+            )
+        } else {
+            // No board frame yet (should not happen in practice): fall back to
+            // a fitted card so the stage still renders.
+            let sideMargin: CGFloat = 24
+            let maxWidth = max(0, size.width - sideMargin * 2)
+            let width = min(maxWidth, availableHeight / max(aspect, 0.01))
+            let height = width * aspect
+            end = CGRect(
+                x: (size.width - width) / 2,
+                y: topInset + max(0, (availableHeight - height) / 2),
+                width: width,
+                height: height
+            )
+            start = end
+        }
         current = Self.lerp(start, end, expand)
-        cornerRadius = 12 + 8 * expand
+        cornerRadius = 12 + 4 * expand
     }
 
     /// The final merge point in board-local coordinates.
