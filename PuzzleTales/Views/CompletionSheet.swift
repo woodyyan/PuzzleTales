@@ -2,15 +2,17 @@ import SwiftUI
 
 /// Story-first completion stage.
 ///
-/// One-shot three-act reveal, played once per completion. The picture never
-/// changes size: enlarging it moved the player's visual anchor away from the
-/// piece they just placed and read as a jump, so the reward is carried by
-/// stillness and light instead.
+/// One-shot three-act reveal, played once per completion. The picture starts
+/// at the exact size and position it was solved at and only ever shrinks into
+/// the stage card: enlarging it moved the player's visual anchor away from
+/// the piece they just placed and read as a jump, so the reward is carried
+/// by stillness and light instead.
 ///   ① 0.35s  stillness — the finished picture simply rests where it was solved
 ///   ② 0.62s  warm light pulses from the last merge and travels along the seams
 ///   ③ 0.90s  a gold frame draws itself around the painting, the picture takes
 ///            one barely-there breath (1.5%), one soft band of light crosses it,
-///            then it glides — translate only, no scaling — to the upper stage
+///            then it settles — shrinking, never enlarging — into the card
+///            layout at the top of the screen
 ///   ④ 1.00s  the story beat rises under the picture on the cream background
 /// Then it freezes. No panel interrupts the view; the action bar fades in at the
 /// bottom and can be toggled by tapping the picture.
@@ -46,8 +48,8 @@ struct CompletionOverlay: View {
     let onClose: () -> Void
     let onSettled: () -> Void
 
-    /// Glide progress: 0 = solved board position, 1 = upper stage. Position
-    /// only — the picture keeps the board's exact size the whole way.
+    /// Settle progress: 0 = solved board frame, 1 = stage card. The card is
+    /// never larger than the board, so this only shrinks and lifts.
     @State private var expand: CGFloat = 0
     /// One gentle breath, 0 → 1 → 0, peaking at +1.5% scale.
     @State private var breath: CGFloat = 0
@@ -409,7 +411,7 @@ struct CompletionOverlay: View {
         guard token == generation, !Task.isCancelled else { return }
 
         // ③ 入画 0.97 – 1.87s: gold frame draws itself, one breath, light
-        // sweep, then a translate-only glide to the upper stage.
+        // sweep, then settle into the stage card (shrink + lift).
         withAnimation(.easeInOut(duration: 0.9)) { frameProgress = 1 }
         withAnimation(.easeInOut(duration: 0.45)) { breath = 1 }
         withAnimation(.easeInOut(duration: 1.0)) { sweepProgress = 1 }
@@ -479,38 +481,49 @@ private struct StageGeometry {
             height: boardFrame.height
         )
 
-        // Final stage: the picture keeps the board's exact size and only
-        // glides up to make room for the caption and action bar. Resizing it
-        // here is what made the old reveal feel like a jump.
+        // Start: the board exactly as solved. boardFrame is the board area,
+        // which can be larger than the board itself, so aspect-fit the image
+        // inside it — that fitted rect is where the solved picture actually
+        // sits. Starting from the raw area stretched the painting and made
+        // it look enlarged the moment the overlay took over.
+        let fittedStart: CGRect?
+        if localBoard.width > 0, localBoard.height > 0 {
+            let fittedWidth = min(localBoard.width, localBoard.height / max(aspect, 0.01))
+            let fittedHeight = fittedWidth * aspect
+            fittedStart = CGRect(
+                x: localBoard.minX + (localBoard.width - fittedWidth) / 2,
+                y: localBoard.minY + (localBoard.height - fittedHeight) / 2,
+                width: fittedWidth,
+                height: fittedHeight
+            )
+        } else {
+            fittedStart = nil
+        }
+
+        // Final card: the original stage layout — even side margins, room
+        // kept below for the caption and the action bar, aspect always the
+        // image's own so the painting is never stretched. Width is capped at
+        // the solved board's width: the settle only shrinks, never enlarges.
+        let sideMargin: CGFloat = 24
         let topInset: CGFloat = 14
         let captionReserve: CGFloat = 132
         let chromeReserve: CGFloat = 118
         let availableHeight = max(0, size.height - topInset - captionReserve - chromeReserve - 12)
-        if localBoard.width > 0, localBoard.height > 0 {
-            start = localBoard
-            end = CGRect(
-                x: localBoard.minX,
-                y: topInset + max(0, (availableHeight - localBoard.height) / 2),
-                width: localBoard.width,
-                height: localBoard.height
-            )
-        } else {
-            // No board frame yet (should not happen in practice): fall back to
-            // a fitted card so the stage still renders.
-            let sideMargin: CGFloat = 24
-            let maxWidth = max(0, size.width - sideMargin * 2)
-            let width = min(maxWidth, availableHeight / max(aspect, 0.01))
-            let height = width * aspect
-            end = CGRect(
-                x: (size.width - width) / 2,
-                y: topInset + max(0, (availableHeight - height) / 2),
-                width: width,
-                height: height
-            )
-            start = end
+        let maxWidth = max(0, size.width - sideMargin * 2)
+        var cardWidth = min(maxWidth, availableHeight / max(aspect, 0.01))
+        if let fittedStart {
+            cardWidth = min(cardWidth, fittedStart.width)
         }
+        let cardHeight = cardWidth * aspect
+        end = CGRect(
+            x: (size.width - cardWidth) / 2,
+            y: topInset + max(0, (availableHeight - cardHeight) / 2),
+            width: cardWidth,
+            height: cardHeight
+        )
+        start = fittedStart ?? end
         current = Self.lerp(start, end, expand)
-        cornerRadius = 12 + 4 * expand
+        cornerRadius = 12 + 8 * expand
     }
 
     /// The final merge point in board-local coordinates.
