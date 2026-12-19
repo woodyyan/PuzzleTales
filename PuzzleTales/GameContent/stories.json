@@ -4448,9 +4448,9 @@
         "zh-Hant": "鐵皮機器人的發條曲"
       },
       "subtitle": {
-        "en": "An old robot about to be sold has been hiding a song all along.",
-        "zh-Hans": "一台快被卖掉的老机器人，心里一直藏着一首歌。",
-        "zh-Hant": "一臺快被賣掉的老機器人，心裡一直藏著一首歌。"
+        "en": "The old robot stops after two steps. It isn't broken — its song is missing one note.",
+        "zh-Hans": "老机器人走两步就停。不是坏了，是它的歌少了一个音。",
+        "zh-Hant": "老機器人走兩步就停。不是壞了，是它的歌少了一個音。"
       },
       "coverImage": "GameContent/Images/robot/p01.webp",
       "pages": [
@@ -4460,9 +4460,9 @@
           "maxColumns": 7,
           "maxRows": 7,
           "caption": {
-            "en": "In the town's old robot workshop, the clock robot and the broom robot clatter busily, while the old robot in the corner keeps jamming and smoking.",
-            "zh-Hans": "小镇旧机器人工坊里，时钟机器人和扫帚机器人叮叮当当忙个不停，角落里的老机器人却总卡壳冒烟。",
-            "zh-Hant": "小鎮舊機器人工坊裡，時鐘機器人和掃帚機器人叮叮噹噹忙個不停，角落裡的老機器人卻總卡殼冒煙。"
+            "en": "In the corner of the workshop, the old robot stops after two steps.",
+            "zh-Hans": "工坊角落的老机器人，走两步就停。",
+            "zh-Hant": "工坊角落的老機器人，走兩步就停。"
           }
         },
         {
@@ -4471,9 +4471,9 @@
           "maxColumns": 7,
           "maxRows": 7,
           "caption": {
-            "en": "Tinker the apprentice winds up the old robot, but after two steps it clicks to a stop and spins in place.",
-            "zh-Hans": "学徒小铁给老机器人上发条，可它刚走两步就咔哒一声停住，原地转起了圈。",
-            "zh-Hant": "學徒小鐵給老機器人上發條，可它剛走兩步就咔噠一聲停住，原地轉起了圈。"
+            "en": "Tinker winds it up fully, but it still stops in the same spot.",
+            "zh-Hans": "小铁给它上满发条，它还是停在老地方。",
+            "zh-Hant": "小鐵給它上滿發條，它還是停在老地方。"
           }
         },
         {
@@ -4482,9 +4482,9 @@
           "maxColumns": 7,
           "maxRows": 8,
           "caption": {
-            "en": "Grandpa shakes his head and posts a notice at the door: next month this old robot will be sold for a new one.",
-            "zh-Hans": "爷爷摇摇头，在工坊门口贴出告示：下个月把这台老机器人卖掉换新的。",
-            "zh-Hant": "爺爺搖搖頭，在工坊門口貼出告示：下個月把這臺老機器人賣掉換新的。"
+            "en": "Grandpa posts a notice: next month, the old robot will be sold.",
+            "zh-Hans": "爷爷贴出告示：下个月，老机器人卖掉。",
+            "zh-Hant": "爺爺貼出告示：下個月，老機器人賣掉。"
           }
         },
         {
@@ -4493,9 +4493,9 @@
           "maxColumns": 7,
           "maxRows": 8,
           "caption": {
-            "en": "Tinker can't bear it. At night he sneaks in with a lamp to scrub off rust, oil its joints, and tighten loose screws.",
-            "zh-Hans": "小铁舍不得，夜里提着灯溜进工坊，给老机器人擦锈、上油、拧紧松掉的螺丝。",
-            "zh-Hant": "小鐵捨不得，夜裡提著燈溜進工坊，給老機器人擦鏽、上油、擰緊鬆掉的螺絲。"
+            "en": "At night, Tinker brings a lamp to scrub off its rust and oil its joints.",
+            "zh-Hans": "夜里，小铁提着灯，给它擦锈、上油。",
+            "zh-Hant": "夜裡，小鐵提著燈，給它擦鏽、上油。"
           }
         },
         {
@@ -4504,9 +4504,9 @@
           "maxColumns": 7,
           "maxRows": 9,
           "caption": {
-            "en": "The old robot is the same as ever, but Tinker finds a tiny music box hidden in its chest, engraved with faded words.",
-            "zh-Hans": "老机器人还是老样子，小铁却发现它胸口藏着一只小小的八音盒，里面刻着模糊的字。",
-            "zh-Hant": "老機器人還是老樣子，小鐵卻發現它胸口藏著一隻小小的八音盒，裡面刻著模糊的字。"
+            "en": "When he reaches its chest, he hears a faint tinkling inside.",
+            "zh-Hans": "擦到胸口时，他听见里面有很轻的叮咚声。",
+            "zh-Hant": "擦到胸口時，他聽見裡面有很輕的叮咚聲。"
           }
         },
         {
@@ -4515,9 +4515,9 @@
           "maxColumns": 7,
           "maxRows": 9,
           "caption": {
-            "en": "He rummages through the storeroom and finds Grandpa's old accordion and a yellowed score: \"The Wind-Up Waltz.\"",
-            "zh-Hans": "他在仓库翻箱倒柜，找到了爷爷年轻时的手风琴和一张泛黄的乐谱《发条圆舞曲》。",
-            "zh-Hant": "他在倉庫翻箱倒櫃，找到了爺爺年輕時的手風琴和一張泛黃的樂譜《發條圓舞曲》。"
+            "en": "A music box hides in its chest, and the tune always sticks at the same bar.",
+            "zh-Hans": "原来它胸口藏着一只八音盒，曲子卡在同一小节。",
+            "zh-Hant": "原來它胸口藏著一隻八音盒，曲子卡在同一小節。"
           }
         },
         {
@@ -4526,9 +4526,9 @@
           "maxColumns": 8,
           "maxRows": 10,
           "caption": {
-            "en": "The next day the scrap collector comes for the old robot. Tinker hugs its leg in tears and won't let go.",
-            "zh-Hans": "第二天收废铁的人来拉老机器人，小铁哭着抱住它的腿不让走。",
-            "zh-Hant": "第二天收廢鐵的人來拉老機器人，小鐵哭著抱住它的腿不讓走。"
+            "en": "Deep in the storeroom lie Grandpa's old accordion and a yellowed score.",
+            "zh-Hans": "仓库最里面，压着爷爷年轻时的手风琴和乐谱。",
+            "zh-Hant": "倉庫最裡面，壓著爺爺年輕時的手風琴和樂譜。"
           }
         },
         {
@@ -4537,9 +4537,9 @@
           "maxColumns": 8,
           "maxRows": 10,
           "caption": {
-            "en": "Just then, the music box in its chest begins to play \"The Wind-Up Waltz,\" and golden notes fill the whole street.",
-            "zh-Hans": "就在这时老机器人胸口的八音盒突然奏响，正是那首《发条圆舞曲》——金灿灿的音符飘满了整条街。",
-            "zh-Hant": "就在這時老機器人胸口的八音盒突然奏響，正是那首《發條圓舞曲》——金燦燦的音符飄滿了整條街。"
+            "en": "In the photo, Grandpa plays the accordion while the robot dances in the square.",
+            "zh-Hans": "照片里，爷爷拉琴，老机器人在街心跳舞。",
+            "zh-Hant": "照片裡，爺爺拉琴，老機器人在街心跳舞。"
           }
         },
         {
@@ -4548,9 +4548,9 @@
           "maxColumns": 8,
           "maxRows": 11,
           "caption": {
-            "en": "It was never broken. It had been quietly saving energy to engrave Grandpa's old song into the music box. The melody drifts out, and the whole town gathers.",
-            "zh-Hans": "原来它不是坏了，它一直悄悄储存能量、把爷爷年轻时写的曲子刻进八音盒；旋律飘出工坊，全镇人都围了过来。",
-            "zh-Hant": "原來它不是壞了，它一直悄悄儲存能量、把爺爺年輕時寫的曲子刻進八音盒；旋律飄出工坊，全鎮人都圍了過來。"
+            "en": "Tinker files through the night and replaces the missing note.",
+            "zh-Hans": "小铁磨了一夜，把缺的那个音补上了。",
+            "zh-Hant": "小鐵磨了一夜，把缺的那個音補上了。"
           }
         },
         {
@@ -4559,9 +4559,9 @@
           "maxColumns": 8,
           "maxRows": 11,
           "caption": {
-            "en": "Grandpa takes down the \"Sold\" sign. That night the workshop becomes a music corner, with every tin robot clinking along.",
-            "zh-Hans": "爷爷摘下「售出」的牌子，当晚工坊变成了音乐角，所有铁皮机器人叮叮当当跟着伴奏。",
-            "zh-Hant": "爺爺摘下「售出」的牌子，當晚工坊變成了音樂角，所有鐵皮機器人叮叮噹噹跟著伴奏。"
+            "en": "The key turns, and the waltz plays all the way through for the first time.",
+            "zh-Hans": "发条转起来，圆舞曲第一次完整地响起。",
+            "zh-Hant": "發條轉起來，圓舞曲第一次完整地響起。"
           }
         },
         {
@@ -4570,9 +4570,9 @@
           "maxColumns": 8,
           "maxRows": 12,
           "caption": {
-            "en": "Moved, the scrap collector donates all the old parts in his truck so more robots can \"come back to life.\"",
-            "zh-Hans": "收废铁的人也被感动，把货车里的旧零件全捐给工坊，说要让更多机器人「活」过来。",
-            "zh-Hant": "收廢鐵的人也被感動，把貨車裡的舊零件全捐給工坊，說要讓更多機器人「活」過來。"
+            "en": "Grandpa stands in the doorway, his fingers tapping along with the beat.",
+            "zh-Hans": "爷爷站在门口，手指跟着节拍轻轻敲。",
+            "zh-Hant": "爺爺站在門口，手指跟著節拍輕輕敲。"
           }
         },
         {
@@ -4581,9 +4581,9 @@
           "maxColumns": 9,
           "maxRows": 12,
           "caption": {
-            "en": "At dusk outside the workshop, the old robot softly plays its song, Tinker leaning on its shoulder, as Grandpa smiles and closes his eyes in his rocking chair.",
-            "zh-Hans": "黄昏的工坊门口，老机器人轻轻奏着歌，小铁靠着它的肩，爷爷坐在摇椅里笑着合上了眼。",
-            "zh-Hant": "黃昏的工坊門口，老機器人輕輕奏著歌，小鐵靠著它的肩，爺爺坐在搖椅裡笑著合上了眼。"
+            "en": "The notice is gone. At dusk, there is dancing outside the workshop again.",
+            "zh-Hans": "告示摘下了。黄昏时，工坊门口又有了舞。",
+            "zh-Hant": "告示摘下了。黃昏時，工坊門口又有了舞。"
           }
         }
       ]
