@@ -6001,6 +6001,154 @@
           }
         }
       ]
+    },
+    {
+      "id": "sky2",
+      "title": {
+        "en": "Treasure of the Sky Islands 2: The Seed of Wind",
+        "zh-Hans": "天空岛寻宝记2：风的种子",
+        "zh-Hant": "天空島尋寶記2：風的種子"
+      },
+      "subtitle": {
+        "en": "The wind has stopped on Windchime Island, and the flying boat cannot fly without it.",
+        "zh-Hans": "风铃岛的风停了，没有风，飞船就飞不起来。",
+        "zh-Hant": "風鈴島的風停了，沒有風，飛船就飛不起來。"
+      },
+      "coverImage": "GameContent/Images/sky2/p01.webp",
+      "pages": [
+        {
+          "id": "sky2-01",
+          "imageName": "GameContent/Images/sky2/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "A year later, the seed they planted has grown into a tree that sings.",
+            "zh-Hans": "一年后，他们种下的种子，长成了一棵会唱歌的树。",
+            "zh-Hant": "一年後，他們種下的種子，長成了一棵會唱歌的樹。"
+          }
+        },
+        {
+          "id": "sky2-02",
+          "imageName": "GameContent/Images/sky2/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "But today, its leaves drift away one by one, all in the same direction.",
+            "zh-Hans": "可是今天，树叶一片一片，朝着同一个方向飘走了。",
+            "zh-Hant": "可是今天，樹葉一片一片，朝著同一個方向飄走了。"
+          }
+        },
+        {
+          "id": "sky2-03",
+          "imageName": "GameContent/Images/sky2/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "“The wind has stopped,” says Grandpa Hedgehog. “Windchime Island needs you.”",
+            "zh-Hans": "“风停了。”刺猬爷爷说，“风铃岛需要你们。”",
+            "zh-Hant": "「風停了。」刺蝟爺爺說，「風鈴島需要你們。」"
+          }
+        },
+        {
+          "id": "sky2-04",
+          "imageName": "GameContent/Images/sky2/p04.webp",
+          "maxColumns": 8,
+          "maxRows": 8,
+          "caption": {
+            "en": "They raise the patchwork balloon and chase the leaves into the sea of clouds.",
+            "zh-Hans": "他们升起拼布气球，追着落叶飞向云海深处。",
+            "zh-Hant": "他們升起拼布氣球，追著落葉飛向雲海深處。"
+          }
+        },
+        {
+          "id": "sky2-05",
+          "imageName": "GameContent/Images/sky2/p05.webp",
+          "maxColumns": 8,
+          "maxRows": 9,
+          "caption": {
+            "en": "Without wind, the sea of clouds is as still as a mirror.",
+            "zh-Hans": "没有风的云海，静得像一面镜子。",
+            "zh-Hant": "沒有風的雲海，靜得像一面鏡子。"
+          }
+        },
+        {
+          "id": "sky2-06",
+          "imageName": "GameContent/Images/sky2/p06.webp",
+          "maxColumns": 8,
+          "maxRows": 9,
+          "caption": {
+            "en": "A cloud whale rises from the clouds and offers them a ride.",
+            "zh-Hans": "一条云鲸浮出云面，愿意载他们一程。",
+            "zh-Hant": "一條雲鯨浮出雲面，願意載他們一程。"
+          }
+        },
+        {
+          "id": "sky2-07",
+          "imageName": "GameContent/Images/sky2/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "On the cloud whale's back hides a waterfall that flows upward.",
+            "zh-Hans": "云鲸的背上，藏着一座倒悬的瀑布。",
+            "zh-Hant": "雲鯨的背上，藏著一座倒懸的瀑布。"
+          }
+        },
+        {
+          "id": "sky2-08",
+          "imageName": "GameContent/Images/sky2/p08.webp",
+          "maxColumns": 9,
+          "maxRows": 10,
+          "caption": {
+            "en": "At the waterfall's end lies Windchime Island, where every wind chime has fallen asleep.",
+            "zh-Hans": "瀑布的尽头，就是风铃岛——整座岛的风铃都睡着了。",
+            "zh-Hant": "瀑布的盡頭，就是風鈴島——整座島的風鈴都睡著了。"
+          }
+        },
+        {
+          "id": "sky2-09",
+          "imageName": "GameContent/Images/sky2/p09.webp",
+          "maxColumns": 9,
+          "maxRows": 10,
+          "caption": {
+            "en": "In the eye of the tower, a little wind spirit is too afraid to wake up.",
+            "zh-Hans": "塔顶的风眼里，卡着一颗不敢醒来的小风精灵。",
+            "zh-Hant": "塔頂的風眼裡，卡著一顆不敢醒來的小風精靈。"
+          }
+        },
+        {
+          "id": "sky2-10",
+          "imageName": "GameContent/Images/sky2/p10.webp",
+          "maxColumns": 9,
+          "maxRows": 11,
+          "caption": {
+            "en": "The little fox gently places a singing leaf by its ear.",
+            "zh-Hans": "小狐狸把会唱歌的树叶，轻轻放在它耳边。",
+            "zh-Hant": "小狐狸把會唱歌的樹葉，輕輕放在它耳邊。"
+          }
+        },
+        {
+          "id": "sky2-11",
+          "imageName": "GameContent/Images/sky2/p11.webp",
+          "maxColumns": 9,
+          "maxRows": 11,
+          "caption": {
+            "en": "The wind wakes up, and every wind chime on the island sings together.",
+            "zh-Hans": "风醒了！整座岛的风铃，一起唱了起来。",
+            "zh-Hant": "風醒了！整座島的風鈴，一起唱了起來。"
+          }
+        },
+        {
+          "id": "sky2-12",
+          "imageName": "GameContent/Images/sky2/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "On the way home, the wind spirit gives them a new seed — this time, a seed of wind.",
+            "zh-Hans": "回家的路上，风精灵送给他们一颗新的种子——这一次，是风的种子。",
+            "zh-Hant": "回家的路上，風精靈送給他們一顆新的種子——這一次，是風的種子。"
+          }
+        }
+      ]
     }
   ]
 }
