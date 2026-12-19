@@ -896,9 +896,9 @@
         "zh-Hant": "不會噴火的小龍"
       },
       "subtitle": {
-        "en": "A little dragon prince who never breathed fire discovers he can make ice and snow bloom with warm light.",
-        "zh-Hans": "龙族的小王子从未喷出过火焰，却发现自己能让冰雪绽放出温暖的光。",
-        "zh-Hant": "龍族的小王子從未噴出過火焰，卻發現自己能讓冰雪綻放出溫暖的光。"
+        "en": "As the wind currents of the floating islands fade, A-Yi, a young dragon who cannot breathe fire, discovers he can resonate with ancient stone steles and, with Che and the dragon flock, reconnects all three currents.",
+        "zh-Hans": "云上悬空群岛的风脉正在熄灭，不会喷火的小龙阿熠发现自己能让古代遗迹共鸣，于是与伙伴澈、龙群一起让三道风脉重新贯通。",
+        "zh-Hant": "雲上懸空群島的風脈正在熄滅，不會噴火的小龍阿熠發現自己能讓古代遺跡共鳴，於是與夥伴澈、龍群一起讓三道風脈重新貫通。"
       },
       "coverImage": "GameContent/Images/littledragon/p01.webp",
       "pages": [
@@ -908,9 +908,9 @@
           "maxColumns": 7,
           "maxRows": 7,
           "caption": {
-            "en": "On the dragon nest's fire-practice terrace the other young dragons breathe flames in line, while prince Yiyi opens its mouth and produces only wisps of pale mist, drawing sideways glances.",
-            "zh-Hans": "龙巢练火台上，同伴们排队喷出火焰，小王子阿熠张嘴只吐出几缕白雾气泡，被侧目打量。",
-            "zh-Hant": "龍巢練火台上，同伴們排隊噴出火焰，小王子阿熠張嘴只吐出幾縷白霧氣泡，被側目打量。"
+            "en": "Above a sea of clouds on the launching cliff, a dragon formation breathes fire to light the wind-current route; only A-Yi opens his mouth to release a string of cyan-gold light breath, drawn by the high wind into a thin glowing arc.",
+            "zh-Hans": "云海之上的起飞崖，龙群列队喷火点亮风脉航路，唯独阿熠张嘴吹出一串青金色的光之息，被高空气流卷成一道细细的光弧。",
+            "zh-Hant": "雲海之上的起飛崖，龍群列隊噴火點亮風脈航路，唯獨阿熠張嘴吹出一串青金色的光之息，被高空氣流捲成一道細細的光弧。"
           }
         },
         {
@@ -919,9 +919,9 @@
           "maxColumns": 7,
           "maxRows": 7,
           "caption": {
-            "en": "In the ring-shaped council hall the ancient dragon king and elders watch in silence; Yiyi stands alone at the center, amber pendant hanging, with only mist drifting from its snout.",
-            "zh-Hans": "环形议事石厅里，老龙王与长老沉默环视，阿熠独自站在中央，琥珀吊坠垂落，只有白雾飘出。",
-            "zh-Hant": "環形議事石廳裡，老龍王與長老沉默環視，阿熠獨自站在中央，琥珀吊墜垂落，只有白霧飄出。"
+            "en": "Before the relief wall of an ancient stone terrace, the wind-keeper apprentice Che ties a resonance stone around A-Yi's neck and points to the three wind currents converging on the sky temple in the mural.",
+            "zh-Hans": "古老石台的浮雕前，风之守望者学徒澈把一枚共鸣石系到阿熠颈间，又抬手指向壁画上汇向天空神殿的三道风脉。",
+            "zh-Hant": "古老石台的浮雕前，風之守望者學徒澈把一枚共鳴石繫到阿熠頸間，又抬手指向壁畫上匯向天空神殿的三道風脈。"
           }
         },
         {
@@ -930,9 +930,9 @@
           "maxColumns": 7,
           "maxRows": 8,
           "caption": {
-            "en": "At the ice-glazed cliff mouth an unnatural crystal storm swallows the adult dragons' fire and freezes the forest below, while Yiyi looks up to see an ice crystal glowing faintly on its paw.",
-            "zh-Hans": "巢口冰崖上，异常的冰晶风暴吞没成年龙的火、冻住山下森林，阿熠仰头看见落在爪上的冰晶微微发亮。",
-            "zh-Hant": "巢口冰崖上，異常的冰晶風暴吞沒成年龍的火、凍住山下森林，阿熠仰頭看見落在爪上的冰晶微微發亮。"
+            "en": "At night the wind currents break into segments, the floating island rim slowly sinks, and glowing fern woods and drifting light motes go dark one by one; A-Yi and Che stand on the tilted terrace watching the sky temple dim.",
+            "zh-Hans": "夜里风脉断成几截，悬空岛缘缓缓下沉，发光蕨林与浮游光点一盏盏熄灭，阿熠与澈立在倾斜的岩台望向暗下来的天空神殿。",
+            "zh-Hant": "夜裡風脈斷成幾截，懸空島緣緩緩下沉，發光蕨林與浮游光點一盞盞熄滅，阿熠與澈立在傾斜的岩台望向暗下來的天空神殿。"
           }
         },
         {
@@ -941,9 +941,9 @@
           "maxColumns": 7,
           "maxRows": 8,
           "caption": {
-            "en": "At the edge of the frost-bound pines, Yiyi bends down and breathes mist so a cluster of crystals blooms into the first warm-glowing ice blossom, freeing a frozen snow rabbit.",
-            "zh-Hans": "结冰的松林边缘，阿熠俯身呼出白雾，让一簇冰晶绽放成第一朵暖光花，救出冻住的雪兔。",
-            "zh-Hant": "結冰的松林邊緣，阿熠俯身呼出白霧，讓一簇冰晶綻放成第一朵暖光花，救出凍住的雪兔。"
+            "en": "Before the first resonance stele toppled on a grassy slope, A-Yi breathes his light; the geometric wind lines on the stone light up panel by panel, the stele slowly rights itself, and glowing ferns and a six-legged little cloud deer brighten with it.",
+            "zh-Hans": "倒伏在草坡上的第一座共鸣石碑前，阿熠吹出光之息，碑面风纹逐格亮起、石碑缓缓浮正，四周发光蕨与一只六足小云鹿跟着亮起来。",
+            "zh-Hant": "倒伏在草坡上的第一座共鳴石碑前，阿熠吹出光之息，碑面風紋逐格亮起、石碑緩緩浮正，四周發光蕨與一隻六足小雲鹿跟著亮起來。"
           }
         },
         {
@@ -952,9 +952,9 @@
           "maxColumns": 7,
           "maxRows": 9,
           "caption": {
-            "en": "Along the frozen stream valley Yiyi runs full tilt, its claw drawing a honey-gold crack that sprouts glowing ice blossoms while fish and reeds reappear beneath the ice.",
-            "zh-Hans": "冰封溪谷里，阿熠撒腿奔跑，爪尖划出一道暖金裂纹、沿路绽开发光冰花，冰下小鱼与芦苇重新显现。",
-            "zh-Hant": "冰封溪谷裡，阿熠撒腿奔跑，爪尖劃出一道暖金裂紋、沿路綻開發光冰花，冰下小魚與蘆葦重新顯現。"
+            "en": "At the first wind-current mouth formed by a giant tree's roots, Che glides into place with his cape while A-Yi breathes light in midair; the stele resonates, the first cyan-gold wind current reconnects, and fields of glowing flowers light up across the slope.",
+            "zh-Hans": "巨树根盘成的第一道风脉口，澈借披风滑翔到位、阿熠在半空吹出光之息，石碑共鸣，第一道青金风脉重新接通，草坡上的发光花海成片亮起。",
+            "zh-Hant": "巨樹根盤成的第一道風脈口，澈借披風滑翔到位、阿熠在半空吹出光之息，石碑共鳴，第一道青金風脈重新接通，草坡上的發光花海成片亮起。"
           }
         },
         {
@@ -963,9 +963,9 @@
           "maxColumns": 7,
           "maxRows": 9,
           "caption": {
-            "en": "In the snow-laden hollow-tree village Yiyi leans down to offer a warm blossom into a hollow as a squirrel, a hedgehog and an owl family gather round.",
-            "zh-Hans": "雪压的树洞村落里，阿熠俯身把暖光花送进树洞，松鼠、刺猬与猫头鹰一家围上来。",
-            "zh-Hant": "雪壓的樹洞村落裡，阿熠俯身把暖光花送進樹洞，松鼠、刺蝟與貓頭鷹一家圍上來。"
+            "en": "The dragon formation passes through the cloud sea and floating rock arches; A-Yi rides the wind current for the first time, Che glides beside him through cascading clouds, and the older leading dragon Cang looks back from the head of the formation.",
+            "zh-Hans": "龙群编队穿过云海与悬浮岩拱，阿熠头一次借风脉滑起来，澈与他并肩掠过瀑状云流，领飞龙苍在队首回望。",
+            "zh-Hant": "龍群編隊穿過雲海與懸浮岩拱，阿熠頭一次借風脈滑起來，澈與他並肩掠過瀑狀雲流，領飛龍蒼在隊首回望。"
           }
         },
         {
@@ -974,9 +974,9 @@
           "maxColumns": 8,
           "maxRows": 10,
           "caption": {
-            "en": "On the wind-eroded ice arch Yiyi climbs the crystal vines to hang a light high up, and the mountain's enormous ice core appears in the distance for the first time.",
-            "zh-Hans": "风蚀冰拱上，阿熠攀着冰晶藤蔓把光点挂到高处，远处山顶的巨大冰核第一次显现。",
-            "zh-Hant": "風蝕冰拱上，阿熠攀著冰晶藤蔓把光點掛到高處，遠處山頂的巨大冰核第一次顯現。"
+            "en": "Inside the hollow heart of a glowing giant tree, A-Yi sends his light breath into the second stele; roots and floating light bodies brighten together, and a second wind current rises along the canopy into the night sky.",
+            "zh-Hans": "发光巨树的树心空腔里，阿熠把光之息送进第二座石碑，根须与浮游光点一同亮起，第二道风脉沿树冠升上夜空。",
+            "zh-Hant": "發光巨樹的樹心空腔裡，阿熠把光之息送進第二座石碑，根鬚與浮游光點一同亮起，第二道風脈沿樹冠升上夜空。"
           }
         },
         {
@@ -985,9 +985,9 @@
           "maxColumns": 8,
           "maxRows": 10,
           "caption": {
-            "en": "In a canyon of whirling cold wind the ice fog tears away the lit blossoms and lifts the little animals; Yiyi spreads its small wings broadside to shield them.",
-            "zh-Hans": "寒风回旋的峡谷里，冰雾吹散已点亮的花、掀起小动物，阿熠张开还不能远飞的小翼横身挡住。",
-            "zh-Hant": "寒風迴旋的峽谷裡，冰霧吹散已點亮的花、掀起小動物，阿熠張開還不能遠飛的小翼橫身擋住。"
+            "en": "A canyon wind gap scatters the light breath and breaks the newly lit second wind current; exhausted, A-Yi falls onto a sinking floating rock, and Che leans down to pull him back into the wind.",
+            "zh-Hans": "峡谷风口卷散了光之息，刚亮起的第二道风脉被吹断，阿熠力竭落在一块下沉的浮岩上，澈俯身把他拉回风里。",
+            "zh-Hant": "峽谷風口捲散了光之息，剛亮起的第二道風脈被吹斷，阿熠力竭落在一塊下沉的浮岩上，澈俯身把他拉回風裡。"
           }
         },
         {
@@ -996,9 +996,9 @@
           "maxColumns": 8,
           "maxRows": 11,
           "caption": {
-            "en": "On the moonlit frozen lake Yiyi sees most of the forest still sunk in blue-black shadow, cups the amber pendant and turns toward the summit.",
-            "zh-Hans": "月光冰湖上，阿熠望见森林大半仍沉在蓝黑里，捧起琥珀吊坠转身朝山顶走去。",
-            "zh-Hant": "月光冰湖上，阿熠望見森林大半仍沉在藍黑裡，捧起琥珀吊墜轉身朝山頂走去。"
+            "en": "In the moonlight, Che holds the resonance stone out to A-Yi as a dragon flock rises from the clouds into formation; everyone gathers their small lights into the stone, whose full wind pattern appears and points toward the sky temple.",
+            "zh-Hans": "月光下，澈把共鸣石捧到阿熠面前，龙群从云下升起结成编队，众人把各自的一点光汇进石中，石面显出完整风纹，指向天空神殿。",
+            "zh-Hant": "月光下，澈把共鳴石捧到阿熠面前，龍群從雲下升起結成編隊，眾人把各自的一點光匯進石中，石面顯出完整風紋，指向天空神殿。"
           }
         },
         {
@@ -1007,9 +1007,9 @@
           "maxColumns": 8,
           "maxRows": 11,
           "caption": {
-            "en": "Inside the summit ice-core cavern Yiyi presses the amber pendant to the enormous ice core and breathes warm light instead of fire, and the core begins to burst into glowing blossoms.",
-            "zh-Hans": "山顶冰核洞里，阿熠把琥珀吊坠按向巨大冰核，张嘴吹出没有火却温暖的光，冰核开始绽出暖光花。",
-            "zh-Hant": "山頂冰核洞裡，阿熠把琥珀吊墜按向巨大冰核，張嘴吹出沒有火卻溫暖的光，冰核開始綻出暖光花。"
+            "en": "On the ring-shaped stone platform of the sky temple, A-Yi sets the resonance stone into the third stele while the dragon formation arcs around to shelter the wind; one long light breath lets all three wind currents meet above the hall.",
+            "zh-Hans": "天空神殿的环形石台上，阿熠把共鸣石嵌入第三座碑，龙群编队绕殿护住风向，一道长长的光之息让三道风脉在殿顶贯通。",
+            "zh-Hant": "天空神殿的環形石台上，阿熠把共鳴石嵌入第三座碑，龍群編隊繞殿護住風向，一道長長的光之息讓三道風脈在殿頂貫通。"
           }
         },
         {
@@ -1018,9 +1018,9 @@
           "maxColumns": 8,
           "maxRows": 12,
           "caption": {
-            "en": "Every ice crystal in the forest blooms at once into a skyful of warm light; the fog lifts and Yiyi looks up with the animals and the dragons.",
-            "zh-Hans": "整座森林的冰晶一起绽放成漫天暖光花，冰雾散去，阿熠与动物、龙群一同仰望。",
-            "zh-Hant": "整座森林的冰晶一起綻放成漫天暖光花，冰霧散去，阿熠與動物、龍群一同仰望。"
+            "en": "With the three wind currents reconnected, the sunken floating islands rise again, the cloud sea is crossed by cyan-gold light bands, glowing forests and flower fields relight, dragons circle the open sky, and A-Yi and Che glide along the longest current.",
+            "zh-Hans": "三道风脉贯通后，下沉的浮岛重新升起，云海被青金光带贯穿，发光森林与花海全面复亮，龙群在长空编队盘旋，阿熠与澈滑翔在最长一道风脉上。",
+            "zh-Hant": "三道風脈貫通後，下沉的浮島重新升起，雲海被青金光帶貫穿，發光森林與花海全面復亮，龍群在長空編隊盤旋，阿熠與澈滑翔在最長一道風脈上。"
           }
         },
         {
@@ -1029,9 +1029,9 @@
           "maxColumns": 9,
           "maxRows": 12,
           "caption": {
-            "en": "On the restored fire-practice terrace Yiyi opens its mouth as before, but this time an ice blossom blooms on its paw while the other dragons and the ancient king gather round.",
-            "zh-Hans": "恢复光亮的练火台上，阿熠照旧张嘴，这次让一朵冰花在爪上绽放，同伴与老龙王围看。",
-            "zh-Hant": "恢復光亮的練火台上，阿熠照舊張嘴，這次讓一朵冰花在爪上綻放，同伴與老龍王圍看。"
+            "en": "Back at the launching cliff, A-Yi leads the flight and breathes one long light breath to lay a route for the dragon flock; Che waves his cape from the cliff top, and the resonance stone at A-Yi's neck carries one new wind line.",
+            "zh-Hans": "回到起飞崖，阿熠领飞吹出一道长长光之息为龙群铺开航路，澈在崖顶挥起披风，颈间共鸣石多了一道新的风纹。",
+            "zh-Hant": "回到起飛崖，阿熠領飛吹出一道長長光之息為龍群鋪開航路，澈在崖頂揮起披風，頸間共鳴石多了一道新的風紋。"
           }
         }
       ]
