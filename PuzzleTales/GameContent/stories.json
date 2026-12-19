@@ -1483,14 +1483,14 @@
     {
       "id": "glowcart",
       "title": {
-        "en": "The Glowcart Traveling Library",
-        "zh-Hans": "拾光号的移动图书馆",
-        "zh-Hant": "拾光號的移動圖書館"
+        "en": "The Sunset Jars of the Glow Cart",
+        "zh-Hans": "拾光号的晚霞罐",
+        "zh-Hant": "拾光號的晚霞罐"
       },
       "subtitle": {
-        "en": "A little salvage robot gathers forgotten things and turns them into glowing blank pages for every window in the valley.",
-        "zh-Hans": "一只回收小机器人捡起被遗忘的旧物，把它们变成照亮整条山谷的空白光页。",
-        "zh-Hant": "一隻回收小機器人撿起被遺忘的舊物，把它們變成照亮整條山谷的空白光頁。"
+        "en": "Every winter afternoon, a little robot chases the last sunset and jars its light for people who haven't made it home.",
+        "zh-Hans": "每个冬天的下午，小机器人追着最后一缕晚霞，把光装进罐子，送给还没回家的人。",
+        "zh-Hant": "每個冬天的下午，小機器人追著最後一縷晚霞，把光裝進罐子，送給還沒回家的人。"
       },
       "coverImage": "GameContent/Images/glowcart/p01.webp",
       "pages": [
@@ -1500,9 +1500,9 @@
           "maxColumns": 7,
           "maxRows": 7,
           "caption": {
-            "en": "At dusk in the Valley of Forgotten Things, the little salvage robot Tietie sets off pushing the Glowcart, loaded with blank glowing picture books.",
-            "zh-Hans": "黄昏的遗忘山谷，回收小机器人小铁推着拾光号出发，车上摆着空白发光的绘本。",
-            "zh-Hant": "黃昏的遺忘山谷，回收小機器人小鐵推著拾光號出發，車上擺著空白發光的繪本。"
+            "en": "In the valley winter, the sun sets at four in the afternoon.",
+            "zh-Hans": "山谷的冬天，太阳四点就落山。",
+            "zh-Hant": "山谷的冬天，太陽四點就落山。"
           }
         },
         {
@@ -1511,9 +1511,9 @@
           "maxColumns": 7,
           "maxRows": 7,
           "caption": {
-            "en": "Beside an abandoned railway, it picks up its first cracked glass bottle holding a little sunset light.",
-            "zh-Hans": "废弃铁道旁，它捡起第一只装着夕照的碎玻璃瓶。",
-            "zh-Hant": "廢棄鐵道旁，它撿起第一只裝著夕照的碎玻璃瓶。"
+            "en": "Xiaoshi chases the last ribbon of sunset up the hill.",
+            "zh-Hans": "小拾追着最后一缕晚霞，跑上山坡。",
+            "zh-Hant": "小拾追著最後一縷晚霞，跑上山坡。"
           }
         },
         {
@@ -1522,9 +1522,9 @@
           "maxColumns": 7,
           "maxRows": 8,
           "caption": {
-            "en": "On the town's stone steps, old bulbs, clockwork springs, buttons and brass keys go one by one into its basket.",
-            "zh-Hans": "小镇石阶上，旧灯泡、发条、纽扣和铜钥匙一件件进了背篓。",
-            "zh-Hant": "小鎮石階上，舊燈泡、發條、鈕扣和銅鑰匙一件件進了背簍。"
+            "en": "It lifts a jar and fills it with sunset, right to the brim.",
+            "zh-Hans": "它举起罐子，把晚霞装了满满一罐。",
+            "zh-Hant": "它舉起罐子，把晚霞裝了滿滿一罐。"
           }
         },
         {
@@ -1533,9 +1533,9 @@
           "maxColumns": 7,
           "maxRows": 8,
           "caption": {
-            "en": "On a viaduct above the sea of clouds, the cart unfurls its glass sail and gently floats for the first time.",
-            "zh-Hans": "云海高架桥上，小车展开玻璃帆，第一次轻轻飘了起来。",
-            "zh-Hant": "雲海高架橋上，小車展開玻璃帆，第一次輕輕飄了起來。"
+            "en": "The first jar of light goes to the bakery that hasn't closed yet.",
+            "zh-Hans": "第一罐光，送给了还没收摊的面包房。",
+            "zh-Hant": "第一罐光，送給了還沒收攤的麵包房。"
           }
         },
         {
@@ -1544,9 +1544,9 @@
           "maxColumns": 7,
           "maxRows": 9,
           "caption": {
-            "en": "The salvaged trinkets are tipped into the cart's little furnace and become a sky full of blank glowing pages.",
-            "zh-Hans": "旧物倒进车里的小熔炉，化作漫天空白的发光书页。",
-            "zh-Hant": "舊物倒進車裡的小熔爐，化作漫天空白的發光書頁。"
+            "en": "The second jar goes to the child waiting for her mother at the bridge.",
+            "zh-Hans": "第二罐，送给在桥头等妈妈的孩子。",
+            "zh-Hant": "第二罐，送給在橋頭等媽媽的孩子。"
           }
         },
         {
@@ -1555,9 +1555,9 @@
           "maxColumns": 7,
           "maxRows": 9,
           "caption": {
-            "en": "The first glowing page drifts through the lit window of a cottage on the hillside.",
-            "zh-Hans": "第一张光页飞进山坡小屋亮着灯的窗。",
-            "zh-Hant": "第一張光頁飛進山坡小屋亮著燈的窗。"
+            "en": "The snow falls harder, and the cart wheels sink into a drift.",
+            "zh-Hans": "雪越下越大，车轮陷进了雪里。",
+            "zh-Hant": "雪越下越大，車輪陷進了雪裡。"
           }
         },
         {
@@ -1566,9 +1566,9 @@
           "maxColumns": 8,
           "maxRows": 10,
           "caption": {
-            "en": "On a rainbow-washed slope after the rain, glowing pages follow the cart like fireflies.",
-            "zh-Hans": "雨后的彩虹坡道，光页像萤火一样跟着小车飞。",
-            "zh-Hant": "雨後的彩虹坡道，光頁像螢火一樣跟著小車飛。"
+            "en": "One jar shatters, and the light spills all over the snow.",
+            "zh-Hans": "一只罐子摔碎了，光洒了一地。",
+            "zh-Hant": "一隻罐子摔碎了，光灑了一地。"
           }
         },
         {
@@ -1577,9 +1577,9 @@
           "maxColumns": 8,
           "maxRows": 10,
           "caption": {
-            "en": "A glowing page comes to rest on every windowsill, and the house lights turn on one by one.",
-            "zh-Hans": "家家户户的窗台都停了一张光页，窗灯一盏盏亮起。",
-            "zh-Hant": "家家戶戶的窗台都停了一張光頁，窗燈一盞盞亮起。"
+            "en": "Xiaoshi scoops the spilled light back, handful by handful.",
+            "zh-Hans": "小拾把洒掉的光，一点一点捧回来。",
+            "zh-Hant": "小拾把灑掉的光，一點一點捧回來。"
           }
         },
         {
@@ -1588,9 +1588,9 @@
           "maxColumns": 8,
           "maxRows": 11,
           "caption": {
-            "en": "At night it climbs Windmill Hill and hangs the largest glowing page as a small moon on the horizon.",
-            "zh-Hans": "夜里它爬上风车山，把最大的一张光页挂成天边的小月亮。",
-            "zh-Hant": "夜裡它爬上風車山，把最大的一張光頁掛成天邊的小月亮。"
+            "en": "The last jar of light, it keeps for itself.",
+            "zh-Hans": "最后一罐光，它留给了自己。",
+            "zh-Hant": "最後一罐光，它留給了自己。"
           }
         },
         {
@@ -1599,9 +1599,9 @@
           "maxColumns": 8,
           "maxRows": 11,
           "caption": {
-            "en": "As its glow fades, it gives the last of its light to every window and quietly falls still.",
-            "zh-Hans": "光渐渐暗了，它把最后一点余光分给每扇窗，自己安静下来。",
-            "zh-Hant": "光漸漸暗了，它把最後一點餘光分給每扇窗，自己安靜下來。"
+            "en": "But the light in the jar slowly fades away.",
+            "zh-Hans": "可是罐子里的光，慢慢暗了下去。",
+            "zh-Hant": "可是罐子裡的光，慢慢暗了下去。"
           }
         },
         {
@@ -1610,9 +1610,9 @@
           "maxColumns": 8,
           "maxRows": 12,
           "caption": {
-            "en": "At dawn the townspeople bring their own old treasures into a little mountain, and Tietie's eyes light up again.",
-            "zh-Hans": "清晨，大家把自家的旧物送来堆成小山，小铁的眼睛重新亮起。",
-            "zh-Hant": "清晨，大家把自家的舊物送來堆成小山，小鐵的眼睛重新亮起。"
+            "en": "Before dawn, the valley's lamps come walking toward it, one by one.",
+            "zh-Hans": "天亮前，山谷的灯一盏一盏向它走来。",
+            "zh-Hant": "天亮前，山谷的燈一盞一盞向它走來。"
           }
         },
         {
@@ -1621,9 +1621,9 @@
           "maxColumns": 9,
           "maxRows": 12,
           "caption": {
-            "en": "On the ridge at daybreak, glowing pages drift through the whole valley as the Glowcart heads for a new sea of clouds.",
-            "zh-Hans": "黎明的山脊上，整条山谷飘满发光书页，拾光号驶向新的云海。",
-            "zh-Hant": "黎明的山脊上，整條山谷飄滿發光書頁，拾光號駛向新的雲海。"
+            "en": "A new day, and the Glow Cart carries the light of the whole valley.",
+            "zh-Hans": "新的一天，拾光号装满了整条山谷的光。",
+            "zh-Hant": "新的一天，拾光號裝滿了整條山谷的光。"
           }
         }
       ]
