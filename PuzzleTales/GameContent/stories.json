@@ -4300,9 +4300,9 @@
         "zh-Hant": "心願橋"
       },
       "subtitle": {
-        "en": "A town's old bridge must come down, until it reveals what it has carried all along.",
-        "zh-Hans": "小镇的老桥要拆了，直到它露出了几百年来承载的东西。",
-        "zh-Hant": "小鎮的老橋要拆了，直到它露出了幾百年來承載的東西。"
+        "en": "The old bridge is cracked and set for demolition, until a name appears inside the crack.",
+        "zh-Hans": "老桥裂了，要拆了，直到裂缝里露出一个名字。",
+        "zh-Hant": "老橋裂了，要拆了，直到裂縫裡露出一個名字。"
       },
       "coverImage": "GameContent/Images/bridge/p01.webp",
       "pages": [
@@ -4312,9 +4312,9 @@
           "maxColumns": 7,
           "maxRows": 7,
           "caption": {
-            "en": "A century-old stone bridge spans the river in a valley town. Its railings are covered in ivy; children run across it and the elders play chess.",
-            "zh-Hans": "山谷小镇的百年石桥横跨小河，桥栏爬满青藤，孩子们在桥上来回奔跑，老人们在下棋。",
-            "zh-Hant": "山谷小鎮的百年石橋橫跨小河，橋欄爬滿青藤，孩子們在橋上來回奔跑，老人們在下棋。"
+            "en": "Every day after school, Xiaoqiao runs across the old bridge.",
+            "zh-Hans": "小桥每天放学，都从这座老桥上跑过。",
+            "zh-Hant": "小橋每天放學，都從這座老橋上跑過。"
           }
         },
         {
@@ -4323,9 +4323,9 @@
           "maxColumns": 7,
           "maxRows": 7,
           "caption": {
-            "en": "The bridge is the heart of the town. Market days, weddings, the walk home from school: everyone crosses it every day.",
-            "zh-Hans": "石桥是全镇的中心——赶集、婚礼、放学，每个人每天都要从它身上走过。",
-            "zh-Hant": "石橋是全鎮的中心——趕集、婚禮、放學，每個人每天都要從它身上走過。"
+            "en": "Wooden plaques hang on the railing, each one a wish.",
+            "zh-Hans": "桥栏上挂着木牌，每一块都是一个心愿。",
+            "zh-Hant": "橋欄上掛著木牌，每一塊都是一個心願。"
           }
         },
         {
@@ -4334,9 +4334,9 @@
           "maxColumns": 7,
           "maxRows": 8,
           "caption": {
-            "en": "After a storm, a crack splits the bridge. The engineer inspects it and shakes his head: it's too old and must be torn down and rebuilt.",
-            "zh-Hans": "一场暴风雨后，桥身裂开一道缝，工程师检查后摇头：桥太老了，必须拆掉重建。",
-            "zh-Hant": "一場暴風雨後，橋身裂開一道縫，工程師檢查後搖頭：橋太老了，必須拆掉重建。"
+            "en": "After a storm, a crack splits the old bridge.",
+            "zh-Hans": "一场暴雨后，桥身裂开了一道缝。",
+            "zh-Hant": "一場暴雨後，橋身裂開了一道縫。"
           }
         },
         {
@@ -4345,9 +4345,9 @@
           "maxColumns": 7,
           "maxRows": 8,
           "caption": {
-            "en": "A notice goes up: the bridge comes down next month. The town can't bear it. Elders sit staring; children cling to the railings.",
-            "zh-Hans": "告示贴出：下个月拆桥。全镇人都舍不得，老人们坐在桥头发呆，孩子们抱着桥栏不撒手。",
-            "zh-Hant": "告示貼出：下個月拆橋。全鎮人都捨不得，老人們坐在橋頭髮呆，孩子們抱著橋欄不撒手。"
+            "en": "A notice goes up: next month, the bridge comes down.",
+            "zh-Hans": "告示贴出来：下个月，拆桥。",
+            "zh-Hant": "告示貼出來：下個月，拆橋。"
           }
         },
         {
@@ -4356,9 +4356,9 @@
           "maxColumns": 7,
           "maxRows": 9,
           "caption": {
-            "en": "At night, Bridget takes a little lamp to the bridge to \"fix\" it in secret, but the crack is far deeper than she thought.",
-            "zh-Hans": "夜里，小桥提着小灯来到桥边，想偷偷「修桥」，却发现裂缝比她想象的深得多。",
-            "zh-Hant": "夜裡，小橋提著小燈來到橋邊，想偷偷「修橋」，卻發現裂縫比她想象的深得多。"
+            "en": "At night, Xiaoqiao brings a lamp and touches the crack.",
+            "zh-Hans": "夜里，小桥提着灯，摸了摸那道裂缝。",
+            "zh-Hant": "夜裡，小橋提著燈，摸了摸那道裂縫。"
           }
         },
         {
@@ -4367,9 +4367,9 @@
           "maxColumns": 7,
           "maxRows": 9,
           "caption": {
-            "en": "The crew sets up machines to begin. Bridget spreads her arms in front of them and begs them to wait.",
-            "zh-Hans": "拆桥队架起机器准备动工，小桥张开手臂挡在前面，求他们再等一等。",
-            "zh-Hant": "拆橋隊架起機器準備動工，小橋張開手臂擋在前面，求他們再等一等。"
+            "en": "Inside the crack, a name is carved in the stone.",
+            "zh-Hans": "裂缝里面，刻着一个名字。",
+            "zh-Hant": "裂縫裡面，刻著一個名字。"
           }
         },
         {
@@ -4378,9 +4378,9 @@
           "maxColumns": 8,
           "maxRows": 10,
           "caption": {
-            "en": "When a worker breaks open a stone, they find a weathered tablet set in the bridge's heart, covered in carved names.",
-            "zh-Hans": "工人敲开一块桥石时，发现桥心里嵌着一块斑驳的石碑，上面密密麻麻刻满了名字。",
-            "zh-Hant": "工人敲開一塊橋石時，發現橋心裡嵌著一塊斑駁的石碑，上面密密麻麻刻滿了名字。"
+            "en": "She makes a rubbing of the name and asks all over town: who is this?",
+            "zh-Hans": "她拓下名字，跑遍小镇问：这是谁？",
+            "zh-Hant": "她拓下名字，跑遍小鎮問：這是誰？"
           }
         },
         {
@@ -4389,9 +4389,9 @@
           "maxColumns": 8,
           "maxRows": 10,
           "caption": {
-            "en": "Washed clean, the mayor reads it softly: the names of every townsperson who built the bridge centuries ago, and the words: may all who cross find their way home.",
-            "zh-Hans": "石碑洗净后，镇长轻声读出来——那是几百年前建桥时全镇人的名字，旁边写着：愿过桥的人都能回家。",
-            "zh-Hant": "石碑洗淨後，鎮長輕聲讀出來——那是幾百年前建橋時全鎮人的名字，旁邊寫著：願過橋的人都能回家。"
+            "en": "Grandma says: that was the first person to cross, three hundred years ago.",
+            "zh-Hans": "老奶奶说：那是三百年前，第一个过桥的人。",
+            "zh-Hant": "老奶奶說：那是三百年前，第一個過橋的人。"
           }
         },
         {
@@ -4400,9 +4400,9 @@
           "maxColumns": 8,
           "maxRows": 11,
           "caption": {
-            "en": "The whole town gathers round, finding their ancestors' names. The elders tell how the bridge was built; it holds the wishes of every generation.",
-            "zh-Hans": "全镇人围着石碑，认出自己祖先的名字，老人们讲起建桥的传说——这桥装满了每一代人的心愿。",
-            "zh-Hant": "全鎮人圍著石碑，認出自己祖先的名字，老人們講起建橋的傳說——這橋裝滿了每一代人的心願。"
+            "en": "Every stone of the bridge carries a name.",
+            "zh-Hans": "原来桥的每一块石头里，都刻着一个名字。",
+            "zh-Hant": "原來橋的每一塊石頭裡，都刻著一個名字。"
           }
         },
         {
@@ -4411,9 +4411,9 @@
           "maxColumns": 8,
           "maxRows": 11,
           "caption": {
-            "en": "The mayor and the crew chief agree: no demolition. They'll strengthen it and keep the bridge just as it is.",
-            "zh-Hans": "镇长和拆桥队长商量后决定：不拆了，改成加固，把这座桥原样留下来。",
-            "zh-Hant": "鎮長和拆橋隊長商量後決定：不拆了，改成加固，把這座橋原樣留下來。"
+            "en": "Among the names, the demolition captain finds his grandfather.",
+            "zh-Hans": "拆桥队长在名字里，找到了他爷爷。",
+            "zh-Hant": "拆橋隊長在名字裡，找到了他爺爺。"
           }
         },
         {
@@ -4422,9 +4422,9 @@
           "maxColumns": 8,
           "maxRows": 12,
           "caption": {
-            "en": "The demolition crew becomes a repair crew. Villagers paint the railings, and children hang wish tags all along the bridge.",
-            "zh-Hans": "拆桥队变成了修桥队，村民们彩绘桥栏，孩子们把心愿写在木牌上挂满桥边。",
-            "zh-Hant": "拆橋隊變成了修橋隊，村民們彩繪橋欄，孩子們把心願寫在木牌上掛滿橋邊。"
+            "en": "The machines leave. The people who mend the bridge stay.",
+            "zh-Hans": "机器开走了，修桥的人留了下来。",
+            "zh-Hant": "機器開走了，修橋的人留了下來。"
           }
         },
         {
@@ -4433,9 +4433,9 @@
           "maxColumns": 9,
           "maxRows": 12,
           "caption": {
-            "en": "At dusk, the restored bridge glows with wish tags. Bridget and everyone float lanterns on the river, and the water fills with twinkling light.",
-            "zh-Hans": "黄昏，新修的桥挂满发光的心愿木牌，小桥和大家在桥上放下河灯，河面漂满星星点点的光。",
-            "zh-Hant": "黃昏，新修的橋掛滿發光的心願木牌，小橋和大家在橋上放下河燈，河面漂滿星星點點的光。"
+            "en": "At dusk, wishes cover the bridge and stars drift down the river.",
+            "zh-Hans": "黄昏，桥上挂满心愿，河里漂满星星。",
+            "zh-Hant": "黃昏，橋上掛滿心願，河裡漂滿星星。"
           }
         }
       ]
