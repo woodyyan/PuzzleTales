@@ -10,6 +10,11 @@
 __pycache__/
 *.py[cod]
 
-# App Store 生成素材：由 appstore/tools/ 脚本 + stories.json / shot-list.json 可重建（约 187MB），不入库
+# App Store 生成素材：由 appstore/tools/ 脚本 + stories.json / 本地 metadata/shot-list.json 可重建（约 187MB），不入库
 /appstore/assets/screenshots/
 /appstore/assets/creative/
+
+# 上架内部资料与商业化方案：仓库为 public，不入库（本地保留，tools 脚本依赖本地 metadata/）
+/appstore/index.html
+/appstore/metadata/
+/appstore/monetization-2.0.html
