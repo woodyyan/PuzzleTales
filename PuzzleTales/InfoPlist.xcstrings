@@ -1,132 +1,168 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "NSPhotoLibraryAddUsageDescription" : {
-      "comment" : "Photo library add-only permission prompt shown before saving a finished puzzle or collected story artwork.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save finished puzzles or collected story artwork to the Photos app."
+  "sourceLanguage": "en",
+  "strings": {
+    "NSPhotoLibraryAddUsageDescription": {
+      "comment": "Photo library add-only permission prompt shown before saving a finished puzzle or collected story artwork.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save finished puzzles or collected story artwork to the Photos app."
           }
         },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save finished puzzles or collected story artwork to the Photos app."
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save finished puzzles or collected story artwork to the Photos app."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用于将拼好的图片或收藏册中的插画保存到相册。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于将拼好的图片或收藏册中的插画保存到相册。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用於將拼好的圖片或收藏冊中的插畫儲存到相簿。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於將拼好的圖片或收藏冊中的插畫儲存到相簿。"
           }
         },
-        "zh-Hant-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用於將拼好的圖片或收藏冊中的插畫儲存到相簿。"
+        "zh-Hant-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於將拼好的圖片或收藏冊中的插畫儲存到相簿。"
           }
         },
-        "zh-Hant-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用於將拼好的圖片或收藏冊中的插畫儲存到相簿。"
+        "zh-Hant-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於將拼好的圖片或收藏冊中的插畫儲存到相簿。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成したパズルやコレクションのイラストを写真アプリに保存します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완성한 퍼즐이나 컬렉션 일러스트를 사진 앱에 저장합니다."
           }
         }
       }
     },
-    "CFBundleDisplayName" : {
-      "comment" : "Localized app name shown on the Home Screen and in system surfaces.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Puzzle Tales"
+    "CFBundleDisplayName": {
+      "comment": "Localized app name shown on the Home Screen and in system surfaces.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle Tales"
           }
         },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Puzzle Tales"
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle Tales"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拼图故事"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图故事"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拼圖故事"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼圖故事"
           }
         },
-        "zh-Hant-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拼圖故事"
+        "zh-Hant-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼圖故事"
           }
         },
-        "zh-Hant-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拼圖故事"
+        "zh-Hant-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼圖故事"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle Tales"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle Tales"
           }
         }
       }
     },
-    "CFBundleName" : {
-      "comment" : "Localized bundle name used as a fallback app name.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Puzzle Tales"
+    "CFBundleName": {
+      "comment": "Localized bundle name used as a fallback app name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle Tales"
           }
         },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Puzzle Tales"
+        "en-US": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle Tales"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拼图故事"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图故事"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拼圖故事"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼圖故事"
           }
         },
-        "zh-Hant-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拼圖故事"
+        "zh-Hant-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼圖故事"
           }
         },
-        "zh-Hant-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拼圖故事"
+        "zh-Hant-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼圖故事"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle Tales"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle Tales"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }
