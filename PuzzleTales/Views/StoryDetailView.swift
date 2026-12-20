@@ -73,7 +73,7 @@ struct StoryDetailView: View {
                     .font(.title3)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Read Story")
+                    Text("Story Collection")
                         .font(.headline)
                     if progress.pages.isEmpty {
                         Text("Finish the first puzzle to start reading")

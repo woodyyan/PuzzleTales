@@ -63,7 +63,7 @@
     <p>这些数据不离开设备，不上传、不同步到其他设备，也不与身份关联。你可以在「设置 → 进度 → 重置所有进度」中清除进度；卸载 App 时这些数据会一并删除。</p>
 
     <h2>3. 照片与相册</h2>
-    <p>App 仅声明「仅写入相册」（NSPhotoLibraryAddUsageDescription）权限，并且只有在你主动点击完成界面的「保存到相册」时才会请求。触发后，App 会把当前拼好的画面编码为一张 PNG 写入相册。<strong>我们不读取、不枚举、不访问、不上传相册中的任何已有照片。</strong>你可以在系统设置中随时关闭该权限，关闭后除保存功能外的一切功能不受影响。</p>
+    <p>App 仅声明「仅写入相册」（NSPhotoLibraryAddUsageDescription）权限，并且只有在你主动点击完成界面的「保存到相册」或故事收藏册页面右下角的保存按钮时才会请求。触发后，App 会把当前拼好的画面或收藏页插画编码为一张 PNG 写入相册。<strong>我们不读取、不枚举、不访问、不上传相册中的任何已有照片。</strong>你可以在系统设置中随时关闭该权限，关闭后除保存功能外的一切功能不受影响。</p>
 
     <h2>4. 网络、第三方与追踪</h2>
     <ul>
@@ -105,7 +105,7 @@
     <p>This data never leaves the device, is never uploaded or synced to other devices, and is not linked to any identity. You can clear progress in Settings → Progress → Reset all progress; deleting the app removes this data as well.</p>
 
     <h2>3. Photos</h2>
-    <p>The app declares add-only photo library access (NSPhotoLibraryAddUsageDescription), requested only when you actively tap "Save to Photos" on the completion screen. It then encodes the finished picture as a single PNG written to your library. <strong>We never read, enumerate, access or upload any existing photos.</strong> You can revoke the permission at any time in System Settings; everything except saving keeps working.</p>
+    <p>The app declares add-only photo library access (NSPhotoLibraryAddUsageDescription), requested only when you actively tap "Save to Photos" on the completion screen or the save button in the bottom-right corner of a Story Collection page. It then encodes the finished picture or the collected page artwork as a single PNG written to your library. <strong>We never read, enumerate, access or upload any existing photos.</strong> You can revoke the permission at any time in System Settings; everything except saving keeps working.</p>
 
     <h2>4. Network, third parties and tracking</h2>
     <ul>

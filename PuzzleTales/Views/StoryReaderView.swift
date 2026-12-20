@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// A reader exit that needs navigation after the full-screen cover has closed.
 enum StoryReaderExit {
@@ -8,9 +9,14 @@ enum StoryReaderExit {
 
 struct StoryReaderView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject private var progressStore: ProgressStore
     @State private var selectedPageID: String?
+    @State private var isSavingPhoto = false
+    @State private var savedPageID: String?
+    @State private var saveToastID = 0
+    @State private var photoSaveError: PhotoSaveError?
 
     let story: Story
     let imageStore: StoryImageStore
@@ -42,7 +48,12 @@ struct StoryReaderView: View {
                 )
                 TabView(selection: selection) {
                     ForEach(progress.pages) { page in
-                        StoryReaderPage(page: page, imageStore: imageStore)
+                        StoryReaderPage(
+                            page: page,
+                            imageStore: imageStore,
+                            isSavingPhoto: isSavingPhoto,
+                            didSave: savedPageID == page.id
+                        ) { savePage(page) }
                             .tag(page.id)
                     }
                 }
@@ -57,6 +68,18 @@ struct StoryReaderView: View {
         .reservedRegionSafeArea()
         .background(Color.black.ignoresSafeArea())
         .preferredColorScheme(.dark)
+        .alert("Couldn't Save Image", isPresented: isShowingSaveError) {
+            if photoSaveError?.needsSettings == true {
+                Button("Open Settings") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        openURL(url)
+                    }
+                }
+            }
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(photoSaveError?.errorDescription ?? "")
+        }
     }
 
     private var header: some View {
@@ -144,11 +167,49 @@ struct StoryReaderView: View {
             selectedPageID = id
         }
     }
+
+    private var isShowingSaveError: Binding<Bool> {
+        Binding(
+            get: { photoSaveError != nil },
+            set: { if !$0 { photoSaveError = nil } }
+        )
+    }
+
+    /// Saves the full-resolution artwork of one collected page, not a screenshot.
+    private func savePage(_ page: PuzzleLevel) {
+        guard !isSavingPhoto else { return }
+        guard let image = imageStore.image(named: page.imageName) else {
+            photoSaveError = .missingImage
+            return
+        }
+
+        isSavingPhoto = true
+        savedPageID = nil
+        saveToastID += 1
+        let toastID = saveToastID
+
+        Task { @MainActor in
+            do {
+                try await PhotoLibrarySaver.save(image)
+                isSavingPhoto = false
+                savedPageID = page.id
+                try? await Task.sleep(nanoseconds: 2_000_000_000)
+                if saveToastID == toastID { savedPageID = nil }
+            } catch {
+                isSavingPhoto = false
+                photoSaveError = error as? PhotoSaveError
+                    ?? PhotoSaveError.writeFailed(error.localizedDescription)
+            }
+        }
+    }
 }
 
 private struct StoryReaderPage: View {
     let page: PuzzleLevel
     let imageStore: StoryImageStore
+    let isSavingPhoto: Bool
+    let didSave: Bool
+    let onSave: () -> Void
 
     var body: some View {
         GeometryReader { proxy in
@@ -172,7 +233,38 @@ private struct StoryReaderPage: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
+            .overlay(alignment: .bottomTrailing) {
+                saveButton
+                    .padding(.trailing, 16)
+                    .padding(.bottom, 8)
+            }
         }
+    }
+
+    /// Deliberately quiet: the artwork should stay the focus of the page.
+    private var saveButton: some View {
+        Button(action: onSave) {
+            HStack(spacing: 6) {
+                if didSave {
+                    Text("Saved to Photos")
+                        .font(.caption2)
+                        .foregroundStyle(.white.opacity(0.65))
+                        .transition(.opacity)
+                }
+                Image(systemName: didSave ? "checkmark" : "arrow.down.to.line")
+                    .font(.system(size: 13, weight: .semibold))
+                    .frame(width: 32, height: 32)
+                    .background(.white.opacity(didSave ? 0.20 : 0.08), in: Circle())
+                    .foregroundStyle(.white.opacity(didSave ? 0.9 : 0.38))
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(isSavingPhoto)
+        .accessibilityLabel(LocalizedStringKey(didSave ? "Saved to Photos" : "Save to Photos"))
+        .accessibilityIdentifier("story-reader.save-photo.\(page.id)")
+        .animation(.easeOut(duration: 0.2), value: didSave)
     }
 
     @ViewBuilder private var artwork: some View {

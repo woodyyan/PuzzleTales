@@ -12,7 +12,7 @@
 		<string>zh-Hant-TW</string>
 	</array>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Save your finished puzzle to the Photos app.</string>
+	<string>Save finished puzzles or collected story artwork to the Photos app.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

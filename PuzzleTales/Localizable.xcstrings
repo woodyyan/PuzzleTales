@@ -1275,29 +1275,6 @@
         }
       }
     },
-    "Read Story" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Read Story"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "阅读故事"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "閱讀故事"
-          }
-        }
-      }
-    },
     "Read the Full Story" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1803,6 +1780,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "故事 %@ 沒有任何拼圖關卡。"
+          }
+        }
+      }
+    },
+    "Story Collection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Story Collection"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "故事收藏册"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "故事收藏冊"
           }
         }
       }
