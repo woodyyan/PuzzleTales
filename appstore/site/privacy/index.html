@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>隐私政策 · Puzzle Tales 拼图故事 | Privacy Policy</title>
+<title>Privacy Policy · Puzzle Tales</title>
 <style>
   :root{--bg:#FAFAFA;--card:#fff;--ink:#2B2028;--muted:#7A696C;--rose:#FF6B8F;--line:#EEE7E0}
   *{box-sizing:border-box}
@@ -12,9 +12,9 @@
   a{color:var(--rose);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
   .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);font-size:13px}
   .brand{font-weight:700;letter-spacing:.02em}
-  .tools{display:flex;gap:14px;align-items:center}
-  .switch{display:inline-flex;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px}
-  .switch button{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;padding:5px 13px;border-radius:999px;cursor:pointer}
+  .tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .switch{display:inline-flex;flex-wrap:wrap;justify-content:flex-end;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px}
+  .switch button{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
   .switch button.on{background:var(--rose);color:#fff}
   .eyebrow{color:var(--rose);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:40px}
   h1{font-size:38px;line-height:1.25;margin:12px 0 8px;letter-spacing:-.02em}
@@ -25,29 +25,81 @@
   .lead b{color:var(--ink)}
   ul{padding-left:22px}
   footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-  body[data-lang="en"] .lang-zh{display:none}
-  body:not([data-lang="en"]) .lang-en{display:none}
-  @media(max-width:640px){h1{font-size:30px}.wrap{padding:0 18px 64px}.top{flex-wrap:wrap}}
+  .lang{display:none}
+  body[data-lang="en"] .lang-en,
+  body[data-lang="zh-Hans"] .lang-hans,
+  body[data-lang="zh-Hant"] .lang-hant,
+  body[data-lang="ja"] .lang-ja,
+  body[data-lang="ko"] .lang-ko{display:block}
+  body[data-lang="zh-Hant"] .lang{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif}
+  body[data-lang="ja"] .lang{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+  body[data-lang="ko"] .lang{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+  @media(max-width:640px){h1{font-size:30px}.wrap{padding:0 18px 64px}.top{flex-wrap:wrap}.switch button{padding:5px 9px;font-size:12px}}
 </style>
 </head>
-<body data-lang="zh">
+<body data-lang="en">
 <div class="wrap">
   <div class="top">
-    <a class="brand" href="../">Puzzle Tales · 拼图故事</a>
+    <a class="brand" id="brand" href="../">Puzzle Tales</a>
     <div class="tools">
-      <a href="../support/">技术支持 / Support</a>
+      <a id="nav-other" href="../support/">Support</a>
       <div class="switch" role="group" aria-label="Language">
-        <button id="btn-zh" class="on" onclick="setLang('zh')">中文</button>
-        <button id="btn-en" onclick="setLang('en')">EN</button>
+        <button data-l="en" class="on" onclick="setLang('en')">EN</button>
+        <button data-l="zh-Hans" onclick="setLang('zh-Hans')">简体</button>
+        <button data-l="zh-Hant" onclick="setLang('zh-Hant')">繁體</button>
+        <button data-l="ja" onclick="setLang('ja')">日本語</button>
+        <button data-l="ko" onclick="setLang('ko')">한국어</button>
       </div>
     </div>
   </div>
 
-  <!-- ============ 中文 ============ -->
-  <div class="lang-zh">
+  <!-- ============ English (default) ============ -->
+  <div class="lang lang-en">
+    <div class="eyebrow">Puzzle Tales</div>
+    <h1>Privacy Policy</h1>
+    <p class="sub">Effective 5 December 2026 · Last updated 20 December 2026 (added Traditional Chinese, Japanese and Korean) · Version 1.0</p>
+
+    <div class="lead"><b>In short: we collect no data.</b><br>Puzzle Tales runs entirely offline. There are no accounts, ads, in-app purchases, analytics, crash reporting, third-party SDKs or network requests of any kind. Your data stays on your device.</div>
+
+    <h2>1. Information we collect</h2>
+    <p>We do not collect, transmit or share any personal information. The App Privacy questionnaire in App Store Connect is therefore answered as "Data Not Collected".</p>
+
+    <h2>2. Data stored on your device</h2>
+    <p>To let the game continue offline, the app uses system-provided local storage (UserDefaults) on your own device for:</p>
+    <ul>
+      <li>Level progress, unfinished board state, moves, elapsed time, combo and star results</li>
+      <li>Preferences: background music, sound effects, haptic feedback and Reduce Motion</li>
+    </ul>
+    <p>This data never leaves the device, is never uploaded or synced to other devices, and is not linked to any identity. You can clear progress in Settings → Progress → Reset all progress; deleting the app removes this data as well.</p>
+
+    <h2>3. Photos</h2>
+    <p>The app declares add-only photo library access (NSPhotoLibraryAddUsageDescription), requested only when you actively tap "Save to Photos" on the completion screen or the save button in the bottom-right corner of a Story Collection page. It then encodes the finished picture or the collected page artwork as a single PNG written to your library. <strong>We never read, enumerate, access or upload any existing photos.</strong> You can revoke the permission at any time in System Settings; everything except saving keeps working.</p>
+
+    <h2>4. Network, third parties and tracking</h2>
+    <ul>
+      <li>The app contains no network request code; every feature works without an internet connection.</li>
+      <li>No third-party SDKs, advertising, analytics, crash reporting, attribution or cross-app tracking; no IDFA and no "Allow Apps to Request to Track" prompt.</li>
+      <li>Background music and sound effects are synthesized at runtime by the system audio engine; there are no external audio files or licensed music.</li>
+      <li>All illustrations, stories and text ship inside the app and are never downloaded from a server.</li>
+    </ul>
+
+    <h2>5. Children and families</h2>
+    <p>The app is rated 4+ and contains age-appropriate content. It has no ads, in-app purchases, user-generated content, social or chat features, and collects no personal data from children or any user. Parents can turn off music, sound and haptics, and enable Reduce Motion, in Settings.</p>
+
+    <h2>6. Retention and deletion</h2>
+    <p>You decide how long local data is kept: reset progress or delete the app to remove it. Because we store nothing on a server, there is no remote copy to delete or export.</p>
+
+    <h2>7. Changes and contact</h2>
+    <p>We update the effective and last-updated dates on this page when the policy changes. Questions? See the <a href="../support/">support page</a> or email <a href="mailto:easystudio@outlook.com">easystudio@outlook.com</a>.</p>
+
+    <footer>© 2026 Woody Studio. All rights reserved.<br>This page is the Privacy Policy URL in App Store Connect; it is required for new apps.</footer>
+  </div>
+
+  <!-- ============ 简体中文 ============ -->
+  <div class="lang lang-hans">
     <div class="eyebrow">Puzzle Tales · 拼图故事</div>
     <h1>隐私政策</h1>
-    <p class="sub">生效日期：2026 年 12 月 5 日 · 最近更新：2026 年 12 月 12 日（新增完整英文版本）· 适用于版本 1.0</p>
+    <p class="sub">生效日期：2026 年 12 月 5 日 · 最近更新：2026 年 12 月 20 日（新增繁体中文、日文、韩文版本）· 适用于版本 1.0</p>
 
     <div class="lead"><b>一句话版本：我们不收集任何数据。</b><br>《拼图故事》完全离线运行，没有账号、没有广告、没有内购、没有分析或崩溃上报、没有第三方 SDK，也没有任何网络请求。你的数据始终留在这台设备上。</div>
 
@@ -85,63 +137,158 @@
     <footer>© 2026 Woody Studio. 保留所有权利。<br>本页为 App Store Connect「隐私政策网址」；新 App 上架时该网址为必填项。</footer>
   </div>
 
-  <!-- ============ English ============ -->
-  <div class="lang-en">
+  <!-- ============ 繁體中文 ============ -->
+  <div class="lang lang-hant">
+    <div class="eyebrow">Puzzle Tales · 拼圖故事</div>
+    <h1>隱私權政策</h1>
+    <p class="sub">生效日期：2026 年 12 月 5 日 · 最近更新：2026 年 12 月 20 日（新增繁體中文、日文、韓文版本）· 適用於版本 1.0</p>
+
+    <div class="lead"><b>一句話版本：我們不收集任何資料。</b><br>《拼圖故事》完全離線運作，沒有帳號、沒有廣告、沒有 App 內購買、沒有分析或崩潰回報、沒有第三方 SDK，也沒有任何網路請求。你的資料始終留在這台裝置上。</div>
+
+    <h2>1. 我們收集的資訊</h2>
+    <p>我們不收集、不傳輸、不分享任何個人資料。App Store Connect 的「App 隱私權」問卷據此申報為「未收集資料」。</p>
+
+    <h2>2. 儲存在裝置上的資料</h2>
+    <p>為了讓遊戲可以離線繼續，App 使用系統提供的本機儲存（UserDefaults），在你自己的裝置上保存：</p>
+    <ul>
+      <li>關卡進度、未完成的拼圖盤面、步數、用時、連擊與星級成績</li>
+      <li>偏好設定：背景音樂、音效、觸覺回饋、減少動態效果開關</li>
+    </ul>
+    <p>這些資料不會離開裝置、不會上傳或同步到其他裝置，也不與任何身分連結。你可以在「設定 → 進度 → 重置所有進度」中清除進度；解除安裝 App 時這些資料會一併刪除。</p>
+
+    <h2>3. 相簿與照片</h2>
+    <p>App 僅宣告「僅加入相簿」（NSPhotoLibraryAddUsageDescription）權限，而且只有在你主動點擊完成畫面的「儲存到相簿」，或故事收藏冊頁面右下角的儲存按鈕時才會請求。觸發後，App 會把目前拼好的畫面或收藏頁插畫編碼為一張 PNG 寫入相簿。<strong>我們不讀取、不列舉、不存取、不上傳相簿中任何已有的照片。</strong>你可以隨時在系統設定中關閉該權限，關閉後除儲存功能外的一切功能不受影響。</p>
+
+    <h2>4. 網路、第三方與追蹤</h2>
+    <ul>
+      <li>App 不含任何網路請求程式碼，不需要連線即可使用全部功能。</li>
+      <li>不含第三方 SDK、廣告、分析、崩潰回報、歸因或跨 App 追蹤；不使用 IDFA，也不請求「允許 App 追蹤」權限。</li>
+      <li>背景音樂與音效由 App 在執行時透過系統音訊引擎合成，不含外部音訊檔案或授權音樂。</li>
+      <li>所有插畫、故事與文案隨 App 打包交付，不從伺服器下載。</li>
+    </ul>
+
+    <h2>5. 兒童與家庭使用者</h2>
+    <p>本 App 年齡分級為 4+，包含適合兒童的內容，不含廣告、App 內購買、使用者生成內容、社交與聊天功能，也不收集兒童或任何使用者的個人資料。家長可在「設定」中關閉音樂、音效與觸覺回饋，並開啟「減少動態效果」。</p>
+
+    <h2>6. 資料保留與刪除</h2>
+    <p>本機資料的保留期由你決定：重置進度或解除安裝 App 即刪除。由於我們不在伺服器上保存任何資料，因此不存在需要遠端刪除或匯出的資料副本。</p>
+
+    <h2>7. 政策變更與聯絡</h2>
+    <p>如本政策有所變更，我們會在本頁更新生效日期與最近更新日期。若有疑問，請透過 <a href="../support/">技術支援頁</a> 或寄信至 <a href="mailto:easystudio@outlook.com">easystudio@outlook.com</a> 與我們聯絡。</p>
+
+    <footer>© 2026 Woody Studio. 保留所有權利。<br>本頁為 App Store Connect「隱私權政策網址」；新 App 上架時該網址為必填項目。</footer>
+  </div>
+
+  <!-- ============ 日本語 ============ -->
+  <div class="lang lang-ja">
     <div class="eyebrow">Puzzle Tales</div>
-    <h1>Privacy Policy</h1>
-    <p class="sub">Effective 5 December 2026 · Last updated 12 December 2026 (full bilingual version) · Version 1.0</p>
+    <h1>プライバシーポリシー</h1>
+    <p class="sub">施行日：2026年12月5日 · 最終更新：2026年12月20日（繁体字中国語・日本語・韓国語版を追加）· バージョン 1.0 に適用</p>
 
-    <div class="lead"><b>In short: we collect no data.</b><br>Puzzle Tales runs entirely offline. There are no accounts, ads, in-app purchases, analytics, crash reporting, third-party SDKs or network requests of any kind. Your data stays on your device.</div>
+    <div class="lead"><b>一言で言うと：データは一切収集しません。</b><br>Puzzle Tales は完全にオフラインで動作します。アカウント、広告、アプリ内課金、解析、クラッシュレポート、サードパーティ SDK、ネットワーク通信は一切ありません。データは常にこのデバイス内に保存されます。</div>
 
-    <h2>1. Information we collect</h2>
-    <p>We do not collect, transmit or share any personal information. The App Privacy questionnaire in App Store Connect is therefore answered as "Data Not Collected".</p>
+    <h2>1. 収集する情報</h2>
+    <p>個人情報を収集・送信・共有することはありません。App Store Connect の「App のプライバシー」質問票でも「データを収集しない」と回答しています。</p>
 
-    <h2>2. Data stored on your device</h2>
-    <p>To let the game continue offline, the app uses system-provided local storage (UserDefaults) on your own device for:</p>
+    <h2>2. デバイスに保存されるデータ</h2>
+    <p>オフラインで続きから遊べるように、アプリはシステムのローカルストレージ（UserDefaults）を使用し、お使いのデバイスに以下を保存します：</p>
     <ul>
-      <li>Level progress, unfinished board state, moves, elapsed time, combo and star results</li>
-      <li>Preferences: background music, sound effects, haptic feedback and Reduce Motion</li>
+      <li>レベルの進捗、途中のパズル盤面、手数、経過時間、コンボ、スター評価</li>
+      <li>設定：BGM、効果音、触覚フィードバック、視差効果を減らす</li>
     </ul>
-    <p>This data never leaves the device, is never uploaded or synced to other devices, and is not linked to any identity. You can clear progress in Settings → Progress → Reset all progress; deleting the app removes this data as well.</p>
+    <p>これらのデータはデバイスから出ることはなく、アップロードや他のデバイスとの同期もされず、個人情報とも紐づきません。「設定 → 進捗 → すべての進捗をリセット」で消去でき、アプリを削除すれば一緒に削除されます。</p>
 
-    <h2>3. Photos</h2>
-    <p>The app declares add-only photo library access (NSPhotoLibraryAddUsageDescription), requested only when you actively tap "Save to Photos" on the completion screen or the save button in the bottom-right corner of a Story Collection page. It then encodes the finished picture or the collected page artwork as a single PNG written to your library. <strong>We never read, enumerate, access or upload any existing photos.</strong> You can revoke the permission at any time in System Settings; everything except saving keeps working.</p>
+    <h2>3. 写真</h2>
+    <p>アプリが宣言しているのは「写真への追加のみ」のアクセス（NSPhotoLibraryAddUsageDescription）で、完了画面の「写真に保存」、または物語コレクション画面右下の保存ボタンを自分でタップしたときだけ許可を求めます。その際、完成した絵またはコレクションページのイラストを PNG 1 枚に変換して写真ライブラリに書き込みます。<strong>既存の写真を読み取る・一覧取得する・アクセスする・アップロードすることは一切ありません。</strong>許可はシステム設定からいつでも取り消せ、保存機能以外はすべて使えます。</p>
 
-    <h2>4. Network, third parties and tracking</h2>
+    <h2>4. ネットワーク・第三者・トラッキング</h2>
     <ul>
-      <li>The app contains no network request code; every feature works without an internet connection.</li>
-      <li>No third-party SDKs, advertising, analytics, crash reporting, attribution or cross-app tracking; no IDFA and no "Allow Apps to Request to Track" prompt.</li>
-      <li>Background music and sound effects are synthesized at runtime by the system audio engine; there are no external audio files or licensed music.</li>
-      <li>All illustrations, stories and text ship inside the app and are never downloaded from a server.</li>
+      <li>アプリにはネットワーク通信のコードがなく、すべての機能はインターネット接続なしで使えます。</li>
+      <li>サードパーティ SDK、広告、解析、クラッシュレポート、アトリビューション、アプリ間トラッキングはありません。IDFA も使わず、「App にトラッキングを許可」の確認も表示しません。</li>
+      <li>BGM と効果音は実行時にシステムのオーディオエンジンで合成しており、外部の音声ファイルやライセンス音源は含まれません。</li>
+      <li>イラスト・物語・テキストはすべてアプリに同梱され、サーバーからダウンロードすることはありません。</li>
     </ul>
 
-    <h2>5. Children and families</h2>
-    <p>The app is rated 4+ and contains age-appropriate content. It has no ads, in-app purchases, user-generated content, social or chat features, and collects no personal data from children or any user. Parents can turn off music, sound and haptics, and enable Reduce Motion, in Settings.</p>
+    <h2>5. お子さまとご家族</h2>
+    <p>本アプリの年齢区分は 4+、年齢に適した内容です。広告、アプリ内課金、ユーザー生成コンテンツ、SNS・チャット機能はなく、お子さまを含むすべてのユーザーの個人データを収集しません。保護者は「設定」で音楽・効果音・触覚フィードバックをオフにし、「視差効果を減らす」をオンにできます。</p>
 
-    <h2>6. Retention and deletion</h2>
-    <p>You decide how long local data is kept: reset progress or delete the app to remove it. Because we store nothing on a server, there is no remote copy to delete or export.</p>
+    <h2>6. データの保存期間と削除</h2>
+    <p>ローカルデータの保存期間はユーザーが決められます。進捗のリセット、またはアプリの削除で消去されます。サーバーには何も保存していないため、遠隔で削除・書き出しが必要なデータのコピーは存在しません。</p>
 
-    <h2>7. Changes and contact</h2>
-    <p>We update the effective and last-updated dates on this page when the policy changes. Questions? See the <a href="../support/">support page</a> or email <a href="mailto:easystudio@outlook.com">easystudio@outlook.com</a>.</p>
+    <h2>7. 変更とお問い合わせ</h2>
+    <p>ポリシーの変更時は、本ページの施行日と最終更新日を更新します。ご質問は <a href="../support/">サポートページ</a> または <a href="mailto:easystudio@outlook.com">easystudio@outlook.com</a> までお願いします。</p>
 
-    <footer>© 2026 Woody Studio. All rights reserved.<br>This page is the Privacy Policy URL in App Store Connect; it is required for new apps.</footer>
+    <footer>© 2026 Woody Studio. All rights reserved.<br>このページは App Store Connect の「プライバシーポリシー URL」です。新規アプリの申請には必須です。</footer>
+  </div>
+
+  <!-- ============ 한국어 ============ -->
+  <div class="lang lang-ko">
+    <div class="eyebrow">Puzzle Tales</div>
+    <h1>개인정보 처리방침</h1>
+    <p class="sub">시행일: 2026년 12월 5일 · 최종 업데이트: 2026년 12월 20일 (번체 중국어·일본어·한국어 버전 추가) · 버전 1.0 적용</p>
+
+    <div class="lead"><b>한 줄 요약: 어떤 데이터도 수집하지 않습니다.</b><br>Puzzle Tales는 완전히 오프라인으로 작동합니다. 계정, 광고, 인앱 구매, 분석, 충돌 보고, 서드파티 SDK, 네트워크 요청이 전혀 없습니다. 데이터는 항상 이 기기에만 저장됩니다.</div>
+
+    <h2>1. 수집하는 정보</h2>
+    <p>개인정보를 수집·전송·공유하지 않습니다. App Store Connect의 'App 개인정보 보호' 설문도 '데이터 수집 안 함'으로 신고했습니다.</p>
+
+    <h2>2. 기기에 저장되는 데이터</h2>
+    <p>오프라인에서 이어서 즐길 수 있도록, 앱은 시스템 로컬 저장소(UserDefaults)를 사용해 기기에 다음을 저장합니다:</p>
+    <ul>
+      <li>레벨 진행 상황, 완료하지 않은 퍼즐 판, 이동 횟수, 소요 시간, 콤보, 별점 기록</li>
+      <li>설정: 배경 음악, 효과음, 햅틱 피드백, 동작 줄이기</li>
+    </ul>
+    <p>이 데이터는 기기를 벗어나지 않으며, 업로드되거나 다른 기기와 동기화되지 않고 신원과도 연결되지 않습니다. '설정 → 진행 상황 → 모든 진행 상황 초기화'에서 지울 수 있고, 앱을 삭제하면 함께 삭제됩니다.</p>
+
+    <h2>3. 사진</h2>
+    <p>앱은 '사진 추가 전용' 접근 권한(NSPhotoLibraryAddUsageDescription)만 선언하며, 완료 화면의 '사진에 저장' 또는 이야기 컬렉션 화면 오른쪽 아래 저장 버튼을 직접 눌렀을 때만 권한을 요청합니다. 요청 후 완성된 그림이나 컬렉션 페이지 일러스트를 PNG 한 장으로 만들어 사진 라이브러리에 저장합니다. <strong>기존 사진을 읽거나, 목록을 조회하거나, 접근하거나, 업로드하지 않습니다.</strong> 시스템 설정에서 언제든 권한을 끌 수 있으며, 저장 기능 외에는 모두 그대로 사용할 수 있습니다.</p>
+
+    <h2>4. 네트워크, 서드파티 및 추적</h2>
+    <ul>
+      <li>앱에는 네트워크 요청 코드가 없으며, 인터넷 연결 없이 모든 기능을 사용할 수 있습니다.</li>
+      <li>서드파티 SDK, 광고, 분석, 충돌 보고, 어트리뷰션, 앱 간 추적이 없습니다. IDFA를 사용하지 않고 '앱 추적 허용' 요청도 표시하지 않습니다.</li>
+      <li>배경 음악과 효과음은 실행 중 시스템 오디오 엔진으로 합성하며, 외부 오디오 파일이나 라이선스 음원은 포함되지 않습니다.</li>
+      <li>모든 일러스트, 이야기, 문구는 앱에 포함되어 있으며 서버에서 다운로드하지 않습니다.</li>
+    </ul>
+
+    <h2>5. 어린이 및 가족 사용자</h2>
+    <p>이 앱은 4+ 등급으로 연령에 적합한 콘텐츠를 제공합니다. 광고, 인앱 구매, 사용자 생성 콘텐츠, 소셜·채팅 기능이 없으며, 어린이를 포함한 어떤 사용자에게서도 개인정보를 수집하지 않습니다. 보호자는 '설정'에서 음악, 효과음, 햅틱 피드백을 끄고 '동작 줄이기'를 켤 수 있습니다.</p>
+
+    <h2>6. 보관 및 삭제</h2>
+    <p>로컬 데이터의 보관 기간은 사용자가 정합니다. 진행 상황을 초기화하거나 앱을 삭제하면 삭제됩니다. 서버에 저장하는 데이터가 없으므로 원격으로 삭제하거나 내보내야 할 복사본도 없습니다.</p>
+
+    <h2>7. 변경 및 문의</h2>
+    <p>정책이 변경되면 이 페이지의 시행일과 최종 업데이트 날짜를 갱신합니다. 문의 사항은 <a href="../support/">지원 페이지</a> 또는 <a href="mailto:easystudio@outlook.com">easystudio@outlook.com</a>으로 보내 주세요.</p>
+
+    <footer>© 2026 Woody Studio. All rights reserved.<br>이 페이지는 App Store Connect의 '개인정보 처리방침 URL'이며, 신규 앱 등록 시 필수 항목입니다.</footer>
   </div>
 </div>
 <script>
+var LANGS = ['en','zh-Hans','zh-Hant','ja','ko'];
+var NAV = {
+  'en':      {brand:'Puzzle Tales', other:'Support', title:'Privacy Policy · Puzzle Tales'},
+  'zh-Hans': {brand:'Puzzle Tales · 拼图故事', other:'技术支持', title:'隐私政策 · Puzzle Tales 拼图故事 | Privacy Policy'},
+  'zh-Hant': {brand:'Puzzle Tales · 拼圖故事', other:'技術支援', title:'隱私權政策 · Puzzle Tales 拼圖故事 | Privacy Policy'},
+  'ja':      {brand:'Puzzle Tales', other:'サポート', title:'プライバシーポリシー · Puzzle Tales'},
+  'ko':      {brand:'Puzzle Tales', other:'기술 지원', title:'개인정보 처리방침 · Puzzle Tales'}
+};
 function setLang(l){
+  if (LANGS.indexOf(l) < 0) l = 'en';
   document.body.dataset.lang = l;
-  document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
-  document.getElementById('btn-zh').classList.toggle('on', l !== 'en');
-  document.getElementById('btn-en').classList.toggle('on', l === 'en');
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-l]').forEach(function(b){ b.classList.toggle('on', b.dataset.l === l); });
+  document.getElementById('brand').textContent = NAV[l].brand;
+  document.getElementById('nav-other').textContent = NAV[l].other;
+  document.title = NAV[l].title;
   var u = new URL(location.href);
-  if (l === 'en') u.searchParams.set('lang','en'); else u.searchParams.delete('lang');
-  history.replaceState(null,'',u);
+  if (l === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', l);
+  try{history.replaceState(null,'',u)}catch(e){}
   try{localStorage.setItem('pt-lang',l)}catch(e){}
 }
 (function(){
   var q = new URLSearchParams(location.search).get('lang');
-  var saved = null; try{saved=localStorage.getItem('pt-lang')}catch(e){}
-  setLang(q === 'en' ? 'en' : (q === 'zh' ? 'zh' : (saved === 'en' ? 'en' : 'zh')));
+  var saved = null; try{saved = localStorage.getItem('pt-lang')}catch(e){}
+  setLang(LANGS.indexOf(q) >= 0 ? q : (LANGS.indexOf(saved) >= 0 ? saved : 'en'));
 })();
 </script>
 </body>

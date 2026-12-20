@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>技术支持 · Puzzle Tales 拼图故事 | Support</title>
+<title>Support · Puzzle Tales</title>
 <style>
   :root{--bg:#FAFAFA;--card:#fff;--ink:#2B2028;--muted:#7A696C;--rose:#FF6B8F;--line:#EEE7E0}
   *{box-sizing:border-box}
@@ -12,9 +12,9 @@
   a{color:var(--rose);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
   .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);font-size:13px}
   .brand{font-weight:700;letter-spacing:.02em}
-  .tools{display:flex;gap:14px;align-items:center}
-  .switch{display:inline-flex;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px}
-  .switch button{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;padding:5px 13px;border-radius:999px;cursor:pointer}
+  .tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .switch{display:inline-flex;flex-wrap:wrap;justify-content:flex-end;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px}
+  .switch button{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
   .switch button.on{background:var(--rose);color:#fff}
   .eyebrow{color:var(--rose);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:40px}
   h1{font-size:38px;line-height:1.25;margin:12px 0 8px;letter-spacing:-.02em}
@@ -27,62 +27,36 @@
   .box p{margin:0 0 8px;font-size:15px}
   table{width:100%;border-collapse:collapse;font-size:15px}td{padding:8px 0;border-bottom:1px solid var(--line)}td:first-child{color:var(--muted);width:38%}
   footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-  body[data-lang="en"] .lang-zh{display:none}
-  body:not([data-lang="en"]) .lang-en{display:none}
-  @media(max-width:640px){h1{font-size:30px}.wrap{padding:0 18px 64px}.top{flex-wrap:wrap}}
+  .lang{display:none}
+  body[data-lang="en"] .lang-en,
+  body[data-lang="zh-Hans"] .lang-hans,
+  body[data-lang="zh-Hant"] .lang-hant,
+  body[data-lang="ja"] .lang-ja,
+  body[data-lang="ko"] .lang-ko{display:block}
+  body[data-lang="zh-Hant"] .lang{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif}
+  body[data-lang="ja"] .lang{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+  body[data-lang="ko"] .lang{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+  @media(max-width:640px){h1{font-size:30px}.wrap{padding:0 18px 64px}.top{flex-wrap:wrap}.switch button{padding:5px 9px;font-size:12px}}
 </style>
 </head>
-<body data-lang="zh">
+<body data-lang="en">
 <div class="wrap">
   <div class="top">
-    <a class="brand" href="../">Puzzle Tales · 拼图故事</a>
+    <a class="brand" id="brand" href="../">Puzzle Tales</a>
     <div class="tools">
-      <a href="../privacy/">隐私政策 / Privacy</a>
+      <a id="nav-other" href="../privacy/">Privacy Policy</a>
       <div class="switch" role="group" aria-label="Language">
-        <button id="btn-zh" class="on" onclick="setLang('zh')">中文</button>
-        <button id="btn-en" onclick="setLang('en')">EN</button>
+        <button data-l="en" class="on" onclick="setLang('en')">EN</button>
+        <button data-l="zh-Hans" onclick="setLang('zh-Hans')">简体</button>
+        <button data-l="zh-Hant" onclick="setLang('zh-Hant')">繁體</button>
+        <button data-l="ja" onclick="setLang('ja')">日本語</button>
+        <button data-l="ko" onclick="setLang('ko')">한국어</button>
       </div>
     </div>
   </div>
 
-  <!-- ============ 中文 ============ -->
-  <div class="lang-zh">
-    <div class="eyebrow">Puzzle Tales · 拼图故事</div>
-    <h1>技术支持</h1>
-    <p class="sub">版本 1.0 · 适用于 iPhone、iPad 与 iPhone Duo（iOS 26.0 或更高版本）</p>
-
-    <div class="box">
-      <h2 style="margin-top:0;border:0;padding:0">联系我们</h2>
-      <p>使用中遇到问题，或想建议下一个故事？请发送邮件至 <a href="mailto:easystudio@outlook.com">easystudio@outlook.com</a>，并附上设备型号、系统版本与问题描述。我们通常在 1–2 个工作日内回复。</p>
-      <p style="margin-bottom:0;color:var(--muted);font-size:14px">English speakers: switch to EN above for the full English version on the same page.</p>
-    </div>
-
-    <h2>常见问题</h2>
-    <div class="faq"><b>需要联网或登录账号吗？</b><p>不需要。App 完全离线运行，没有账号、广告、内购与任何网络请求，故事、插画、进度和音乐都随 App 打包在本机。</p></div>
-    <div class="faq"><b>如何切换语言？</b><p>App 默认跟随系统语言，支持 English、简体中文、繁體中文（含香港、台湾地区变体）。如需仅为这个 App 换语言，可在「设置」页点「语言」跳转到系统设置为本 App 单独选择。</p></div>
-    <div class="faq"><b>拼到一半退出，进度会丢吗？</b><p>不会。未完成的棋盘、步数、时间与连击会自动保存，返回、切到后台或旋转屏幕后都能接着拼。已通关的关卡进入时会直接展示完成图，点「重拼」才会重新洗牌。</p></div>
-    <div class="faq"><b>「保存到相册」需要什么权限？</b><p>只会在你点击完成界面的「保存到相册」或故事收藏册页面右下角的保存按钮时申请「仅写入相册」权限，并把拼好的画面或收藏页插画以 PNG 写入。App 从不读取、浏览或上传你相册里的任何照片。若之前拒绝了权限，可在系统设置中重新允许。</p></div>
-    <div class="faq"><b>背景音乐、音效和触感能关吗？</b><p>可以。首页「设置」中可分别开关背景音乐、音效、触感反馈与「减少动效」。音乐与音效为运行时合成，不含任何外部音频文件。</p></div>
-    <div class="faq"><b>如何重置进度？</b><p>「设置 → 进度 → 重置所有进度」。此操作会清除本机上的完成记录与星级，且不可撤销。</p></div>
-    <div class="faq"><b>为什么我的设备装不上？</b><p>本版本要求 iOS / iPadOS 26.0 或更高版本。请在「设置 → 通用 → 关于本机」确认系统版本。</p></div>
-
-    <h2>版本信息</h2>
-    <div class="box">
-      <table>
-        <tr><td>当前版本</td><td>1.0</td></tr>
-        <tr><td>内容</td><td>32 个插画故事 / 378 关</td></tr>
-        <tr><td>语言</td><td>English · 简体中文 · 繁體中文</td></tr>
-        <tr><td>设备</td><td>iPhone · iPad · iPhone Duo（横竖屏）</td></tr>
-        <tr><td>系统要求</td><td>iOS / iPadOS 26.0 或更高版本</td></tr>
-      </table>
-    </div>
-    <h2>相关链接</h2>
-    <p><a href="../">产品首页</a> &nbsp;·&nbsp; <a href="../privacy/">隐私政策</a></p>
-    <footer>© 2026 Woody Studio. 保留所有权利。<br>本页为 App Store Connect「技术支持网址」。</footer>
-  </div>
-
-  <!-- ============ English ============ -->
-  <div class="lang-en">
+  <!-- ============ English (default) ============ -->
+  <div class="lang lang-en">
     <div class="eyebrow">Puzzle Tales</div>
     <h1>Support</h1>
     <p class="sub">Version 1.0 · iPhone, iPad and iPhone Duo · iOS 26.0 or later</p>
@@ -90,12 +64,12 @@
     <div class="box">
       <h2 style="margin-top:0;border:0;padding:0">Contact us</h2>
       <p>Having a problem, or want to suggest the next story? Email <a href="mailto:easystudio@outlook.com">easystudio@outlook.com</a> with your device model, iOS version and a short description. We usually reply within 1–2 business days.</p>
-      <p style="margin-bottom:0;color:var(--muted);font-size:14px">中文用户请点上方「中文」查看完整中文版本。</p>
+      <p style="margin-bottom:0;color:var(--muted);font-size:14px">Also available in 简体中文, 繁體中文, 日本語 and 한국어 — use the language switcher above.</p>
     </div>
 
     <h2>Frequently asked questions</h2>
     <div class="faq"><b>Do I need an internet connection or an account?</b><p>No. The app runs entirely offline. There are no accounts, ads, in-app purchases or network requests; all stories, illustrations, progress and music ship inside the app.</p></div>
-    <div class="faq"><b>How do I change the language?</b><p>The app follows your device language and supports English, Simplified Chinese and Traditional Chinese (including Hong Kong and Taiwan variants). To set a language for this app only, open Settings in the app, tap Language, and choose it in System Settings.</p></div>
+    <div class="faq"><b>How do I change the language?</b><p>The app follows your device language and supports English, Simplified Chinese, Traditional Chinese (including Hong Kong and Taiwan variants), Japanese and Korean. To set a language for this app only, open Settings in the app, tap Language, and choose it in System Settings.</p></div>
     <div class="faq"><b>Will I lose my progress if I leave a puzzle halfway?</b><p>No. The unfinished board, moves, time and combo are saved automatically. Leaving, switching to the background or rotating the device keeps your place. Completed levels open as the finished picture; tap Replay to shuffle again.</p></div>
     <div class="faq"><b>What permission does "Save to Photos" need?</b><p>Add-only photo library access, requested only when you tap "Save to Photos" on the completion screen or the save button on a Story Collection page, to write a PNG of the finished artwork or collected page artwork. The app never reads, browses or uploads any existing photos. If you previously denied access, you can allow it again in System Settings.</p></div>
     <div class="faq"><b>Can I turn off music, sound and haptics?</b><p>Yes. Settings on the home screen lets you toggle background music, sound effects, haptic feedback and Reduce Motion separately. Music and sound effects are synthesized at runtime; there are no external audio files.</p></div>
@@ -106,8 +80,8 @@
     <div class="box">
       <table>
         <tr><td>Current version</td><td>1.0</td></tr>
-        <tr><td>Content</td><td>32 illustrated stories / 378 puzzles</td></tr>
-        <tr><td>Languages</td><td>English · 简体中文 · 繁體中文</td></tr>
+        <tr><td>Content</td><td>40+ illustrated stories / 500+ puzzles</td></tr>
+        <tr><td>Languages</td><td>English · 简体中文 · 繁體中文 · 日本語 · 한국어</td></tr>
         <tr><td>Devices</td><td>iPhone · iPad · iPhone Duo (portrait &amp; landscape)</td></tr>
         <tr><td>System requirement</td><td>iOS / iPadOS 26.0 or later</td></tr>
       </table>
@@ -116,22 +90,177 @@
     <p><a href="../">Product home</a> &nbsp;·&nbsp; <a href="../privacy/">Privacy Policy</a></p>
     <footer>© 2026 Woody Studio. All rights reserved.<br>This page is the Support URL in App Store Connect.</footer>
   </div>
+
+  <!-- ============ 简体中文 ============ -->
+  <div class="lang lang-hans">
+    <div class="eyebrow">Puzzle Tales · 拼图故事</div>
+    <h1>技术支持</h1>
+    <p class="sub">版本 1.0 · 适用于 iPhone、iPad 与 iPhone Duo（iOS 26.0 或更高版本）</p>
+
+    <div class="box">
+      <h2 style="margin-top:0;border:0;padding:0">联系我们</h2>
+      <p>使用中遇到问题，或想建议下一个故事？请发送邮件至 <a href="mailto:easystudio@outlook.com">easystudio@outlook.com</a>，并附上设备型号、系统版本与问题描述。我们通常在 1–2 个工作日内回复。</p>
+      <p style="margin-bottom:0;color:var(--muted);font-size:14px">本页另提供 English、繁體中文、日本語、한국어 版本，请使用上方的语言切换。</p>
+    </div>
+
+    <h2>常见问题</h2>
+    <div class="faq"><b>需要联网或登录账号吗？</b><p>不需要。App 完全离线运行，没有账号、广告、内购与任何网络请求，故事、插画、进度和音乐都随 App 打包在本机。</p></div>
+    <div class="faq"><b>如何切换语言？</b><p>App 默认跟随系统语言，支持 English、简体中文、繁体中文（含香港、台湾地区变体）、日本語与 한국어。如需仅为这个 App 换语言，可在「设置」页点「语言」跳转到系统设置为本 App 单独选择。</p></div>
+    <div class="faq"><b>拼到一半退出，进度会丢吗？</b><p>不会。未完成的棋盘、步数、时间与连击会自动保存，返回、切到后台或旋转屏幕后都能接着拼。已通关的关卡进入时会直接展示完成图，点「重拼」才会重新洗牌。</p></div>
+    <div class="faq"><b>「保存到相册」需要什么权限？</b><p>只会在你点击完成界面的「保存到相册」或故事收藏册页面右下角的保存按钮时申请「仅写入相册」权限，并把拼好的画面或收藏页插画以 PNG 写入。App 从不读取、浏览或上传你相册里的任何照片。若之前拒绝了权限，可在系统设置中重新允许。</p></div>
+    <div class="faq"><b>背景音乐、音效和触感能关吗？</b><p>可以。首页「设置」中可分别开关背景音乐、音效、触感反馈与「减少动效」。音乐与音效为运行时合成，不含任何外部音频文件。</p></div>
+    <div class="faq"><b>如何重置进度？</b><p>「设置 → 进度 → 重置所有进度」。此操作会清除本机上的完成记录与星级，且不可撤销。</p></div>
+    <div class="faq"><b>为什么我的设备装不上？</b><p>本版本要求 iOS / iPadOS 26.0 或更高版本。请在「设置 → 通用 → 关于本机」确认系统版本。</p></div>
+
+    <h2>版本信息</h2>
+    <div class="box">
+      <table>
+        <tr><td>当前版本</td><td>1.0</td></tr>
+        <tr><td>内容</td><td>40+ 个插画故事 / 500+ 关</td></tr>
+        <tr><td>语言</td><td>English · 简体中文 · 繁體中文 · 日本語 · 한국어</td></tr>
+        <tr><td>设备</td><td>iPhone · iPad · iPhone Duo（横竖屏）</td></tr>
+        <tr><td>系统要求</td><td>iOS / iPadOS 26.0 或更高版本</td></tr>
+      </table>
+    </div>
+    <h2>相关链接</h2>
+    <p><a href="../">产品首页</a> &nbsp;·&nbsp; <a href="../privacy/">隐私政策</a></p>
+    <footer>© 2026 Woody Studio. 保留所有权利。<br>本页为 App Store Connect「技术支持网址」。</footer>
+  </div>
+
+  <!-- ============ 繁體中文 ============ -->
+  <div class="lang lang-hant">
+    <div class="eyebrow">Puzzle Tales · 拼圖故事</div>
+    <h1>技術支援</h1>
+    <p class="sub">版本 1.0 · 適用於 iPhone、iPad 與 iPhone Duo（iOS 26.0 或以上版本）</p>
+
+    <div class="box">
+      <h2 style="margin-top:0;border:0;padding:0">聯絡我們</h2>
+      <p>使用中遇到問題，或想建議下一個故事？請寄信至 <a href="mailto:easystudio@outlook.com">easystudio@outlook.com</a>，並附上裝置型號、系統版本與問題描述。我們通常在 1–2 個工作天內回覆。</p>
+      <p style="margin-bottom:0;color:var(--muted);font-size:14px">本頁另提供 English、简体中文、日本語、한국어 版本，請使用上方的語言切換。</p>
+    </div>
+
+    <h2>常見問題</h2>
+    <div class="faq"><b>需要連線或登入帳號嗎？</b><p>不需要。App 完全離線運作，沒有帳號、廣告、App 內購買與任何網路請求，故事、插畫、進度和音樂都隨 App 打包在本機。</p></div>
+    <div class="faq"><b>如何切換語言？</b><p>App 預設跟隨系統語言，支援 English、简体中文、繁體中文（含香港、台灣地區變體）、日本語與 한국어。若只想為這個 App 換語言，可在「設定」頁點「語言」，跳轉到系統設定為本 App 單獨選擇。</p></div>
+    <div class="faq"><b>拼到一半離開，進度會不見嗎？</b><p>不會。未完成的盤面、步數、時間與連擊會自動儲存，返回、切到背景或旋轉螢幕後都能接著拼。已通關的關卡進入時會直接顯示完成圖，點「重拼」才會重新洗牌。</p></div>
+    <div class="faq"><b>「儲存到相簿」需要什麼權限？</b><p>只會在你點擊完成畫面的「儲存到相簿」或故事收藏冊頁面右下角的儲存按鈕時，申請「僅加入相簿」權限，並把拼好的畫面或收藏頁插畫以 PNG 寫入。App 從不讀取、瀏覽或上傳你相簿裡的任何照片。若之前拒絕了權限，可在系統設定中重新允許。</p></div>
+    <div class="faq"><b>背景音樂、音效和觸覺回饋能關嗎？</b><p>可以。首頁「設定」中可分別開關背景音樂、音效、觸覺回饋與「減少動態效果」。音樂與音效為執行時合成，不含任何外部音訊檔案。</p></div>
+    <div class="faq"><b>如何重置進度？</b><p>「設定 → 進度 → 重置所有進度」。此操作會清除本機上的完成記錄與星級，且無法復原。</p></div>
+    <div class="faq"><b>為什麼我的裝置裝不上？</b><p>本版本要求 iOS / iPadOS 26.0 或以上版本。請在「設定 → 一般 → 關於本機」確認系統版本。</p></div>
+
+    <h2>版本資訊</h2>
+    <div class="box">
+      <table>
+        <tr><td>目前版本</td><td>1.0</td></tr>
+        <tr><td>內容</td><td>40+ 個插畫故事 / 500+ 關</td></tr>
+        <tr><td>語言</td><td>English · 简体中文 · 繁體中文 · 日本語 · 한국어</td></tr>
+        <tr><td>裝置</td><td>iPhone · iPad · iPhone Duo（直向與橫向）</td></tr>
+        <tr><td>系統需求</td><td>iOS / iPadOS 26.0 或以上版本</td></tr>
+      </table>
+    </div>
+    <h2>相關連結</h2>
+    <p><a href="../">產品首頁</a> &nbsp;·&nbsp; <a href="../privacy/">隱私權政策</a></p>
+    <footer>© 2026 Woody Studio. 保留所有權利。<br>本頁為 App Store Connect「技術支援網址」。</footer>
+  </div>
+
+  <!-- ============ 日本語 ============ -->
+  <div class="lang lang-ja">
+    <div class="eyebrow">Puzzle Tales</div>
+    <h1>サポート</h1>
+    <p class="sub">バージョン 1.0 · iPhone、iPad、iPhone Duo 対応 · iOS 26.0 以降</p>
+
+    <div class="box">
+      <h2 style="margin-top:0;border:0;padding:0">お問い合わせ</h2>
+      <p>遊んでいて困ったこと、または次に作ってほしい物語があれば、デバイス機種・iOS バージョン・状況の説明を添えて <a href="mailto:easystudio@outlook.com">easystudio@outlook.com</a> までご連絡ください。通常 1〜2 営業日以内に返信します。</p>
+      <p style="margin-bottom:0;color:var(--muted);font-size:14px">English・简体中文・繁體中文・한국어 でもご覧いただけます。上部の言語切り替えをご利用ください。</p>
+    </div>
+
+    <h2>よくある質問</h2>
+    <div class="faq"><b>インターネット接続やアカウントは必要ですか？</b><p>いいえ。アプリは完全にオフラインで動作します。アカウント、広告、アプリ内課金、ネットワーク通信はなく、物語・イラスト・進捗・音楽はすべてアプリに同梱されています。</p></div>
+    <div class="faq"><b>言語を変更するには？</b><p>アプリはデバイスの言語に従い、English、简体中文、繁體中文（香港・台湾のバリエーションを含む）、日本語、한국어 に対応しています。このアプリだけ言語を変えたい場合は、アプリ内の「設定」で「言語」をタップし、システム設定で個別に選択してください。</p></div>
+    <div class="faq"><b>途中でやめると進捗は消えますか？</b><p>消えません。途中の盤面、手数、時間、コンボは自動保存されます。戻る、バックグラウンドに移る、画面を回転しても続きから遊べます。クリア済みのレベルは完成した絵が表示され、「もう一度」をタップしたときだけシャッフルされます。</p></div>
+    <div class="faq"><b>「写真に保存」に必要な権限は？</b><p>完了画面の「写真に保存」、または物語コレクション画面右下の保存ボタンをタップしたときだけ「写真への追加のみ」の権限を求め、完成した絵またはコレクションページのイラストを PNG で書き込みます。アプリは既存の写真を読み取る・閲覧する・アップロードすることは一切ありません。以前に拒否した場合は、システム設定から再度許可できます。</p></div>
+    <div class="faq"><b>音楽・効果音・触覚フィードバックをオフにできますか？</b><p>できます。ホーム画面の「設定」で BGM、効果音、触覚フィードバック、「視差効果を減らす」を個別に切り替えられます。音楽と効果音は実行時に合成され、外部の音声ファイルは含まれません。</p></div>
+    <div class="faq"><b>進捗をリセットするには？</b><p>「設定 → 進捗 → すべての進捗をリセット」から行います。この操作はこのデバイスのクリア記録とスター評価を消去し、取り消せません。</p></div>
+    <div class="faq"><b>なぜインストールできないのですか？</b><p>このバージョンは iOS / iPadOS 26.0 以降が必要です。「設定 → 一般 → 情報」でシステムバージョンをご確認ください。</p></div>
+
+    <h2>バージョン情報</h2>
+    <div class="box">
+      <table>
+        <tr><td>現在のバージョン</td><td>1.0</td></tr>
+        <tr><td>内容</td><td>イラスト物語 40+ 作品 / 500+ パズル</td></tr>
+        <tr><td>言語</td><td>English · 简体中文 · 繁體中文 · 日本語 · 한국어</td></tr>
+        <tr><td>対応デバイス</td><td>iPhone · iPad · iPhone Duo（縦・横両対応）</td></tr>
+        <tr><td>システム要件</td><td>iOS / iPadOS 26.0 以降</td></tr>
+      </table>
+    </div>
+    <h2>関連リンク</h2>
+    <p><a href="../">製品ホーム</a> &nbsp;·&nbsp; <a href="../privacy/">プライバシーポリシー</a></p>
+    <footer>© 2026 Woody Studio. All rights reserved.<br>このページは App Store Connect の「サポート URL」です。</footer>
+  </div>
+
+  <!-- ============ 한국어 ============ -->
+  <div class="lang lang-ko">
+    <div class="eyebrow">Puzzle Tales</div>
+    <h1>기술 지원</h1>
+    <p class="sub">버전 1.0 · iPhone, iPad, iPhone Duo 지원 · iOS 26.0 이상</p>
+
+    <div class="box">
+      <h2 style="margin-top:0;border:0;padding:0">문의하기</h2>
+      <p>사용 중 문제가 있거나 다음 이야기를 제안하고 싶으시면 기기 모델, iOS 버전, 문제 설명과 함께 <a href="mailto:easystudio@outlook.com">easystudio@outlook.com</a>으로 메일을 보내 주세요. 보통 1~2 영업일 내에 답변드립니다.</p>
+      <p style="margin-bottom:0;color:var(--muted);font-size:14px">English·简体中文·繁體中文·日本語로도 제공됩니다. 상단의 언어 전환을 이용해 주세요.</p>
+    </div>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq"><b>인터넷 연결이나 계정이 필요한가요?</b><p>아니요. 앱은 완전히 오프라인으로 작동합니다. 계정, 광고, 인앱 구매, 네트워크 요청이 없으며 이야기, 일러스트, 진행 상황, 음악이 모두 앱에 포함되어 있습니다.</p></div>
+    <div class="faq"><b>언어는 어떻게 바꾸나요?</b><p>앱은 기기 언어를 따르며 English, 简体中文, 繁體中文(홍콩·대만 변형 포함), 日本語, 한국어를 지원합니다. 이 앱만 다른 언어로 쓰려면 앱의 '설정'에서 '언어'를 누르고 시스템 설정에서 선택하세요.</p></div>
+    <div class="faq"><b>퍼즐을 하다가 나가면 진행 상황이 사라지나요?</b><p>사라지지 않습니다. 완료하지 않은 판, 이동 횟수, 시간, 콤보가 자동 저장되어 뒤로 가기, 백그라운드 전환, 화면 회전 후에도 이어서 할 수 있습니다. 이미 완료한 레벨은 완성 그림이 바로 표시되며 '다시 하기'를 누를 때만 다시 섞입니다.</p></div>
+    <div class="faq"><b>'사진에 저장'에는 어떤 권한이 필요한가요?</b><p>완료 화면의 '사진에 저장' 또는 이야기 컬렉션 화면 오른쪽 아래 저장 버튼을 누를 때만 '사진 추가 전용' 권한을 요청하고, 완성된 그림이나 컬렉션 페이지 일러스트를 PNG로 저장합니다. 앱은 기존 사진을 읽거나 둘러보거나 업로드하지 않습니다. 이전에 거부했다면 시스템 설정에서 다시 허용할 수 있습니다.</p></div>
+    <div class="faq"><b>음악, 효과음, 햅틱을 끌 수 있나요?</b><p>가능합니다. 홈 화면의 '설정'에서 배경 음악, 효과음, 햅틱 피드백, '동작 줄이기'를 각각 켜고 끌 수 있습니다. 음악과 효과음은 실행 중 합성되며 외부 오디오 파일은 없습니다.</p></div>
+    <div class="faq"><b>진행 상황은 어떻게 초기화하나요?</b><p>'설정 → 진행 상황 → 모든 진행 상황 초기화'에서 할 수 있습니다. 이 기기의 완료 기록과 별점이 삭제되며 되돌릴 수 없습니다.</p></div>
+    <div class="faq"><b>왜 내 기기에 설치되지 않나요?</b><p>이 버전은 iOS / iPadOS 26.0 이상이 필요합니다. '설정 → 일반 → 정보'에서 시스템 버전을 확인해 주세요.</p></div>
+
+    <h2>버전 정보</h2>
+    <div class="box">
+      <table>
+        <tr><td>현재 버전</td><td>1.0</td></tr>
+        <tr><td>콘텐츠</td><td>일러스트 이야기 40+편 / 퍼즐 500+개</td></tr>
+        <tr><td>언어</td><td>English · 简体中文 · 繁體中文 · 日本語 · 한국어</td></tr>
+        <tr><td>기기</td><td>iPhone · iPad · iPhone Duo(세로·가로)</td></tr>
+        <tr><td>시스템 요구 사항</td><td>iOS / iPadOS 26.0 이상</td></tr>
+      </table>
+    </div>
+    <h2>관련 링크</h2>
+    <p><a href="../">제품 홈</a> &nbsp;·&nbsp; <a href="../privacy/">개인정보 처리방침</a></p>
+    <footer>© 2026 Woody Studio. All rights reserved.<br>이 페이지는 App Store Connect의 '지원 URL'입니다.</footer>
+  </div>
 </div>
 <script>
+var LANGS = ['en','zh-Hans','zh-Hant','ja','ko'];
+var NAV = {
+  'en':      {brand:'Puzzle Tales', other:'Privacy Policy', title:'Support · Puzzle Tales'},
+  'zh-Hans': {brand:'Puzzle Tales · 拼图故事', other:'隐私政策', title:'技术支持 · Puzzle Tales 拼图故事 | Support'},
+  'zh-Hant': {brand:'Puzzle Tales · 拼圖故事', other:'隱私權政策', title:'技術支援 · Puzzle Tales 拼圖故事 | Support'},
+  'ja':      {brand:'Puzzle Tales', other:'プライバシーポリシー', title:'サポート · Puzzle Tales'},
+  'ko':      {brand:'Puzzle Tales', other:'개인정보 처리방침', title:'기술 지원 · Puzzle Tales'}
+};
 function setLang(l){
+  if (LANGS.indexOf(l) < 0) l = 'en';
   document.body.dataset.lang = l;
-  document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
-  document.getElementById('btn-zh').classList.toggle('on', l !== 'en');
-  document.getElementById('btn-en').classList.toggle('on', l === 'en');
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-l]').forEach(function(b){ b.classList.toggle('on', b.dataset.l === l); });
+  document.getElementById('brand').textContent = NAV[l].brand;
+  document.getElementById('nav-other').textContent = NAV[l].other;
+  document.title = NAV[l].title;
   var u = new URL(location.href);
-  if (l === 'en') u.searchParams.set('lang','en'); else u.searchParams.delete('lang');
-  history.replaceState(null,'',u);
+  if (l === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', l);
+  try{history.replaceState(null,'',u)}catch(e){}
   try{localStorage.setItem('pt-lang',l)}catch(e){}
 }
 (function(){
   var q = new URLSearchParams(location.search).get('lang');
-  var saved = null; try{saved=localStorage.getItem('pt-lang')}catch(e){}
-  setLang(q === 'en' ? 'en' : (q === 'zh' ? 'zh' : (saved === 'en' ? 'en' : 'zh')));
+  var saved = null; try{saved = localStorage.getItem('pt-lang')}catch(e){}
+  setLang(LANGS.indexOf(q) >= 0 ? q : (LANGS.indexOf(saved) >= 0 ? saved : 'en'));
 })();
 </script>
 </body>
