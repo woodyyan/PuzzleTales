@@ -31,7 +31,7 @@ struct LocalizationTests {
 
     @Test func otherLanguagesFallBackToEnglish() {
         #expect(text().resolved(for: "fr") == "English")
-        #expect(text().resolved(for: "ja-JP") == "English")
+        #expect(text().resolved(for: "de-DE") == "English")
     }
 
     @Test func otherLanguagesMatchBaseCode() {
@@ -52,7 +52,7 @@ struct LocalizationTests {
         #expect(dictionary.caption.resolved(for: "zh-Hant") == "你好")
     }
 
-    @Test func everyBundledStoryFieldIsTranslatedIntoAllThreeLanguages() throws {
+    @Test func everyBundledStoryFieldIsTranslatedIntoAllFiveLanguages() throws {
         let url = try #require(Bundle.main.url(forResource: "stories", withExtension: "json", subdirectory: "GameContent"))
         let json = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any]
         let stories = try #require(json?["stories"] as? [[String: Any]])
@@ -61,19 +61,19 @@ struct LocalizationTests {
         for story in stories {
             for key in ["title", "subtitle"] {
                 let values = try #require(story[key] as? [String: String], "\(key) must be a language map")
-                #expect(Set(values.keys) == ["en", "zh-Hans", "zh-Hant"])
+                #expect(Set(values.keys) == ["en", "zh-Hans", "zh-Hant", "ja", "ko"])
                 #expect(values.values.allSatisfy { !$0.isEmpty })
             }
             for page in try #require(story["pages"] as? [[String: Any]]) {
                 let captions = try #require(page["caption"] as? [String: String])
-                #expect(Set(captions.keys) == ["en", "zh-Hans", "zh-Hant"])
+                #expect(Set(captions.keys) == ["en", "zh-Hans", "zh-Hant", "ja", "ko"])
                 #expect(captions.values.allSatisfy { !$0.isEmpty })
             }
         }
     }
 
-    @Test func appShipsAllThreeLocalizations() {
+    @Test func appShipsAllFiveLocalizations() {
         let localizations = Set(Bundle.main.localizations)
-        #expect(localizations.isSuperset(of: ["en", "zh-Hans", "zh-Hant"]))
+        #expect(localizations.isSuperset(of: ["en", "zh-Hans", "zh-Hant", "ja", "ko"]))
     }
 }

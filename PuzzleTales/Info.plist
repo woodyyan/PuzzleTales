@@ -10,6 +10,8 @@
 		<string>zh-Hant</string>
 		<string>zh-Hant-HK</string>
 		<string>zh-Hant-TW</string>
+		<string>ja</string>
+		<string>ko</string>
 	</array>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Save finished puzzles or collected story artwork to the Photos app.</string>

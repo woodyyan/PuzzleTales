@@ -212,6 +212,8 @@
 				"zh-Hant",
 				"zh-Hant-HK",
 				"zh-Hant-TW",
+				ja,
+				ko,
 				Base,
 			);
 			mainGroup = 57BE8168302B570600429FC9;
