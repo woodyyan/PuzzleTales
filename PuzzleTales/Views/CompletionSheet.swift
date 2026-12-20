@@ -64,6 +64,9 @@ struct CompletionOverlay: View {
     @State private var isSettled = false
     /// Invalidates an in-flight reveal when the player skips it by tapping.
     @State private var generation = 0
+    /// Hotspot travel transition: 0 = settled, 1 = dived into the hotspot.
+    @State private var dive: CGFloat = 0
+    @State private var isDiving = false
 
     var body: some View {
         GeometryReader { proxy in
@@ -92,7 +95,7 @@ struct CompletionOverlay: View {
                 }
                 if let hotspot, isSettled {
                     HotspotOverlay(hotspot: hotspot, rect: geometry.end, reduceMotion: reduceMotion) {
-                        if hotspot.targetPage >= 0 { onNextLevel() } else { onReadStory() }
+                        travelThroughHotspot(hotspot)
                     }
                 }
                 captionBlock(geometry, containerHeight: proxy.size.height)
@@ -138,6 +141,7 @@ struct CompletionOverlay: View {
             y: 5 + 5 * expand
         )
         .offset(x: rect.minX, y: rect.minY)
+        .modifier(DiveEffect(progress: dive, hotspot: hotspot, rect: rect))
         .allowsHitTesting(false)
     }
 
@@ -292,7 +296,11 @@ struct CompletionOverlay: View {
 
     private func chromeBlock(containerHeight: CGFloat) -> some View {
         VStack(spacing: 10) {
-            primaryButton
+            // With a hotspot, the glowing object IS the way forward; the
+            // Next button would compete with it, so it steps aside.
+            if hotspot == nil || primaryKind != .next {
+                primaryButton
+            }
             // Three equal slots, side by side: Story Map / Save / Replay.
             HStack(spacing: 8) {
                 secondaryButton("Story Map", icon: "map", identifier: "puzzle.story-map", action: onClose)
@@ -466,10 +474,43 @@ struct CompletionOverlay: View {
         generation += 1
         settleImmediately(token: generation)
     }
+
+    /// Dive into the glowing object, then advance. The picture scales up
+    /// anchored at the hotspot while fading, so the next puzzle feels like
+    /// it was inside the object all along.
+    private func travelThroughHotspot(_ hotspot: PageHotspot) {
+        guard !isDiving else { return }
+        isDiving = true
+        if reduceMotion {
+            if hotspot.targetPage >= 0 { onNextLevel() } else { onReadStory() }
+            return
+        }
+        withAnimation(.easeIn(duration: 0.55)) { dive = 1 }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) {
+            if hotspot.targetPage >= 0 { onNextLevel() } else { onReadStory() }
+        }
+    }
 }
 
-
 // MARK: - Hotspot progression
+
+/// Scales the artwork around the hotspot point and fades it out.
+private struct DiveEffect: ViewModifier {
+    let progress: CGFloat
+    let hotspot: PageHotspot?
+    let rect: CGRect
+
+    func body(content: Content) -> some View {
+        if let hotspot, progress > 0 {
+            let anchor = UnitPoint(x: hotspot.x, y: hotspot.y)
+            content
+                .scaleEffect(1 + progress * 1.6, anchor: anchor)
+                .opacity(1 - progress * 0.85)
+        } else {
+            content
+        }
+    }
+}
 
 /// Pulsing invitation on the settled artwork: tap the glowing story object
 /// to travel to the next page. Pure overlay — depends only on the artwork
