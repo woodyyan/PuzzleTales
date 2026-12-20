@@ -103,6 +103,7 @@ struct PuzzleView: View {
                 CompletionOverlay(
                     image: viewModel.image,
                     caption: level.caption,
+                    hotspot: level.hotspot,
                     columns: viewModel.grid.columns,
                     rows: viewModel.grid.rows,
                     lastPoint: viewModel.mergeEvent.token > 0 ? viewModel.mergeEvent.point : nil,

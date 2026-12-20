@@ -19,6 +19,8 @@ import SwiftUI
 struct CompletionOverlay: View {
     let image: UIImage?
     let caption: String
+    /// Optional story-progression hotspot; nil keeps the classic flow.
+    let hotspot: PageHotspot?
     let columns: Int
     let rows: Int
     /// Board-space centre of the final merge, for the seam light.
@@ -87,6 +89,11 @@ struct CompletionOverlay: View {
                     glowLayer(geometry)
                     rippleLayer(geometry)
                     sweepLayer(geometry)
+                }
+                if let hotspot, isSettled {
+                    HotspotOverlay(hotspot: hotspot, rect: geometry.end, reduceMotion: reduceMotion) {
+                        if hotspot.targetPage >= 0 { onNextLevel() } else { onReadStory() }
+                    }
                 }
                 captionBlock(geometry, containerHeight: proxy.size.height)
                 chromeBlock(containerHeight: proxy.size.height)
@@ -458,6 +465,65 @@ struct CompletionOverlay: View {
         // Skip the reveal; the picture freezes immediately.
         generation += 1
         settleImmediately(token: generation)
+    }
+}
+
+
+// MARK: - Hotspot progression
+
+/// Pulsing invitation on the settled artwork: tap the glowing story object
+/// to travel to the next page. Pure overlay — depends only on the artwork
+/// rect, the hotspot data and a callback, so it can be removed without
+/// touching the puzzle engine or progress storage.
+private struct HotspotOverlay: View {
+    let hotspot: PageHotspot
+    /// Settled artwork rect in overlay coordinates (StageGeometry.end).
+    let rect: CGRect
+    let reduceMotion: Bool
+    let onTap: () -> Void
+
+    @State private var pulse = false
+    @State private var missShake: CGFloat = 0
+
+    var body: some View {
+        let center = CGPoint(
+            x: rect.minX + rect.width * hotspot.x,
+            y: rect.minY + rect.height * hotspot.y
+        )
+        let diameter = rect.width * hotspot.radius * 2
+        ZStack {
+            Circle()
+                .stroke(Color(red: 1, green: 0.85, blue: 0.45).opacity(0.9), lineWidth: 2.5)
+                .frame(width: diameter, height: diameter)
+                .scaleEffect(pulse ? 1.18 : 0.92)
+                .opacity(pulse ? 0.35 : 0.95)
+            Circle()
+                .fill(RadialGradient(
+                    colors: [Color(red: 1, green: 0.9, blue: 0.6).opacity(0.45), .clear],
+                    center: .center, startRadius: 0, endRadius: diameter / 2))
+                .frame(width: diameter, height: diameter)
+            if let hint = hotspot.hint {
+                Text(verbatim: hint)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.primary)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(Capsule().fill(Color.white.opacity(0.85)))
+                    .offset(y: diameter / 2 + 22)
+            }
+        }
+        .position(center)
+        .offset(x: missShake)
+        .contentShape(Circle().size(width: diameter, height: diameter).offset(x: center.x - diameter / 2, y: center.y - diameter / 2))
+        .onTapGesture(perform: onTap)
+        .accessibilityLabel(hotspot.hint ?? "Next page")
+        .accessibilityIdentifier("puzzle.completion.hotspot")
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: true)) {
+                pulse = true
+            }
+        }
     }
 }
 

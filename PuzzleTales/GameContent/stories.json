@@ -6149,6 +6149,236 @@
           }
         }
       ]
+    },
+    {
+      "id": "sky3",
+      "title": {
+        "en": "Treasure of the Sky Islands 3: The Echo Well",
+        "zh-Hans": "天空岛寻宝记3：回声井",
+        "zh-Hant": "天空島尋寶記3：回聲井"
+      },
+      "subtitle": {
+        "en": "A living map, a journey island by island, and a voice waiting in the well.",
+        "zh-Hans": "一张活地图，一岛一岛找过去，井里等着一个声音。",
+        "zh-Hant": "一張活地圖，一島一島找過去，井裡等著一個聲音。"
+      },
+      "coverImage": "GameContent/Images/sky3/p01.webp",
+      "pages": [
+        {
+          "id": "sky3-01",
+          "imageName": "GameContent/Images/sky3/p01.webp",
+          "maxColumns": 7,
+          "maxRows": 7,
+          "caption": {
+            "en": "The seed of wind grew into a little tree, and today it bears one glowing fruit.",
+            "zh-Hans": "风的种子长成了小树，今天它结了一颗会发光的果子。",
+            "zh-Hant": "風的種子長成了小樹，今天它結了一顆會發光的果子。"
+          },
+          "hotspot": {
+            "x": 0.57,
+            "y": 0.4,
+            "radius": 0.14,
+            "targetPage": 1,
+            "hint": {
+              "en": "Tap the glowing fruit",
+              "zh-Hans": "点一点发光的果子",
+              "zh-Hant": "點一點發光的果子"
+            }
+          }
+        },
+        {
+          "id": "sky3-02",
+          "imageName": "GameContent/Images/sky3/p02.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Inside the fruit sleeps a living map, drawing its own road to Echo Island.",
+            "zh-Hans": "果子里封着一张活地图，它自己画出了一条去回声岛的路。",
+            "zh-Hant": "果子裡封著一張活地圖，它自己畫出了一條去回聲島的路。"
+          },
+          "hotspot": {
+            "x": 0.7,
+            "y": 0.27,
+            "radius": 0.14,
+            "targetPage": 2,
+            "hint": {
+              "en": "Tap the glowing island on the map",
+              "zh-Hans": "点一点地图上发光的小岛",
+              "zh-Hant": "點一點地圖上發光的小島"
+            }
+          }
+        },
+        {
+          "id": "sky3-03",
+          "imageName": "GameContent/Images/sky3/p03.webp",
+          "maxColumns": 7,
+          "maxRows": 8,
+          "caption": {
+            "en": "Grandpa Hedgehog says the echo well can carry his long-lost brother's voice.",
+            "zh-Hans": "刺猬爷爷说，回声井能听见他走散多年的弟弟的声音。",
+            "zh-Hant": "刺蝟爺爺說，回聲井能聽見他走散多年的弟弟的聲音。"
+          },
+          "hotspot": {
+            "x": 0.42,
+            "y": 0.15,
+            "radius": 0.14,
+            "targetPage": 3
+          }
+        },
+        {
+          "id": "sky3-04",
+          "imageName": "GameContent/Images/sky3/p04.webp",
+          "maxColumns": 8,
+          "maxRows": 8,
+          "caption": {
+            "en": "The lighthouse beam shows the way, but a great rain cloud waits ahead.",
+            "zh-Hans": "灯塔的光给他们指了路，可前面有一团好大的雨云。",
+            "zh-Hant": "燈塔的光給他們指了路，可前面有一團好大的雨雲。"
+          },
+          "hotspot": {
+            "x": 0.82,
+            "y": 0.18,
+            "radius": 0.14,
+            "targetPage": 4
+          }
+        },
+        {
+          "id": "sky3-05",
+          "imageName": "GameContent/Images/sky3/p05.webp",
+          "maxColumns": 8,
+          "maxRows": 9,
+          "caption": {
+            "en": "Inside the rain cloud hides an upside-down island, and a little bird sheltering under a mushroom.",
+            "zh-Hans": "雨云里藏着一座倒过来的岛，还有一只躲雨的小鸟。",
+            "zh-Hant": "雨雲裡藏著一座倒過來的島，還有一隻躲雨的小鳥。"
+          },
+          "hotspot": {
+            "x": 0.42,
+            "y": 0.42,
+            "radius": 0.14,
+            "targetPage": 5
+          }
+        },
+        {
+          "id": "sky3-06",
+          "imageName": "GameContent/Images/sky3/p06.webp",
+          "maxColumns": 8,
+          "maxRows": 9,
+          "caption": {
+            "en": "On the upside-down island, the rain gathers into a waterfall that climbs to the sky.",
+            "zh-Hans": "倒悬岛上，雨水汇成一道瀑布，朝着天空流去。",
+            "zh-Hant": "倒懸島上，雨水匯成一道瀑布，朝著天空流去。"
+          },
+          "hotspot": {
+            "x": 0.45,
+            "y": 0.3,
+            "radius": 0.14,
+            "targetPage": 6
+          }
+        },
+        {
+          "id": "sky3-07",
+          "imageName": "GameContent/Images/sky3/p07.webp",
+          "maxColumns": 8,
+          "maxRows": 10,
+          "caption": {
+            "en": "The little bird says: when the rain stops, a rainbow will build a bridge from here.",
+            "zh-Hans": "小鸟说，雨停的时候，彩虹会从这里搭一座桥。",
+            "zh-Hant": "小鳥說，雨停的時候，彩虹會從這裡搭一座橋。"
+          },
+          "hotspot": {
+            "x": 0.4,
+            "y": 0.42,
+            "radius": 0.14,
+            "targetPage": 7
+          }
+        },
+        {
+          "id": "sky3-08",
+          "imageName": "GameContent/Images/sky3/p08.webp",
+          "maxColumns": 9,
+          "maxRows": 10,
+          "caption": {
+            "en": "The rain stopped, and the rainbow really built a bridge.",
+            "zh-Hans": "雨停了，彩虹真的搭起了一座桥。",
+            "zh-Hant": "雨停了，彩虹真的搭起了一座橋。"
+          },
+          "hotspot": {
+            "x": 0.88,
+            "y": 0.68,
+            "radius": 0.14,
+            "targetPage": 8
+          }
+        },
+        {
+          "id": "sky3-09",
+          "imageName": "GameContent/Images/sky3/p09.webp",
+          "maxColumns": 9,
+          "maxRows": 11,
+          "caption": {
+            "en": "The little sheep say Echo Island lies where the wind comes to rest.",
+            "zh-Hans": "小羊们说，回声岛就在风停下来的地方。",
+            "zh-Hant": "小羊們說，回聲島就在風停下來的地方。"
+          },
+          "hotspot": {
+            "x": 0.36,
+            "y": 0.32,
+            "radius": 0.14,
+            "targetPage": 9
+          }
+        },
+        {
+          "id": "sky3-10",
+          "imageName": "GameContent/Images/sky3/p10.webp",
+          "maxColumns": 9,
+          "maxRows": 11,
+          "caption": {
+            "en": "At the windmill night market, the elder sheep points into the far dusk.",
+            "zh-Hans": "风车夜市里，小羊长老指向远方的暮色。",
+            "zh-Hant": "風車夜市裡，小羊長老指向遠方的暮色。"
+          },
+          "hotspot": {
+            "x": 0.48,
+            "y": 0.38,
+            "radius": 0.14,
+            "targetPage": 10
+          }
+        },
+        {
+          "id": "sky3-11",
+          "imageName": "GameContent/Images/sky3/p11.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "Where the wind rests, the sea of clouds is still as a mirror.",
+            "zh-Hans": "风停下来的地方，云海静得像一面镜子。",
+            "zh-Hant": "風停下來的地方，雲海靜得像一面鏡子。"
+          },
+          "hotspot": {
+            "x": 0.5,
+            "y": 0.58,
+            "radius": 0.14,
+            "targetPage": 11
+          }
+        },
+        {
+          "id": "sky3-12",
+          "imageName": "GameContent/Images/sky3/p12.webp",
+          "maxColumns": 9,
+          "maxRows": 12,
+          "caption": {
+            "en": "From the well comes not his brother's voice, but the tree his brother planted, singing.",
+            "zh-Hans": "井里传来的不是弟弟的声音，是弟弟种的树在唱歌——原来他也在找哥哥。",
+            "zh-Hant": "井裡傳來的不是弟弟的聲音，是弟弟種的樹在唱歌——原來他也在找哥哥。"
+          },
+          "hotspot": {
+            "x": 0.55,
+            "y": 0.68,
+            "radius": 0.14,
+            "targetPage": -1
+          }
+        }
+      ]
     }
   ]
 }

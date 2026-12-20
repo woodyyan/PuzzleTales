@@ -33,17 +33,45 @@ extension Story {
     }
 }
 
+/// Optional story-progression hotspot on a page's artwork. Coordinates are
+/// normalized (0...1) against the image so they survive any display size.
+/// Pages without a hotspot keep the classic Next-button flow; targetPage -1
+/// marks the finale trigger (no next puzzle).
+struct PageHotspot: Codable, Equatable, Hashable {
+    let x: Double
+    let y: Double
+    let radius: Double
+    let targetPage: Int
+    let hint: String?
+
+    enum CodingKeys: String, CodingKey {
+        case x, y, radius, targetPage, hint
+    }
+}
+
+extension PageHotspot {
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        x = try container.decode(Double.self, forKey: .x)
+        y = try container.decode(Double.self, forKey: .y)
+        radius = try container.decode(Double.self, forKey: .radius)
+        targetPage = try container.decode(Int.self, forKey: .targetPage)
+        hint = try container.decodeIfPresent(LocalizedText.self, forKey: .hint)?.resolved()
+    }
+}
+
 struct PuzzleLevel: Identifiable, Codable, Equatable, Hashable {
     let id: String
     let imageName: String
     let maxColumns: Int
     let maxRows: Int
     let caption: String
+    let hotspot: PageHotspot?
 
     static let defaultImageAspect = CGSize(width: 805, height: 1200)
 
     enum CodingKeys: String, CodingKey {
-        case id, imageName, maxColumns, maxRows, caption
+        case id, imageName, maxColumns, maxRows, caption, hotspot
     }
 }
 
@@ -55,5 +83,6 @@ extension PuzzleLevel {
         maxColumns = try container.decode(Int.self, forKey: .maxColumns)
         maxRows = try container.decode(Int.self, forKey: .maxRows)
         caption = try container.decode(LocalizedText.self, forKey: .caption).resolved()
+        hotspot = try container.decodeIfPresent(PageHotspot.self, forKey: .hotspot)
     }
 }
