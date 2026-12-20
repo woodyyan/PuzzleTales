@@ -12,6 +12,9 @@ struct StoryPuzzleFlowView: View {
     @State private var currentIndex: Int
     @State private var isReaderPresented = false
     @State private var readerExit: StoryReaderExit?
+    /// Next level was entered through its predecessor's hotspot: let the new
+    /// board open out of the dive's warm light.
+    @State private var arrivalFromHotspot = false
 
     private var canReadCompleteStory: Bool {
         currentIndex == story.pages.count - 1 && progressStore.readingProgress(in: story).isComplete
@@ -33,6 +36,7 @@ struct StoryPuzzleFlowView: View {
             settingsStore: settingsStore,
             hasNextLevel: currentIndex + 1 < story.pages.count,
             canReadCompleteStory: canReadCompleteStory,
+            arrivalFromHotspot: arrivalFromHotspot,
             onNextLevel: advanceToNextLevel,
             onReadStory: { isReaderPresented = true }
         )
@@ -70,7 +74,10 @@ struct StoryPuzzleFlowView: View {
         readerExit = nil
         switch destination {
         case .puzzle(let index):
-            if progressStore.isUnlocked(levelIndex: index, in: story) { currentIndex = index }
+            if progressStore.isUnlocked(levelIndex: index, in: story) {
+                arrivalFromHotspot = false
+                currentIndex = index
+            }
         case .story:
             dismiss()
         case nil:
@@ -80,6 +87,7 @@ struct StoryPuzzleFlowView: View {
 
     private func advanceToNextLevel() {
         guard currentIndex + 1 < story.pages.count else { return }
+        arrivalFromHotspot = story.pages[currentIndex].hotspot != nil
         currentIndex += 1
     }
 }

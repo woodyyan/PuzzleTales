@@ -12,6 +12,8 @@ struct PuzzleView: View {
     @State private var didSavePhoto = false
     @State private var saveToastID = 0
     @State private var photoSaveError: PhotoSaveError?
+    /// True while the post-hotspot arrival shot covers the freshly built board.
+    @State private var showsArrival = false
 
     let story: Story
     let level: PuzzleLevel
@@ -20,6 +22,9 @@ struct PuzzleView: View {
     let settingsStore: SettingsStore
     let hasNextLevel: Bool
     let canReadCompleteStory: Bool
+    /// This level was reached by diving through the previous page's hotspot;
+    /// open out of the warm light instead of cutting straight to the board.
+    let arrivalFromHotspot: Bool
     let onNextLevel: () -> Void
     let onReadStory: () -> Void
 
@@ -31,9 +36,11 @@ struct PuzzleView: View {
         settingsStore: SettingsStore,
         hasNextLevel: Bool,
         canReadCompleteStory: Bool,
+        arrivalFromHotspot: Bool = false,
         onNextLevel: @escaping () -> Void,
         onReadStory: @escaping () -> Void
     ) {
+        self.arrivalFromHotspot = arrivalFromHotspot
         self.story = story
         self.level = level
         self.imageStore = imageStore
@@ -88,6 +95,11 @@ struct PuzzleView: View {
         .toolbar(viewModel.isCompleted ? .hidden : .visible, for: .navigationBar)
         .onPreferenceChange(PuzzleBoardFrameKey.self) { frame in
             boardFrame = frame
+        }
+        .onAppear {
+            if arrivalFromHotspot, !viewModel.reduceMotionEnabled, viewModel.image != nil {
+                showsArrival = true
+            }
         }
         // Cover the back button / tab switch, the app going to background, and
         // the OS terminating the app before a move-based save happens.
@@ -152,6 +164,26 @@ struct PuzzleView: View {
                 }
             }
         }
+        .overlay {
+            if showsArrival, let image = viewModel.image {
+                GeometryReader { proxy in
+                    let localBoard = CGRect(
+                        x: boardFrame.minX - proxy.frame(in: .global).minX,
+                        y: boardFrame.minY - proxy.frame(in: .global).minY,
+                        width: boardFrame.width,
+                        height: boardFrame.height
+                    )
+                    HotspotArrivalView(
+                        image: image,
+                        boardRect: Self.fittedRect(in: localBoard, imageSize: image.size),
+                        reduceMotion: viewModel.reduceMotionEnabled
+                    ) {
+                        showsArrival = false
+                    }
+                }
+                .ignoresSafeArea()
+            }
+        }
         .overlay(alignment: .top) {
             if didSavePhoto {
                 SaveToast()
@@ -172,6 +204,23 @@ struct PuzzleView: View {
             Text(photoSaveError?.errorDescription ?? "")
         }
         .animation(.spring(response: 0.32, dampingFraction: 0.86), value: didSavePhoto)
+    }
+
+    /// Where the board actually draws the artwork (aspect-fit inside the
+    /// board area), in the arrival overlay's local coordinates.
+    private static func fittedRect(in board: CGRect, imageSize: CGSize) -> CGRect {
+        guard board.width > 0, board.height > 0, imageSize.width > 0, imageSize.height > 0 else {
+            return .zero
+        }
+        let aspect = imageSize.height / imageSize.width
+        let width = min(board.width, board.height / max(aspect, 0.01))
+        let height = width * aspect
+        return CGRect(
+            x: board.minX + (board.width - width) / 2,
+            y: board.minY + (board.height - height) / 2,
+            width: width,
+            height: height
+        )
     }
 
     private var isShowingDetails: Binding<Bool> {

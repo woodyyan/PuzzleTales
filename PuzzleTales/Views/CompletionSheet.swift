@@ -78,6 +78,9 @@ struct CompletionOverlay: View {
                 overlayOrigin: proxy.frame(in: .global).origin,
                 expand: expand
             )
+            // While diving, the caption and controls dissolve quickly so the
+            // frame belongs to the camera move alone.
+            let diveChrome = max(0, 1 - dive * 4)
             ZStack(alignment: .topLeading) {
                 Color.clear
                     .contentShape(Rectangle())
@@ -98,12 +101,20 @@ struct CompletionOverlay: View {
                     HotspotOverlay(hotspot: hotspot, rect: geometry.end, reduceMotion: reduceMotion) {
                         travelThroughHotspot(hotspot)
                     }
+                    .opacity(diveChrome)
+                    .allowsHitTesting(dive == 0)
                 }
                 captionBlock(geometry, containerHeight: proxy.size.height)
+                    .opacity(diveChrome)
                 chromeBlock(containerHeight: proxy.size.height)
-                // Warm flash at the dive cut point, like light spilling
-                // out of the glowing object as the camera passes through.
-                Color(red: 1, green: 0.93, blue: 0.78)
+                    .opacity(diveChrome)
+                // Light spilling out of the glowing object as the camera
+                // passes through: a warm bloom centred on the hotspot that
+                // floods the frame right at the cut.
+                if let hotspot, dive > 0 {
+                    diveBloom(geometry, hotspot: hotspot)
+                }
+                HotspotJourney.light
                     .opacity(diveFlash)
                     .ignoresSafeArea()
                     .allowsHitTesting(false)
@@ -148,8 +159,43 @@ struct CompletionOverlay: View {
             y: 5 + 5 * expand
         )
         .offset(x: rect.minX, y: rect.minY)
-        .modifier(DiveEffect(progress: dive, hotspot: hotspot, rect: rect))
+        .modifier(DiveEffect(progress: dive, hotspot: hotspot, rect: rect, canvas: geometry.canvas))
         .allowsHitTesting(false)
+    }
+
+    /// Bloom at the hotspot during the dive: grows from the object's own
+    /// size to beyond the screen corners while the camera pushes in.
+    private func diveBloom(_ geometry: StageGeometry, hotspot: PageHotspot) -> some View {
+        let center = CGPoint(
+            x: geometry.end.minX + geometry.end.width * hotspot.x,
+            y: geometry.end.minY + geometry.end.height * hotspot.y
+        )
+        let t = min(max(dive, 0), 1)
+        let canvas = geometry.canvas
+        let farthest = hypot(
+            max(center.x, canvas.width - center.x),
+            max(center.y, canvas.height - center.y)
+        )
+        let startDiameter = geometry.end.width * hotspot.radius * 2
+        let diameter = startDiameter + (farthest * 2.5 - startDiameter) * pow(t, 2.1)
+        return Circle()
+            .fill(
+                RadialGradient(
+                    stops: [
+                        .init(color: Color(red: 1, green: 0.97, blue: 0.86).opacity(0.95), location: 0),
+                        .init(color: Color(red: 1, green: 0.89, blue: 0.58).opacity(0.62), location: 0.42),
+                        .init(color: Color(red: 1, green: 0.82, blue: 0.45).opacity(0), location: 1)
+                    ],
+                    center: .center,
+                    startRadius: 0,
+                    endRadius: max(diameter / 2, 1)
+                )
+            )
+            .frame(width: diameter, height: diameter)
+            .position(center)
+            .opacity(Double(pow(t, 1.4)))
+            .blendMode(.plusLighter)
+            .allowsHitTesting(false)
     }
 
     /// ① Warm contact glow at the last merge point.
@@ -494,13 +540,15 @@ struct CompletionOverlay: View {
             if hotspot.targetPage >= 0 { onNextLevel() } else { onReadStory() }
             return
         }
-        // Phase 1 (0–0.7s): slow push-in, easing in like a camera dolly.
-        // Phase 2 (0.7–1.0s): accelerate through the object as warm light
-        // floods the frame; the cut to the next puzzle hides inside the
-        // flash peak so it reads as one continuous shot.
-        withAnimation(.easeIn(duration: 1.0)) { dive = 1 }
-        withAnimation(.easeIn(duration: 0.45).delay(0.55)) { diveFlash = 1 }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+        // One continuous push-in: the camera drifts toward the glowing
+        // object, aims it at the screen centre and accelerates through it.
+        // Warm light floods the frame at the cut; the next page opens out of
+        // the very same light (HotspotArrivalView), so the page swap is
+        // hidden inside the flash and reads as a single shot.
+        let duration: TimeInterval = 1.15
+        withAnimation(.timingCurve(0.5, 0.0, 0.86, 0.56, duration: duration)) { dive = 1 }
+        withAnimation(.easeIn(duration: 0.55).delay(duration - 0.55)) { diveFlash = 1 }
+        DispatchQueue.main.asyncAfter(deadline: .now() + duration) {
             if hotspot.targetPage >= 0 { onNextLevel() } else { onReadStory() }
         }
     }
@@ -508,19 +556,41 @@ struct CompletionOverlay: View {
 
 // MARK: - Hotspot progression
 
-/// Scales the artwork around the hotspot point and fades it out.
-private struct DiveEffect: ViewModifier {
-    let progress: CGFloat
+/// Camera push-in toward the hotspot: scales the artwork around the object,
+/// drifts the object toward the screen centre like an aimed dolly, and lets
+/// the close-up soften slightly as it passes through.
+private struct DiveEffect: ViewModifier, Animatable {
+    var progress: CGFloat
     let hotspot: PageHotspot?
     let rect: CGRect
+    let canvas: CGSize
+
+    var animatableData: CGFloat {
+        get { progress }
+        set { progress = newValue }
+    }
 
     func body(content: Content) -> some View {
-        if let hotspot, progress > 0 {
+        if let hotspot {
+            let t = min(max(progress, 0), 1)
             let anchor = UnitPoint(x: hotspot.x, y: hotspot.y)
+            let focus = CGPoint(
+                x: rect.minX + rect.width * hotspot.x,
+                y: rect.minY + rect.height * hotspot.y
+            )
+            let centre = CGPoint(x: canvas.width / 2, y: canvas.height / 2)
+            // Scale accelerates late so the object is recognisable for most
+            // of the move and only floods the frame at the very end.
+            let scale = 1 + 5.6 * pow(t, 2.35)
+            let pull = t * t * (1.5 - 0.5 * t)
             content
-                .scaleEffect(1 + progress * progress * 3.2, anchor: anchor)
-                .blur(radius: progress * progress * 6)
-                .opacity(1 - progress * 0.25)
+                .scaleEffect(scale, anchor: anchor)
+                .offset(
+                    x: (centre.x - focus.x) * pull,
+                    y: (centre.y - focus.y) * pull
+                )
+                .blur(radius: pow(t, 3) * 4)
+                .opacity(1 - pow(t, 5) * 0.3)
         } else {
             content
         }
@@ -561,10 +631,14 @@ private struct HotspotOverlay: View {
             if let hint = hotspot.hint {
                 Text(verbatim: hint)
                     .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(.primary)
-                    .padding(.horizontal, 12)
+                    .foregroundStyle(Color(red: 0.23, green: 0.16, blue: 0.07))
+                    .padding(.horizontal, 13)
                     .padding(.vertical, 6)
-                    .background(Capsule().fill(Color.white.opacity(0.85)))
+                    .background(Capsule().fill(Color.white.opacity(0.94)))
+                    .overlay(
+                        Capsule().stroke(Color(red: 0.85, green: 0.62, blue: 0.25).opacity(0.55), lineWidth: 1)
+                    )
+                    .shadow(color: .black.opacity(0.18), radius: 6, x: 0, y: 2)
                     .offset(y: diameter / 2 + 22)
             }
         }
@@ -586,12 +660,14 @@ private struct HotspotOverlay: View {
 // MARK: - Geometry
 
 private struct StageGeometry {
+    let canvas: CGSize
     let start: CGRect
     let end: CGRect
     let current: CGRect
     let cornerRadius: CGFloat
 
     init(size: CGSize, image: UIImage?, boardFrame: CGRect, overlayOrigin: CGPoint, expand: CGFloat) {
+        canvas = size
         let fallbackAspect = PuzzleLevel.defaultImageAspect.height / PuzzleLevel.defaultImageAspect.width
         let aspect = image.map { $0.size.height / max($0.size.width, 1) } ?? fallbackAspect
         let expand = min(max(expand, 0), 1)
