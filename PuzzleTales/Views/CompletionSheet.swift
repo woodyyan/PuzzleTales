@@ -66,6 +66,7 @@ struct CompletionOverlay: View {
     @State private var generation = 0
     /// Hotspot travel transition: 0 = settled, 1 = dived into the hotspot.
     @State private var dive: CGFloat = 0
+    @State private var diveFlash: CGFloat = 0
     @State private var isDiving = false
 
     var body: some View {
@@ -100,6 +101,12 @@ struct CompletionOverlay: View {
                 }
                 captionBlock(geometry, containerHeight: proxy.size.height)
                 chromeBlock(containerHeight: proxy.size.height)
+                // Warm flash at the dive cut point, like light spilling
+                // out of the glowing object as the camera passes through.
+                Color(red: 1, green: 0.93, blue: 0.78)
+                    .opacity(diveFlash)
+                    .ignoresSafeArea()
+                    .allowsHitTesting(false)
             }
         }
         .task(id: animationToken) { await runReveal() }
@@ -303,15 +310,16 @@ struct CompletionOverlay: View {
             }
             // Three equal slots, side by side: Story Map / Save / Replay.
             HStack(spacing: 8) {
-                secondaryButton("Story Map", icon: "map", identifier: "puzzle.story-map", action: onClose)
+                secondaryButton("Story Map", icon: "map", identifier: "puzzle.story-map", height: hotspot == nil ? 44 : 56, action: onClose)
                 secondaryButton(
                     isSavingPhoto ? "Saving…" : "Save to Photos",
                     icon: "arrow.down.to.line",
                     identifier: "puzzle.save-photo",
+                    height: hotspot == nil ? 44 : 56,
                     action: onSave
                 )
                 .disabled(isSavingPhoto)
-                secondaryButton("Replay", icon: "arrow.counterclockwise", identifier: "puzzle.replay", action: onReplay)
+                secondaryButton("Replay", icon: "arrow.counterclockwise", identifier: "puzzle.replay", height: hotspot == nil ? 44 : 56, action: onReplay)
             }
         }
         .padding(.horizontal, 24)
@@ -363,6 +371,7 @@ struct CompletionOverlay: View {
         _ title: LocalizedStringKey,
         icon: String,
         identifier: String,
+        height: CGFloat = 44,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
@@ -376,7 +385,7 @@ struct CompletionOverlay: View {
             }
             .foregroundStyle(Color.primary.opacity(0.9))
             .frame(maxWidth: .infinity)
-            .frame(height: 44)
+            .frame(height: height)
             .background(
                 RoundedRectangle(cornerRadius: 15, style: .continuous)
                     .fill(Color.primary.opacity(0.07))
@@ -485,8 +494,13 @@ struct CompletionOverlay: View {
             if hotspot.targetPage >= 0 { onNextLevel() } else { onReadStory() }
             return
         }
-        withAnimation(.easeIn(duration: 0.55)) { dive = 1 }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) {
+        // Phase 1 (0–0.7s): slow push-in, easing in like a camera dolly.
+        // Phase 2 (0.7–1.0s): accelerate through the object as warm light
+        // floods the frame; the cut to the next puzzle hides inside the
+        // flash peak so it reads as one continuous shot.
+        withAnimation(.easeIn(duration: 1.0)) { dive = 1 }
+        withAnimation(.easeIn(duration: 0.45).delay(0.55)) { diveFlash = 1 }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
             if hotspot.targetPage >= 0 { onNextLevel() } else { onReadStory() }
         }
     }
@@ -504,8 +518,9 @@ private struct DiveEffect: ViewModifier {
         if let hotspot, progress > 0 {
             let anchor = UnitPoint(x: hotspot.x, y: hotspot.y)
             content
-                .scaleEffect(1 + progress * 1.6, anchor: anchor)
-                .opacity(1 - progress * 0.85)
+                .scaleEffect(1 + progress * progress * 3.2, anchor: anchor)
+                .blur(radius: progress * progress * 6)
+                .opacity(1 - progress * 0.25)
         } else {
             content
         }
