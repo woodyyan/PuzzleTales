@@ -3433,18 +3433,18 @@
     {
       "id": "hood",
       "title": {
-        "en": "Little Red Hood and the Treat Basket",
-        "zh-Hans": "小红帽与点心篮",
-        "zh-Hant": "小紅帽與點心籃",
-        "ja": "赤ずきんとおやつのバスケット",
-        "ko": "빨간 모자와 간식 바구니"
+        "zh-Hans": "红斗篷与最后一盏灯",
+        "zh-Hant": "紅斗篷與最後一盞燈",
+        "en": "The Red Cloak and the Last Lantern",
+        "ja": "赤いマントと最後のランタン",
+        "ko": "빨간 망토와 마지막 등불"
       },
       "subtitle": {
-        "en": "A walk to Grandma's, a basket of treats, and a \"wolf\" who isn't what he seems.",
-        "zh-Hans": "去外婆家的路、一篮点心，还有一只不太像狼的「大灰狼」。",
-        "zh-Hant": "去外婆家的路、一籃點心，還有一隻不太像狼的「大灰狼」。",
-        "ja": "おばあちゃんちへの道、一かごのおやつ、そして思っていたのとは違う「オオカミ」。",
-        "ko": "할머니 댁으로 가는 길, 간식 한 바구니, 그리고 생각과는 다른 '늑대' 한 마리."
+        "zh-Hans": "听见铃声，就知道是朋友。",
+        "zh-Hant": "聽見鈴聲，就知道是朋友。",
+        "en": "Hear the bell, and you'll know it's a friend.",
+        "ja": "鈴の音が聞こえたら、友だちだとわかる。",
+        "ko": "방울 소리가 들리면 친구인 줄 알 수 있어요."
       },
       "coverImage": "GameContent/Images/hood/p01.webp",
       "pages": [
@@ -3454,11 +3454,24 @@
           "maxColumns": 7,
           "maxRows": 7,
           "caption": {
-            "en": "In the morning, Rosie puts on her red hooded cape and picks up a basket full of treats to cross the forest to Grandma's.",
-            "zh-Hans": "清晨，小雅戴上红斗篷帽子，挎起满满一篮点心，要穿过森林去外婆家。",
-            "zh-Hant": "清晨，小雅戴上紅斗篷帽子，挎起滿滿一籃點心，要穿過森林去外婆家。",
-            "ja": "朝、ロージーは赤いフードのマントを着て、おやついっぱいのバスケットを持ち、森を抜けておばあちゃんちへ向かった。",
-            "ko": "아침에 로지는 빨간 모자 망토를 입고 간식이 가득한 바구니를 들고, 숲을 지나 할머니 댁으로 향했어요."
+            "zh-Hans": "冬天的清晨，小雅挎起点心篮出发，要穿过森林去外婆家，妈妈在门口挥手。",
+            "zh-Hant": "冬天的清晨，小雅挎起點心籃出發，要穿過森林去外婆家，媽媽在門口揮手。",
+            "en": "On a winter morning, Xiaoya sets off with her basket of treats, through the forest to Grandma's house, while Mama waves from the door.",
+            "ja": "冬の朝、シャオヤーはおやつのバスケットを持って、森を抜けておばあちゃんの家へ出発しました。ママがドアで手を振っています。",
+            "ko": "겨울 아침, 샤오야는 간식 바구니를 들고 숲을 지나 할머니 댁으로 출발했어요. 엄마가 문 앞에서 손을 흔들고 있어요."
+          },
+          "hotspot": {
+            "x": 0.42,
+            "y": 0.42,
+            "radius": 0.14,
+            "targetPage": 1,
+            "hint": {
+              "zh-Hans": "点一点森林的方向",
+              "zh-Hant": "點一點森林的方向",
+              "en": "Tap toward the forest",
+              "ja": "森の方をタップ",
+              "ko": "숲 쪽을 눌러보세요"
+            }
           }
         },
         {
@@ -3467,24 +3480,43 @@
           "maxColumns": 7,
           "maxRows": 7,
           "caption": {
-            "en": "Sunlight filters through the leaves. Rosie picks wildflowers as she goes, and a sweet smell drifts from her basket.",
-            "zh-Hans": "森林里阳光透过树叶，小雅边走边摘野花，篮子里飘出甜甜的香味。",
-            "zh-Hant": "森林裡陽光透過樹葉，小雅邊走邊摘野花，籃子裡飄出甜甜的香味。",
-            "ja": "木漏れ日の中、ロージーは野の花を摘みながら歩き、バスケットからは甘い香りが漂った。",
-            "ko": "나뭇잎 사이로 햇살이 비치고, 로지는 들꽃을 꺾으며 걸었고 바구니에서는 달콤한 냄새가 풍겼어요."
+            "zh-Hans": "森林小路上阳光透过松枝，小雅边走边哼歌，篮子里飘出甜甜的香味。",
+            "zh-Hant": "森林小路上陽光透過松枝，小雅邊走邊哼歌，籃子裡飄出甜甜的香味。",
+            "en": "Sunlight streams through the pines as Xiaoya hums along the forest path, sweet smells drifting from her basket.",
+            "ja": "松の枝から日差しが差し込む森の小道を、シャオヤーは鼻歌を歌いながら歩きます。バスケットから甘い香りが漂います。",
+            "ko": "소나무 가지 사이로 햇살이 비치는 숲길을 샤오야는 콧노래를 부르며 걸어요. 바구니에서 달콤한 냄새가 풍겨요."
+          },
+          "hotspot": {
+            "x": 0.55,
+            "y": 0.3,
+            "radius": 0.16,
+            "targetPage": 2,
+            "hint": {
+              "zh-Hans": "点一点路尽头的光",
+              "zh-Hant": "點一點路盡頭的光",
+              "en": "Tap the light at the path's end",
+              "ja": "道の先の光をタップ",
+              "ko": "길 끝의 빛을 눌러보세요"
+            }
           }
         },
         {
           "id": "hood-03",
           "imageName": "GameContent/Images/hood/p03.webp",
           "maxColumns": 7,
-          "maxRows": 8,
+          "maxRows": 7,
           "caption": {
-            "en": "She meets a squirrel, a rabbit, and a bird, and shares a few treats with each. Everyone is delighted.",
-            "zh-Hans": "她遇到小松鼠、小兔子、小鸟，分给它们几块点心，大家都开心极了。",
-            "zh-Hant": "她遇到小松鼠、小兔子、小鳥，分給它們幾塊點心，大家都開心極了。",
-            "ja": "リスとウサギと小鳥に出会い、それぞれにおやつを分けてあげると、みんな大喜びした。",
-            "ko": "다람쥐와 토끼와 작은 새를 만나 간식을 나눠 주자 모두가 무척 기뻐했어요."
+            "zh-Hans": "岔路口的路牌被雪盖住了，天色一点点暗下来，小雅迷路了。",
+            "zh-Hant": "岔路口的路牌被雪蓋住了，天色一點點暗下來，小雅迷路了。",
+            "en": "At the fork, snow covers the signpost and the sky is darkening. Xiaoya is lost.",
+            "ja": "分かれ道の標識は雪に覆われ、空は少しずつ暗くなります。シャオヤーは道に迷ってしまいました。",
+            "ko": "갈림길의 이정표는 눈에 덮이고 하늘은 점점 어두워져요. 샤오야는 길을 잃었어요."
+          },
+          "hotspot": {
+            "x": 0.88,
+            "y": 0.38,
+            "radius": 0.1,
+            "targetPage": 3
           }
         },
         {
@@ -3493,115 +3525,169 @@
           "maxColumns": 7,
           "maxRows": 8,
           "caption": {
-            "en": "Suddenly a \"big gray wolf\" leaps out from behind a tree, blocks her way, and stares at the basket.",
-            "zh-Hans": "这时，一只「大灰狼」从树后跳出来，拦住了她，直盯着她的点心篮。",
-            "zh-Hant": "這時，一隻「大灰狼」從樹後跳出來，攔住了她，直盯著她的點心籃。",
-            "ja": "突然、木の陰から「大きな灰色オオカミ」が飛び出して道をふさぎ、バスケットをじっと見つめた。",
-            "ko": "갑자기 나무 뒤에서 '큰 회색 늑대'가 튀어나와 길을 막고 바구니를 빤히 바라보았어요."
+            "zh-Hans": "雪地里传来铃铛声，一只老狼从松树后走出来，眼睛蒙着白翳，脖子挂着旧铜铃。",
+            "zh-Hant": "雪地裡傳來鈴鐺聲，一隻老狼從松樹後走出來，眼睛蒙著白翳，脖子掛著舊銅鈴。",
+            "en": "A bell tinkles in the snow. An old wolf steps out from behind the pines, eyes clouded white, an old brass bell at its neck.",
+            "ja": "雪の中から鈴の音が聞こえ、年老いたオオカミが松の木の陰から現れました。目は白く濁り、首には古い真鍮の鈴が下がっています。",
+            "ko": "눈밭에서 방울 소리가 들리고, 늙은 늑대가 소나무 뒤에서 걸어 나왔어요. 눈은 하얗게 흐리고 목에는 낡은 놋방울이 걸려 있어요."
+          },
+          "hotspot": {
+            "x": 0.62,
+            "y": 0.42,
+            "radius": 0.1,
+            "targetPage": 4
           }
         },
         {
           "id": "hood-05",
           "imageName": "GameContent/Images/hood/p05.webp",
-          "maxColumns": 7,
-          "maxRows": 9,
+          "maxColumns": 8,
+          "maxRows": 8,
           "caption": {
-            "en": "Rosie clutches her basket and steps back. The wolf Grandma warned her about is really here!",
-            "zh-Hans": "小雅吓得抱紧篮子，一步步往后退，心想：外婆说的狼，真的来了。",
-            "zh-Hant": "小雅嚇得抱緊籃子，一步步往後退，心想：外婆說的狼，真的來了。",
-            "ja": "ロージーはバスケットをぎゅっと抱えて後ずさりした。おばあちゃんが言っていたオオカミが、本当に来たんだ！",
-            "ko": "로지는 바구니를 꼭 껴안고 뒷걸음질 쳤어요. 할머니가 말씀하신 늑대가 정말 나타난 거예요!"
+            "zh-Hans": "小雅抱紧篮子一步步后退，老狼却蹲下来，鼻子朝点心篮轻轻嗅了嗅。",
+            "zh-Hant": "小雅抱緊籃子一步步後退，老狼卻蹲下來，鼻子朝點心籃輕輕嗅了嗅。",
+            "en": "Xiaoya hugs her basket and steps back, but the old wolf only sits down and sniffs gently toward the treats.",
+            "ja": "シャオヤーはバスケットを抱えて後ずさりしますが、オオカミは座り込んで、おやつのバスケットをそっと嗅ぎました。",
+            "ko": "샤오야는 바구니를 꼭 안고 뒷걸음질 쳤지만, 늙은 늑대는 앉아서 간식 바구니 쪽으로 살며시 냄새를 맡았어요."
+          },
+          "hotspot": {
+            "x": 0.22,
+            "y": 0.62,
+            "radius": 0.14,
+            "targetPage": 5
           }
         },
         {
           "id": "hood-06",
           "imageName": "GameContent/Images/hood/p06.webp",
-          "maxColumns": 7,
-          "maxRows": 9,
+          "maxColumns": 8,
+          "maxRows": 8,
           "caption": {
-            "en": "But the \"wolf\" doesn't pounce. It crouches down and waves its paws clumsily, as if trying to explain.",
-            "zh-Hans": "可「大灰狼」没有扑上来，它蹲下来，用爪子笨拙地比划着，好像在解释什么。",
-            "zh-Hant": "可「大灰狼」沒有撲上來，它蹲下來，用爪子笨拙地比劃著，好像在解釋什麼。",
-            "ja": "でも「オオカミ」は襲ってこなかった。しゃがみ込んで、前足をぎこちなく振り、何か説明しようとしているみたいだった。",
-            "ko": "하지만 '늑대'는 달려들지 않았어요. 쪼그려 앉아 앞발을 어색하게 흔들며 무언가 설명하려는 것 같았어요."
+            "zh-Hans": "小雅掰下一块点心放在雪地上，老狼低头慢慢吃，尾巴轻轻摇了摇。",
+            "zh-Hant": "小雅掰下一塊點心放在雪地上，老狼低頭慢慢吃，尾巴輕輕搖了搖。",
+            "en": "Xiaoya breaks off a piece of pastry and sets it on the snow. The old wolf eats slowly, tail wagging just a little.",
+            "ja": "シャオヤーはおやつをちぎって雪の上に置きました。オオカミはゆっくり食べて、しっぽを少しだけ振りました。",
+            "ko": "샤오야는 간식을 떼어 눈 위에 놓았어요. 늙은 늑대는 천천히 먹으며 꼬리를 살짝 흔들었어요."
+          },
+          "hotspot": {
+            "x": 0.42,
+            "y": 0.82,
+            "radius": 0.13,
+            "targetPage": 6
           }
         },
         {
           "id": "hood-07",
           "imageName": "GameContent/Images/hood/p07.webp",
           "maxColumns": 8,
-          "maxRows": 10,
+          "maxRows": 9,
           "caption": {
-            "en": "It isn't a wolf at all. It's Grandma's sheep, wearing a wolf hat Grandma knitted, come to meet her after smelling the treats.",
-            "zh-Hans": "原来那不是狼，是外婆家养的羊，戴着外婆织的狼形帽子，闻到点心香跑出来接她。",
-            "zh-Hant": "原來那不是狼，是外婆家養的羊，戴著外婆織的狼形帽子，聞到點心香跑出來接她。",
-            "ja": "オオカミなんかじゃなかった。おばあちゃんの羊が、おばあちゃんの編んだオオカミ帽子をかぶり、おやつの香りを嗅いで迎えに来たのだ。",
-            "ko": "늑대가 아니었어요. 할머니네 양이 할머니가 뜨신 늑대 모자를 쓰고, 간식 냄새를 맡고 마중 나온 거였어요."
+            "zh-Hans": "老狼转身走几步，又回头等她。小雅跟着雪地上的脚印和铃铛声，一步步往前走。",
+            "zh-Hant": "老狼轉身走幾步，又回頭等她。小雅跟著雪地上的腳印和鈴鐺聲，一步步往前走。",
+            "en": "The old wolf walks a few steps, then turns to wait. Xiaoya follows the paw prints and the sound of the bell, step by step.",
+            "ja": "オオカミは数歩歩いて振り返り、待ってくれます。シャオヤーは雪の足跡と鈴の音を頼りに、一歩ずつ進みました。",
+            "ko": "늙은 늑대는 몇 걸음 가다 돌아서서 기다려요. 샤오야는 눈 위 발자국과 방울 소리를 따라 한 걸음씩 걸었어요."
+          },
+          "hotspot": {
+            "x": 0.55,
+            "y": 0.78,
+            "radius": 0.14,
+            "targetPage": 7
           }
         },
         {
           "id": "hood-08",
           "imageName": "GameContent/Images/hood/p08.webp",
           "maxColumns": 8,
-          "maxRows": 10,
+          "maxRows": 9,
           "caption": {
-            "en": "The sheep takes off the hat, showing its fluffy white curls, and nudges Rosie's basket to help carry it.",
-            "zh-Hans": "羊摘下帽子，露出白白的卷毛，还顶了顶小雅的篮子，想帮她拿点心。",
-            "zh-Hant": "羊摘下帽子，露出白白的捲毛，還頂了頂小雅的籃子，想幫她拿點心。",
-            "ja": "羊は帽子を脱いでふわふわの白い巻き毛を見せ、ロージーのバスケットを鼻でつついて、運ぶのを手伝おうとした。",
-            "ko": "양은 모자를 벗어 복슬복슬한 하얀 곱슬털을 보여 주고, 로지의 바구니를 코로 툭툭 치며 들어 주려 했어요."
+            "zh-Hans": "陡坡结了冰，小雅滑倒了，点心篮滚了下去，老狼用身体稳稳挡住了篮子。",
+            "zh-Hant": "陡坡結了冰，小雅滑倒了，點心籃滾了下去，老狼用身體穩穩擋住了籃子。",
+            "en": "On the icy slope Xiaoya slips and the basket rolls away — the old wolf throws its body in front and stops it.",
+            "ja": "凍った坂でシャオヤーは滑って転び、バスケットが転がっていきました。オオカミが体でしっかり受け止めました。",
+            "ko": "얼어붙은 비탈에서 샤오야가 미끄러지고 바구니가 굴러갔어요. 늙은 늑대가 몸으로 바구니를 단단히 막아주었어요."
+          },
+          "hotspot": {
+            "x": 0.68,
+            "y": 0.72,
+            "radius": 0.14,
+            "targetPage": 8
           }
         },
         {
           "id": "hood-09",
           "imageName": "GameContent/Images/hood/p09.webp",
-          "maxColumns": 8,
-          "maxRows": 11,
+          "maxColumns": 9,
+          "maxRows": 9,
           "caption": {
-            "en": "Rosie bursts out laughing and walks through the forest with the sheep, sharing treats with every animal.",
-            "zh-Hans": "小雅噗嗤一声笑了，和羊一起穿过森林，一路分点心给所有小动物。",
-            "zh-Hant": "小雅噗嗤一聲笑了，和羊一起穿過森林，一路分點心給所有小動物。",
-            "ja": "ロージーは吹き出して笑い、羊と一緒に森を抜けながら、出会う動物みんなにおやつを分けた。",
-            "ko": "로지는 풉 하고 웃음을 터뜨리고, 양과 함께 숲을 지나며 만나는 동물마다 간식을 나눠 주었어요."
+            "zh-Hans": "黄昏的森林深处透出暖光，外婆木屋的窗户亮着，像在等她。",
+            "zh-Hant": "黃昏的森林深處透出暖光，外婆木屋的窗戶亮著，像在等她。",
+            "en": "Deep in the dusk forest, warm light glows from Grandma's cabin windows, as if waiting for her.",
+            "ja": "夕暮れの森の奥に暖かい光が見えます。おばあちゃんの小屋の窓が、待っているように灯っています。",
+            "ko": "황혼의 숲 깊은 곳에서 따뜻한 빛이 새어 나와요. 할머니 오두막 창문이 기다리는 듯 켜져 있어요."
+          },
+          "hotspot": {
+            "x": 0.62,
+            "y": 0.72,
+            "radius": 0.14,
+            "targetPage": 9
           }
         },
         {
           "id": "hood-10",
           "imageName": "GameContent/Images/hood/p10.webp",
-          "maxColumns": 8,
-          "maxRows": 11,
+          "maxColumns": 9,
+          "maxRows": 10,
           "caption": {
-            "en": "Smoke curls from Grandma's chimney. Grandma waves from the door while the sheep bounces ahead to lead the way.",
-            "zh-Hans": "外婆家的烟囱正冒着烟，外婆站在门口招手，羊在前面蹦蹦跳跳地带路。",
-            "zh-Hant": "外婆家的煙囪正冒著煙，外婆站在門口招手，羊在前面蹦蹦跳跳地帶路。",
-            "ja": "おばあちゃんちの煙突から煙がゆらゆら上がり、おばあちゃんは戸口で手を振り、羊はぴょんぴょん先を案内した。",
-            "ko": "할머니 댁 굴뚝에서 연기가 모락모락 피어오르고, 할머니는 문 앞에서 손을 흔들고, 양은 깡충깡충 앞서 길을 안내했어요."
+            "zh-Hans": "外婆摸着小雅的脸说：你还是来了。老狼站在雪地边缘，静静地看着。",
+            "zh-Hant": "外婆摸著小雅的臉說：你還是來了。老狼站在雪地邊緣，靜靜地看著。",
+            "en": "Grandma touches Xiaoya's face. 'You came after all.' The old wolf stands at the edge of the snow, watching quietly.",
+            "ja": "おばあちゃんはシャオヤーの顔に触れて言いました。「やっぱり来てくれたんだね」。オオカミは雪の端に立って静かに見ています。",
+            "ko": "할머니는 샤오야의 얼굴을 만지며 말했어요. \"결국 왔구나.\" 늙은 늑대는 눈밭 가장자리에 서서 조용히 바라보고 있어요."
+          },
+          "hotspot": {
+            "x": 0.42,
+            "y": 0.58,
+            "radius": 0.12,
+            "targetPage": 10
           }
         },
         {
           "id": "hood-11",
           "imageName": "GameContent/Images/hood/p11.webp",
-          "maxColumns": 8,
-          "maxRows": 12,
+          "maxColumns": 9,
+          "maxRows": 10,
           "caption": {
-            "en": "Grandma throws a treat party. The sheep greets guests in its wolf hat, and all the forest animals come to eat.",
-            "zh-Hans": "外婆家开起点心会，羊戴着狼帽当「迎宾」，森林动物都来吃点心。",
-            "zh-Hant": "外婆家開起點心會，羊戴著狼帽當「迎賓」，森林動物都來吃點心。",
-            "ja": "おばあちゃんはおやつパーティーを開いた。羊はオオカミ帽子でお客さんを迎え、森の動物みんなが食べに来た。",
-            "ko": "할머니는 간식 파티를 열었어요. 양은 늑대 모자를 쓰고 손님을 맞이했고, 숲속 동물들이 모두 먹으러 왔어요."
+            "zh-Hans": "壁炉边，外婆讲起年轻时救过一只小狼，给它挂上铜铃，说：听见铃声，就知道是朋友。",
+            "zh-Hant": "壁爐邊，外婆講起年輕時救過一隻小狼，給它掛上銅鈴，說：聽見鈴聲，就知道是朋友。",
+            "en": "By the fireplace, Grandma tells how she once rescued a wolf cub and hung a brass bell on it: 'Hear the bell, and you'll know it's a friend.'",
+            "ja": "暖炉のそばで、おばあちゃんは若い頃に子オオカミを助けて真鍮の鈴を付けた話をしました。「鈴の音が聞こえたら、友だちだとわかるよ」。",
+            "ko": "벽난로 옆에서 할머니는 젊었을 때 새끼 늑대를 구해 놋방울을 달아준 이야기를 했어요. \"방울 소리가 들리면 친구인 줄 알 수 있단다.\""
+          },
+          "hotspot": {
+            "x": 0.68,
+            "y": 0.78,
+            "radius": 0.14,
+            "targetPage": 11
           }
         },
         {
           "id": "hood-12",
           "imageName": "GameContent/Images/hood/p12.webp",
           "maxColumns": 9,
-          "maxRows": 12,
+          "maxRows": 10,
           "caption": {
-            "en": "At dusk, the basket is full of flowers and fruit from friends. Grandma says: tomorrow, the sheep will come for you again.",
-            "zh-Hans": "黄昏，篮子里装满了大家回赠的花和果子，外婆说：明天，羊还会来接你。",
-            "zh-Hant": "黃昏，籃子裡裝滿了大家回贈的花和果子，外婆說：明天，羊還會來接你。",
-            "ja": "夕暮れ、バスケットは友だちからの花と果物でいっぱいになった。おばあちゃんは言った。明日も羊が迎えに行くからね。",
-            "ko": "해 질 무렵, 바구니는 친구들이 준 꽃과 과일로 가득 찼어요. 할머니가 말했어요. 내일도 양이 마중 갈 거란다."
+            "zh-Hans": "夜里，小雅在门口挂起一盏灯，灯下放一篮点心。远处雪地有脚印，风里有轻轻的铃铛声。",
+            "zh-Hant": "夜裡，小雅在門口掛起一盞燈，燈下放一籃點心。遠處雪地有腳印，風裡有輕輕的鈴鐺聲。",
+            "en": "That night, Xiaoya hangs a lantern by the door and sets a basket of treats beneath it. Far away, paw prints cross the snow, and a bell tinkles softly in the wind.",
+            "ja": "夜、シャオヤーはドアにランタンを吊るし、その下におやつのバスケットを置きました。遠くの雪に足跡があり、風の中に鈴の音がかすかに聞こえます。",
+            "ko": "밤, 샤오야는 문 앞에 등불을 걸고 그 아래 간식 바구니를 놓았어요. 멀리 눈밭에 발자국이 있고 바람 속에 방울 소리가 살며시 들려요."
+          },
+          "hotspot": {
+            "x": 0.78,
+            "y": 0.45,
+            "radius": 0.12,
+            "targetPage": -1
           }
         }
       ]
