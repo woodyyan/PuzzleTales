@@ -98,7 +98,7 @@ struct CompletionOverlay: View {
                     sweepLayer(geometry)
                 }
                 if let hotspot, isSettled {
-                    HotspotOverlay(hotspot: hotspot, rect: geometry.end, reduceMotion: reduceMotion) {
+                    HotspotOverlay(hotspot: hotspot, image: image, rect: geometry.end, reduceMotion: reduceMotion) {
                         travelThroughHotspot(hotspot)
                     }
                     .opacity(diveChrome)
@@ -597,18 +597,23 @@ private struct DiveEffect: ViewModifier, Animatable {
     }
 }
 
-/// Pulsing invitation on the settled artwork: tap the glowing story object
-/// to travel to the next page. Pure overlay — depends only on the artwork
-/// rect, the hotspot data and a callback, so it can be removed without
+/// Floating invitation on the settled artwork: the hotspot object lifts
+/// off the painting as a feathered disc — a cropped copy of the artwork,
+/// scaled up a touch, bobbing over its own soft shadow — so it reads as a
+/// physical thing to tap rather than a ring drawn on the picture. Tap it
+/// to travel to the next page. Pure overlay — depends only on the artwork,
+/// its rect, the hotspot data and a callback, so it can be removed without
 /// touching the puzzle engine or progress storage.
 private struct HotspotOverlay: View {
     let hotspot: PageHotspot
+    let image: UIImage?
     /// Settled artwork rect in overlay coordinates (StageGeometry.end).
     let rect: CGRect
     let reduceMotion: Bool
     let onTap: () -> Void
 
     @State private var pulse = false
+    @State private var lifted = false
     @State private var missShake: CGFloat = 0
 
     var body: some View {
@@ -618,16 +623,30 @@ private struct HotspotOverlay: View {
         )
         let diameter = rect.width * hotspot.radius * 2
         ZStack {
-            Circle()
-                .stroke(Color(red: 1, green: 0.85, blue: 0.45).opacity(0.9), lineWidth: 2.5)
-                .frame(width: diameter, height: diameter)
-                .scaleEffect(pulse ? 1.18 : 0.92)
-                .opacity(pulse ? 0.35 : 0.95)
+            // Ground shadow: shrinks and lightens as the object rises,
+            // which is what sells the height.
+            Ellipse()
+                .fill(Color.black.opacity(pulse ? 0.16 : 0.28))
+                .frame(width: diameter * 0.74, height: diameter * 0.2)
+                .blur(radius: 7)
+                .scaleEffect(pulse ? 0.88 : 1)
+                .offset(y: diameter * 0.52)
+                .opacity(lifted ? 1 : 0)
+            // Warm halo behind the floating object.
             Circle()
                 .fill(RadialGradient(
-                    colors: [Color(red: 1, green: 0.9, blue: 0.6).opacity(0.45), .clear],
-                    center: .center, startRadius: 0, endRadius: diameter / 2))
+                    colors: [Color(red: 1, green: 0.9, blue: 0.6).opacity(0.5), .clear],
+                    center: .center, startRadius: 0, endRadius: diameter * 0.72))
+                .frame(width: diameter * 1.44, height: diameter * 1.44)
+                .opacity(lifted ? 1 : 0)
+            floatingObject(diameter: diameter)
+            // Thin invitation ring, kept subtle now that the object itself
+            // carries the affordance.
+            Circle()
+                .stroke(Color(red: 1, green: 0.85, blue: 0.45).opacity(0.9), lineWidth: 2)
                 .frame(width: diameter, height: diameter)
+                .scaleEffect(pulse ? 1.22 : 1.02)
+                .opacity(pulse ? 0.25 : 0.7)
             if let hint = hotspot.hint {
                 Text(verbatim: hint)
                     .font(.system(size: 14, weight: .semibold))
@@ -639,7 +658,7 @@ private struct HotspotOverlay: View {
                         Capsule().stroke(Color(red: 0.85, green: 0.62, blue: 0.25).opacity(0.55), lineWidth: 1)
                     )
                     .shadow(color: .black.opacity(0.18), radius: 6, x: 0, y: 2)
-                    .offset(y: diameter / 2 + 22)
+                    .offset(y: diameter / 2 + 26)
             }
         }
         .position(center)
@@ -649,10 +668,77 @@ private struct HotspotOverlay: View {
         .accessibilityLabel(hotspot.hint ?? "Next page")
         .accessibilityIdentifier("puzzle.completion.hotspot")
         .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: true)) {
+            if reduceMotion {
+                lifted = true
+                return
+            }
+            // The object peels off the painting once, then bobs gently.
+            withAnimation(.easeOut(duration: 0.7).delay(0.15)) {
+                lifted = true
+            }
+            withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) {
                 pulse = true
             }
+        }
+    }
+
+    /// The hotspot region of the artwork, cropped to a feathered disc and
+    /// lifted above the painting. The crop carries a ring of background
+    /// with it; the feathered edge and the scale-up hide the seam, and the
+    /// shadow underneath does the rest.
+    @ViewBuilder
+    private func floatingObject(diameter: CGFloat) -> some View {
+        if let image {
+            ZStack {
+                Image(uiImage: image)
+                    .resizable()
+                    .interpolation(.high)
+                    .frame(width: rect.width, height: rect.height)
+                    .offset(
+                        x: (0.5 - hotspot.x) * rect.width,
+                        y: (0.5 - hotspot.y) * rect.height
+                    )
+                // Specular sheen, top-left, like light catching a dome.
+                Ellipse()
+                    .fill(Color.white.opacity(0.35))
+                    .frame(width: diameter * 0.52, height: diameter * 0.3)
+                    .blur(radius: 10)
+                    .offset(x: -diameter * 0.16, y: -diameter * 0.28)
+                    .blendMode(.screen)
+            }
+            .frame(width: diameter, height: diameter)
+            .clipShape(Circle())
+            .mask {
+                RadialGradient(
+                    stops: [
+                        .init(color: .white, location: 0.78),
+                        .init(color: .white.opacity(0.55), location: 0.92),
+                        .init(color: .clear, location: 1)
+                    ],
+                    center: .center,
+                    startRadius: 0,
+                    endRadius: diameter / 2
+                )
+            }
+            .overlay {
+                Circle()
+                    .stroke(
+                        LinearGradient(
+                            colors: [
+                                Color.white.opacity(0.75),
+                                Color(red: 1, green: 0.85, blue: 0.45).opacity(0.55),
+                                Color.white.opacity(0.1)
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
+                        lineWidth: 1.5
+                    )
+                    .padding(1)
+            }
+            .scaleEffect(lifted ? (pulse ? 1.13 : 1.08) : 1)
+            .offset(y: lifted ? (pulse ? -11 : -6) : 0)
+            .shadow(color: .black.opacity(0.3), radius: pulse ? 16 : 10, x: 0, y: pulse ? 14 : 9)
         }
     }
 }
