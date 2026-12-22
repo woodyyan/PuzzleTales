@@ -564,11 +564,11 @@
       "radius": 0.16,
       "targetPage": 1,
       "hint": {
-       "en": "Tap the sunlit rooftop",
-       "zh-Hans": "点一点对面的屋顶",
-       "zh-Hant": "點一點對面的屋頂",
-       "ja": "日の当たる屋上をタップしてみて",
-       "ko": "햇살이 닿는 옥상을 눌러 보세요"
+       "zh-Hans": "点对面的阳光屋顶",
+       "zh-Hant": "點對面的陽光屋頂",
+       "en": "Tap the sunny rooftop",
+       "ja": "向かいの屋上へ",
+       "ko": "맞은편 옥상을 눌러요"
       }
      }
     },
@@ -590,11 +590,11 @@
       "radius": 0.14,
       "targetPage": 2,
       "hint": {
-       "en": "Tap the seeds in her paw",
        "zh-Hans": "点一点掌心的种子",
        "zh-Hant": "點一點掌心的種子",
-       "ja": "肉球の上の種をタップしてみて",
-       "ko": "발바닥 위의 씨앗을 눌러 보세요"
+       "en": "Tap the seeds in her paw",
+       "ja": "手のひらの種をタップ",
+       "ko": "손바닥 씨앗을 눌러요"
       }
      }
     },
@@ -614,7 +614,14 @@
       "x": 0.68,
       "y": 0.58,
       "radius": 0.15,
-      "targetPage": 3
+      "targetPage": 3,
+      "hint": {
+       "zh-Hans": "点一点水滴流",
+       "zh-Hant": "點一點水滴流",
+       "en": "Tap the falling droplets",
+       "ja": "水滴をタップ",
+       "ko": "물방울을 눌러요"
+      }
      }
     },
     {
@@ -633,7 +640,14 @@
       "x": 0.55,
       "y": 0.62,
       "radius": 0.15,
-      "targetPage": 4
+      "targetPage": 4,
+      "hint": {
+       "zh-Hans": "点奶油色小花",
+       "zh-Hant": "點奶油色小花",
+       "en": "Tap the cream flower",
+       "ja": "クリーム色の花へ",
+       "ko": "크림색 꽃을 눌러요"
+      }
      }
     },
     {
@@ -652,7 +666,14 @@
       "x": 0.42,
       "y": 0.28,
       "radius": 0.22,
-      "targetPage": 5
+      "targetPage": 5,
+      "hint": {
+       "zh-Hans": "点一点白床单",
+       "zh-Hant": "點一點白床單",
+       "en": "Tap the white sheet",
+       "ja": "白いシーツをタップ",
+       "ko": "흰 시트를 눌러요"
+      }
      }
     },
     {
@@ -671,7 +692,14 @@
       "x": 0.38,
       "y": 0.78,
       "radius": 0.16,
-      "targetPage": 6
+      "targetPage": 6,
+      "hint": {
+       "zh-Hans": "点亮着的窗户",
+       "zh-Hant": "點亮著的窗戶",
+       "en": "Tap the lit window",
+       "ja": "明かりの窓をタップ",
+       "ko": "불 켜진 창을 눌러요"
+      }
      }
     },
     {
@@ -690,7 +718,14 @@
       "x": 0.55,
       "y": 0.55,
       "radius": 0.14,
-      "targetPage": 7
+      "targetPage": 7,
+      "hint": {
+       "zh-Hans": "点一点种子包",
+       "zh-Hant": "點一點種子包",
+       "en": "Tap the seed packet",
+       "ja": "種の袋をタップ",
+       "ko": "씨앗 봉지를 눌러요"
+      }
      }
     },
     {
@@ -709,7 +744,14 @@
       "x": 0.68,
       "y": 0.25,
       "radius": 0.16,
-      "targetPage": 8
+      "targetPage": 8,
+      "hint": {
+       "zh-Hans": "点最大的向日葵",
+       "zh-Hant": "點最大的向日葵",
+       "en": "Tap the biggest sunflower",
+       "ja": "一番大きな向日葵へ",
+       "ko": "가장 큰 해바라기를 눌러요"
+      }
      }
     },
     {
@@ -728,7 +770,14 @@
       "x": 0.62,
       "y": 0.38,
       "radius": 0.14,
-      "targetPage": 9
+      "targetPage": 9,
+      "hint": {
+       "zh-Hans": "点麻雀嘴里的种子",
+       "zh-Hant": "點麻雀嘴裡的種子",
+       "en": "Tap the sparrow's seed",
+       "ja": "雀の種をタップ",
+       "ko": "참새의 씨앗을 눌러요"
+      }
      }
     },
     {
@@ -747,7 +796,14 @@
       "x": 0.52,
       "y": 0.72,
       "radius": 0.14,
-      "targetPage": 10
+      "targetPage": 10,
+      "hint": {
+       "zh-Hans": "点红色吊花盆",
+       "zh-Hant": "點紅色吊花盆",
+       "en": "Tap the red flowerpot",
+       "ja": "赤い鉢をタップ",
+       "ko": "빨간 화분을 눌러요"
+      }
      }
     },
     {
@@ -766,7 +822,14 @@
       "x": 0.55,
       "y": 0.32,
       "radius": 0.13,
-      "targetPage": 11
+      "targetPage": 11,
+      "hint": {
+       "zh-Hans": "点最亮的灯泡",
+       "zh-Hant": "點最亮的燈泡",
+       "en": "Tap the brightest bulb",
+       "ja": "一番明るい電球へ",
+       "ko": "가장 밝은 전구를 눌러요"
+      }
      }
     },
     {
@@ -785,7 +848,14 @@
       "x": 0.58,
       "y": 0.82,
       "radius": 0.15,
-      "targetPage": -1
+      "targetPage": -1,
+      "hint": {
+       "zh-Hans": "再点一次小花",
+       "zh-Hant": "再點一次小花",
+       "en": "Tap the flower again",
+       "ja": "もう一度花をタップ",
+       "ko": "꽃을 다시 눌러요"
+      }
      }
     }
    ]
@@ -3466,11 +3536,11 @@
       "radius": 0.14,
       "targetPage": 1,
       "hint": {
-       "zh-Hans": "点一点森林的方向",
-       "zh-Hant": "點一點森林的方向",
-       "en": "Tap toward the forest",
-       "ja": "森の方をタップ",
-       "ko": "숲 쪽을 눌러보세요"
+       "zh-Hans": "点森林里的雾光",
+       "zh-Hant": "點森林裡的霧光",
+       "en": "Tap the forest glow",
+       "ja": "森の光をタップ",
+       "ko": "숲속 빛을 눌러요"
       }
      }
     },
@@ -3492,11 +3562,11 @@
       "radius": 0.16,
       "targetPage": 2,
       "hint": {
-       "zh-Hans": "点一点路尽头的光",
-       "zh-Hant": "點一點路盡頭的光",
-       "en": "Tap the light at the path's end",
-       "ja": "道の先の光をタップ",
-       "ko": "길 끝의 빛을 눌러보세요"
+       "zh-Hans": "点小路尽头的光",
+       "zh-Hant": "點小路盡頭的光",
+       "en": "Tap the light ahead",
+       "ja": "道の先の光へ",
+       "ko": "길 끝 빛을 눌러요"
       }
      }
     },
@@ -3516,7 +3586,14 @@
       "x": 0.88,
       "y": 0.38,
       "radius": 0.1,
-      "targetPage": 3
+      "targetPage": 3,
+      "hint": {
+       "zh-Hans": "点松林间的影子",
+       "zh-Hant": "點松林間的影子",
+       "en": "Tap the shadow in pines",
+       "ja": "松林の影をタップ",
+       "ko": "소나무숲 그림자를 눌러요"
+      }
      }
     },
     {
@@ -3535,7 +3612,14 @@
       "x": 0.62,
       "y": 0.42,
       "radius": 0.1,
-      "targetPage": 4
+      "targetPage": 4,
+      "hint": {
+       "zh-Hans": "点一点铜铃",
+       "zh-Hant": "點一點銅鈴",
+       "en": "Tap the brass bell",
+       "ja": "銅の鈴をタップ",
+       "ko": "놋쇠 방울을 눌러요"
+      }
      }
     },
     {
@@ -3554,7 +3638,14 @@
       "x": 0.22,
       "y": 0.62,
       "radius": 0.14,
-      "targetPage": 5
+      "targetPage": 5,
+      "hint": {
+       "zh-Hans": "点一点点心篮",
+       "zh-Hant": "點一點點心籃",
+       "en": "Tap the treat basket",
+       "ja": "お菓子の籠をタップ",
+       "ko": "간식 바구니를 눌러요"
+      }
      }
     },
     {
@@ -3573,7 +3664,14 @@
       "x": 0.42,
       "y": 0.82,
       "radius": 0.13,
-      "targetPage": 6
+      "targetPage": 6,
+      "hint": {
+       "zh-Hans": "点雪地上的糕点",
+       "zh-Hant": "點雪地上的糕點",
+       "en": "Tap the pastry in snow",
+       "ja": "雪の上の菓子へ",
+       "ko": "눈 위 과자를 눌러요"
+      }
      }
     },
     {
@@ -3592,7 +3690,14 @@
       "x": 0.55,
       "y": 0.78,
       "radius": 0.14,
-      "targetPage": 7
+      "targetPage": 7,
+      "hint": {
+       "zh-Hans": "点雪地上的爪印",
+       "zh-Hant": "點雪地上的爪印",
+       "en": "Tap the paw prints",
+       "ja": "足跡をタップ",
+       "ko": "발자국을 눌러요"
+      }
      }
     },
     {
@@ -3611,7 +3716,14 @@
       "x": 0.68,
       "y": 0.72,
       "radius": 0.14,
-      "targetPage": 8
+      "targetPage": 8,
+      "hint": {
+       "zh-Hans": "点滚落的篮子",
+       "zh-Hant": "點滾落的籃子",
+       "en": "Tap the rolling basket",
+       "ja": "転がる籠をタップ",
+       "ko": "굴러가는 바구니를 눌러요"
+      }
      }
     },
     {
@@ -3630,7 +3742,14 @@
       "x": 0.62,
       "y": 0.72,
       "radius": 0.14,
-      "targetPage": 9
+      "targetPage": 9,
+      "hint": {
+       "zh-Hans": "点小屋的窗光",
+       "zh-Hant": "點小屋的窗光",
+       "en": "Tap the cabin light",
+       "ja": "小屋の明かりへ",
+       "ko": "오두막 불빛을 눌러요"
+      }
      }
     },
     {
@@ -3649,7 +3768,14 @@
       "x": 0.42,
       "y": 0.58,
       "radius": 0.12,
-      "targetPage": 10
+      "targetPage": 10,
+      "hint": {
+       "zh-Hans": "点一点奶奶的手",
+       "zh-Hant": "點一點奶奶的手",
+       "en": "Tap Grandma's hand",
+       "ja": "おばあちゃんの手へ",
+       "ko": "할머니 손을 눌러요"
+      }
      }
     },
     {
@@ -3668,7 +3794,14 @@
       "x": 0.68,
       "y": 0.78,
       "radius": 0.14,
-      "targetPage": 11
+      "targetPage": 11,
+      "hint": {
+       "zh-Hans": "点壁炉的火光",
+       "zh-Hant": "點壁爐的火光",
+       "en": "Tap the fireplace glow",
+       "ja": "暖炉の火をタップ",
+       "ko": "벽난로 불빛을 눌러요"
+      }
      }
     },
     {
@@ -3687,7 +3820,14 @@
       "x": 0.78,
       "y": 0.45,
       "radius": 0.12,
-      "targetPage": -1
+      "targetPage": -1,
+      "hint": {
+       "zh-Hans": "点门前的灯笼",
+       "zh-Hant": "點門前的燈籠",
+       "en": "Tap the door lantern",
+       "ja": "扉の提灯をタップ",
+       "ko": "문 앞 등불을 눌러요"
+      }
      }
     }
    ]
@@ -3728,11 +3868,11 @@
       "radius": 0.15,
       "targetPage": 1,
       "hint": {
-       "zh-Hans": "点一点远海的水柱",
-       "zh-Hant": "點一點遠海的水柱",
-       "en": "Tap the spout far out at sea",
-       "ja": "遠くの潮吹きをタップしてね",
-       "ko": "먼바다의 물줄기를 눌러 보세요"
+       "zh-Hans": "点远海的水柱",
+       "zh-Hant": "點遠海的水柱",
+       "en": "Tap the distant spout",
+       "ja": "遠くの潮吹きへ",
+       "ko": "먼바다 물줄기를 눌러요"
       }
      }
     },
@@ -3754,11 +3894,11 @@
       "radius": 0.15,
       "targetPage": 2,
       "hint": {
-       "zh-Hans": "点一点尾巴上的星星",
-       "zh-Hant": "點一點尾巴上的星星",
+       "zh-Hans": "点尾巴上的星星",
+       "zh-Hant": "點尾巴上的星星",
        "en": "Tap the star on its tail",
-       "ja": "尾の星をタップしてね",
-       "ko": "꼬리의 별을 눌러 보세요"
+       "ja": "尾の星をタップ",
+       "ko": "꼬리의 별을 눌러요"
       }
      }
     },
@@ -3778,7 +3918,14 @@
       "x": 0.62,
       "y": 0.58,
       "radius": 0.16,
-      "targetPage": 3
+      "targetPage": 3,
+      "hint": {
+       "zh-Hans": "点一点旧照片",
+       "zh-Hant": "點一點舊照片",
+       "en": "Tap the old photo",
+       "ja": "古い写真をタップ",
+       "ko": "옛 사진을 눌러요"
+      }
      }
     },
     {
@@ -3797,7 +3944,14 @@
       "x": 0.72,
       "y": 0.62,
       "radius": 0.16,
-      "targetPage": 4
+      "targetPage": 4,
+      "hint": {
+       "zh-Hans": "点一点小鲸鱼",
+       "zh-Hant": "點一點小鯨魚",
+       "en": "Tap the baby whale",
+       "ja": "小さなクジラへ",
+       "ko": "아기 고래를 눌러요"
+      }
      }
     },
     {
@@ -3816,7 +3970,14 @@
       "x": 0.72,
       "y": 0.72,
       "radius": 0.15,
-      "targetPage": 5
+      "targetPage": 5,
+      "hint": {
+       "zh-Hans": "点奶奶的旧海螺",
+       "zh-Hant": "點奶奶的舊海螺",
+       "en": "Tap Grandma's conch",
+       "ja": "おばあちゃんの貝へ",
+       "ko": "할머니 소라를 눌러요"
+      }
      }
     },
     {
@@ -3835,7 +3996,14 @@
       "x": 0.45,
       "y": 0.52,
       "radius": 0.14,
-      "targetPage": 6
+      "targetPage": 6,
+      "hint": {
+       "zh-Hans": "点一点大海螺",
+       "zh-Hant": "點一點大海螺",
+       "en": "Tap the big conch",
+       "ja": "大きなほら貝へ",
+       "ko": "큰 소라를 눌러요"
+      }
      }
     },
     {
@@ -3854,7 +4022,14 @@
       "x": 0.62,
       "y": 0.72,
       "radius": 0.15,
-      "targetPage": 7
+      "targetPage": 7,
+      "hint": {
+       "zh-Hans": "点滑落的海螺",
+       "zh-Hant": "點滑落的海螺",
+       "en": "Tap the fallen conch",
+       "ja": "落ちたほら貝へ",
+       "ko": "떨어진 소라를 눌러요"
+      }
      }
     },
     {
@@ -3873,7 +4048,14 @@
       "x": 0.72,
       "y": 0.45,
       "radius": 0.16,
-      "targetPage": 8
+      "targetPage": 8,
+      "hint": {
+       "zh-Hans": "点尾巴的星斑",
+       "zh-Hant": "點尾巴的星斑",
+       "en": "Tap the shining star",
+       "ja": "光る星斑をタップ",
+       "ko": "빛나는 별점을 눌러요"
+      }
      }
     },
     {
@@ -3892,7 +4074,14 @@
       "x": 0.55,
       "y": 0.72,
       "radius": 0.16,
-      "targetPage": 9
+      "targetPage": 9,
+      "hint": {
+       "zh-Hans": "点金色的光带",
+       "zh-Hant": "點金色的光帶",
+       "en": "Tap the golden ribbon",
+       "ja": "金色の光の帯へ",
+       "ko": "황금빛 빛줄기를 눌러요"
+      }
      }
     },
     {
@@ -3911,7 +4100,14 @@
       "x": 0.42,
       "y": 0.68,
       "radius": 0.15,
-      "targetPage": 10
+      "targetPage": 10,
+      "hint": {
+       "zh-Hans": "点奶奶的泪光",
+       "zh-Hant": "點奶奶的淚光",
+       "en": "Tap Grandma's tear",
+       "ja": "おばあちゃんの涙へ",
+       "ko": "할머니 눈물을 눌러요"
+      }
      }
     },
     {
@@ -3930,7 +4126,14 @@
       "x": 0.62,
       "y": 0.52,
       "radius": 0.16,
-      "targetPage": 11
+      "targetPage": 11,
+      "hint": {
+       "zh-Hans": "点水雾的月虹",
+       "zh-Hant": "點水霧的月虹",
+       "en": "Tap the moonbow",
+       "ja": "月の虹をタップ",
+       "ko": "달무지개를 눌러요"
+      }
      }
     },
     {
@@ -3949,7 +4152,14 @@
       "x": 0.72,
       "y": 0.42,
       "radius": 0.16,
-      "targetPage": -1
+      "targetPage": -1,
+      "hint": {
+       "zh-Hans": "点跃起的鲸鱼",
+       "zh-Hant": "點躍起的鯨魚",
+       "en": "Tap the leaping whale",
+       "ja": "跳ぶクジラをタップ",
+       "ko": "뛰어오르는 고래를 눌러요"
+      }
      }
     }
    ]
@@ -4166,11 +4376,11 @@
       "radius": 0.1,
       "targetPage": 1,
       "hint": {
-       "zh-Hans": "点一点灯塔的灯",
-       "zh-Hant": "點一點燈塔的燈",
-       "en": "Tap the lighthouse lamp",
-       "ja": "灯台の灯りをタップ",
-       "ko": "등대 불빛을 눌러보세요"
+       "zh-Hans": "点远处的灯塔灯",
+       "zh-Hant": "點遠處的燈塔燈",
+       "en": "Tap the distant light",
+       "ja": "遠くの灯台の光へ",
+       "ko": "먼 등대 불빛을 눌러요"
       }
      }
     },
@@ -4192,11 +4402,11 @@
       "radius": 0.1,
       "targetPage": 2,
       "hint": {
-       "zh-Hans": "点一点发光的种子",
-       "zh-Hant": "點一點發光的種子",
+       "zh-Hans": "点一点发光种子",
+       "zh-Hant": "點一點發光種子",
        "en": "Tap the glowing seed",
        "ja": "光る種をタップ",
-       "ko": "빛나는 씨앗을 눌러보세요"
+       "ko": "빛나는 씨앗을 눌러요"
       }
      }
     },
@@ -4216,7 +4426,14 @@
       "x": 0.62,
       "y": 0.78,
       "radius": 0.14,
-      "targetPage": 3
+      "targetPage": 3,
+      "hint": {
+       "zh-Hans": "点新埋的土堆",
+       "zh-Hant": "點新埋的土堆",
+       "en": "Tap the fresh mound",
+       "ja": "盛った土をタップ",
+       "ko": "새로 덮은 흙을 눌러요"
+      }
      }
     },
     {
@@ -4235,7 +4452,14 @@
       "x": 0.72,
       "y": 0.66,
       "radius": 0.12,
-      "targetPage": 4
+      "targetPage": 4,
+      "hint": {
+       "zh-Hans": "点一点浇水水流",
+       "zh-Hant": "點一點澆水水流",
+       "en": "Tap the water stream",
+       "ja": "水の流れをタップ",
+       "ko": "물줄기를 눌러요"
+      }
      }
     },
     {
@@ -4254,7 +4478,14 @@
       "x": 0.3,
       "y": 0.72,
       "radius": 0.16,
-      "targetPage": 5
+      "targetPage": 5,
+      "hint": {
+       "zh-Hans": "点涌来的浪花",
+       "zh-Hant": "點湧來的浪花",
+       "en": "Tap the coming wave",
+       "ja": "寄せる波をタップ",
+       "ko": "밀려오는 파도를 눌러요"
+      }
      }
     },
     {
@@ -4273,7 +4504,14 @@
       "x": 0.68,
       "y": 0.78,
       "radius": 0.13,
-      "targetPage": 6
+      "targetPage": 6,
+      "hint": {
+       "zh-Hans": "点湿爪边的贝壳",
+       "zh-Hant": "點濕爪邊的貝殼",
+       "en": "Tap the little shell",
+       "ja": "貝殻をタップ",
+       "ko": "조개껍데기를 눌러요"
+      }
      }
     },
     {
@@ -4292,7 +4530,14 @@
       "x": 0.16,
       "y": 0.72,
       "radius": 0.11,
-      "targetPage": 7
+      "targetPage": 7,
+      "hint": {
+       "zh-Hans": "点船头的灯笼",
+       "zh-Hant": "點船頭的燈籠",
+       "en": "Tap the bow lantern",
+       "ja": "船首の提灯をタップ",
+       "ko": "뱃머리 등불을 눌러요"
+      }
      }
     },
     {
@@ -4311,7 +4556,14 @@
       "x": 0.78,
       "y": 0.8,
       "radius": 0.12,
-      "targetPage": 8
+      "targetPage": 8,
+      "hint": {
+       "zh-Hans": "点土里的光缝",
+       "zh-Hant": "點土裡的光縫",
+       "en": "Tap the glowing crack",
+       "ja": "土の光をタップ",
+       "ko": "흙 속 빛을 눌러요"
+      }
      }
     },
     {
@@ -4330,7 +4582,14 @@
       "x": 0.28,
       "y": 0.82,
       "radius": 0.16,
-      "targetPage": 9
+      "targetPage": 9,
+      "hint": {
+       "zh-Hans": "点礁石间的渔船",
+       "zh-Hant": "點礁石間的漁船",
+       "en": "Tap the fishing boat",
+       "ja": "漁船をタップ",
+       "ko": "어선을 눌러요"
+      }
      }
     },
     {
@@ -4349,7 +4608,14 @@
       "x": 0.52,
       "y": 0.42,
       "radius": 0.11,
-      "targetPage": 10
+      "targetPage": 10,
+      "hint": {
+       "zh-Hans": "点灯室的门",
+       "zh-Hant": "點燈室的門",
+       "en": "Tap the lamp-room door",
+       "ja": "灯室の扉をタップ",
+       "ko": "등대 문을 눌러요"
+      }
      }
     },
     {
@@ -4368,7 +4634,14 @@
       "x": 0.38,
       "y": 0.3,
       "radius": 0.18,
-      "targetPage": 11
+      "targetPage": 11,
+      "hint": {
+       "zh-Hans": "点灯塔的光束",
+       "zh-Hant": "點燈塔的光束",
+       "en": "Tap the lighthouse beam",
+       "ja": "灯台の光をタップ",
+       "ko": "등대 빛줄기를 눌러요"
+      }
      }
     },
     {
@@ -4387,7 +4660,14 @@
       "x": 0.58,
       "y": 0.42,
       "radius": 0.12,
-      "targetPage": -1
+      "targetPage": -1,
+      "hint": {
+       "zh-Hans": "点最亮的珍珠果",
+       "zh-Hant": "點最亮的珍珠果",
+       "en": "Tap the brightest pearl",
+       "ja": "一番光る実をタップ",
+       "ko": "가장 빛나는 열매를 눌러요"
+      }
      }
     }
    ]
@@ -4956,11 +5236,11 @@
       "radius": 0.17,
       "targetPage": 1,
       "hint": {
-       "zh-Hans": "点一点转动的水车",
-       "zh-Hant": "點一點轉動的水車",
-       "en": "Tap the turning waterwheel",
-       "ja": "回る水車をタップしてね",
-       "ko": "도는 물레방아를 눌러 보세요"
+       "zh-Hans": "点转动的水车",
+       "zh-Hant": "點轉動的水車",
+       "en": "Tap the turning wheel",
+       "ja": "回る水車をタップ",
+       "ko": "도는 물레방아를 눌러요"
       }
      }
     },
@@ -4982,11 +5262,11 @@
       "radius": 0.15,
       "targetPage": 2,
       "hint": {
-       "zh-Hans": "点一点热气腾腾的面",
-       "zh-Hant": "點一點熱氣騰騰的麵",
+       "zh-Hans": "点热气的荞麦面",
+       "zh-Hant": "點熱氣的蕎麥麵",
        "en": "Tap the steaming soba",
-       "ja": "湯気の立つそばをタップしてね",
-       "ko": "김이 나는 국수를 눌러 보세요"
+       "ja": "湯気のそばをタップ",
+       "ko": "김 나는 소바를 눌러요"
       }
      }
     },
@@ -5006,7 +5286,14 @@
       "x": 0.48,
       "y": 0.7,
       "radius": 0.16,
-      "targetPage": 3
+      "targetPage": 3,
+      "hint": {
+       "zh-Hans": "点干涸的水道",
+       "zh-Hant": "點乾涸的水道",
+       "en": "Tap the dry channel",
+       "ja": "乾いた水路へ",
+       "ko": "마른 물길을 눌러요"
+      }
      }
     },
     {
@@ -5025,7 +5312,14 @@
       "x": 0.72,
       "y": 0.36,
       "radius": 0.14,
-      "targetPage": 4
+      "targetPage": 4,
+      "hint": {
+       "zh-Hans": "点坝上的小门",
+       "zh-Hant": "點壩上的小門",
+       "en": "Tap the little dam door",
+       "ja": "ダムの小扉へ",
+       "ko": "둑의 작은 문을 눌러요"
+      }
      }
     },
     {
@@ -5044,7 +5338,14 @@
       "x": 0.72,
       "y": 0.6,
       "radius": 0.15,
-      "targetPage": 5
+      "targetPage": 5,
+      "hint": {
+       "zh-Hans": "点一点小河狸",
+       "zh-Hant": "點一點小河狸",
+       "en": "Tap the baby beaver",
+       "ja": "子ビーバーをタップ",
+       "ko": "아기 비버를 눌러요"
+      }
      }
     },
     {
@@ -5063,7 +5364,14 @@
       "x": 0.47,
       "y": 0.57,
       "radius": 0.13,
-      "targetPage": 6
+      "targetPage": 6,
+      "hint": {
+       "zh-Hans": "点一点胡萝卜",
+       "zh-Hant": "點一點胡蘿蔔",
+       "en": "Tap the carrot",
+       "ja": "にんじんをタップ",
+       "ko": "당근을 눌러요"
+      }
      }
     },
     {
@@ -5082,7 +5390,14 @@
       "x": 0.58,
       "y": 0.66,
       "radius": 0.14,
-      "targetPage": 7
+      "targetPage": 7,
+      "hint": {
+       "zh-Hans": "点放下的旧斧头",
+       "zh-Hant": "點放下的舊斧頭",
+       "en": "Tap the lowered axe",
+       "ja": "下ろした斧へ",
+       "ko": "내려놓은 도끼를 눌러요"
+      }
      }
     },
     {
@@ -5101,7 +5416,14 @@
       "x": 0.7,
       "y": 0.7,
       "radius": 0.15,
-      "targetPage": 8
+      "targetPage": 8,
+      "hint": {
+       "zh-Hans": "点第一铲土",
+       "zh-Hant": "點第一鏟土",
+       "en": "Tap the first shovelful",
+       "ja": "最初の一掘りへ",
+       "ko": "첫 삽 흙을 눌러요"
+      }
      }
     },
     {
@@ -5120,7 +5442,14 @@
       "x": 0.45,
       "y": 0.62,
       "radius": 0.16,
-      "targetPage": 9
+      "targetPage": 9,
+      "hint": {
+       "zh-Hans": "点奔涌的水流",
+       "zh-Hant": "點奔湧的水流",
+       "en": "Tap the rushing stream",
+       "ja": "流れる水をタップ",
+       "ko": "쏟아지는 물줄기를 눌러요"
+      }
      }
     },
     {
@@ -5139,7 +5468,14 @@
       "x": 0.4,
       "y": 0.66,
       "radius": 0.15,
-      "targetPage": 10
+      "targetPage": 10,
+      "hint": {
+       "zh-Hans": "点水花的彩虹",
+       "zh-Hant": "點水花的彩虹",
+       "en": "Tap the spray rainbow",
+       "ja": "水しぶきの虹へ",
+       "ko": "물보라 무지개를 눌러요"
+      }
      }
     },
     {
@@ -5158,7 +5494,14 @@
       "x": 0.57,
       "y": 0.66,
       "radius": 0.15,
-      "targetPage": 11
+      "targetPage": 11,
+      "hint": {
+       "zh-Hans": "点荞麦面大锅",
+       "zh-Hant": "點蕎麥麵大鍋",
+       "en": "Tap the big soba pot",
+       "ja": "大きなそば鍋へ",
+       "ko": "큰 소바 솥을 눌러요"
+      }
      }
     },
     {
@@ -5177,7 +5520,14 @@
       "x": 0.62,
       "y": 0.3,
       "radius": 0.13,
-      "targetPage": -1
+      "targetPage": -1,
+      "hint": {
+       "zh-Hans": "点最亮的萤火虫",
+       "zh-Hant": "點最亮的螢火蟲",
+       "en": "Tap the brightest firefly",
+       "ja": "一番光る蛍へ",
+       "ko": "가장 빛나는 반딧불이를 눌러요"
+      }
      }
     }
    ]
@@ -7780,11 +8130,11 @@
       "radius": 0.14,
       "targetPage": 1,
       "hint": {
-       "en": "Tap the glowing fruit",
        "zh-Hans": "点一点发光的果子",
        "zh-Hant": "點一點發光的果子",
-       "ja": "光る実をタップしてね",
-       "ko": "빛나는 열매를 눌러 보세요"
+       "en": "Tap the glowing fruit",
+       "ja": "光る実をタップ",
+       "ko": "빛나는 열매를 눌러요"
       }
      }
     },
@@ -7806,11 +8156,11 @@
       "radius": 0.14,
       "targetPage": 2,
       "hint": {
-       "en": "Tap the glowing island on the map",
-       "zh-Hans": "点一点地图上发光的小岛",
-       "zh-Hant": "點一點地圖上發光的小島",
-       "ja": "地図で光る島をタップしてね",
-       "ko": "지도에서 빛나는 섬을 눌러 보세요"
+       "zh-Hans": "点地图上的灯塔岛",
+       "zh-Hant": "點地圖上的燈塔島",
+       "en": "Tap the lighthouse isle",
+       "ja": "地図の灯台島へ",
+       "ko": "지도 속 등대섬을 눌러요"
       }
      }
     },
@@ -7830,7 +8180,14 @@
       "x": 0.42,
       "y": 0.15,
       "radius": 0.14,
-      "targetPage": 3
+      "targetPage": 3,
+      "hint": {
+       "zh-Hans": "点一点灯塔的灯室",
+       "zh-Hant": "點一點燈塔的燈室",
+       "en": "Tap the lamp room",
+       "ja": "灯台の明かりをタップ",
+       "ko": "등대의 불빛을 눌러요"
+      }
      }
     },
     {
@@ -7849,7 +8206,14 @@
       "x": 0.82,
       "y": 0.18,
       "radius": 0.14,
-      "targetPage": 4
+      "targetPage": 4,
+      "hint": {
+       "zh-Hans": "点一点那朵雨云",
+       "zh-Hant": "點一點那朵雨雲",
+       "en": "Tap the rain cloud",
+       "ja": "雨雲をタップ",
+       "ko": "비구름을 눌러요"
+      }
      }
     },
     {
@@ -7868,7 +8232,14 @@
       "x": 0.42,
       "y": 0.42,
       "radius": 0.14,
-      "targetPage": 5
+      "targetPage": 5,
+      "hint": {
+       "zh-Hans": "点一点大伞菇",
+       "zh-Hant": "點一點大傘菇",
+       "en": "Tap the umbrella mushroom",
+       "ja": "傘キノコをタップ",
+       "ko": "우산버섯을 눌러요"
+      }
      }
     },
     {
@@ -7887,7 +8258,14 @@
       "x": 0.45,
       "y": 0.3,
       "radius": 0.14,
-      "targetPage": 6
+      "targetPage": 6,
+      "hint": {
+       "zh-Hans": "点一点雨幕瀑布",
+       "zh-Hant": "點一點雨幕瀑布",
+       "en": "Tap the rain waterfall",
+       "ja": "雨の滝をタップ",
+       "ko": "비 폭포를 눌러요"
+      }
      }
     },
     {
@@ -7906,7 +8284,14 @@
       "x": 0.4,
       "y": 0.42,
       "radius": 0.14,
-      "targetPage": 7
+      "targetPage": 7,
+      "hint": {
+       "zh-Hans": "点一点发光的窗",
+       "zh-Hant": "點一點發光的窗",
+       "en": "Tap the glowing window",
+       "ja": "光る窓をタップ",
+       "ko": "빛나는 창을 눌러요"
+      }
      }
     },
     {
@@ -7925,7 +8310,14 @@
       "x": 0.88,
       "y": 0.68,
       "radius": 0.14,
-      "targetPage": 8
+      "targetPage": 8,
+      "hint": {
+       "zh-Hans": "点一点风车岛",
+       "zh-Hant": "點一點風車島",
+       "en": "Tap Windmill Isle",
+       "ja": "風車島をタップ",
+       "ko": "풍차섬을 눌러요"
+      }
      }
     },
     {
@@ -7944,7 +8336,14 @@
       "x": 0.36,
       "y": 0.32,
       "radius": 0.14,
-      "targetPage": 9
+      "targetPage": 9,
+      "hint": {
+       "zh-Hans": "点一点大风车",
+       "zh-Hant": "點一點大風車",
+       "en": "Tap the big windmill",
+       "ja": "大きな風車をタップ",
+       "ko": "큰 풍차를 눌러요"
+      }
      }
     },
     {
@@ -7963,7 +8362,14 @@
       "x": 0.48,
       "y": 0.38,
       "radius": 0.14,
-      "targetPage": 10
+      "targetPage": 10,
+      "hint": {
+       "zh-Hans": "点最大的布灯笼",
+       "zh-Hant": "點最大的布燈籠",
+       "en": "Tap the biggest lantern",
+       "ja": "一番大きな提灯へ",
+       "ko": "가장 큰 등불을 눌러요"
+      }
      }
     },
     {
@@ -7982,7 +8388,14 @@
       "x": 0.5,
       "y": 0.58,
       "radius": 0.14,
-      "targetPage": 11
+      "targetPage": 11,
+      "hint": {
+       "zh-Hans": "点一点发光石井",
+       "zh-Hant": "點一點發光石井",
+       "en": "Tap the glowing well",
+       "ja": "光る井戸をタップ",
+       "ko": "빛나는 우물을 눌러요"
+      }
      }
     },
     {
@@ -8001,7 +8414,14 @@
       "x": 0.55,
       "y": 0.68,
       "radius": 0.14,
-      "targetPage": -1
+      "targetPage": -1,
+      "hint": {
+       "zh-Hans": "点升起的音符",
+       "zh-Hant": "點升起的音符",
+       "en": "Tap the rising notes",
+       "ja": "浮かぶ音符をタップ",
+       "ko": "떠오르는 음표를 눌러요"
+      }
      }
     }
    ]

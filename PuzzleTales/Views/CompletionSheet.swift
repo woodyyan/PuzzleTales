@@ -622,33 +622,36 @@ private struct HotspotOverlay: View {
             y: rect.minY + rect.height * hotspot.y
         )
         let diameter = rect.width * hotspot.radius * 2
+        // Disc is smaller than the tap target: less background carried
+        // along, so the seam on busy pages is far less visible.
+        let disc = diameter * 0.85
         ZStack {
             // Ground shadow: shrinks and lightens as the object rises,
             // which is what sells the height.
             Ellipse()
                 .fill(Color.black.opacity(pulse ? 0.16 : 0.28))
-                .frame(width: diameter * 0.74, height: diameter * 0.2)
+                .frame(width: disc * 0.74, height: disc * 0.2)
                 .blur(radius: 7)
                 .scaleEffect(pulse ? 0.88 : 1)
-                .offset(y: diameter * 0.52)
+                .offset(y: disc * 0.52)
                 .opacity(lifted ? 1 : 0)
             // Warm halo behind the floating object.
             Circle()
                 .fill(RadialGradient(
                     colors: [Color(red: 1, green: 0.9, blue: 0.6).opacity(0.5), .clear],
-                    center: .center, startRadius: 0, endRadius: diameter * 0.72))
-                .frame(width: diameter * 1.44, height: diameter * 1.44)
+                    center: .center, startRadius: 0, endRadius: disc * 0.72))
+                .frame(width: disc * 1.5, height: disc * 1.5)
+                .scaleEffect(lifted ? (pulse ? 1.09 : 1.05) : 1)
+                .offset(y: lifted ? (pulse ? -9 : -5) : 0)
                 .opacity(lifted ? 1 : 0)
-            floatingObject(diameter: diameter)
-            // Thin invitation ring, kept subtle now that the object itself
-            // carries the affordance.
-            Circle()
-                .stroke(Color(red: 1, green: 0.85, blue: 0.45).opacity(0.9), lineWidth: 2)
-                .frame(width: diameter, height: diameter)
-                .scaleEffect(pulse ? 1.22 : 1.02)
-                .opacity(pulse ? 0.25 : 0.7)
+            floatingObject(diameter: disc)
+            // No separate invitation ring: it pulsed on its own centre
+            // and read as misaligned with the bobbing disc. The gold rim
+            // on the disc itself breathes instead.
             if let hint = hotspot.hint {
                 Text(verbatim: hint)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(Color(red: 0.23, green: 0.16, blue: 0.07))
                     .padding(.horizontal, 13)
@@ -658,7 +661,7 @@ private struct HotspotOverlay: View {
                         Capsule().stroke(Color(red: 0.85, green: 0.62, blue: 0.25).opacity(0.55), lineWidth: 1)
                     )
                     .shadow(color: .black.opacity(0.18), radius: 6, x: 0, y: 2)
-                    .offset(y: diameter / 2 + 26)
+                    .offset(y: disc / 2 + 24)
             }
         }
         .position(center)
@@ -711,8 +714,8 @@ private struct HotspotOverlay: View {
             .mask {
                 RadialGradient(
                     stops: [
-                        .init(color: .white, location: 0.78),
-                        .init(color: .white.opacity(0.55), location: 0.92),
+                        .init(color: .white, location: 0.6),
+                        .init(color: .white.opacity(0.5), location: 0.85),
                         .init(color: .clear, location: 1)
                     ],
                     center: .center,
@@ -725,19 +728,19 @@ private struct HotspotOverlay: View {
                     .stroke(
                         LinearGradient(
                             colors: [
-                                Color.white.opacity(0.75),
-                                Color(red: 1, green: 0.85, blue: 0.45).opacity(0.55),
+                                Color(red: 1, green: 0.88, blue: 0.5).opacity(pulse ? 0.95 : 0.55),
+                                Color(red: 1, green: 0.8, blue: 0.35).opacity(pulse ? 0.8 : 0.4),
                                 Color.white.opacity(0.1)
                             ],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         ),
-                        lineWidth: 1.5
+                        lineWidth: 2
                     )
                     .padding(1)
             }
-            .scaleEffect(lifted ? (pulse ? 1.13 : 1.08) : 1)
-            .offset(y: lifted ? (pulse ? -11 : -6) : 0)
+            .scaleEffect(lifted ? (pulse ? 1.09 : 1.05) : 1)
+            .offset(y: lifted ? (pulse ? -9 : -5) : 0)
             .shadow(color: .black.opacity(0.3), radius: pulse ? 16 : 10, x: 0, y: pulse ? 14 : 9)
         }
     }
