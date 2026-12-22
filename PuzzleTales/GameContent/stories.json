@@ -3695,18 +3695,18 @@
   {
    "id": "whale",
    "title": {
-    "en": "The Girl and the Rainbow Whale",
-    "zh-Hans": "小女孩与彩虹鲸",
-    "zh-Hant": "小女孩與彩虹鯨",
-    "ja": "少女と虹のクジラ",
-    "ko": "소녀와 무지개 고래"
+    "zh-Hans": "奶奶的海与鲸鱼的歌",
+    "zh-Hant": "奶奶的海與鯨魚的歌",
+    "en": "Grandma's Sea and the Whale's Song",
+    "ja": "おばあちゃんの海とクジラの歌",
+    "ko": "할머니의 바다와 고래의 노래"
    },
    "subtitle": {
-    "en": "A shy whale, an old fishing net, and a thank-you many years in the making.",
-    "zh-Hans": "一头害羞的小鲸鱼、一张旧渔网，和一份迟到多年的报恩。",
-    "zh-Hant": "一頭害羞的小鯨魚、一張舊漁網，和一份遲到多年的報恩。",
-    "ja": "恥ずかしがり屋のクジラと古い漁網、そして何年もかけて届いたありがとうの物語です。",
-    "ko": "수줍은 고래와 오래된 어망, 그리고 몇 년 만에 전해진 고마움의 이야기예요."
+    "zh-Hans": "奶奶再也听不见海浪声，直到多年前的那头鲸鱼回来唱歌。",
+    "zh-Hant": "奶奶再也聽不見海浪聲，直到多年前的那頭鯨魚回來唱歌。",
+    "en": "Grandma can no longer hear the waves, until the whale from long ago returns to sing.",
+    "ja": "波の音が聞こえなくなったおばあちゃんのもとへ、昔のクジラが歌いに戻ってきます。",
+    "ko": "파도 소리가 들리지 않게 된 할머니에게, 오래전 그 고래가 노래하러 돌아와요."
    },
    "coverImage": "GameContent/Images/whale/p01.webp",
    "pages": [
@@ -3716,11 +3716,24 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "In a seaside fishing village, Marina helps Grandpa haul in the nets and spots a rainbow spout rising far out at sea.",
-      "zh-Hans": "海边渔村，小浪在码头帮爷爷收渔网，远远看见海面升起一道彩虹水柱。",
-      "zh-Hant": "海邊漁村，小浪在碼頭幫爺爺收漁網，遠遠看見海面升起一道彩虹水柱。",
-      "ja": "海辺の漁村で、マリーナはおじいちゃんの網揚げを手伝いながら、遠くの海に虹色の潮吹きが上がるのを見つけます。",
-      "ko": "바닷가 어촌에서 마리나는 할아버지가 그물 걷는 것을 도우며 먼바다에 무지갯빛 물줄기가 솟는 것을 봐요."
+      "zh-Hans": "济州海岸的清晨，小浪陪奶奶在玄武岩边收海带，远海升起一道彩虹水柱。",
+      "zh-Hant": "濟州海岸的清晨，小浪陪奶奶在玄武岩邊收海帶，遠海升起一道彩虹水柱。",
+      "en": "On a Jeju morning, Marina gathers seaweed with Grandma on the basalt rocks as a rainbow spout rises far out at sea.",
+      "ja": "済州の朝、マリーナはおばあちゃんと玄武岩の上でワカメを集め、遠くの海に虹色の潮吹きが上がります。",
+      "ko": "제주의 아침, 마리나는 할머니와 현무암 위에서 미역을 모으고 먼바다에 무지갯빛 물줄기가 솟아요."
+     },
+     "hotspot": {
+      "x": 0.68,
+      "y": 0.3,
+      "radius": 0.15,
+      "targetPage": 1,
+      "hint": {
+       "zh-Hans": "点一点远海的水柱",
+       "zh-Hant": "點一點遠海的水柱",
+       "en": "Tap the spout far out at sea",
+       "ja": "遠くの潮吹きをタップしてね",
+       "ko": "먼바다의 물줄기를 눌러 보세요"
+      }
      }
     },
     {
@@ -3729,11 +3742,24 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "The next day she returns to the pier and finds a little whale spouting rainbows. It sees her and shyly dives.",
-      "zh-Hans": "第二天她又去了码头，发现是一头小鲸鱼在喷彩虹，它看到她就害羞地潜下水面。",
-      "zh-Hant": "第二天她又去了碼頭，發現是一頭小鯨魚在噴彩虹，它看到她就害羞地潛下水面。",
-      "ja": "翌日マリーナが桟橋へ戻ると、虹を吹く小さなクジラがいて、彼女を見ると恥ずかしそうに潜ってしまいます。",
-      "ko": "다음 날 마리나가 부두로 돌아가자 무지개를 뿜는 작은 고래가 있었고, 그녀를 보자 수줍게 물속으로 숨어요."
+      "zh-Hans": "小浪跑到礁石边，一头小鲸鱼探出头，尾巴上有个星形的斑点，它害羞地沉了下去。",
+      "zh-Hant": "小浪跑到礁石邊，一頭小鯨魚探出頭，尾巴上有個星形的斑點，它害羞地沉了下去。",
+      "en": "Marina runs to the rocks. A baby whale peeks out, a star-shaped spot on its tail, then shyly sinks away.",
+      "ja": "マリーナが岩場へ走ると、尾に星形の斑点がある小さなクジラが顔を出し、恥ずかしそうに沈んでいきました。",
+      "ko": "마리나가 바위 쪽으로 달려가자 꼬리에 별 모양 점이 있는 아기 고래가 얼굴을 내밀고 수줍게 가라앉았어요."
+     },
+     "hotspot": {
+      "x": 0.68,
+      "y": 0.48,
+      "radius": 0.15,
+      "targetPage": 2,
+      "hint": {
+       "zh-Hans": "点一点尾巴上的星星",
+       "zh-Hant": "點一點尾巴上的星星",
+       "en": "Tap the star on its tail",
+       "ja": "尾の星をタップしてね",
+       "ko": "꼬리의 별을 눌러 보세요"
+      }
      }
     },
     {
@@ -3742,11 +3768,17 @@
      "maxColumns": 7,
      "maxRows": 8,
      "caption": {
-      "en": "Marina visits every day with little shells, and slowly the whale dares to come closer.",
-      "zh-Hans": "小浪每天都来看它，给它带小贝壳，鲸鱼终于慢慢敢靠近她。",
-      "zh-Hant": "小浪每天都來看它，給它帶小貝殼，鯨魚終於慢慢敢靠近她。",
-      "ja": "マリーナは小さな貝殻を持って毎日通い、クジラは少しずつ近づけるようになります。",
-      "ko": "마리나는 작은 조개껍데기를 들고 매일 찾아가고 고래는 조금씩 가까이 다가올 수 있게 돼요."
+      "zh-Hans": "回到家，奶奶打开旧木箱，拿出一张泛黄的照片：年轻的奶奶和一头小鲸鱼。",
+      "zh-Hant": "回到家，奶奶打開舊木箱，拿出一張泛黃的照片：年輕的奶奶和一頭小鯨魚。",
+      "en": "At home Grandma opens an old wooden box and takes out a faded photo: young Grandma beside a baby whale.",
+      "ja": "家に戻ると、おばあちゃんは古い木箱を開け、若い頃のおばあちゃんと小さなクジラが写った色あせた写真を取り出しました。",
+      "ko": "집에 돌아오자 할머니는 낡은 나무 상자를 열고 젊은 시절 할머니와 아기 고래가 찍힌 바랜 사진을 꺼냈어요."
+     },
+     "hotspot": {
+      "x": 0.62,
+      "y": 0.58,
+      "radius": 0.16,
+      "targetPage": 3
      }
     },
     {
@@ -3755,11 +3787,17 @@
      "maxColumns": 7,
      "maxRows": 8,
      "caption": {
-      "en": "Then one day the fishermen say they will catch the \"rainbow whale,\" claiming it hides treasure in its belly.",
-      "zh-Hans": "可有一天，渔民们说要抓走这头「彩虹鲸」，说它肚子里藏着宝藏。",
-      "zh-Hant": "可有一天，漁民們說要抓走這頭「彩虹鯨」，說它肚子裡藏著寶藏。",
-      "ja": "ところがある日、漁師たちがお腹に宝物を隠していると言って「虹のクジラ」を捕まえると言い出します。",
-      "ko": "그런데 어느 날 어부들이 배 속에 보물이 숨었다며 “무지개 고래”를 잡겠다고 말해요."
+      "zh-Hans": "奶奶说，那年暴风雨夜，她把搁浅的小鲸鱼推回了海里，尾巴上就有那个星形斑点。",
+      "zh-Hant": "奶奶說，那年暴風雨夜，她把擱淺的小鯨魚推回了海裡，尾巴上就有那個星形斑點。",
+      "en": "Grandma says that on a stormy night long ago, she pushed a stranded baby whale back to sea. Its tail bore that star.",
+      "ja": "おばあちゃんは言いました。嵐の夜、打ち上げられた小さなクジラを海へ押し戻したこと、その尾に星形の斑点があったことを。",
+      "ko": "할머니는 말했어요. 폭풍우 치던 밤, 해변에 밀려온 아기 고래를 바다로 밀어 넣었고 그 꼬리에 별 모양 점이 있었다고요."
+     },
+     "hotspot": {
+      "x": 0.72,
+      "y": 0.62,
+      "radius": 0.16,
+      "targetPage": 4
      }
     },
     {
@@ -3768,11 +3806,17 @@
      "maxColumns": 7,
      "maxRows": 9,
      "caption": {
-      "en": "Marina is frantic. She spreads her arms in front of the pier and refuses to let the boats go out.",
-      "zh-Hans": "小浪急坏了，张开手臂挡在码头前，说什么也不让船出海。",
-      "zh-Hant": "小浪急壞了，張開手臂擋在碼頭前，說什麼也不讓船出海。",
-      "ja": "マリーナは大慌てで桟橋の前に両腕を広げ、船を出させまいとします。",
-      "ko": "마리나는 깜짝 놀라 부두 앞에 두 팔을 벌리고 배가 나가지 못하게 막아요."
+      "zh-Hans": "如今奶奶老了，耳朵再也听不见海浪声。她望着海，轻轻叹了口气。",
+      "zh-Hant": "如今奶奶老了，耳朵再也聽不見海浪聲。她望著海，輕輕嘆了口氣。",
+      "en": "Now Grandma is old, and her ears can no longer hear the waves. She gazes at the sea and sighs softly.",
+      "ja": "今では年を取ったおばあちゃんの耳には、波の音がもう聞こえません。海を見つめて、小さくため息をつきました。",
+      "ko": "이제 할머니는 나이가 들어 파도 소리가 더 이상 들리지 않아요. 바다를 바라보며 작게 한숨을 쉬었어요."
+     },
+     "hotspot": {
+      "x": 0.72,
+      "y": 0.72,
+      "radius": 0.15,
+      "targetPage": 5
      }
     },
     {
@@ -3781,11 +3825,17 @@
      "maxColumns": 7,
      "maxRows": 9,
      "caption": {
-      "en": "That night, Marina sneaks back to the pier. The whale is circling anxiously, an old fishing net pulled tight around its neck.",
-      "zh-Hans": "夜里，小浪偷偷跑回码头，鲸鱼正焦急地绕圈——它的脖子上紧紧勒着一圈旧渔网。",
-      "zh-Hant": "夜裡，小浪偷偷跑回碼頭，鯨魚正焦急地繞圈——它的脖子上緊緊勒著一圈舊漁網。",
-      "ja": "その夜マリーナがこっそり桟橋へ戻ると、クジラは不安そうに円を描き、首には古い漁網がきつく巻きついています。",
-      "ko": "그날 밤 마리나가 몰래 부두로 돌아가자 고래는 불안하게 빙빙 돌고 목에는 오래된 어망이 꽉 감겨 있어요."
+      "zh-Hans": "小浪拿起奶奶的旧海螺，站在礁石上吹了起来，学着鲸鱼的叫声。",
+      "zh-Hant": "小浪拿起奶奶的舊海螺，站在礁石上吹了起來，學著鯨魚的叫聲。",
+      "en": "Marina takes Grandma's old conch, stands on the rocks, and blows, imitating a whale's call.",
+      "ja": "マリーナはおばあちゃんの古いほら貝を手に岩場に立ち、クジラの声をまねて吹きました。",
+      "ko": "마리나는 할머니의 낡은 소라를 들고 바위 위에 서서 고래 소리를 흉내 내며 불었어요."
+     },
+     "hotspot": {
+      "x": 0.45,
+      "y": 0.52,
+      "radius": 0.14,
+      "targetPage": 6
      }
     },
     {
@@ -3794,11 +3844,17 @@
      "maxColumns": 8,
      "maxRows": 10,
      "caption": {
-      "en": "Looking closer, Marina sees the net is one Grandpa knitted when he was young. Grandpa once saved it, and the whale came back to repay him.",
-      "zh-Hans": "小浪仔细一看，那渔网是爷爷年轻时织的——原来爷爷救过它，鲸鱼是来报恩的。",
-      "zh-Hant": "小浪仔細一看，那漁網是爺爺年輕時織的——原來爺爺救過它，鯨魚是來報恩的。",
-      "ja": "よく見ると、その網はおじいちゃんが若い頃に編んだもので、おじいちゃんに助けられたクジラが恩返しに戻ってきたのだと分かります。",
-      "ko": "자세히 보니 그 그물은 할아버지가 젊을 때 짠 것이었고, 할아버지에게 도움을 받은 고래가 은혜를 갚으러 돌아온 것임을 알게 돼요."
+      "zh-Hans": "吹了一天又一天。夕阳下，小浪累得在礁石上睡着了，海螺滑落在身旁。",
+      "zh-Hant": "吹了一天又一天。夕陽下，小浪累得在礁石上睡著了，海螺滑落在身旁。",
+      "en": "She blows day after day. At sunset she falls asleep on the rocks, the conch slipped beside her.",
+      "ja": "何日も吹き続け、夕日の下でマリーナは岩の上で眠ってしまい、ほら貝が傍らに転がっていました。",
+      "ko": "며칠을 불던 마리나는 노을 아래 바위 위에서 잠이 들었고, 소라는 곁에 떨어져 있었어요."
+     },
+     "hotspot": {
+      "x": 0.62,
+      "y": 0.72,
+      "radius": 0.15,
+      "targetPage": 7
      }
     },
     {
@@ -3807,24 +3863,36 @@
      "maxColumns": 8,
      "maxRows": 10,
      "caption": {
-      "en": "Marina fetches Grandpa, and together they wade in and gently free the whale from the net it has carried for years.",
-      "zh-Hans": "小浪喊来爷爷，两人一起下水，小心地帮鲸鱼解开缠了很多年的旧渔网。",
-      "zh-Hant": "小浪喊來爺爺，兩人一起下水，小心地幫鯨魚解開纏了很多年的舊漁網。",
-      "ja": "マリーナはおじいちゃんを呼び、二人で水に入って、何年もクジラが背負ってきた網をそっとほどきます。",
-      "ko": "마리나는 할아버지를 불러오고 두 사람은 물에 들어가 몇 년 동안 고래가 지고 있던 그물을 살며시 풀어 줘요."
+      "zh-Hans": "夜里，海面泛起蓝色的荧光。一头大鲸鱼缓缓浮现，尾巴上的星形斑点亮了起来。",
+      "zh-Hant": "夜裡，海面泛起藍色的螢光。一頭大鯨魚緩緩浮現，尾巴上的星形斑點亮了起來。",
+      "en": "At night the sea glows blue with plankton light. A great whale rises slowly, the star on its tail shining.",
+      "ja": "夜、海面が青く光り、大きなクジラがゆっくり浮かび上がって、尾の星形の斑点が輝きました。",
+      "ko": "밤이 되자 바다가 파랗게 빛나고, 커다란 고래가 천천히 떠올라 꼬리의 별 모양 점이 빛났어요."
+     },
+     "hotspot": {
+      "x": 0.72,
+      "y": 0.45,
+      "radius": 0.16,
+      "targetPage": 8
      }
     },
     {
      "id": "whale-09",
      "imageName": "GameContent/Images/whale/p09.webp",
      "maxColumns": 8,
-     "maxRows": 11,
+     "maxRows": 10,
      "caption": {
-      "en": "The moment the net comes loose, the whale sprays a huge, brilliant rainbow that the whole village can see.",
-      "zh-Hans": "渔网解开的瞬间，鲸鱼喷出一道又大又亮的彩虹，整个渔村都看见了。",
-      "zh-Hant": "漁網解開的瞬間，鯨魚噴出一道又大又亮的彩虹，整個漁村都看見了。",
-      "ja": "網がほどけた瞬間、クジラは村中が見えるほど大きく鮮やかな虹を吹き上げます。",
-      "ko": "그물이 풀리는 순간 고래는 온 마을이 볼 수 있을 만큼 크고 선명한 무지개를 뿜어 올려요."
+      "zh-Hans": "鲸鱼在月光下唱起歌来，歌声化作金色的光带，飘向岸边的村子。",
+      "zh-Hant": "鯨魚在月光下唱起歌來，歌聲化作金色的光帶，飄向岸邊的村子。",
+      "en": "The whale sings under the moonlight, and its song becomes a golden ribbon drifting toward the village.",
+      "ja": "クジラは月明かりの下で歌い、その歌声は金色の光の帯になって岸の村へ漂っていきました。",
+      "ko": "고래는 달빛 아래서 노래했고, 그 노랫소리는 황금빛 빛줄기가 되어 바닷가 마을로 흘러갔어요."
+     },
+     "hotspot": {
+      "x": 0.55,
+      "y": 0.72,
+      "radius": 0.16,
+      "targetPage": 9
      }
     },
     {
@@ -3833,37 +3901,55 @@
      "maxColumns": 8,
      "maxRows": 11,
      "caption": {
-      "en": "The fishermen understand: there's no treasure, only a grateful whale. Everyone runs to the pier to see it.",
-      "zh-Hans": "渔民们明白了：不是宝藏，是报恩的鲸鱼，大家都跑到码头来看它。",
-      "zh-Hant": "漁民們明白了：不是寶藏，是報恩的鯨魚，大家都跑到碼頭來看它。",
-      "ja": "漁師たちは、宝物ではなく感謝するクジラだったと分かり、みんな桟橋へ見に走ります。",
-      "ko": "어부들은 보물이 아니라 고마워하는 고래였다는 것을 알고 모두 부두로 보러 달려가요."
+      "zh-Hans": "金色的光点飘进窗户。奶奶在睡梦中听见了歌声，睁开眼睛，眼角闪着泪光。",
+      "zh-Hant": "金色的光點飄進窗戶。奶奶在睡夢中聽見了歌聲，睜開眼睛，眼角閃著淚光。",
+      "en": "Golden motes drift through the window. In her sleep Grandma hears the song; she opens her eyes, tears shining.",
+      "ja": "金色の光が窓から入り、眠っていたおばあちゃんは歌声を聞いて目を開け、目元に涙が光りました。",
+      "ko": "황금빛 빛이 창문으로 들어오고, 잠들어 있던 할머니는 노랫소리를 듣고 눈을 떴으며 눈가에 눈물이 빛났어요."
+     },
+     "hotspot": {
+      "x": 0.42,
+      "y": 0.68,
+      "radius": 0.15,
+      "targetPage": 10
      }
     },
     {
      "id": "whale-11",
      "imageName": "GameContent/Images/whale/p11.webp",
      "maxColumns": 8,
-     "maxRows": 12,
+     "maxRows": 11,
      "caption": {
-      "en": "The rainbow whale carries all the village children out to sea to watch the sunrise. The children cheer and clap.",
-      "zh-Hans": "彩虹鲸驮着全村孩子游向大海深处，看海上日出，孩子们欢呼着拍手。",
-      "zh-Hant": "彩虹鯨馱著全村孩子游向大海深處，看海上日出，孩子們歡呼著拍手。",
-      "ja": "虹のクジラは村の子どもたちみんなを背に乗せて海へ出て日の出を見せ、子どもたちは歓声を上げて拍手します。",
-      "ko": "무지개 고래는 마을 아이들을 모두 등에 태우고 바다로 나가 해돋이를 보여 주고 아이들은 환호하며 박수를 쳐요."
+      "zh-Hans": "月光海边，奶奶牵着小浪的手，和大鲸鱼静静对望。鲸鱼喷出的水雾架起一道月虹。",
+      "zh-Hant": "月光海邊，奶奶牽著小浪的手，和大鯨魚靜靜對望。鯨魚噴出的水霧架起一道月虹。",
+      "en": "By the moonlit sea, Grandma holds Marina's hand and gazes at the great whale. Its spray arcs into a moonbow.",
+      "ja": "月明かりの海辺で、おばあちゃんはマリーナの手を握り、大きなクジラと静かに見つめ合いました。潮吹きが月の虹をかけました。",
+      "ko": "달빛 바닷가에서 할머니는 마리나의 손을 잡고 커다란 고래와 조용히 마주 보았어요. 물줄기가 달무지개를 만들었어요."
+     },
+     "hotspot": {
+      "x": 0.62,
+      "y": 0.52,
+      "radius": 0.16,
+      "targetPage": 11
      }
     },
     {
      "id": "whale-12",
      "imageName": "GameContent/Images/whale/p12.webp",
-     "maxColumns": 9,
+     "maxColumns": 8,
      "maxRows": 12,
      "caption": {
-      "en": "From then on, the village holds a whale festival. Every summer the rainbow whale returns, and Marina waves from the pier.",
-      "zh-Hans": "从此海边有了鲸鱼节，每年夏天彩虹鲸都会回来，小浪站在码头上朝它挥手。",
-      "zh-Hant": "從此海邊有了鯨魚節，每年夏天彩虹鯨都會回來，小浪站在碼頭上朝它揮手。",
-      "ja": "それから村ではクジラ祭りが開かれ、毎年夏に虹のクジラが戻ってくると、マリーナは桟橋から手を振ります。",
-      "ko": "그 뒤로 마을에서는 고래 축제가 열리고 매년 여름 무지개 고래가 돌아오면 마리나는 부두에서 손을 흔들어요."
+      "zh-Hans": "黎明，奶奶把海螺挂在浮球上作纪念。大鲸鱼跃出海面，尾巴的星星在晨光里闪闪发亮。",
+      "zh-Hant": "黎明，奶奶把海螺掛在浮球上作紀念。大鯨魚躍出海面，尾巴的星星在晨光裡閃閃發亮。",
+      "en": "At dawn Grandma hangs the conch on a buoy as a keepsake. The whale leaps from the sea, the star on its tail sparkling in the morning light.",
+      "ja": "夜明け、おばあちゃんはほら貝を浮きに掛けて記念にしました。大きなクジラが海から跳び、尾の星が朝の光に輝きました。",
+      "ko": "새벽, 할머니는 소라를 부표에 걸어 기념으로 남겼어요. 커다란 고래가 바다에서 뛰어오르고 꼬리의 별이 아침 빛에 반짝였어요."
+     },
+     "hotspot": {
+      "x": 0.72,
+      "y": 0.42,
+      "radius": 0.16,
+      "targetPage": -1
      }
     }
    ]
