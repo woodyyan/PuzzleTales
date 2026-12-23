@@ -549,7 +549,24 @@ struct CompletionOverlay: View {
         withAnimation(.timingCurve(0.5, 0.0, 0.86, 0.56, duration: duration)) { dive = 1 }
         withAnimation(.easeIn(duration: 0.55).delay(duration - 0.55)) { diveFlash = 1 }
         DispatchQueue.main.asyncAfter(deadline: .now() + duration) {
-            if hotspot.targetPage >= 0 { onNextLevel() } else { onReadStory() }
+            if hotspot.targetPage >= 0 {
+                onNextLevel()
+            } else {
+                onReadStory()
+                // The finale opens the reader over this same completion
+                // page instead of swapping levels, so the dive state must
+                // be cleared behind the cover. Otherwise dismissing the
+                // reader returns to a flooded, untappable blank frame.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                    var transaction = Transaction()
+                    transaction.disablesAnimations = true
+                    withTransaction(transaction) {
+                        dive = 0
+                        diveFlash = 0
+                        isDiving = false
+                    }
+                }
+            }
         }
     }
 }
