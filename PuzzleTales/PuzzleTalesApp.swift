@@ -48,7 +48,9 @@ struct PuzzleTalesApp: App {
 
     @ViewBuilder private var rootView: some View {
 #if DEBUG
-        if let startIndex = debugEndgameIndex,
+        if let scene = debugScreenshotScene {
+            ScreenshotSceneView(scene: scene, imageStore: imageStore)
+        } else if let startIndex = debugEndgameIndex,
            let story = (try? StoryRepository().loadStories())?.first(where: { $0.id == "rooftopgarden" }),
            story.pages.indices.contains(startIndex) {
             NavigationStack {
@@ -88,6 +90,15 @@ struct PuzzleTalesApp: App {
               arguments.indices.contains(flag + 1) else { return nil }
         return Int(arguments[flag + 1])
     }
+
+    /// App Store screenshot automation (ScreenshotTests): one scene per launch,
+    /// e.g. `--screenshot-scene hotspot-underglow-03`. See ScreenshotScene.
+    private var debugScreenshotScene: String? {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let flag = arguments.firstIndex(of: "--screenshot-scene"),
+              arguments.indices.contains(flag + 1) else { return nil }
+        return arguments[flag + 1]
+    }
 #endif
 }
 
@@ -116,6 +127,147 @@ private struct DebugStoryReaderFixture: View {
         for page in story.pages.prefix(max(0, count)) {
             store.recordCompletion(levelID: page.id, stars: 1)
         }
+        return store
+    }
+}
+#endif
+
+#if DEBUG
+/// One App Store screenshot scene, launched via `--screenshot-scene <name>`
+/// by PuzzleTalesUITests/ScreenshotTests. Everything is seeded into an
+/// in-memory ProgressStore (defaults: nil) and a throwaway settings suite,
+/// so a screenshot run never reads or writes player saves or real settings.
+///
+/// The hotspot completion shot needs no special engine support: seeding the
+/// page as completed makes PuzzleViewModel open it in review mode
+/// (`presentCompletedPuzzle(reviewing: true)`), and CompletionOverlay then
+/// settles immediately with the glowing hotspot disc + hint capsule visible.
+private struct ScreenshotSceneView: View {
+    @StateObject private var progressStore: ProgressStore
+    @StateObject private var settingsStore: SettingsStore
+    let scene: String
+    let imageStore: StoryImageStore
+    private let stories: [Story]
+
+    init(scene: String, imageStore: StoryImageStore) {
+        self.scene = scene
+        self.imageStore = imageStore
+        let loaded = (try? StoryRepository().loadStories()) ?? []
+        self.stories = loaded
+        _progressStore = StateObject(wrappedValue: Self.makeProgress(scene: scene, stories: loaded))
+        _settingsStore = StateObject(wrappedValue: Self.makeSettings())
+    }
+
+    var body: some View {
+        Group {
+            switch scene {
+            case "detail-underglow":
+                detail(storyID: "underglow")
+            case "detail-balloon":
+                detail(storyID: "balloon")
+            case "detail-mill":
+                detail(storyID: "mill")
+            case "puzzle-underglow-05":
+                puzzle(storyID: "underglow", pageIndex: 4)
+            case "puzzle-summertrain-01":
+                puzzle(storyID: "summertrain", pageIndex: 0)
+            case "puzzle-cat-01":
+                puzzle(storyID: "cat", pageIndex: 0)
+            case "hotspot-underglow-03":
+                // Seeded complete below -> review-mode completion page with
+                // the floating hotspot disc and hint capsule.
+                puzzle(storyID: "underglow", pageIndex: 2)
+            case "reader-whale":
+                reader(storyID: "whale", pageIndex: 5)
+            case "reader-underglow":
+                reader(storyID: "underglow", pageIndex: 4)
+            default:
+                // "library" and anything unknown: the story library.
+                StoryLibraryView(imageStore: imageStore, progressStore: progressStore)
+            }
+        }
+        .environmentObject(progressStore)
+        .environmentObject(settingsStore)
+    }
+
+    @ViewBuilder private func detail(storyID: String) -> some View {
+        if let story = story(storyID) {
+            NavigationStack {
+                StoryDetailView(story: story, imageStore: imageStore)
+            }
+        }
+    }
+
+    @ViewBuilder private func puzzle(storyID: String, pageIndex: Int) -> some View {
+        if let story = story(storyID), story.pages.indices.contains(pageIndex) {
+            NavigationStack {
+                StoryPuzzleFlowView(story: story, startIndex: pageIndex, imageStore: imageStore)
+            }
+        }
+    }
+
+    @ViewBuilder private func reader(storyID: String, pageIndex: Int) -> some View {
+        if let story = story(storyID), story.pages.indices.contains(pageIndex) {
+            StoryReaderView(
+                story: story,
+                imageStore: imageStore,
+                progressStore: progressStore,
+                initialPageID: story.pages[pageIndex].id
+            ) { _ in }
+        }
+    }
+
+    private func story(_ id: String) -> Story? {
+        stories.first { $0.id == id }
+    }
+
+    /// Completed-page counts to seed per scene. Puzzle scenes seed the pages
+    /// before the target; the hotspot scene also seeds its target page.
+    private static func seedCounts(scene: String) -> [String: Int] {
+        switch scene {
+        case "library":
+            // Ongoing section on top (Continue + Explore badges), one
+            // completed story below the fold.
+            return ["underglow": 5, "balloon": 3, "cat": 2, "whale": 12]
+        case "detail-underglow": return ["underglow": 5]
+        case "detail-balloon": return ["balloon": 3]
+        case "detail-mill": return ["mill": 4]
+        case "puzzle-underglow-05": return ["underglow": 4]
+        case "hotspot-underglow-03": return ["underglow": 3]
+        case "reader-whale": return ["whale": 12]
+        case "reader-underglow": return ["underglow": 12]
+        default: return [:]
+        }
+    }
+
+    private static func makeProgress(scene: String, stories: [Story]) -> ProgressStore {
+        let store = ProgressStore(defaults: nil)
+        for (storyID, count) in seedCounts(scene: scene) {
+            guard let story = stories.first(where: { $0.id == storyID }) else { continue }
+            for (index, page) in story.pages.prefix(count).enumerated() {
+                if scene == "hotspot-underglow-03", index == count - 1 {
+                    // A believable finished run for the completion stats.
+                    store.recordResult(levelID: page.id, stars: 3, moves: 42, seconds: 186, bestCombo: 8)
+                    store.recordBestCombo(levelID: page.id, combo: 8)
+                } else {
+                    store.recordCompletion(levelID: page.id, stars: index % 3 == 1 ? 2 : 3)
+                }
+            }
+        }
+        return store
+    }
+
+    /// Silent, deterministic settings in a throwaway suite: no music or
+    /// sound during capture, default sort, automatic library layout.
+    private static func makeSettings() -> SettingsStore {
+        let defaults = UserDefaults(suiteName: "puzzle-tales.screenshot-fixture") ?? .standard
+        let store = SettingsStore(defaults: defaults)
+        store.musicEnabled = false
+        store.soundEnabled = false
+        store.hapticsEnabled = false
+        store.reduceMotion = false
+        store.librarySortMode = .default
+        store.libraryViewMode = .automatic
         return store
     }
 }
