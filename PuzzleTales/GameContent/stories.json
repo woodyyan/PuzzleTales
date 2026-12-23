@@ -1046,11 +1046,11 @@
     "ko": "지하 세계 대모험"
    },
    "subtitle": {
-    "en": "A little field mouse chases a rolling glowing gem into the underground world and discovers a hidden civilization.",
-    "zh-Hans": "小田鼠追着一颗滚落的发光宝石跌入地下，找到回家的路，也发现了一个惊人的地下文明。",
-    "zh-Hant": "小田鼠追著一顆滾落的發光寶石跌入地下，找到回家的路，也發現了一個驚人的地下文明。",
-    "ja": "小さな野ネズミが転がる光る宝石を追って地下世界へ迷い込み、隠れた文明に出会う物語です。",
-    "ko": "작은 들쥐가 굴러가는 빛나는 보석을 쫓아 지하 세계로 떨어져 숨겨진 문명을 발견하는 이야기예요."
+    "en": "Little field mouse Ali follows his grandfather's map through nine underground wonders to fetch a seed of light from the heart of the earth.",
+    "ja": "小さな野ネズミのアリが、おじいちゃんの地図を頼りに九つの地下の奇境を越え、地心の光の種を取りに行く物語です。",
+    "ko": "작은 들쥐 아리가 할아버지의 지도를 들고 아홉 개의 지하 기경을 건너 지구 중심의 빛의 씨앗을 가져오는 이야기예요.",
+    "zh-Hans": "小田鼠阿栗带着爷爷的地图，穿越九个地下奇境，去取地心的一颗光之种子。",
+    "zh-Hant": "小田鼠阿栗帶著爺爺的地圖，穿越九個地下奇境，去取地心的一顆光之種子。"
    },
    "coverImage": "GameContent/Images/underglow/p01.webp",
    "pages": [
@@ -1060,11 +1060,24 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "At dusk on a wheat-field slope, the little field mouse Ali chases a rolling glowing gem into a fissure beneath an old tree root.",
-      "zh-Hans": "黄昏的麦田坡上，小田鼠阿栗追着一颗滚落的发光宝石钻进老树根裂缝。",
-      "zh-Hant": "黃昏的麥田坡上，小田鼠阿栗追著一顆滾落的發光寶石鑽進老樹根裂縫。",
-      "ja": "夕暮れの麦畑の坂で、小さな野ネズミのアリは転がる光る宝石を追って、古い木の根もとの裂け目へ飛び込みます。",
-      "ko": "해 질 무렵 밀밭 언덕에서 작은 들쥐 아리는 굴러가는 빛나는 보석을 쫓아 오래된 나무뿌리 아래 틈으로 뛰어들어요."
+      "en": "At dusk in the wheat field, blue light glows from a crack beneath the giant old tree. Ali unrolls his grandfather's map — the crack is where the adventure begins.",
+      "ja": "夕暮れの麦畑、巨木の根もとの裂け目から青い光が漏れています。アリがおじいちゃんの地図を開くと、裂け目は冒険の出発点でした。",
+      "ko": "해 질 무렵 밀밭, 거대한 고목 뿌리 아래 틈에서 푸른 빛이 새어 나와요. 아리가 할아버지의 지도를 펼치니, 그 틈이 바로 모험의 시작점이었어요.",
+      "zh-Hans": "黄昏的麦田里，巨型老树根下的裂缝透出幽蓝光。阿栗展开爷爷的地图——裂缝正是探险的起点。",
+      "zh-Hant": "黃昏的麥田裡，巨型老樹根下的裂縫透出幽藍光。阿栗展開爺爺的地圖——裂縫正是探險的起點。"
+     },
+     "hotspot": {
+      "x": 0.58,
+      "y": 0.7,
+      "radius": 0.09,
+      "targetPage": 1,
+      "hint": {
+       "en": "Tap the blue glow",
+       "ja": "青い光をタップ",
+       "ko": "푸른 빛을 눌러요",
+       "zh-Hans": "点裂缝蓝光",
+       "zh-Hant": "點裂縫藍光"
+      }
      }
     },
     {
@@ -1073,11 +1086,24 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "Down a shaft of spiralling roots, Ali slides while hugging the gem and glimpses the underground crystal forest for the first time.",
-      "zh-Hans": "盘绕的树根竖井里，阿栗抱着宝石一路滑落，第一次望见地底的水晶森林。",
-      "zh-Hant": "盤繞的樹根豎井裡，阿栗抱著寶石一路滑落，第一次望見地底的水晶森林。",
-      "ja": "うねる根の縦穴を宝石を抱えて滑り落ちながら、アリは初めて地下の水晶の森を目にします。",
-      "ko": "얽힌 뿌리 구덩이를 보석을 안고 미끄러져 내려가며 아리는 처음으로 지하 수정 숲을 보게 돼요."
+      "en": "Ali slides down a vine into a bottomless shaft. Glowing minerals stud the walls like stars, and the entrance above shrinks to a single point of light.",
+      "ja": "アリは蔦を伝って底なしの縦穴を滑り降ります。岩壁には星のように光る鉱石が散らばり、頭上の入口は一つの星になりました。",
+      "ko": "아리는 덩굴을 타고 끝없는 수직 동굴을 미끄러져 내려가요. 바위벽에는 별처럼 빛나는 광석이 박혀 있고, 머리 위 입구는 하나의 별이 되었어요.",
+      "zh-Hans": "阿栗顺着藤蔓滑下无底竖井，岩壁上嵌满星点般的发光矿石，头顶的洞口缩成了一颗星。",
+      "zh-Hant": "阿栗順著藤蔓滑下無底豎井，岩壁上嵌滿星點般的發光礦石，頭頂的洞口縮成了一顆星。"
+     },
+     "hotspot": {
+      "x": 0.78,
+      "y": 0.28,
+      "radius": 0.09,
+      "targetPage": 2,
+      "hint": {
+       "en": "Tap the bright crystal",
+       "ja": "光る鉱石をタップ",
+       "ko": "빛나는 광석을 눌러요",
+       "zh-Hans": "点发光矿石",
+       "zh-Hant": "點發光礦石"
+      }
      }
     },
     {
@@ -1086,11 +1112,24 @@
      "maxColumns": 7,
      "maxRows": 8,
      "caption": {
-      "en": "In the crystal forest Ali lifts the gem to reveal a trail of light points among the crystal sprouts and decides to follow it.",
-      "zh-Hans": "水晶森林里，阿栗举起宝石照出晶芽间一串向前的光点，决定循着光找路。",
-      "zh-Hant": "水晶森林裡，阿栗舉起寶石照出晶芽間一串向前的光點，決定循著光找路。",
-      "ja": "水晶の森でアリが宝石を掲げると、水晶の芽の間に光の点の道が浮かび上がり、たどってみることにします。",
-      "ko": "수정 숲에서 아리가 보석을 들어 올리자 수정 싹 사이에 빛나는 점들의 길이 나타나고, 아리는 그 길을 따라가기로 해요."
+      "en": "Giant amethyst crystals tower like a forest. Ali is as tiny as a seed, his lamp light scattering into rainbows across the crystal faces.",
+      "ja": "巨大な紫水晶が森のようにそびえ、アリは種粒のように小さく見えます。ランプの光は晶面で虹に分かれました。",
+      "ko": "거대한 자수정이 숲처럼 솟아 있고, 아리는 씨앗처럼 작아 보여요. 램프 빛은 수정 면마다 무지개로 흩어졌어요.",
+      "zh-Hans": "巨型紫水晶如森林般耸立，阿栗渺小得像一粒种子，矿灯的光在晶面间折射成彩虹。",
+      "zh-Hant": "巨型紫水晶如森林般聳立，阿栗渺小得像一粒種子，礦燈的光在晶面間折射成彩虹。"
+     },
+     "hotspot": {
+      "x": 0.75,
+      "y": 0.15,
+      "radius": 0.09,
+      "targetPage": 3,
+      "hint": {
+       "en": "Tap the amethyst tip",
+       "ja": "紫水晶をタップ",
+       "ko": "자수정 끝을 눌러요",
+       "zh-Hans": "点紫水晶尖",
+       "zh-Hant": "點紫水晶尖"
+      }
      }
     },
     {
@@ -1099,11 +1138,24 @@
      "maxColumns": 7,
      "maxRows": 8,
      "caption": {
-      "en": "Before an underground waterfall, Ali shields the gem and leaps across a curtain of water on a chain of glowing mushrooms.",
-      "zh-Hans": "地下瀑布前，阿栗把宝石护在怀里，踩着一顶顶发光蘑菇跳过水帘。",
-      "zh-Hant": "地下瀑布前，阿栗把寶石護在懷裡，踩著一頂頂發光蘑菇跳過水簾。",
-      "ja": "地下の滝の前で、アリは宝石を胸に守りながら、光るキノコを渡って水のカーテンを飛び越えます。",
-      "ko": "지하 폭포 앞에서 아리는 보석을 가슴에 꼭 안고 빛나는 버섯들을 밟으며 물 커튼을 뛰어넘어요."
+      "en": "Glowing mushrooms tower higher than trees, spores drifting like snow. A little bat with a red scarf hangs beneath a cap. \"I'm Aye. Follow me.\"",
+      "ja": "光るキノコは木より高く、胞子が雪のように舞います。赤いマフラーの小さなコウモリが傘の下にぶら下がっていました。「ぼくはアイエ。ついてきて」",
+      "ko": "빛나는 버섯은 나무보다 크고, 포자가 눈처럼 흩날려요. 빨간 목도리를 맨 작은 박쥐가 버섯 갓 아래 거꾸로 매달려 있어요. \"나는 아예야. 따라와.\"",
+      "zh-Hans": "荧光蘑菇比树还高，孢子如雪飘落。一只系着红围巾的小蝙蝠倒挂在菌盖下：「我叫阿夜，跟我来。」",
+      "zh-Hant": "螢光蘑菇比樹還高，孢子如雪飄落。一隻繫著紅圍巾的小蝙蝠倒掛在菌蓋下：「我叫阿夜，跟我來。」"
+     },
+     "hotspot": {
+      "x": 0.59,
+      "y": 0.36,
+      "radius": 0.09,
+      "targetPage": 4,
+      "hint": {
+       "en": "Tap the red scarf",
+       "ja": "赤いマフラーをタップ",
+       "ko": "빨간 목도리를 눌러요",
+       "zh-Hans": "点红围巾",
+       "zh-Hant": "點紅圍巾"
+      }
      }
     },
     {
@@ -1112,11 +1164,24 @@
      "maxColumns": 7,
      "maxRows": 9,
      "caption": {
-      "en": "Amid the spore mist of a glowing mushroom field, Ali lifts a cap off a small crystal mason and meets an underground dweller for the first time.",
-      "zh-Hans": "发光蘑菇田的孢子雾里，阿栗掀开压住小晶匠的菌盖，第一次与地下居民对视。",
-      "zh-Hant": "發光蘑菇田的孢子霧裡，阿栗掀開壓住小晶匠的菌蓋，第一次與地下居民對視。",
-      "ja": "光るキノコ畑の胞子の霧の中で、アリは小さな水晶職人を覆う傘を持ち上げ、初めて地下の住人と目を合わせます。",
-      "ko": "빛나는 버섯밭 포자 안개 속에서 아리는 작은 수정 장인을 덮은 버섯 갓을 들어 올리고 처음으로 지하 주민과 눈을 마주쳐요."
+      "en": "On the boundless underground sea, glowing plankton shine like a river of stars. They cross on a giant lily pad as a whale-like glowing shadow glides beneath them.",
+      "ja": "果てしない地下の海では、光るプランクトンが星の川のようです。二人は巨大な睡蓮の葉に乗って渡り、水面下をクジラのような光る影が泳ぎ過ぎました。",
+      "ko": "끝없는 지하 바다에서는 빛나는 플랑크톤이 은하수 같아요. 둘은 거대한 수련 잎을 타고 건너고, 수면 아래로 고래 같은 빛나는 그림자가 지나갔어요.",
+      "zh-Hans": "无边的地下海上，荧光浮游生物如星河。他们乘一片巨型睡莲叶渡海，水面下有鲸鱼般的发光巨影游过。",
+      "zh-Hant": "無邊的地下海上，螢光浮游生物如星河。他們乘一片巨型睡蓮葉渡海，水面下有鯨魚般的發光巨影游過。"
+     },
+     "hotspot": {
+      "x": 0.48,
+      "y": 0.71,
+      "radius": 0.09,
+      "targetPage": 5,
+      "hint": {
+       "en": "Tap the glowing shadow",
+       "ja": "光る影をタップ",
+       "ko": "빛나는 그림자를 눌러요",
+       "zh-Hans": "点水下巨影",
+       "zh-Hant": "點水下巨影"
+      }
      }
     },
     {
@@ -1125,11 +1190,24 @@
      "maxColumns": 7,
      "maxRows": 9,
      "caption": {
-      "en": "After climbing the spiral crystal stair, Ali looks back at a layered city and waterwheels carved into a colossal rock wall.",
-      "zh-Hans": "攀上螺旋水晶阶后，阿栗回望见凿在巨大岩壁上的层叠城市与水车。",
-      "zh-Hant": "攀上螺旋水晶階後，阿栗回望見鑿在巨大岩壁上的層疊城市與水車。",
-      "ja": "らせん状の水晶の階段を登りきり、アリは巨大な岩壁に刻まれた重なり合う街と水車を振り返ります。",
-      "ko": "나선형 수정 계단을 다 오르고 아리는 거대한 바위벽에 새겨진 층층이 쌓인 도시와 물레방아를 돌아봐요."
+      "en": "Here gravity is upside down: the waterfall flows upward and stalagmites grow toward the sky. Ali walks hanging from the cavern \"ceiling.\"",
+      "ja": "ここでは重力が逆さまです。滝は上へ流れ、石筍は空へ伸びます。アリは洞窟の「天井」を逆さまに歩きました。",
+      "ko": "여기서는 중력이 거꾸로예요. 폭포는 위로 흐르고 석순은 하늘을 향해 자라요. 아리는 동굴의 '천장'을 거꾸로 걸었어요.",
+      "zh-Hans": "这里的重力反了过来：瀑布向上流，石笋长向天空。阿栗倒挂着走在洞窟的「天花板」上。",
+      "zh-Hant": "這裡的重力反了過來：瀑布向上流，石筍長向天空。阿栗倒掛著走在洞窟的「天花板」上。"
+     },
+     "hotspot": {
+      "x": 0.6,
+      "y": 0.48,
+      "radius": 0.09,
+      "targetPage": 6,
+      "hint": {
+       "en": "Tap the rising falls",
+       "ja": "逆流の滝をタップ",
+       "ko": "거꾸로 흐르는 폭포를 눌러요",
+       "zh-Hans": "点倒流瀑布",
+       "zh-Hant": "點倒流瀑布"
+      }
      }
     },
     {
@@ -1138,11 +1216,24 @@
      "maxColumns": 8,
      "maxRows": 10,
      "caption": {
-      "en": "On the plaza of the crystal lamp city, Ali raises the gem, a row of lamps lights up one by one, and the masons gather round.",
-      "zh-Hans": "晶灯城的灯廊广场上，阿栗举起宝石，一排晶灯依次亮起，晶匠们围拢过来。",
-      "zh-Hant": "晶燈城的燈廊廣場上，阿栗舉起寶石，一排晶燈依次亮起，晶匠們圍攏過來。",
-      "ja": "水晶ランプの街の広場でアリが宝石を掲げると、ランプが次々に灯り、水晶職人たちが集まってきます。",
-      "ko": "수정 등불 도시 광장에서 아리가 보석을 들어 올리자 등불이 차례로 켜지고 수정 장인들이 모여들어요."
+      "en": "In a forgotten underground stone city, a giant statue guards the gate, an emerald set in its eye. Holding his breath, Ali slips past its feet.",
+      "ja": "忘れられた地下の石の都では、巨大な石像が門を守り、その目にはエメラルドが嵌まっています。アリは息を潜めて石像の足もとを通り過ぎました。",
+      "ko": "잊힌 지하 석조 도시에서는 거대한 석상이 문을 지키고, 그 눈에는 에메랄드가 박혀 있어요. 아리는 숨을 죽이고 석상 발치를 지나갔어요.",
+      "zh-Hans": "被遗忘的地下石城里，巨型石像守着大门，眼睛嵌着绿宝石。阿栗屏住呼吸，从石像脚边走过。",
+      "zh-Hant": "被遺忘的地下石城裡，巨型石像守著大門，眼睛嵌著綠寶石。阿栗屏住呼吸，從石像腳邊走過。"
+     },
+     "hotspot": {
+      "x": 0.71,
+      "y": 0.17,
+      "radius": 0.09,
+      "targetPage": 7,
+      "hint": {
+       "en": "Tap the emerald eye",
+       "ja": "エメラルドの目をタップ",
+       "ko": "에메랄드 눈을 눌러요",
+       "zh-Hans": "点绿宝石眼",
+       "zh-Hant": "點綠寶石眼"
+      }
      }
     },
     {
@@ -1151,11 +1242,24 @@
      "maxColumns": 8,
      "maxRows": 10,
      "caption": {
-      "en": "As the ground shakes and the lamp gallery goes dark, Ali grabs a vine and climbs toward the sleeping ancient creature.",
-      "zh-Hans": "大地震动、灯廊熄灭，阿栗抓住藤蔓朝沉睡的远古巨兽攀去。",
-      "zh-Hant": "大地震動、燈廊熄滅，阿栗抓住藤蔓朝沉睡的遠古巨獸攀去。",
-      "ja": "地面が揺れてランプの回廊が暗くなる中、アリはつるをつかんで眠る古代の巨獣へ向かって登ります。",
-      "ko": "땅이 흔들리고 등불 복도가 어두워지자 아리는 덩굴을 잡고 잠든 고대 거수 쪽으로 올라가요."
+      "en": "A dark-red river of lava cuts across the cavern, sparks rising. Ali hops over cooled obsidian stones toward the arch on the far shore.",
+      "ja": "暗赤色の溶岩の川が洞窟を横切り、火花が舞い上がります。アリは冷えた黒曜石を跳び渡り、対岸のアーチへ向かいました。",
+      "ko": "짙붉은 용암 강이 동굴을 가로지르고 불꽃이 솟아올라요. 아리는 식은 흑요석을 징검다리 삼아 건너편 아치를 향해 뛰었어요.",
+      "zh-Hans": "暗红的熔岩河横贯洞窟，火星升腾。阿栗踩着冷却的黑曜石浮石，一步步跳向对岸的拱门。",
+      "zh-Hant": "暗紅的熔岩河橫貫洞窟，火星升騰。阿栗踩著冷卻的黑曜石浮石，一步步跳向對岸的拱門。"
+     },
+     "hotspot": {
+      "x": 0.42,
+      "y": 0.36,
+      "radius": 0.09,
+      "targetPage": 8,
+      "hint": {
+       "en": "Tap the obsidian arch",
+       "ja": "黒曜石のアーチをタップ",
+       "ko": "흑요석 아치를 눌러요",
+       "zh-Hans": "点黑曜石拱门",
+       "zh-Hant": "點黑曜石拱門"
+      }
      }
     },
     {
@@ -1164,11 +1268,24 @@
      "maxColumns": 8,
      "maxRows": 11,
      "caption": {
-      "en": "At the creature's chest, Ali sees the whole city resting on its back, the light core reduced to a dim fissure, and a row of empty homeward-light niches.",
-      "zh-Hans": "巨兽胸前，阿栗看清整座城建在它背上、光核只余暗淡的裂口，旁侧是一排空着的归途灯龛。",
-      "zh-Hant": "巨獸胸前，阿栗看清整座城建在牠背上、光核只餘暗淡的裂口，旁側是一排空著的歸途燈龕。",
-      "ja": "巨獣の胸の前でアリは、街全体がその背にあり、光の核はかすかな裂け目だけになり、帰り道の灯りのくぼみが空っぽなのを見ます。",
-      "ko": "거수의 가슴 앞에서 아리는 도시 전체가 그 등에 있고 빛의 핵은 희미한 틈만 남았으며 돌아가는 길 등불 자리가 비어 있는 것을 봐요."
+      "en": "Aurora-like ribbons of light hang from the cavern roof, turning the hall into a starry sky. Ali looks up, standing in a rain of light.",
+      "ja": "洞窟の天井からオーロラのような光の帯が垂れ、広間全体が星空のようです。アリは顔を上げ、光の雨の中に立ちました。",
+      "ko": "동굴 천장에서 오로라 같은 빛의 띠가 드리워져, 홀 전체가 별하늘 같아요. 아리는 고개를 들고 빛의 비 속에 서 있었어요.",
+      "zh-Hans": "洞顶垂下极光般的发光丝绦，整片洞厅如星空。阿栗仰起头，站在光的雨里。",
+      "zh-Hant": "洞頂垂下極光般的發光絲絛，整片洞廳如星空。阿栗仰起頭，站在光的雨裡。"
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.68,
+      "radius": 0.09,
+      "targetPage": 9,
+      "hint": {
+       "en": "Tap the light ribbon",
+       "ja": "光の帯をタップ",
+       "ko": "빛의 띠를 눌러요",
+       "zh-Hans": "点垂下的光丝",
+       "zh-Hant": "點垂下的光絲"
+      }
      }
     },
     {
@@ -1177,11 +1294,24 @@
      "maxColumns": 8,
      "maxRows": 11,
      "caption": {
-      "en": "Ali climbs into the light core and presses the gem into the fissure; warm light races along crystal veins to the city and the waterwheels turn again.",
-      "zh-Hans": "阿栗爬进光核，把宝石按进裂口，暖光沿晶脉奔向全城，水车重新转动。",
-      "zh-Hant": "阿栗爬進光核，把寶石按進裂口，暖光沿晶脈奔向全城，水車重新轉動。",
-      "ja": "アリは光の核へ登り、宝石を裂け目に押し込むと、温かい光が水晶の脈を伝って街へ走り、水車が再び回り始めます。",
-      "ko": "아리가 빛의 핵으로 올라가 보석을 틈에 눌러 넣자 따뜻한 빛이 수정 맥을 따라 도시로 달려가고 물레방아가 다시 돌아가요."
+      "en": "The skeleton of a giant ancient creature spans the canyon. Ali crosses along its spine, glowing flowers blooming between the bones.",
+      "ja": "巨大な古代生物の骨格が峡谷に架かっています。アリは背骨の橋を渡り、骨の隙間には光る小花が咲いていました。",
+      "ko": "거대한 고대 생물의 골격이 협곡을 가로질러요. 아리는 척추 다리를 건너고, 뼈 틈마다 빛나는 작은 꽃이 피어 있었어요.",
+      "zh-Hans": "巨型远古生物的骨架横跨峡谷。阿栗沿着脊椎骨桥走向对岸，骨缝间开满发光的小花。",
+      "zh-Hant": "巨型遠古生物的骨架橫跨峽谷。阿栗沿著脊椎骨橋走向對岸，骨縫間開滿發光的小花。"
+     },
+     "hotspot": {
+      "x": 0.89,
+      "y": 0.38,
+      "radius": 0.09,
+      "targetPage": 10,
+      "hint": {
+       "en": "Tap the glowing flower",
+       "ja": "光る花をタップ",
+       "ko": "빛나는 꽃을 눌러요",
+       "zh-Hans": "点发光小花",
+       "zh-Hant": "點發光小花"
+      }
      }
     },
     {
@@ -1190,11 +1320,24 @@
      "maxColumns": 8,
      "maxRows": 12,
      "caption": {
-      "en": "The creature opens its eye, the masons relight the gallery and raise a crystal staircase, and Ali turns to wave before starting home.",
-      "zh-Hans": "巨兽睁开眼，晶匠们点亮灯廊、升起水晶阶梯，阿栗回头挥手踏上归途。",
-      "zh-Hant": "巨獸睜開眼，晶匠們點亮燈廊、升起水晶階梯，阿栗回頭揮手踏上歸途。",
-      "ja": "巨獣が目を開け、水晶職人たちが回廊に灯をともして水晶の階段を上げると、アリは振り返って手を振り、帰り道へ踏み出します。",
-      "ko": "거수가 눈을 뜨고 수정 장인들이 복도에 불을 켜 수정 계단을 올리자 아리는 돌아서서 손을 흔들며 집으로 향해요."
+      "en": "Deep at the earth's heart, an orb of light like a small sun floats in the great hall. Seeds of light drift like dandelion fluff, and Ali reaches out and catches one.",
+      "ja": "地心の奥深く、小さな太陽のような光の球が広間の中央に浮かんでいます。光の種がタンポポの綿毛のように漂い、アリは前足を伸ばして一つ受け止めました。",
+      "ko": "지구 중심 깊은 곳, 작은 태양 같은 빛의 구체가 홀 한가운데 떠 있어요. 빛의 씨앗이 민들레 홀씨처럼 흩날리고, 아리는 앞발을 뻗어 하나를 받아냈어요.",
+      "zh-Hans": "地心深处，一颗小太阳般的光球悬浮在洞厅中央。光之种子如蒲公英飘散，阿栗伸出爪子，接住了一颗。",
+      "zh-Hant": "地心深處，一顆小太陽般的光球懸浮在洞廳中央。光之種子如蒲公英飄散，阿栗伸出爪子，接住了一顆。"
+     },
+     "hotspot": {
+      "x": 0.36,
+      "y": 0.68,
+      "radius": 0.09,
+      "targetPage": 11,
+      "hint": {
+       "en": "Tap the seed of light",
+       "ja": "光の種をタップ",
+       "ko": "빛의 씨앗을 눌러요",
+       "zh-Hans": "点光之种子",
+       "zh-Hant": "點光之種子"
+      }
      }
     },
     {
@@ -1203,11 +1346,24 @@
      "maxColumns": 9,
      "maxRows": 12,
      "caption": {
-      "en": "At dawn Ali climbs out of the root fissure into the wheat field with a tiny crystal pendant, and leaves one homeward light at the warmly glowing opening.",
-      "zh-Hans": "黎明，阿栗从树根裂缝钻出麦田，颈间多了一枚小晶体吊坠，把一颗归途灯留在透着暖光的洞口。",
-      "zh-Hant": "黎明，阿栗從樹根裂縫鑽出麥田，頸間多了一枚小晶體吊墜，把一顆歸途燈留在透著暖光的洞口。",
-      "ja": "夜明けにアリは小さな水晶のペンダントを下げて根の裂け目から麦畑へ出て、温かく光る入り口に帰り道の灯りをひとつ残します。",
-      "ko": "새벽에 아리는 작은 수정 펜던트를 목에 걸고 뿌리 틈에서 밀밭으로 나와 따뜻하게 빛나는 입구에 길잡이 등불 하나를 남겨요."
+      "en": "At dawn, Ali plants the seed beside the old tree roots, and a sprout breaks through the soil, glowing softly. Hanging from a branch, Aye yawns. \"This winter, the wheat field will have light too.\"",
+      "ja": "夜明け、アリは古木の根もとに種を植え、芽がほのかに光って土を破りました。枝にぶら下がったアイエがあくびをします。「冬、麦畑にも光があるね」",
+      "ko": "새벽, 아리는 고목 뿌리 곁에 씨앗을 심었고, 새싹이 은은히 빛나며 흙을 뚫고 나왔어요. 가지에 거꾸로 매달린 아예가 하품해요. \"겨울에도 밀밭에 빛이 있겠다.\"",
+      "zh-Hans": "黎明，阿栗把种子种在老树根旁，嫩芽顶着微光破土而出。阿夜倒挂枝头打了个哈欠：「冬天，麦田也有光了。」",
+      "zh-Hant": "黎明，阿栗把種子種在老樹根旁，嫩芽頂著微光破土而出。阿夜倒掛枝頭打了個哈欠：「冬天，麥田也有光了。」"
+     },
+     "hotspot": {
+      "x": 0.64,
+      "y": 0.82,
+      "radius": 0.09,
+      "targetPage": -1,
+      "hint": {
+       "en": "Tap the glowing sprout",
+       "ja": "光る芽をタップ",
+       "ko": "빛나는 새싹을 눌러요",
+       "zh-Hans": "点发光嫩芽",
+       "zh-Hant": "點發光嫩芽"
+      }
      }
     }
    ]
