@@ -6591,18 +6591,18 @@
   {
    "id": "balloon",
    "title": {
-    "en": "The Prairie Balloon Courier",
-    "zh-Hans": "草原热气球邮差",
-    "zh-Hant": "草原熱氣球郵差",
-    "ja": "草原の気球郵便屋さん",
-    "ko": "초원의 열기구 우체부"
+    "zh-Hans": "山丘小镇的热气球邮差",
+    "en": "The Balloon Post of Linden Hill",
+    "zh-Hant": "山丘小鎮的熱氣球郵差",
+    "ja": "リンデンの丘の気球郵便",
+    "ko": "린덴 언덕의 열기구 우체부"
    },
    "subtitle": {
-    "en": "One unaddressed letter leads a balloon courier back to a promise from long ago.",
-    "zh-Hans": "一封没写名字的信，带着热气球邮差找回多年前的约定。",
-    "zh-Hant": "一封沒寫名字的信，帶著熱氣球郵差找回多年前的約定。",
-    "ja": "宛名のない一通の手紙が、気球郵便屋さんを昔の約束へと導きます。",
-    "ko": "이름 없는 편지 한 통이 열기구 우체부를 오래전 약속으로 이끌어요."
+    "zh-Hans": "一封迟到十年的信，带着热气球邮差找回当年的约定。",
+    "en": "A letter ten years late leads the balloon courier back to an old promise.",
+    "zh-Hant": "一封遲到十年的信，帶著熱氣球郵差找回當年的約定。",
+    "ja": "十年遅れの手紙が、気球郵便屋さんを昔の約束へ導きます。",
+    "ko": "십 년 늦은 편지가 열기구 우체부를 오래전 약속으로 이끌어요."
    },
    "coverImage": "GameContent/Images/balloon/p01.webp",
    "pages": [
@@ -6612,11 +6612,24 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "On the prairie at dawn, Clover the balloon courier tucks the last letter, one with no name, into her canvas mailbag.",
-      "zh-Hans": "清晨的草原上，热气球邮差小满把最后一封没写名字的信装进帆布邮包。",
-      "zh-Hant": "清晨的草原上，熱氣球郵差小滿把最後一封沒寫名字的信裝進帆布郵包。",
-      "ja": "夜明けの草原で、気球郵便屋さんのクローバーは、宛名のない最後の手紙を帆布の郵便バッグにしまいました。",
-      "ko": "새벽 초원에서 열기구 우체부 클로버는 이름 없는 마지막 편지를 캔버스 우편 가방에 넣었어요."
+      "zh-Hans": "清晨，莉娜在小镇广场给热气球充气，今天是邮路恢复的第一天。邮包最上面，躺着一封泛黄的信。",
+      "en": "At dawn, Lina inflates her balloon in the town square. The balloon post returns today, and a yellowed letter lies atop her mailbag.",
+      "zh-Hant": "清晨，莉娜在小鎮廣場給熱氣球充氣，今天是郵路恢復的第一天。郵包最上面，躺著一封泛黃的信。",
+      "ja": "夜明け、リーナは広場で気球に空気を入れました。今日は気球郵便が戻る日。郵便バッグの一番上に、色あせた手紙がありました。",
+      "ko": "새벽, 리나는 광장에서 열기구에 공기를 넣었어요. 오늘은 열기구 우편이 돌아오는 날, 우편 가방 맨 위에 빛바랜 편지가 있었어요."
+     },
+     "hotspot": {
+      "x": 0.47,
+      "y": 0.87,
+      "radius": 0.09,
+      "targetPage": 1,
+      "hint": {
+       "zh-Hans": "点泛黄的信",
+       "en": "Tap the old letter",
+       "zh-Hant": "點泛黃的信",
+       "ja": "古い手紙をタップ",
+       "ko": "빛바랜 편지를 눌러요"
+      }
      }
     },
     {
@@ -6625,11 +6638,24 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "It bears only a faded address: the far hill, before sunset. She lifts off in her balloon.",
-      "zh-Hans": "信上只有一个泛黄的地址：对面山丘，日落前送到。她升起热气球出发。",
-      "zh-Hant": "信上只有一個泛黃的地址：對面山丘，日落前送到。她升起熱氣球出發。",
-      "ja": "色あせた住所はただひとつ、向こうの丘へ、日が沈むまでに。クローバーは気球で飛び立ちました。",
-      "ko": "빛바랜 주소는 하나뿐이었어요. 저쪽 언덕으로, 해가 지기 전까지. 클로버는 열기구를 타고 떠올랐어요."
+      "zh-Hans": "信封上只有地址：信号塔，日落前，没有收件人。她升空出发，俯瞰红屋顶小镇。",
+      "en": "The envelope bears only an address: the signal tower, before sunset, no name. She lifts off over the red rooftops.",
+      "zh-Hant": "信封上只有地址：信號塔，日落前，沒有收件人。她升空出發，俯瞰紅屋頂小鎮。",
+      "ja": "封筒には住所だけ。信号塔へ、日が沈むまでに、宛名はありません。リーナは赤い屋根の町を見下ろして飛び立ちました。",
+      "ko": "봉투에는 주소뿐이었어요. 신호탑으로, 해 지기 전까지, 이름은 없었어요. 리나는 붉은 지붕 마을 위로 떠올랐어요."
+     },
+     "hotspot": {
+      "x": 0.68,
+      "y": 0.1,
+      "radius": 0.09,
+      "targetPage": 2,
+      "hint": {
+       "zh-Hans": "点信号塔",
+       "en": "Tap the tower",
+       "zh-Hant": "點信號塔",
+       "ja": "信号塔をタップ",
+       "ko": "신호탑을 눌러요"
+      }
      }
     },
     {
@@ -6638,11 +6664,24 @@
      "maxColumns": 7,
      "maxRows": 8,
      "caption": {
-      "en": "Halfway there, the winds turn strange. Colorful hills drift in and out of the fog, and the compass needle spins.",
-      "zh-Hans": "半路气流变得古怪，彩色丘陵在雾里若隐若现，指南针的指针乱转。",
-      "zh-Hant": "半路氣流變得古怪，彩色丘陵在霧裡若隱若現，指南針的指標亂轉。",
-      "ja": "途中で風向きがおかしくなり、色とりどりの丘が霧に出たり入ったりして、羅針盤の針がくるくる回りました。",
-      "ko": "가는 길에 바람이 이상해져서, 알록달록한 언덕이 안개 속에 나타났다 사라지고 나침반 바늘이 빙글빙글 돌았어요."
+      "zh-Hans": "飞过葡萄园梯田，晨雾里看不清路。她摇响铜铃问路，农夫指向风向标。",
+      "en": "Over the vineyard terraces, morning mist hides the way. She rings her brass bell, and a farmer points to the wind vane.",
+      "zh-Hant": "飛過葡萄園梯田，晨霧裡看不清路。她搖響銅鈴問路，農夫指向風向標。",
+      "ja": "ぶどう畑の段々を越えると、朝霧で道が見えません。真鍮の鈴を鳴らすと、農夫が風見を指さしました。",
+      "ko": "포도밭 계단 위, 아침 안개에 길이 보이지 않았어요. 놋쇠 종을 울리자 농부가 풍향계를 가리켰어요."
+     },
+     "hotspot": {
+      "x": 0.86,
+      "y": 0.52,
+      "radius": 0.09,
+      "targetPage": 3,
+      "hint": {
+       "zh-Hans": "点风向标",
+       "en": "Tap the wind vane",
+       "zh-Hant": "點風向標",
+       "ja": "風見をタップ",
+       "ko": "풍향계를 눌러요"
+      }
      }
     },
     {
@@ -6651,11 +6690,24 @@
      "maxColumns": 7,
      "maxRows": 8,
      "caption": {
-      "en": "A gust scatters the mailbag. The letter flutters down into a deep valley, and Clover lunges but misses.",
-      "zh-Hans": "一阵怪风把邮包吹散，那封信飘向深谷，小满扑过去却没抓住。",
-      "zh-Hant": "一陣怪風把郵包吹散，那封信飄向深谷，小滿撲過去卻沒抓住。",
-      "ja": "突風で郵便バッグが散らかり、手紙は深い谷へひらひらと落ちていきました。クローバーは手を伸ばしましたが、届きませんでした。",
-      "ko": "돌풍에 우편 가방이 흩어지고, 편지는 깊은 계곡으로 팔랑팔랑 떨어졌어요. 클로버가 손을 뻗었지만 닿지 않았어요."
+      "zh-Hans": "一阵侧风吹开邮包，几封信飘向河面。她降低高度，伸手去捞那封泛黄的信。",
+      "en": "A crosswind bursts the mailbag open and letters flutter to the river. She descends, reaching for the yellowed one.",
+      "zh-Hant": "一陣側風吹開郵包，幾封信飄向河面。她降低高度，伸手去撈那封泛黃的信。",
+      "ja": "横風で郵便バッグが開き、手紙が川へ舞いました。リーナは高度を下げ、色あせた手紙へ手を伸ばしました。",
+      "ko": "옆바람에 우편 가방이 열리고 편지들이 강으로 날렸어요. 리나는 낮게 내려가 빛바랜 편지를 건지려 했어요."
+     },
+     "hotspot": {
+      "x": 0.72,
+      "y": 0.86,
+      "radius": 0.09,
+      "targetPage": 4,
+      "hint": {
+       "zh-Hans": "点漂着的信",
+       "en": "Tap the letter",
+       "zh-Hant": "點漂著的信",
+       "ja": "浮かぶ手紙をタップ",
+       "ko": "떠 있는 편지를 눌러요"
+      }
      }
     },
     {
@@ -6664,11 +6716,24 @@
      "maxColumns": 7,
      "maxRows": 9,
      "caption": {
-      "en": "She slides down a vine into the valley, finds the letter among the flowers, and discovers a forgotten little post station.",
-      "zh-Hans": "她抓住藤蔓滑下山谷，在花丛里找回了信，也发现谷底一座被遗忘的小驿站。",
-      "zh-Hant": "她抓住藤蔓滑下山谷，在花叢裡找回了信，也發現谷底一座被遺忘的小驛站。",
-      "ja": "彼女はつるを伝って谷へ滑り降り、花の中で手紙を見つけ、忘れられた小さな郵便宿を発見しました。",
-      "ko": "클로버는 덩굴을 타고 계곡으로 미끄러져 내려가 꽃밭에서 편지를 찾았고, 잊힌 작은 우편 역참도 발견했어요."
+      "zh-Hans": "她在河边草甸降落，捞回了信。草甸边，是封存十年的旧驿站，门半开着。",
+      "en": "She lands on the riverside meadow and recovers the letter. Beside it stands the old post station, sealed for ten years, its door ajar.",
+      "zh-Hant": "她在河邊草甸降落，撈回了信。草甸邊，是封存十年的舊驛站，門半開著。",
+      "ja": "川辺の草原に降りて、手紙を取り戻しました。そばには十年封じられた古い郵便宿があり、扉が少し開いていました。",
+      "ko": "강가 초원에 내려 편지를 건졌어요. 곁에는 십 년간 봉인된 옛 우편 역참이 있었고, 문이 반쯤 열려 있었어요."
+     },
+     "hotspot": {
+      "x": 0.66,
+      "y": 0.65,
+      "radius": 0.09,
+      "targetPage": 5,
+      "hint": {
+       "zh-Hans": "点驿站的门",
+       "en": "Tap the door",
+       "zh-Hant": "點驛站的門",
+       "ja": "扉をタップ",
+       "ko": "역참 문을 눌러요"
+      }
      }
     },
     {
@@ -6677,11 +6742,24 @@
      "maxColumns": 7,
      "maxRows": 9,
      "caption": {
-      "en": "Inside hangs a row of old, idle balloons, and the walls are covered in unclaimed letters. It all feels strangely familiar.",
-      "zh-Hans": "驿站里挂着一排停摆的旧热气球，墙上贴满无人认领的信。小满觉得有点眼熟。",
-      "zh-Hant": "驛站裡掛著一排停擺的舊熱氣球，牆上貼滿無人認領的信。小滿覺得有點眼熟。",
-      "ja": "中には古い気球が一列に掛かり、壁は届かなかった手紙でいっぱいでした。なんだか懐かしい気持ちがしました。",
-      "ko": "안에는 오래된 열기구가 줄지어 걸려 있고, 벽은 주인을 찾지 못한 편지로 가득했어요. 어쩐지 낯익은 기분이 들었어요."
+      "zh-Hans": "驿站里整齐码着当年没送出的信，墙上是少年时的合影。桌上摊着登记簿。",
+      "en": "Inside, undelivered letters are neatly stacked, and a childhood photo hangs on the wall. A logbook lies open on the desk.",
+      "zh-Hant": "驛站裡整齊碼著當年沒送出的信，牆上是少年時的合影。桌上攤著登記簿。",
+      "ja": "中には届かなかった手紙がきちんと積まれ、壁には子どもの頃の写真がありました。机には記録帳が開いていました。",
+      "ko": "안에는 배달되지 못한 편지들이 가지런히 쌓이고, 벽에는 어린 시절 사진이 걸려 있었어요. 책상에는 기록장이 펼쳐져 있었어요."
+     },
+     "hotspot": {
+      "x": 0.45,
+      "y": 0.82,
+      "radius": 0.09,
+      "targetPage": 6,
+      "hint": {
+       "zh-Hans": "点登记簿",
+       "en": "Tap the logbook",
+       "zh-Hant": "點登記簿",
+       "ja": "記録帳をタップ",
+       "ko": "기록장을 눌러요"
+      }
      }
     },
     {
@@ -6690,11 +6768,24 @@
      "maxColumns": 8,
      "maxRows": 10,
      "caption": {
-      "en": "Leafing through a yellowed logbook, she recognizes the handwriting: her own, as a child, and a promise with her lost friend Rowan.",
-      "zh-Hans": "翻到一本发黄的登记簿，她认出了字迹——那是小时候的自己，和走散的伙伴阿野的约定。",
-      "zh-Hant": "翻到一本發黃的登記簿，她認出了字跡——那是小時候的自己，和走散的夥伴阿野的約定。",
-      "ja": "黄ばんだ記録帳をめくると、見覚えのある字がありました。子どもの頃の自分の字と、離ればなれになった友だちローワンとの約束でした。",
-      "ko": "누렇게 바랜 기록장을 넘기자 익숙한 글씨가 보였어요. 어린 시절 자신의 글씨와, 헤어진 친구 로완과의 약속이었어요."
+      "zh-Hans": "登记簿最后一页是少年菲利克斯的字迹：等邮路恢复，来信号塔下找我。旁边放着塔的钥匙。",
+      "en": "The logbook's last page is young Felix's handwriting: when the post returns, find me at the signal tower. Its key lies beside it.",
+      "zh-Hant": "登記簿最後一頁是少年菲利克斯的字跡：等郵路恢復，來信號塔下找我。旁邊放著塔的鑰匙。",
+      "ja": "記録帳の最後のページは、少年フェリックスの字でした。郵便が戻ったら、信号塔の下で会おう。そばに塔の鍵がありました。",
+      "ko": "기록장 마지막 쪽은 어린 펠릭스의 글씨였어요. 우편이 돌아오면 신호탑 아래에서 만나자. 곁에는 탑 열쇠가 있었어요."
+     },
+     "hotspot": {
+      "x": 0.68,
+      "y": 0.84,
+      "radius": 0.09,
+      "targetPage": 7,
+      "hint": {
+       "zh-Hans": "点黄铜钥匙",
+       "en": "Tap the brass key",
+       "zh-Hant": "點黃銅鑰匙",
+       "ja": "真鍮の鍵をタップ",
+       "ko": "놋쇠 열쇠를 눌러요"
+      }
      }
     },
     {
@@ -6703,11 +6794,24 @@
      "maxColumns": 8,
      "maxRows": 10,
      "caption": {
-      "en": "This letter was written to her by Rowan years ago, kept hidden by the wind. Following the clues, she finds a little lamp still lit beyond the hills.",
-      "zh-Hans": "原来这封信是多年前的阿野写给她的，被风一直藏着。她顺着线索找到丘陵另一边那盏还亮着的小灯。",
-      "zh-Hant": "原來這封信是多年前的阿野寫給她的，被風一直藏著。她順著線索找到丘陵另一邊那盞還亮著的小燈。",
-      "ja": "この手紙は、ずっと前にローワンが彼女へ書いたもので、風に隠されていたのです。手がかりをたどると、丘の向こうにまだ灯る小さなランプがありました。",
-      "ko": "이 편지는 오래전 로완이 클로버에게 쓴 것으로, 바람이 숨겨 두고 있었어요. 단서를 따라가자 언덕 너머에 아직 켜진 작은 등불이 있었어요."
+      "zh-Hans": "她拆开那封泛黄的信，是少年菲利克斯没送出的告别信。窗外，信号塔的灯亮了。",
+      "en": "She opens the yellowed letter: Felix's farewell, never delivered. Outside, the signal tower lamp lights up.",
+      "zh-Hant": "她拆開那封泛黃的信，是少年菲利克斯沒送出的告別信。窗外，信號塔的燈亮了。",
+      "ja": "色あせた手紙を開くと、少年フェリックスの届かなかった別れの手紙でした。窓の外で、信号塔の灯がともりました。",
+      "ko": "빛바랜 편지를 열자 어린 펠릭스가 보내지 못한 작별 편지였어요. 창밖에서 신호탑 등불이 켜졌어요."
+     },
+     "hotspot": {
+      "x": 0.86,
+      "y": 0.18,
+      "radius": 0.09,
+      "targetPage": 8,
+      "hint": {
+       "zh-Hans": "点塔上的灯",
+       "en": "Tap the tower light",
+       "zh-Hant": "點塔上的燈",
+       "ja": "塔の灯をタップ",
+       "ko": "탑 등불을 눌러요"
+      }
      }
     },
     {
@@ -6716,11 +6820,24 @@
      "maxColumns": 8,
      "maxRows": 11,
      "caption": {
-      "en": "Beneath the lamp sits a white-haired man, who looks up and smiles. It's Rowan, all grown up. He comes here every year to wait for the letter.",
-      "zh-Hans": "灯下坐着一位白发老人，抬头一笑——正是长大后的阿野，他每年都来这里等信。",
-      "zh-Hant": "燈下坐著一位白髮老人，抬頭一笑——正是長大後的阿野，他每年都來這裡等信。",
-      "ja": "ランプの下で白髪のおじいさんが顔を上げて微笑みました。大人になったローワンでした。彼は毎年、ここで手紙を待っていたのです。",
-      "ko": "등불 아래 앉은 백발의 노인이 고개를 들어 미소 지었어요. 어른이 된 로완이었어요. 그는 해마다 이곳에서 편지를 기다렸대요."
+      "zh-Hans": "她飞向信号塔。塔下，成年的菲利克斯提着灯等她——每年这一天，他都来点灯。",
+      "en": "She flies to the tower. Below, grown-up Felix waits with a lantern; every year on this day, he comes to light it.",
+      "zh-Hant": "她飛向信號塔。塔下，成年的菲利克斯提著燈等她——每年這一天，他都來點燈。",
+      "ja": "リーナは信号塔へ飛びました。下では大人になったフェリックスがランタンを持って待っていました。毎年この日、彼は灯をともしに来るのです。",
+      "ko": "리나는 신호탑으로 날아갔어요. 아래에서는 어른이 된 펠릭스가 등불을 들고 기다렸어요. 해마다 이날, 그는 등불을 켜러 왔대요."
+     },
+     "hotspot": {
+      "x": 0.51,
+      "y": 0.61,
+      "radius": 0.09,
+      "targetPage": 9,
+      "hint": {
+       "zh-Hans": "点他的提灯",
+       "en": "Tap his lantern",
+       "zh-Hant": "點他的提燈",
+       "ja": "ランタンをタップ",
+       "ko": "등불을 눌러요"
+      }
      }
     },
     {
@@ -6729,11 +6846,24 @@
      "maxColumns": 8,
      "maxRows": 11,
      "caption": {
-      "en": "Together they refill the old balloons and tie the long-waiting letters to them with ribbons, one by one.",
-      "zh-Hans": "两人把旧热气球重新充满气，把积压多年的信一封封系上彩带。",
-      "zh-Hant": "兩人把舊熱氣球重新充滿氣，把積壓多年的信一封封繫上綵帶。",
-      "ja": "ふたりは古い気球に空気を入れ直し、長く待っていた手紙を一通ずつリボンで結びました。",
-      "ko": "두 사람은 오래된 열기구에 다시 공기를 넣고, 오래 기다린 편지들을 하나하나 리본으로 묶었어요."
+      "zh-Hans": "两人回到驿站，把封存十年的信一封封整理出来，系上彩带，今晚全部送出。",
+      "en": "Back at the station, they sort the ten-year-old letters and tie them with ribbons, to deliver them all tonight.",
+      "zh-Hant": "兩人回到驛站，把封存十年的信一封封整理出來，繫上綵帶，今晚全部送出。",
+      "ja": "郵便宿に戻り、ふたりは十年前の手紙を整理してリボンを結びました。今夜、全部届けるのです。",
+      "ko": "역참으로 돌아와 두 사람은 십 년 된 편지들을 정리하고 리본을 묶었어요. 오늘 밤 모두 배달하기로 했어요."
+     },
+     "hotspot": {
+      "x": 0.53,
+      "y": 0.86,
+      "radius": 0.09,
+      "targetPage": 10,
+      "hint": {
+       "zh-Hans": "点系彩带的信",
+       "en": "Tap the letter bundle",
+       "zh-Hant": "點繫綵帶的信",
+       "ja": "リボンの手紙をタップ",
+       "ko": "리본 편지를 눌러요"
+      }
      }
     },
     {
@@ -6742,11 +6872,24 @@
      "maxColumns": 8,
      "maxRows": 12,
      "caption": {
-      "en": "At dusk, countless little lanterns rise from the balloons, turning the prairie into a gentle sea of stars.",
-      "zh-Hans": "黄昏，无数小灯笼从热气球上缓缓升空，把整片草原照成温柔的星海。",
-      "zh-Hant": "黃昏，無數小燈籠從熱氣球上緩緩升空，把整片草原照成溫柔的星海。",
-      "ja": "夕暮れ、たくさんの小さな提灯が気球から昇り、草原はやさしい星の海になりました。",
-      "ko": "해 질 무렵, 수많은 작은 등불이 열기구에서 떠올라 초원은 부드러운 별바다가 되었어요."
+      "zh-Hans": "黄昏热气球节，十几只气球升空，每只吊篮都挂着迟到十年的信。",
+      "en": "At the dusk balloon festival, balloons rise over the town, each basket carrying letters ten years late.",
+      "zh-Hant": "黃昏熱氣球節，十幾隻氣球升空，每隻吊籃都掛著遲到十年的信。",
+      "ja": "夕暮れの気球祭りで、たくさんの気球が空へ上がりました。どの籠にも、十年遅れの手紙が下がっていました。",
+      "ko": "황혼 열기구 축제, 많은 열기구가 떠올랐어요. 바구니마다 십 년 늦은 편지가 걸려 있었어요."
+     },
+     "hotspot": {
+      "x": 0.41,
+      "y": 0.77,
+      "radius": 0.09,
+      "targetPage": 11,
+      "hint": {
+       "zh-Hans": "点要送的信",
+       "en": "Tap the letter",
+       "zh-Hant": "點要送的信",
+       "ja": "届ける手紙をタップ",
+       "ko": "배달할 편지를 눌러요"
+      }
      }
     },
     {
@@ -6755,11 +6898,24 @@
      "maxColumns": 9,
      "maxRows": 12,
      "caption": {
-      "en": "Clover and Rowan sit side by side on the golden prairie and read the letter, so many years late, softly to each other.",
-      "zh-Hans": "小满和阿野在金色草原上并肩坐下，把那封迟到了多年的信，轻轻读给对方听。",
-      "zh-Hant": "小滿和阿野在金色草原上並肩坐下，把那封遲到了多年的信，輕輕讀給對方聽。",
-      "ja": "クローバーとローワンは金色の草原に並んで座り、何年も遅れた手紙をそっと読み合いました。",
-      "ko": "클로버와 로완은 황금빛 초원에 나란히 앉아, 몇 년이나 늦은 편지를 조용히 서로 읽어 주었어요."
+      "zh-Hans": "夜里，两人在信号塔顶看满天热气球灯。莉娜把回信递给他：这次，我亲自送到。",
+      "en": "At night atop the tower, beneath a sky of balloon lights, Lina hands him her reply: this time, I deliver it myself.",
+      "zh-Hant": "夜裡，兩人在信號塔頂看滿天熱氣球燈。莉娜把回信遞給他：這次，我親自送到。",
+      "ja": "夜、信号塔の上で気球の灯を見ながら、リーナは返事を渡しました。今度は、私が直接届けるね。",
+      "ko": "밤, 신호탑 위에서 열기구 등불을 보며 리나는 답장을 건넸어요. 이번에는 내가 직접 배달할게."
+     },
+     "hotspot": {
+      "x": 0.09,
+      "y": 0.67,
+      "radius": 0.09,
+      "targetPage": -1,
+      "hint": {
+       "zh-Hans": "点信号灯",
+       "en": "Tap the signal lamp",
+       "zh-Hant": "點信號燈",
+       "ja": "信号灯をタップ",
+       "ko": "신호등을 눌러요"
+      }
      }
     }
    ]
