@@ -35,7 +35,8 @@ struct PuzzleTalesTests {
             imageName: "missing-image.jpg",
             maxColumns: 4,
             maxRows: 4,
-            caption: "Test level"
+            caption: "Test level",
+            hotspot: nil
         )
         let story = Story(
             id: "test-story",
