@@ -233,6 +233,17 @@ private struct StoryCard: View {
                 )
                 .frame(height: layout.coverHeight)
 
+                if story.pages.contains(where: { $0.hotspot != nil }) {
+                    Label("Explore", systemImage: "sparkles")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 4)
+                        .background(Color(red: 0.85, green: 0.62, blue: 0.16).opacity(0.92), in: Capsule())
+                        .padding(layout.isNarrow ? 8 : 10)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                }
+
                 if let badge {
                     Text(badge.title)
                         .font(.caption2.weight(.bold))
