@@ -88,6 +88,10 @@ struct PuzzleView: View {
             }
         }
         .reservedRegionSafeArea()
+        // Dragging the leftmost column starts inside the system back-swipe
+        // edge zone; deferring system gestures makes the first edge swipe
+        // move the piece and only a second swipe go back.
+        .defersSystemGestures(on: .horizontal)
         .appScreenBackground()
         .navigationTitle(LocalizedStringKey(viewModel.isReviewingCompletion ? "Puzzle Complete" : "Puzzle"))
         .navigationBarTitleDisplayMode(.inline)
