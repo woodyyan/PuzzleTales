@@ -2102,11 +2102,11 @@
     "ko": "노을 열차의 여름 약속"
    },
    "subtitle": {
-    "en": "A girl, a comet-lit summer, and the same sky above two cities.",
-    "zh-Hans": "一个少女、一场彗星照亮的夏天，以及两座城市头顶同一片天空。",
-    "zh-Hant": "一個少女、一場彗星照亮的夏天，以及兩座城市頭頂同一片天空。",
-    "ja": "一人の少女と、彗星に照らされた夏、そして二つの町の上に広がる同じ空の物語です。",
-    "ko": "한 소녀와 혜성이 비추는 여름, 그리고 두 도시 위에 펼쳐진 같은 하늘의 이야기입니다."
+    "zh-Hans": "最后一个乡下暑假，一只摔裂的风铃，和明年夏天车站见的约定。",
+    "en": "One last country summer, a cracked wind chime, and a promise to meet at the station next summer.",
+    "zh-Hant": "最後一個鄉下暑假，一隻摔裂的風鈴，和明年夏天車站見的約定。",
+    "ja": "最後の田舎の夏、割れた風鈴、そして来年の夏に駅で会う約束。",
+    "ko": "마지막 시골 여름, 금 간 풍경, 그리고 내년 여름 역에서 만나자는 약속."
    },
    "coverImage": "GameContent/Images/summertrain/p01.webp",
    "pages": [
@@ -2116,11 +2116,24 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "On an early-summer hillside stop, Natsu waits for the first train beside blooming hydrangeas.",
-      "zh-Hans": "初夏的山坡小站，小夏在盛开的绣球花旁等着第一班列车。",
-      "zh-Hant": "初夏的山坡小站，小夏在盛開的繡球花旁等著第一班列車。",
-      "ja": "初夏の丘の小さな駅で、ナツは咲き誇るあじさいのそばで最初の列車を待っています。",
-      "ko": "초여름 언덕의 작은 역에서 나츠는 활짝 핀 수국 옆에서 첫 열차를 기다립니다."
+      "zh-Hans": "初夏清晨，山坡小站绣球花开，小夏拖着行李下车，奶奶在小卖部前挥手——这是她转学去城市前最后一个乡下暑假。",
+      "en": "On an early-summer morning, Natsu steps off the train at the hillside stop, hydrangeas in bloom, as her grandmother waves from the little shop. It is her last country summer before moving to the city.",
+      "zh-Hant": "初夏清晨，山坡小站繡球花開，小夏拖著行李下車，奶奶在小賣部前揮手——這是她轉學去城市前最後一個鄉下暑假。",
+      "ja": "初夏の朝、丘の駅であじさいが咲く中、ナツは荷物を引いて列車を降り、祖母が小さな店の前で手を振りました。都会へ引っ越す前、最後の田舎の夏です。",
+      "ko": "초여름 아침, 언덕 역에 수국이 핀 가운데 나츠는 짐을 끌고 기차에서 내렸고, 할머니는 작은 가게 앞에서 손을 흔들었습니다. 도시로 전학 가기 전 마지막 시골 여름입니다."
+     },
+     "hotspot": {
+      "x": 0.42,
+      "y": 0.32,
+      "radius": 0.09,
+      "targetPage": 1,
+      "hint": {
+       "zh-Hans": "点玻璃风铃",
+       "en": "Tap the wind chime",
+       "zh-Hant": "點玻璃風鈴",
+       "ja": "風鈴をタップ",
+       "ko": "풍경을 눌러요"
+      }
      }
     },
     {
@@ -2129,11 +2142,24 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "The train crosses golden rice fields; through the window she glimpses the distant city skyline for the first time.",
-      "zh-Hans": "列车穿过金色稻田，她隔着车窗第一次望见远处城市的天际线。",
-      "zh-Hant": "列車穿過金色稻田，她隔著車窗第一次望見遠處城市的天際線。",
-      "ja": "列車が金色の田んぼを抜けると、窓の向こうに遠い町のスカイラインが初めて見えてきます。",
-      "ko": "열차가 황금빛 논을 지나자, 창밖으로 먼 도시의 스카이라인이 처음 보입니다."
+      "zh-Hans": "奶奶把玻璃风铃交给她：「祭典那晚挂上神社老樱树，愿望就能传到想见的人那里。」",
+      "en": "Grandmother hands her a glass wind chime. 'Hang it on the old cherry tree at the shrine on festival night, and your wish will reach the one you long to see.'",
+      "zh-Hant": "奶奶把玻璃風鈴交給她：「祭典那晚掛上神社老櫻樹，願望就能傳到想見的人那裡。」",
+      "ja": "祖母はガラスの風鈴を渡しました。「祭りの夜に神社の古い桜に掛ければ、願いは会いたい人に届くよ。」",
+      "ko": "할머니는 유리 풍경을 건넸습니다. '축제 밤에 신사 늙은 벚나무에 걸면, 소원이 보고 싶은 사람에게 닿는단다.'"
+     },
+     "hotspot": {
+      "x": 0.66,
+      "y": 0.42,
+      "radius": 0.09,
+      "targetPage": 2,
+      "hint": {
+       "zh-Hans": "点红色发夹",
+       "en": "Tap the red clip",
+       "zh-Hant": "點紅色髮夾",
+       "ja": "赤いピンをタップ",
+       "ko": "빨간 머리핀을 눌러요"
+      }
      }
     },
     {
@@ -2142,11 +2168,24 @@
      "maxColumns": 7,
      "maxRows": 8,
      "caption": {
-      "en": "On a city footbridge an evening gust blows away her red hair clip, and a boy picks it up for her.",
-      "zh-Hans": "城市天桥上，一阵晚风吹落了红色发夹，一位少年替她捡起。",
-      "zh-Hant": "城市天橋上，一陣晚風吹落了紅色髮夾，一位少年替她撿起。",
-      "ja": "町の歩道橋で、夕風に飛ばされたナツの赤いヘアピンを少年が拾ってくれます。",
-      "ko": "도시 육교에서 저녁 바람에 날아간 나츠의 빨간 머리핀을 소년이 주워 줍니다."
+      "zh-Hans": "午后河边，阿澈正拍晚霞列车过桥。两人约好，祭典那晚一起上山挂风铃。",
+      "en": "By the river that afternoon, Che photographs the sunset train crossing the bridge. They promise to climb to the shrine together on festival night.",
+      "zh-Hant": "午後河邊，阿澈正拍晚霞列車過橋。兩人約好，祭典那晚一起上山掛風鈴。",
+      "ja": "午後、川辺でチェは夕焼け列車が橋を渡る姿を撮っていました。二人は祭りの夜、一緒に山へ登る約束をしました。",
+      "ko": "오후 강가에서 처는 노을 열차가 다리를 건너는 모습을 찍고 있었습니다. 둘은 축제 밤 함께 산에 오르기로 약속했습니다."
+     },
+     "hotspot": {
+      "x": 0.33,
+      "y": 0.38,
+      "radius": 0.09,
+      "targetPage": 3,
+      "hint": {
+       "zh-Hans": "点他的相机",
+       "en": "Tap his camera",
+       "zh-Hant": "點他的相機",
+       "ja": "カメラをタップ",
+       "ko": "카메라를 눌러요"
+      }
      }
     },
     {
@@ -2155,11 +2194,24 @@
      "maxColumns": 7,
      "maxRows": 8,
      "caption": {
-      "en": "At a summer festival stall, the low sun shines through rows of clear glass wind chimes.",
-      "zh-Hans": "夏日祭的玻璃风铃摊前，夕阳穿过一串串清亮的小铃铛。",
-      "zh-Hant": "夏日祭的玻璃風鈴攤前，夕陽穿過一串串清亮的小鈴鐺。",
-      "ja": "夏祭りの屋台では、夕日が透き通ったガラスの風鈴の列を通り抜けていきます。",
-      "ko": "여름 축제 가판대에서는 석양이 맑은 유리 풍경들을 통과해 비칩니다."
+      "zh-Hans": "夏日祭前夜，两人在风铃摊前挑红绳。阿澈说，明年他也要去城里学摄影。",
+      "en": "On the eve of the festival, they choose a red cord at the wind chime stall. Che says next year he, too, will go to the city to study photography.",
+      "zh-Hant": "夏日祭前夜，兩人在風鈴攤前挑紅繩。阿澈說，明年他也要去城裡學攝影。",
+      "ja": "夏祭りの前夜、二人は風鈴の屋台で赤い紐を選びました。チェは来年、都会で写真を学ぶと言いました。",
+      "ko": "여름 축제 전날 밤, 둘은 풍경 가판대에서 빨간 끈을 골랐습니다. 처는 내년에 도시로 사진 공부를 하러 간다고 했습니다."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.17,
+      "radius": 0.09,
+      "targetPage": 4,
+      "hint": {
+       "zh-Hans": "点最亮的风铃",
+       "en": "Tap the brightest chime",
+       "zh-Hant": "點最亮的風鈴",
+       "ja": "一番明るい風鈴",
+       "ko": "가장 밝은 풍경"
+      }
      }
     },
     {
@@ -2168,11 +2220,24 @@
      "maxColumns": 7,
      "maxRows": 9,
      "caption": {
-      "en": "Back at the hillside shrine, she hangs a wind chime on a branch and presses her palms together with a wish.",
-      "zh-Hans": "回到山间神社，她把风铃挂上枝头，合掌许下一个愿望。",
-      "zh-Hant": "回到山間神社，她把風鈴掛上枝頭，合掌許下一個願望。",
-      "ja": "丘の神社に戻ったナツは、枝に風鈴を掛けて、両手を合わせて願い事をします。",
-      "ko": "언덕 신사로 돌아온 나츠는 나뭇가지에 풍경을 걸고 두 손을 모아 소원을 빕니다."
+      "zh-Hans": "祭典黄昏，灯笼亮起，人群涌向神社山路，天边的积雨云却越压越低。",
+      "en": "At festival dusk the lanterns light up and crowds stream toward the shrine path, while thunderclouds pile lower on the horizon.",
+      "zh-Hant": "祭典黃昏，燈籠亮起，人群湧向神社山路，天邊的積雨雲卻越壓越低。",
+      "ja": "祭りの夕暮れ、提灯が灯り、人々は神社への坂道へ。けれど入道雲は低く垂れ込めていました。",
+      "ko": "축제 황혼, 등불이 켜지고 사람들이 신사 오솔길로 몰려들었지만, 먹구름은 점점 낮게 드리웠습니다."
+     },
+     "hotspot": {
+      "x": 0.87,
+      "y": 0.24,
+      "radius": 0.09,
+      "targetPage": 5,
+      "hint": {
+       "zh-Hans": "点第一盏灯笼",
+       "en": "Tap the first lantern",
+       "zh-Hant": "點第一盞燈籠",
+       "ja": "最初の提灯",
+       "ko": "첫 등불을 눌러요"
+      }
      }
     },
     {
@@ -2181,11 +2246,24 @@
      "maxColumns": 7,
      "maxRows": 9,
      "caption": {
-      "en": "At the festival dusk, lanterns and stalls fill the slope as she looks up at the glowing clouds.",
-      "zh-Hans": "祭典的黄昏，灯笼与屋台铺满山坡，她抬头望着发光的云。",
-      "zh-Hant": "祭典的黃昏，燈籠與屋台鋪滿山坡，她抬頭望著發光的雲。",
-      "ja": "祭りの夕暮れ、提灯と屋台が坂道を埋め尽くす中、ナツは光る雲を見上げます。",
-      "ko": "축제의 황혼, 등불과 가판대가 비탈길을 가득 채운 가운데 나츠는 빛나는 구름을 올려다봅니다."
+      "zh-Hans": "暴雨突至，小桥被冲垮，小夏护着风铃摔倒在石板路上，风铃裂开了一道缝。",
+      "en": "A downpour bursts, the little bridge washes away, and Natsu falls shielding the chime. A crack runs across the glass.",
+      "zh-Hant": "暴雨突至，小橋被沖垮，小夏護著風鈴摔倒在石板路上，風鈴裂開了一道縫。",
+      "ja": "突然の豪雨で小さな橋が流され、ナツは風鈴をかばって石畳に倒れ、ガラスにひびが入りました。",
+      "ko": "갑작스러운 폭우에 작은 다리가 떠내려가고, 나츠는 풍경을 감싸며 돌길에 넘어져 유리에 금이 갔습니다."
+     },
+     "hotspot": {
+      "x": 0.28,
+      "y": 0.9,
+      "radius": 0.09,
+      "targetPage": 6,
+      "hint": {
+       "zh-Hans": "点裂开的风铃",
+       "en": "Tap the cracked chime",
+       "zh-Hant": "點裂開的風鈴",
+       "ja": "割れた風鈴",
+       "ko": "금 간 풍경을 눌러요"
+      }
      }
     },
     {
@@ -2194,11 +2272,24 @@
      "maxColumns": 8,
      "maxRows": 10,
      "caption": {
-      "en": "A comet streaks through violet-gold cumulus clouds, gently lighting the whole valley.",
-      "zh-Hans": "彗星划过紫金色的积雨云，整片山谷都被温柔地照亮。",
-      "zh-Hant": "彗星划過紫金色的積雨雲，整片山谷都被溫柔地照亮。",
-      "ja": "彗星が紫と金色の入道雲を横切り、谷全体をやさしく照らします。",
-      "ko": "혜성이 보랏빛과 황금빛 뭉게구름을 가로지르며 계곡 전체를 부드럽게 비춥니다."
+      "zh-Hans": "阿澈把她拉进候车室，用红绳把风铃一片片系紧：「碎了，也能响。」",
+      "en": "Che pulls her into the waiting room and binds the cracked chime piece by piece with red cord. 'Even broken, it can still ring.'",
+      "zh-Hant": "阿澈把她拉進候車室，用紅繩把風鈴一片片繫緊：「碎了，也能響。」",
+      "ja": "チェは待合室へ引っ張り、赤い紐で風鈴を一片ずつ結び直しました。「割れても、鳴るよ。」",
+      "ko": "처는 그녀를 대합실로 데려가 빨간 끈으로 풍경 조각들을 하나하나 묶었습니다. '깨져도 울릴 수 있어.'"
+     },
+     "hotspot": {
+      "x": 0.48,
+      "y": 0.67,
+      "radius": 0.09,
+      "targetPage": 7,
+      "hint": {
+       "zh-Hans": "点红绳风铃",
+       "en": "Tap the mended chime",
+       "zh-Hant": "點紅繩風鈴",
+       "ja": "赤い紐の風鈴",
+       "ko": "빨간 끈 풍경"
+      }
      }
     },
     {
@@ -2207,11 +2298,24 @@
      "maxColumns": 8,
      "maxRows": 10,
      "caption": {
-      "en": "The next morning she boards the train to find the skyline she once saw.",
-      "zh-Hans": "第二天清晨，她坐上列车去寻找那片曾见过的天际线。",
-      "zh-Hant": "第二天清晨，她坐上列車去尋找那片曾見過的天際線。",
-      "ja": "翌朝、ナツは一度見たあのスカイラインを探しに列車に乗り込みます。",
-      "ko": "다음 날 아침, 나츠는 한 번 보았던 그 스카이라인을 찾으러 열차에 오릅니다."
+      "zh-Hans": "雨势稍小，末班车广播响起。她明早就要回城，今晚是最后的机会——两人决定绕后山小路。",
+      "en": "The rain eases and the last-train announcement sounds. She leaves for the city tomorrow; tonight is their only chance. They will take the back mountain path.",
+      "zh-Hant": "雨勢稍小，末班車廣播響起。她明早就要回城，今晚是最後的機會——兩人決定繞後山小路。",
+      "ja": "雨が弱まり、最終列車のアナウンス。明朝都会へ戻る彼女にとって今夜が最後の機会。二人は裏山の小道を行くことにしました。",
+      "ko": "비가 잦아들고 막차 안내가 울렸습니다. 내일 아침 도시로 돌아가는 그녀에게 오늘 밤이 마지막 기회였습니다. 둘은 뒷산 오솔길로 가기로 했습니다."
+     },
+     "hotspot": {
+      "x": 0.36,
+      "y": 0.33,
+      "radius": 0.09,
+      "targetPage": 8,
+      "hint": {
+       "zh-Hans": "点时刻表",
+       "en": "Tap the timetable",
+       "zh-Hant": "點時刻表",
+       "ja": "時刻表をタップ",
+       "ko": "시간표를 눌러요"
+      }
      }
     },
     {
@@ -2220,11 +2324,24 @@
      "maxColumns": 8,
      "maxRows": 11,
      "caption": {
-      "en": "A sudden afternoon shower; under the station's glass dome she watches light pass through raindrops.",
-      "zh-Hans": "午后骤雨，她在城市车站的玻璃穹顶下看雨滴透光。",
-      "zh-Hant": "午後驟雨，她在城市車站的玻璃穹頂下看雨滴透光。",
-      "ja": "午後のにわか雨の中、ナツは駅のガラスドームの下で雨粒を通る光を眺めます。",
-      "ko": "오후 소나기 속에서 나츠는 역의 유리 돔 아래에서 빗방울을 통과하는 빛을 바라봅니다."
+      "zh-Hans": "两人共撑一把伞走后山石阶，萤火虫照着路，积雨云裂开一道晚霞。",
+      "en": "Sharing one umbrella up the stone steps, fireflies light their way as the thunderclouds split open with sunset.",
+      "zh-Hant": "兩人共撐一把傘走後山石階，螢火蟲照著路，積雨雲裂開一道晚霞。",
+      "ja": "一つの傘で石段を登ると、蛍が道を照らし、入道雲が割れて夕焼けがのぞきました。",
+      "ko": "한 우산을 쓰고 돌계단을 오르자 반딧불이가 길을 비추고, 먹구름이 갈라지며 노을이 비쳤습니다."
+     },
+     "hotspot": {
+      "x": 0.82,
+      "y": 0.78,
+      "radius": 0.09,
+      "targetPage": 9,
+      "hint": {
+       "zh-Hans": "点萤火虫",
+       "en": "Tap the fireflies",
+       "zh-Hant": "點螢火蟲",
+       "ja": "蛍をタップ",
+       "ko": "반딧불이를 눌러요"
+      }
      }
     },
     {
@@ -2233,11 +2350,24 @@
      "maxColumns": 8,
      "maxRows": 11,
      "caption": {
-      "en": "The rain stops, a double rainbow arcs over city and hills, and she stands on the observation terrace.",
-      "zh-Hans": "雨停了，双彩虹跨过城市与山丘，她站在观景台上。",
-      "zh-Hant": "雨停了，雙彩虹跨過城市與山丘，她站在觀景台上。",
-      "ja": "雨が上がり、町と丘の上に二重の虹がかかる中、ナツは展望テラスに立っています。",
-      "ko": "비가 그치고 도시와 언덕 위로 쌍무지개가 걸린 가운데, 나츠는 전망 테라스에 서 있습니다."
+      "zh-Hans": "赶到神社老樱树下，烟花升起，她把修好的风铃挂上枝头，晚风里它轻轻响了。",
+      "en": "Beneath the old cherry tree, fireworks rise as she hangs the mended chime on a branch. In the evening breeze, it rings softly.",
+      "zh-Hant": "趕到神社老櫻樹下，煙花升起，她把修好的風鈴掛上枝頭，晚風裡它輕輕響了。",
+      "ja": "古い桜の下、花火が上がる中、直した風鈴を枝に掛けると、夕風にそっと鳴りました。",
+      "ko": "늙은 벚나무 아래 불꽃이 오르는 가운데, 고친 풍경을 가지에 걸자 저녁 바람에 살며시 울렸습니다."
+     },
+     "hotspot": {
+      "x": 0.43,
+      "y": 0.25,
+      "radius": 0.09,
+      "targetPage": 10,
+      "hint": {
+       "zh-Hans": "点枝头风铃",
+       "en": "Tap the chime",
+       "zh-Hant": "點枝頭風鈴",
+       "ja": "枝の風鈴",
+       "ko": "가지 위 풍경"
+      }
      }
     },
     {
@@ -2246,11 +2376,24 @@
      "maxColumns": 8,
      "maxRows": 12,
      "caption": {
-      "en": "At dusk on the terrace the boy is there too; they smile at each other under the same evening glow.",
-      "zh-Hans": "黄昏的观景台，少年也在，两人在同一片晚霞下相视而笑。",
-      "zh-Hant": "黃昏的觀景台，少年也在，兩人在同一片晚霞下相視而笑。",
-      "ja": "夕暮れのテラスには少年もいて、二人は同じ夕焼けの下でほほえみ合います。",
-      "ko": "황혼의 테라스에는 소년도 있어, 두 사람은 같은 노을 아래에서 서로 미소 짓습니다."
+      "zh-Hans": "烟花下，阿澈把一张照片递给她——拍的是她下车那天。「明年夏天，风铃响的时候，车站见。」",
+      "en": "Under the fireworks, Che hands her a photograph of the day she arrived. 'Next summer, when the chime rings, meet me at the station.'",
+      "zh-Hant": "煙花下，阿澈把一張照片遞給她——拍的是她下車那天。「明年夏天，風鈴響的時候，車站見。」",
+      "ja": "花火の下、チェは写真を渡しました。彼女が着いた日の写真です。「来年の夏、風鈴が鳴る頃、駅で会おう。」",
+      "ko": "불꽃 아래 처는 사진을 건넸습니다. 그녀가 도착한 날의 사진이었습니다. '내년 여름, 풍경이 울릴 때 역에서 만나자.'"
+     },
+     "hotspot": {
+      "x": 0.49,
+      "y": 0.71,
+      "radius": 0.09,
+      "targetPage": 11,
+      "hint": {
+       "zh-Hans": "点他手里的照片",
+       "en": "Tap the photo",
+       "zh-Hant": "點他手裡的照片",
+       "ja": "写真をタップ",
+       "ko": "사진을 눌러요"
+      }
      }
     },
     {
@@ -2259,11 +2402,24 @@
      "maxColumns": 9,
      "maxRows": 12,
      "caption": {
-      "en": "At summer's end the hydrangeas bloom again at the little stop, and the train passes beneath a sky full of sunset clouds.",
-      "zh-Hans": "夏末的小站绣球花再开，列车驶过漫天晚霞，夏天留下温柔的约定。",
-      "zh-Hant": "夏末的小站繡球花再開，列車駛過漫天晚霞，夏天留下溫柔的約定。",
-      "ja": "夏の終わり、小さな駅ではあじさいが再び咲き、列車は夕焼け雲でいっぱいの空の下を走ります。",
-      "ko": "여름의 끝, 작은 역에 수국이 다시 피고 열차는 노을 구름 가득한 하늘 아래를 달립니다."
+      "zh-Hans": "一年后初夏，同一班列车进站，小夏拖着行李下车，红色发夹还在。阿澈举着相机，在站台等她。",
+      "en": "One year later, the same train rolls in. Natsu steps down, red hair clip still in place, and Che is waiting on the platform, camera raised.",
+      "zh-Hant": "一年後初夏，同一班列車進站，小夏拖著行李下車，紅色髮夾還在。阿澈舉著相機，在站台等她。",
+      "ja": "一年後の初夏、同じ列車が到着し、赤いヘアピンのままナツが降りてきました。チェはカメラを構えてホームで待っていました。",
+      "ko": "일 년 뒤 초여름, 같은 기차가 들어오고 빨간 머리핀을 한 나츠가 내렸습니다. 처는 카메라를 들고 승강장에서 기다리고 있었습니다."
+     },
+     "hotspot": {
+      "x": 0.64,
+      "y": 0.46,
+      "radius": 0.09,
+      "targetPage": -1,
+      "hint": {
+       "zh-Hans": "点他的相机",
+       "en": "Tap his camera",
+       "zh-Hant": "點他的相機",
+       "ja": "カメラをタップ",
+       "ko": "카메라를 눌러요"
+      }
      }
     }
    ]
