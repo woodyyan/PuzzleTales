@@ -34,18 +34,11 @@ struct StoryLibraryView: View {
                     } else {
                         ScrollView {
                             VStack(spacing: 18) {
-                                ForEach(bigPictures) { picture in
-                                    NavigationLink {
-                                        BigPictureOverviewView(picture: picture, imageStore: imageStore)
-                                    } label: {
-                                        BigPictureCard(picture: picture, imageStore: imageStore)
-                                    }
-                                    .buttonStyle(.plain)
-                                }
                                 // One lazy container only. Nesting a LazyVGrid inside
                                 // a LazyVStack makes the scroll content height change
                                 // while scrolling and bounces the user back.
                                 LibraryGrid(
+                                    bigPictures: bigPictures,
                                     sections: viewModel.sections,
                                     layout: layout,
                                     viewModel: viewModel,
@@ -154,6 +147,7 @@ private struct LibrarySectionHeader: View {
 private struct LibraryGrid: View {
     @EnvironmentObject private var progressStore: ProgressStore
 
+    let bigPictures: [BigPicture]
     let sections: [StorySection]
     let layout: LibraryLayout
     let viewModel: LibraryViewModel
@@ -168,8 +162,20 @@ private struct LibraryGrid: View {
             spacing: layout.rowSpacing,
             pinnedViews: layout.isCompact ? [.sectionHeaders] : []
         ) {
-            ForEach(sections) { section in
+            ForEach(Array(sections.enumerated()), id: \.offset) { sectionIndex, section in
                 Section {
+                    // Big pictures sit in the list like ordinary stories,
+                    // first in the first section, told apart by their badge.
+                    if sectionIndex == 0 {
+                        ForEach(bigPictures) { picture in
+                            NavigationLink {
+                                BigPictureOverviewView(picture: picture, imageStore: imageStore)
+                            } label: {
+                                BigPictureCard(picture: picture, imageStore: imageStore, layout: layout)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
                     ForEach(section.storyIDs, id: \.self) { id in
                         if let story = viewModel.story(withID: id) {
                             NavigationLink {
@@ -306,62 +312,91 @@ private struct StoryCard: View {
 }
 
 
-/// Home-screen entry for a big picture: the thumbnail itself carries the
-/// cloud cover, so the card doubles as a progress hook.
+/// A big picture in the story list: same card shape as a story, told
+/// apart by the gold badge. The cover carries the cloud cover, so the
+/// card itself shows progress.
 private struct BigPictureCard: View {
     @EnvironmentObject private var progressStore: ProgressStore
     @EnvironmentObject private var settingsStore: SettingsStore
 
     let picture: BigPicture
     let imageStore: StoryImageStore
+    let layout: LibraryLayout
 
     var body: some View {
         let completed = progressStore.completedCells(for: picture)
         let isComplete = completed.count >= BigPicture.cellCount
-        HStack(spacing: 16) {
-            BigPictureArtworkView(
-                picture: picture,
-                imageStore: imageStore,
-                completed: completed,
-                centerUnlocked: isComplete || completed.count >= BigPicture.cellCount - 1,
-                reduceMotion: settingsStore.reduceMotion
-            )
-            .frame(width: 92)
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        VStack(alignment: .leading, spacing: 0) {
+            ZStack(alignment: .bottomLeading) {
+                BigPictureArtworkView(
+                    picture: picture,
+                    imageStore: imageStore,
+                    completed: completed,
+                    centerUnlocked: isComplete || completed.count >= BigPicture.cellCount - 1,
+                    reduceMotion: settingsStore.reduceMotion
+                )
+                // Portrait artwork centre-cropped to the story-cover
+                // band, same treatment as story covers.
+                .frame(width: layout.columnWidth)
+                .frame(height: layout.coverHeight)
+                .clipped()
+                .contentShape(Rectangle())
 
-            VStack(alignment: .leading, spacing: 6) {
-                Label("Big Picture Puzzle", systemImage: "cloud.fill")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(Color(red: 0.85, green: 0.62, blue: 0.16))
-                Text(picture.title)
-                    .font(.headline)
-                    .foregroundStyle(.primary)
-                Text(picture.subtitle)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
-                HStack(spacing: 8) {
-                    ProgressView(value: Double(completed.count), total: Double(BigPicture.cellCount))
-                        .tint(isComplete ? .green : .accentColor)
-                    Text(verbatim: "\(completed.count)/\(BigPicture.cellCount)")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(isComplete ? Color.green : Color.accentColor)
-                    if isComplete {
-                        Text("Collected")
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 3)
-                            .background(Color.green, in: Capsule())
+                LinearGradient(
+                    colors: [.clear, .black.opacity(0.56)],
+                    startPoint: .center,
+                    endPoint: .bottom
+                )
+                .frame(height: layout.coverHeight)
+                .allowsHitTesting(false)
+
+                Label("Big Picture", systemImage: "sparkles")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 4)
+                    .background(Color(red: 0.85, green: 0.62, blue: 0.16).opacity(0.92), in: Capsule())
+                    .padding(layout.isNarrow ? 8 : 10)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+
+                if isComplete {
+                    Text("Collected")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 4)
+                        .background(Color.black.opacity(0.6), in: Capsule())
+                        .padding(layout.isNarrow ? 8 : 10)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                }
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(picture.title)
+                        .font(layout.isNarrow ? .subheadline.weight(.semibold) : .headline)
+                        .foregroundStyle(.white)
+                    if !layout.isNarrow {
+                        Text(picture.subtitle)
+                            .font(.subheadline)
+                            .foregroundStyle(.white.opacity(0.86))
+                            .lineLimit(layout.isCompact ? 1 : 2)
                     }
                 }
+                .padding(layout.isNarrow ? 10 : 16)
             }
-            Spacer(minLength: 0)
-            Image(systemName: "chevron.right")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.tertiary)
+
+            HStack {
+                if !layout.isNarrow {
+                    Label("\(BigPicture.cellCount) puzzles", systemImage: "puzzlepiece.extension")
+                }
+                Spacer()
+                Text(verbatim: "\(completed.count)/\(BigPicture.cellCount)")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(isComplete ? Color.green : Color.accentColor)
+            }
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+            .padding(layout.isNarrow ? 10 : 16)
         }
-        .padding(14)
         .background(Color.appCard)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))

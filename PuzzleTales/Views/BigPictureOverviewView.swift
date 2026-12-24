@@ -247,8 +247,9 @@ struct BigPictureArtworkView: View {
                         if index == BigPicture.centerIndex, !centerUnlocked {
                             Image(systemName: "lock.fill")
                                 .font(.system(size: max(16, cellWidth * 0.16), weight: .semibold))
-                                .foregroundStyle(Color(red: 0.98, green: 0.85, blue: 0.45))
-                                .shadow(color: .black.opacity(0.45), radius: 6, y: 2)
+                                .foregroundStyle(Color(red: 0.78, green: 0.55, blue: 0.12))
+                                .shadow(color: .white.opacity(0.9), radius: 6, y: 1)
+                                .shadow(color: Color(red: 0.85, green: 0.62, blue: 0.16).opacity(0.45), radius: 4, y: 2)
                                 .position(center)
                                 .allowsHitTesting(false)
                         }
@@ -286,7 +287,8 @@ struct BigPictureArtworkView: View {
     }
 }
 
-/// Layered, blurred cloud puffs drifting and breathing on a slow timeline.
+/// Layered white cloud puffs drifting and breathing on a slow timeline,
+/// bright and fairytale-light to match the cloud-town artwork.
 /// No shader: three soft gradient layers at different phases read as depth.
 private struct CloudCoverView: View {
     let seed: Int
@@ -297,16 +299,17 @@ private struct CloudCoverView: View {
         TimelineView(.animation(minimumInterval: 1.0 / 20.0, paused: reduceMotion)) { timeline in
             let time = reduceMotion ? 0 : timeline.date.timeIntervalSinceReferenceDate
             let phase = Double(seed) * 1.37
-            let drift = sin(time * 0.16 + phase) * 7
-            let driftY = cos(time * 0.11 + phase * 1.7) * 4
-            let breath = 1 + sin(time * 0.45 + phase) * 0.035
+            let drift = sin(time * 0.22 + phase) * 16
+            let driftY = cos(time * 0.15 + phase * 1.7) * 9
+            let breath = 1 + sin(time * 0.6 + phase) * 0.08
+            let glow = 0.82 + sin(time * 0.6 + phase + 0.9) * 0.18
 
             ZStack {
                 cloudLayer(
                     colors: [
-                        Color(red: 0.16, green: 0.19, blue: 0.27).opacity(0.96),
-                        Color(red: 0.23, green: 0.27, blue: 0.37).opacity(0.92),
-                        Color(red: 0.32, green: 0.36, blue: 0.46).opacity(0.85)
+                        Color(red: 1.0, green: 0.99, blue: 0.97).opacity(0.97),
+                        Color(red: 0.97, green: 0.97, blue: 1.0).opacity(0.95),
+                        Color(red: 0.90, green: 0.93, blue: 0.99).opacity(0.92)
                     ],
                     puffCount: 7,
                     seed: seed,
@@ -317,8 +320,8 @@ private struct CloudCoverView: View {
 
                 cloudLayer(
                     colors: [
-                        Color(red: 0.38, green: 0.42, blue: 0.53).opacity(0.55),
-                        Color(red: 0.48, green: 0.52, blue: 0.63).opacity(0.38)
+                        Color(red: 1.0, green: 0.96, blue: 0.90).opacity(0.65),
+                        Color(red: 0.98, green: 0.93, blue: 0.97).opacity(0.45)
                     ],
                     puffCount: 5,
                     seed: seed + 11,
@@ -326,11 +329,12 @@ private struct CloudCoverView: View {
                 )
                 .offset(x: -drift * 1.4, y: driftY * 0.6 - 3)
                 .scaleEffect(2 - breath)
+                .opacity(glow)
 
                 // Faint warm rim where dusk light catches the cloud tops.
                 cloudLayer(
                     colors: [
-                        Color(red: 0.98, green: 0.78, blue: 0.45).opacity(0.20),
+                        Color(red: 0.98, green: 0.78, blue: 0.45).opacity(0.38),
                         Color(red: 0.98, green: 0.78, blue: 0.45).opacity(0.0)
                     ],
                     puffCount: 4,
@@ -338,6 +342,7 @@ private struct CloudCoverView: View {
                     scale: 0.66
                 )
                 .offset(x: drift * 0.5, y: -10 + driftY)
+                .opacity(glow)
             }
             .opacity(isRevealing ? 0 : 1)
             .scaleEffect(isRevealing ? 1.35 : 1)

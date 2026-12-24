@@ -10,18 +10,6 @@
             "value": "%lld in a row"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 连击"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 連擊"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -32,6 +20,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 콤보"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 连击"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 連擊"
           }
         }
       }
@@ -45,18 +45,6 @@
             "value": "%lld moves"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 步"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 步"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -67,6 +55,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld수"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 步"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 步"
           }
         }
       }
@@ -80,18 +80,6 @@
             "value": "%lld of %lld pages completed"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已拼完 %lld / %lld 页"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已拼完 %lld / %lld 頁"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -102,6 +90,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld / %lld페이지 완료"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已拼完 %lld / %lld 页"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已拼完 %lld / %lld 頁"
           }
         }
       }
@@ -115,18 +115,6 @@
             "value": "%lld of 3 stars"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3 星中 %lld 星"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3 星中 %lld 星"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -137,6 +125,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "별 3개 중 %lld개"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 星中 %lld 星"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 星中 %lld 星"
           }
         }
       }
@@ -150,18 +150,6 @@
             "value": "%lld puzzles"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 关拼图"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 關拼圖"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -172,6 +160,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "퍼즐 %lld개"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 关拼图"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 關拼圖"
           }
         }
       }
@@ -185,18 +185,6 @@
             "value": "A cozy story puzzle game designed for offline play."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一款可以离线游玩的治愈系故事拼图游戏。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一款可以離線遊玩的療癒系故事拼圖遊戲。"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -207,6 +195,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "오프라인으로 즐길 수 있는 포근한 이야기 퍼즐 게임입니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一款可以离线游玩的治愈系故事拼图游戏。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一款可以離線遊玩的療癒系故事拼圖遊戲。"
           }
         }
       }
@@ -220,18 +220,6 @@
             "value": "A soft melody loops while you solve a puzzle."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼图时会循环播放轻柔的旋律。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼圖時會循環播放輕柔的旋律。"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -242,6 +230,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "퍼즐을 푸는 동안 부드러운 멜로디가 반복 재생됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图时会循环播放轻柔的旋律。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼圖時會循環播放輕柔的旋律。"
           }
         }
       }
@@ -255,18 +255,6 @@
             "value": "About"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关于"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "關於"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -277,6 +265,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "정보"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關於"
           }
         }
       }
@@ -306,18 +306,6 @@
             "value": "Admire the Big Picture"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "欣赏大图"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "欣賞大圖"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -328,6 +316,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "큰 그림 감상하기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "欣赏大图"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "欣賞大圖"
           }
         }
       }
@@ -341,18 +341,6 @@
             "value": "All Stories · By Title"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全部故事 · 按标题"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全部故事 · 按標題"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -363,6 +351,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "모든 이야기 · 제목순"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部故事 · 按标题"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部故事 · 按標題"
           }
         }
       }
@@ -376,18 +376,6 @@
             "value": "All Stories · Catalog Order"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全部故事 · 目录顺序"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全部故事 · 目錄順序"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -398,6 +386,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "모든 이야기 · 카탈로그순"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部故事 · 目录顺序"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部故事 · 目錄順序"
           }
         }
       }
@@ -411,18 +411,6 @@
             "value": "Allow photo access in Settings to save your finished puzzle."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请在设置中允许访问相册，以保存拼好的图片。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "請在設定中允許取用相簿，以儲存拼好的圖片。"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -433,6 +421,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "완성한 퍼즐을 저장하려면 설정에서 사진 접근을 허용해 주세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在设置中允许访问相册，以保存拼好的图片。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在設定中允許取用相簿，以儲存拼好的圖片。"
           }
         }
       }
@@ -446,18 +446,6 @@
             "value": "Automatic"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自动"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自動"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -468,6 +456,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "자동"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動"
           }
         }
       }
@@ -481,18 +481,6 @@
             "value": "Back to Big Picture"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "回到大图"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "回到大圖"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -503,6 +491,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "큰 그림으로 돌아가기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回到大图"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回到大圖"
           }
         }
       }
@@ -516,18 +516,6 @@
             "value": "Background music"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "背景音乐"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "背景音樂"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -538,6 +526,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "배경 음악"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背景音乐"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背景音樂"
           }
         }
       }
@@ -551,18 +551,6 @@
             "value": "Best combo"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最高连击"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最高連擊"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -573,6 +561,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "최고 콤보"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高连击"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高連擊"
           }
         }
       }
@@ -586,6 +586,18 @@
             "value": "Best combo ×%lld"
           }
         },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高コンボ ×%lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최고 콤보 ×%lld"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -597,17 +609,40 @@
             "state": "translated",
             "value": "最高連擊 ×%lld"
           }
+        }
+      }
+    },
+    "Big Picture": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Big Picture"
+          }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "最高コンボ ×%lld"
+            "value": "大きな絵"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "최고 콤보 ×%lld"
+            "value": "큰 그림"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "九宫格大图"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "九宮格大圖"
           }
         }
       }
@@ -621,18 +656,6 @@
             "value": "Big Picture Puzzle"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "大图拼图"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "大圖拼圖"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -643,6 +666,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "큰 그림 퍼즐"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大图拼图"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大圖拼圖"
           }
         }
       }
@@ -656,18 +691,6 @@
             "value": "By Title"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按标题"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按標題"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -678,6 +701,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "제목순"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按标题"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按標題"
           }
         }
       }
@@ -691,18 +726,6 @@
             "value": "Cancel"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "取消"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "取消"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -713,6 +736,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "취소"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
           }
         }
       }
@@ -726,18 +761,6 @@
             "value": "Catalog Order"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "目录顺序"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "目錄順序"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -748,6 +771,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "카탈로그순"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目录顺序"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目錄順序"
           }
         }
       }
@@ -761,18 +796,6 @@
             "value": "Close"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关闭"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "關閉"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -783,6 +806,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "닫기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關閉"
           }
         }
       }
@@ -796,18 +831,6 @@
             "value": "Collected"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已集齐"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已集齊"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -818,6 +841,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "완성"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已集齐"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已集齊"
           }
         }
       }
@@ -831,18 +866,6 @@
             "value": "Completed"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已完成"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已完成"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -853,6 +876,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "완료"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成"
           }
         }
       }
@@ -866,18 +901,6 @@
             "value": "Completed puzzles and stars will be removed from this device."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已完成的拼图和星级会从这台设备上删除。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已完成的拼圖和星級會從這台裝置上刪除。"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -888,6 +911,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "완료한 퍼즐과 별이 이 기기에서 삭제됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成的拼图和星级会从这台设备上删除。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成的拼圖和星級會從這台裝置上刪除。"
           }
         }
       }
@@ -901,18 +936,6 @@
             "value": "Continue"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "继续玩"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "繼續玩"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -923,6 +946,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "이어하기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续玩"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續玩"
           }
         }
       }
@@ -936,18 +971,6 @@
             "value": "Continue to Puzzle %lld"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "继续拼第 %lld 关"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "繼續拼第 %lld 關"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -958,6 +981,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "퍼즐 %lld로 계속하기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续拼第 %lld 关"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續拼第 %lld 關"
           }
         }
       }
@@ -971,18 +1006,6 @@
             "value": "Couldn't Save Image"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法保存图片"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "無法儲存圖片"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -993,6 +1016,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "이미지를 저장할 수 없음"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法保存图片"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法儲存圖片"
           }
         }
       }
@@ -1006,18 +1041,6 @@
             "value": "Default · Three Sections"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "默认 · 三段排序"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "預設 · 三段排序"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1028,6 +1051,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "기본 · 세 섹션"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认 · 三段排序"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "預設 · 三段排序"
           }
         }
       }
@@ -1041,18 +1076,6 @@
             "value": "Display"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "显示"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "顯示"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1063,6 +1086,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "표시"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示"
           }
         }
       }
@@ -1076,18 +1111,6 @@
             "value": "Done"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "完成"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "完成"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1098,6 +1121,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "완료"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
           }
         }
       }
@@ -1111,18 +1146,6 @@
             "value": "Explore"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "可探索"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "可探索"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1133,6 +1156,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "탐험 가능"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可探索"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可探索"
           }
         }
       }
@@ -1146,18 +1181,6 @@
             "value": "Finish the first puzzle to start reading"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼完第 1 关后可阅读"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼完第 1 關後可閱讀"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1168,6 +1191,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "첫 번째 퍼즐을 완성하면 읽을 수 있어요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼完第 1 关后可阅读"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼完第 1 關後可閱讀"
           }
         }
       }
@@ -1181,18 +1216,6 @@
             "value": "Finish the other eight pieces to unlock the centre."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼完其他八块，解锁中心格。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼完其他八塊，解鎖中心格。"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1203,6 +1226,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "나머지 여덟 조각을 완성하면 가운데가 열려요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼完其他八块，解锁中心格。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼完其他八塊，解鎖中心格。"
           }
         }
       }
@@ -1216,18 +1251,6 @@
             "value": "Gameplay"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "游戏"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "遊戲"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1238,6 +1261,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "게임플레이"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遊戲"
           }
         }
       }
@@ -1251,18 +1286,6 @@
             "value": "Haptic feedback"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "触感反馈"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "觸感回饋"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1273,6 +1296,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "햅틱 피드백"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "触感反馈"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "觸感回饋"
           }
         }
       }
@@ -1286,18 +1321,6 @@
             "value": "Hide to view picture"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "收起看大图"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "收起看大圖"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1308,6 +1331,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "접어서 그림 보기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收起看大图"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收起看大圖"
           }
         }
       }
@@ -1321,18 +1356,6 @@
             "value": "Hint"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "提示"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "提示"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1343,6 +1366,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "힌트"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示"
           }
         }
       }
@@ -1372,18 +1407,6 @@
             "value": "Language"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "语言"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "語言"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1394,6 +1417,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "언어"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语言"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "語言"
           }
         }
       }
@@ -1407,18 +1442,6 @@
             "value": "Locked"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未开放"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未開放"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1429,6 +1452,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "잠김"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未开放"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未開放"
           }
         }
       }
@@ -1442,18 +1477,6 @@
             "value": "More"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更多"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更多"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1464,6 +1487,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "더 보기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多"
           }
         }
       }
@@ -1477,18 +1512,6 @@
             "value": "Moves"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "步数"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "步數"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1499,6 +1522,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "이동 수"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步数"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步數"
           }
         }
       }
@@ -1512,18 +1547,6 @@
             "value": "New record"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新纪录"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新紀錄"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1534,6 +1557,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "새 기록"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新纪录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新紀錄"
           }
         }
       }
@@ -1547,18 +1582,6 @@
             "value": "Next Puzzle"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下一关"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下一關"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1569,6 +1592,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "다음 퍼즐"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一关"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一關"
           }
         }
       }
@@ -1582,18 +1617,6 @@
             "value": "Not Started"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "还没开始"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "還沒開始"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1604,6 +1627,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "시작 안 함"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没开始"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "還沒開始"
           }
         }
       }
@@ -1617,18 +1652,6 @@
             "value": "OK"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "好"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "好"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1639,6 +1662,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "확인"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
           }
         }
       }
@@ -1652,18 +1687,6 @@
             "value": "Open Settings"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开设置"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開啟設定"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1674,6 +1697,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "설정 열기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开设置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟設定"
           }
         }
       }
@@ -1703,18 +1738,6 @@
             "value": "PAGE %lld OF %lld"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "第 %lld 页 · 共 %lld 页"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "第 %lld 頁 · 共 %lld 頁"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1725,6 +1748,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld / %lld페이지"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 页 · 共 %lld 页"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 頁 · 共 %lld 頁"
           }
         }
       }
@@ -1738,18 +1773,6 @@
             "value": "Pieces"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "碎片"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "碎片"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1760,6 +1783,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "조각"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "碎片"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "碎片"
           }
         }
       }
@@ -1773,18 +1808,6 @@
             "value": "Play Again"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "再玩一次"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "再玩一次"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1795,6 +1818,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "다시 플레이"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再玩一次"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再玩一次"
           }
         }
       }
@@ -1808,18 +1843,6 @@
             "value": "Preview"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原图"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原圖"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1830,6 +1853,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "원본 그림"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原图"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原圖"
           }
         }
       }
@@ -1843,18 +1878,6 @@
             "value": "Preview Unavailable"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法预览"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "無法預覽"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1865,6 +1888,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "미리보기 불가"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法预览"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法預覽"
           }
         }
       }
@@ -1878,18 +1913,6 @@
             "value": "Progress"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "进度"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "進度"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1900,6 +1923,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "진행 상황"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進度"
           }
         }
       }
@@ -1913,18 +1948,6 @@
             "value": "Puzzle"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼图"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼圖"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1935,6 +1958,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "퍼즐"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼圖"
           }
         }
       }
@@ -1948,18 +1983,6 @@
             "value": "Puzzle Complete"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼图完成"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼圖完成"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -1971,6 +1994,18 @@
             "state": "translated",
             "value": "퍼즐 완성"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图完成"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼圖完成"
+          }
         }
       }
     },
@@ -1978,6 +2013,18 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle Tales"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle Tales"
+          }
+        },
+        "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "Puzzle Tales"
@@ -1994,18 +2041,6 @@
             "state": "translated",
             "value": "拼圖故事"
           }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Puzzle Tales"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Puzzle Tales"
-          }
         }
       }
     },
@@ -2016,18 +2051,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Puzzle Tales follows your device language. To use a different language for this app only, change it in Settings."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "《拼图故事》跟随系统语言。若只为这个 App 单独设置语言，请在系统「设置」中修改。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "《拼圖故事》跟隨系統語言。若只為這個 App 單獨設定語言，請在系統「設定」中修改。"
           }
         },
         "ja": {
@@ -2041,6 +2064,18 @@
             "state": "translated",
             "value": "Puzzle Tales는 기기 언어를 따릅니다. 이 앱만 다른 언어로 사용하려면 설정에서 변경하세요."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "《拼图故事》跟随系统语言。若只为这个 App 单独设置语言，请在系统「设置」中修改。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "《拼圖故事》跟隨系統語言。若只為這個 App 單獨設定語言，請在系統「設定」中修改。"
+          }
         }
       }
     },
@@ -2051,18 +2086,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Puzzle image is unavailable."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼图图片不可用。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼圖圖片不可用。"
           }
         },
         "ja": {
@@ -2076,6 +2099,18 @@
             "state": "translated",
             "value": "퍼즐 이미지를 사용할 수 없습니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图图片不可用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼圖圖片不可用。"
+          }
         }
       }
     },
@@ -2086,18 +2121,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Puzzle level %@ is declared more than once."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼图关卡 %@ 重复声明。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼圖關卡 %@ 重複宣告。"
           }
         },
         "ja": {
@@ -2111,6 +2134,18 @@
             "state": "translated",
             "value": "퍼즐 레벨 %@이(가) 두 번 이상 선언되었습니다."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图关卡 %@ 重复声明。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼圖關卡 %@ 重複宣告。"
+          }
         }
       }
     },
@@ -2121,18 +2156,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Puzzle piece row %lld, column %lld"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "第 %lld 行第 %lld 列碎片"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "第 %lld 列第 %lld 欄碎片"
           }
         },
         "ja": {
@@ -2146,6 +2169,18 @@
             "state": "translated",
             "value": "%lld행 %lld열 조각"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 行第 %lld 列碎片"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 列第 %lld 欄碎片"
+          }
         }
       }
     },
@@ -2156,18 +2191,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Read from the Start"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "从头再读"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "從頭再讀"
           }
         },
         "ja": {
@@ -2181,6 +2204,18 @@
             "state": "translated",
             "value": "처음부터 읽기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从头再读"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從頭再讀"
+          }
         }
       }
     },
@@ -2191,18 +2226,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Read the Full Story"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "阅读完整故事"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "閱讀完整故事"
           }
         },
         "ja": {
@@ -2216,6 +2239,18 @@
             "state": "translated",
             "value": "전체 이야기 읽기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "阅读完整故事"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "閱讀完整故事"
+          }
         }
       }
     },
@@ -2226,18 +2261,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Page %lld of %lld"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "第 %lld 页，共 %lld 页"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "第 %lld 頁，共 %lld 頁"
           }
         },
         "ja": {
@@ -2251,6 +2274,18 @@
             "state": "translated",
             "value": "%lld / %lld페이지"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 页，共 %lld 页"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 頁，共 %lld 頁"
+          }
         }
       }
     },
@@ -2261,18 +2296,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ready to Play"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "可开始"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "可開始"
           }
         },
         "ja": {
@@ -2286,6 +2309,18 @@
             "state": "translated",
             "value": "플레이 가능"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可开始"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可開始"
+          }
         }
       }
     },
@@ -2296,18 +2331,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reduce motion"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "减少动效"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "減少動效"
           }
         },
         "ja": {
@@ -2321,6 +2344,18 @@
             "state": "translated",
             "value": "동작 줄이기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "减少动效"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "減少動效"
+          }
         }
       }
     },
@@ -2331,18 +2366,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Replay"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重拼"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重拼"
           }
         },
         "ja": {
@@ -2356,6 +2379,18 @@
             "state": "translated",
             "value": "다시 하기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重拼"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重拼"
+          }
         }
       }
     },
@@ -2366,18 +2401,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reset Progress"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重置进度"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重置進度"
           }
         },
         "ja": {
@@ -2391,6 +2414,18 @@
             "state": "translated",
             "value": "진행 상황 초기화"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置进度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置進度"
+          }
         }
       }
     },
@@ -2401,18 +2436,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reset all progress"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重置所有进度"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重置所有進度"
           }
         },
         "ja": {
@@ -2426,6 +2449,18 @@
             "state": "translated",
             "value": "모든 진행 상황 초기화"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置所有进度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置所有進度"
+          }
         }
       }
     },
@@ -2436,18 +2471,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reset all puzzle progress?"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重置所有拼图进度？"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重置所有拼圖進度？"
           }
         },
         "ja": {
@@ -2461,6 +2484,18 @@
             "state": "translated",
             "value": "모든 퍼즐 진행 상황을 초기화할까요?"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置所有拼图进度？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置所有拼圖進度？"
+          }
         }
       }
     },
@@ -2471,18 +2506,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Return to Story"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "返回故事"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "返回故事"
           }
         },
         "ja": {
@@ -2496,6 +2519,18 @@
             "state": "translated",
             "value": "이야기로 돌아가기"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回故事"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回故事"
+          }
         }
       }
     },
@@ -2506,18 +2541,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save to Photos"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "保存到相册"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "儲存到相簿"
           }
         },
         "ja": {
@@ -2531,6 +2554,18 @@
             "state": "translated",
             "value": "사진에 저장"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存到相册"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存到相簿"
+          }
         }
       }
     },
@@ -2541,18 +2576,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saved to Photos"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已保存到相册"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已儲存到相簿"
           }
         },
         "ja": {
@@ -2566,6 +2589,18 @@
             "state": "translated",
             "value": "사진에 저장됨"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存到相册"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已儲存到相簿"
+          }
         }
       }
     },
@@ -2578,18 +2613,6 @@
             "value": "Saving…"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "保存中…"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "儲存中…"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -2600,6 +2623,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "저장 중…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存中…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存中…"
           }
         }
       }
@@ -2629,18 +2664,6 @@
             "value": "Settings"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设置"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "設定"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -2651,6 +2674,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "설정"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定"
           }
         }
       }
@@ -2664,18 +2699,6 @@
             "value": "Share"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "分享"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "分享"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -2686,6 +2709,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "공유"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享"
           }
         }
       }
@@ -2699,18 +2734,6 @@
             "value": "Shows the story and results again"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "再次显示剧情和成绩"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "再次顯示劇情與成績"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -2721,6 +2744,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "이야기와 결과를 다시 표시합니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次显示剧情和成绩"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次顯示劇情與成績"
           }
         }
       }
@@ -2734,18 +2769,6 @@
             "value": "Shuffle"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重排"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重排"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -2756,6 +2779,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "섞기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重排"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重排"
           }
         }
       }
@@ -2769,18 +2804,6 @@
             "value": "Single Column"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "单列"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "單欄"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -2791,6 +2814,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "한 열"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "单列"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "單欄"
           }
         }
       }
@@ -2804,18 +2839,6 @@
             "value": "Sort & Display"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "排序与显示"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "排序與顯示"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -2826,6 +2849,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "정렬 및 표시"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排序与显示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排序與顯示"
           }
         }
       }
@@ -2839,18 +2874,6 @@
             "value": "Sorting"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "排序"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "排序"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -2861,6 +2884,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "정렬"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排序"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排序"
           }
         }
       }
@@ -2874,18 +2909,6 @@
             "value": "Sound effects"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "音效"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "音效"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -2896,6 +2919,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "효과음"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音效"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音效"
           }
         }
       }
@@ -2909,18 +2944,6 @@
             "value": "Stories Unavailable"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "故事无法加载"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "故事無法載入"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -2931,6 +2954,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "이야기를 불러올 수 없음"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "故事无法加载"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "故事無法載入"
           }
         }
       }
@@ -2944,18 +2979,6 @@
             "value": "Story"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "剧情"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "劇情"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -2966,6 +2989,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "이야기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剧情"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "劇情"
           }
         }
       }
@@ -2979,18 +3014,6 @@
             "value": "Story %@ does not contain any puzzle pages."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "故事 %@ 没有任何拼图关卡。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "故事 %@ 沒有任何拼圖關卡。"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -3001,6 +3024,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "이야기 %@에 퍼즐 페이지가 없습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "故事 %@ 没有任何拼图关卡。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "故事 %@ 沒有任何拼圖關卡。"
           }
         }
       }
@@ -3014,18 +3049,6 @@
             "value": "Story Collection"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "故事收藏册"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "故事收藏冊"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -3036,6 +3059,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "이야기 컬렉션"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "故事收藏册"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "故事收藏冊"
           }
         }
       }
@@ -3049,18 +3084,6 @@
             "value": "Story Map"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "故事地图"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "故事地圖"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -3071,6 +3094,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "이야기 지도"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "故事地图"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "故事地圖"
           }
         }
       }
@@ -3084,18 +3119,6 @@
             "value": "Story Path"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "故事路线"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "故事路線"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -3106,6 +3129,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "이야기 경로"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "故事路线"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "故事路線"
           }
         }
       }
@@ -3119,18 +3154,6 @@
             "value": "Tap a cloud to solve that piece. The centre unlocks last."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "点一块乌云拼那一格，中心格最后解锁。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "點一塊烏雲拼那一格，中心格最後解鎖。"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -3141,6 +3164,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "구름을 눌러 그 조각을 맞혀 보세요. 가운데는 마지막에 열려요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点一块乌云拼那一格，中心格最后解锁。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點一塊烏雲拼那一格，中心格最後解鎖。"
           }
         }
       }
@@ -3154,18 +3189,6 @@
             "value": "The End"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "故事读完了"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "故事讀完了"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -3176,6 +3199,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "끝"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "故事读完了"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "故事讀完了"
           }
         }
       }
@@ -3189,18 +3224,6 @@
             "value": "The bundled story catalog could not be found."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "找不到随 App 打包的故事清单。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "找不到隨 App 打包的故事清單。"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -3211,6 +3234,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "앱에 포함된 이야기 카탈로그를 찾을 수 없습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到随 App 打包的故事清单。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到隨 App 打包的故事清單。"
           }
         }
       }
@@ -3224,18 +3259,6 @@
             "value": "The bundled story catalog is not valid."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "随 App 打包的故事清单无效。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "隨 App 打包的故事清單無效。"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -3246,6 +3269,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "앱에 포함된 이야기 카탈로그가 유효하지 않습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "随 App 打包的故事清单无效。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隨 App 打包的故事清單無效。"
           }
         }
       }
@@ -3259,18 +3294,6 @@
             "value": "The image resource %@ could not be found."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "找不到图片资源 %@。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "找不到圖片資源 %@。"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -3281,6 +3304,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "이미지 리소스 %@을(를) 찾을 수 없습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到图片资源 %@。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到圖片資源 %@。"
           }
         }
       }
@@ -3294,18 +3329,6 @@
             "value": "The photo could not be saved. Try again."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "图片保存失败，请重试。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "圖片儲存失敗，請重試。"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -3316,6 +3339,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "사진을 저장할 수 없습니다. 다시 시도해 주세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片保存失败，请重试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圖片儲存失敗，請重試。"
           }
         }
       }
@@ -3329,18 +3364,6 @@
             "value": "The puzzle image could not be converted for saving."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼图图片转换失败，无法保存。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼圖圖片轉換失敗，無法儲存。"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -3351,6 +3374,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "저장을 위해 퍼즐 이미지를 변환할 수 없습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图图片转换失败，无法保存。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼圖圖片轉換失敗，無法儲存。"
           }
         }
       }
@@ -3364,18 +3399,6 @@
             "value": "The puzzle image could not be loaded."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼图图片无法加载。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拼圖圖片無法載入。"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -3386,6 +3409,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "퍼즐 이미지를 불러올 수 없습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼图图片无法加载。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼圖圖片無法載入。"
           }
         }
       }
@@ -3399,18 +3434,6 @@
             "value": "Time"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用时"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用時"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -3421,6 +3444,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "시간"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用时"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用時"
           }
         }
       }
@@ -3434,18 +3469,6 @@
             "value": "Two Columns"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "双列"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "雙欄"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -3456,6 +3479,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "두 열"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "双列"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "雙欄"
           }
         }
       }
@@ -3469,18 +3504,6 @@
             "value": "Version"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "版本"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "版本"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -3491,6 +3514,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "버전"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
           }
         }
       }
@@ -3504,18 +3539,6 @@
             "value": "Wide screens need at least two columns."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "宽屏至少显示两列"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "寬螢幕至少顯示兩欄"
-          }
-        },
         "ja": {
           "stringUnit": {
             "state": "translated",
@@ -3526,6 +3549,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "넓은 화면에서는 최소 두 열이 필요합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宽屏至少显示两列"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寬螢幕至少顯示兩欄"
           }
         }
       }
