@@ -313,11 +313,11 @@ private struct StoryCard: View {
 
 
 /// A big picture in the story list: same card shape as a story, told
-/// apart by the gold badge. The cover carries the cloud cover, so the
-/// card itself shows progress.
+/// apart by the gold badge. The cover is a plain centre crop of the
+/// full artwork (clock-tower square band), no cloud cover — clouds
+/// live on the overview page only.
 private struct BigPictureCard: View {
     @EnvironmentObject private var progressStore: ProgressStore
-    @EnvironmentObject private var settingsStore: SettingsStore
 
     let picture: BigPicture
     let imageStore: StoryImageStore
@@ -328,19 +328,23 @@ private struct BigPictureCard: View {
         let isComplete = completed.count >= BigPicture.cellCount
         VStack(alignment: .leading, spacing: 0) {
             ZStack(alignment: .bottomLeading) {
-                BigPictureArtworkView(
-                    picture: picture,
-                    imageStore: imageStore,
-                    completed: completed,
-                    centerUnlocked: isComplete || completed.count >= BigPicture.cellCount - 1,
-                    reduceMotion: settingsStore.reduceMotion
-                )
-                // Portrait artwork centre-cropped to the story-cover
-                // band, same treatment as story covers.
-                .frame(width: layout.columnWidth)
-                .frame(height: layout.coverHeight)
-                .clipped()
-                .contentShape(Rectangle())
+                // Same treatment as story covers: the full artwork
+                // scaled to fill the cover band, centre-cropped. The
+                // centre band is the clock-tower square row, the most
+                // representative slice of the town. No clouds here.
+                if let image = imageStore.image(named: picture.fullImage) {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(maxWidth: .infinity)
+                        .frame(height: layout.coverHeight)
+                        .clipped()
+                        // scaledToFill overflows; keep touches inside the frame.
+                        .contentShape(Rectangle())
+                } else {
+                    Color.secondary.opacity(0.12)
+                        .frame(height: layout.coverHeight)
+                }
 
                 LinearGradient(
                     colors: [.clear, .black.opacity(0.56)],
