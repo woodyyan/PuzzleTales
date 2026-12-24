@@ -40,7 +40,8 @@ struct PuzzleView: View {
         canReadCompleteStory: Bool,
         arrivalFromHotspot: Bool = false,
         onNextLevel: @escaping () -> Void,
-        onReadStory: @escaping () -> Void
+        onReadStory: @escaping () -> Void,
+        completionPrimaryTitle: LocalizedStringKey? = nil
     ) {
         self.arrivalFromHotspot = arrivalFromHotspot
         self.story = story
@@ -52,6 +53,7 @@ struct PuzzleView: View {
         self.canReadCompleteStory = canReadCompleteStory
         self.onNextLevel = onNextLevel
         self.onReadStory = onReadStory
+        self.completionPrimaryTitle = completionPrimaryTitle
         _viewModel = StateObject(
             wrappedValue: PuzzleViewModel(
                 story: story,
