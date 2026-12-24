@@ -49,6 +49,9 @@ struct CompletionOverlay: View {
     let onSave: () -> Void
     let onClose: () -> Void
     let onSettled: () -> Void
+    /// Big-picture cells replace the story flow's primary action with a
+    /// single "back to the big picture" action (and drop the Story Map slot).
+    var primaryTitleOverride: LocalizedStringKey? = nil
 
     /// Settle progress: 0 = solved board frame, 1 = stage card. The card is
     /// never larger than the board, so this only shrinks and lifts.
@@ -337,6 +340,9 @@ struct CompletionOverlay: View {
     }
 
     private var primarySpec: PrimarySpec {
+        if let primaryTitleOverride {
+            return PrimarySpec(title: primaryTitleOverride, icon: "photo.on.rectangle.angled", action: onClose)
+        }
         switch primaryKind {
         case .next:
             return PrimarySpec(title: "Next Puzzle", icon: "arrow.right", action: onNextLevel)
@@ -356,7 +362,9 @@ struct CompletionOverlay: View {
             }
             // Three equal slots, side by side: Story Map / Save / Replay.
             HStack(spacing: 8) {
-                secondaryButton("Story Map", icon: "map", identifier: "puzzle.story-map", height: hotspot == nil ? 44 : 56, action: onClose)
+                if primaryTitleOverride == nil {
+                    secondaryButton("Story Map", icon: "map", identifier: "puzzle.story-map", height: hotspot == nil ? 44 : 56, action: onClose)
+                }
                 secondaryButton(
                     isSavingPhoto ? "Saving…" : "Save to Photos",
                     icon: "arrow.down.to.line",

@@ -16,8 +16,13 @@ final class ProgressStore: ObservableObject {
     /// updates (onAppear / onChange / onDisappear / deinit), so they must never publish.
     private var activePuzzles: [String: ActivePuzzle]
 
+    /// Big-picture cells finished, keyed by picture ID. Stored under its own
+    /// defaults key so story progress format is untouched.
+    @Published private(set) var bigPictureCells: [String: Set<Int>] = [:]
+
     private let defaults: UserDefaults?
     private let storageKey: String
+    private let bigPictureStorageKey = "puzzle-tales.bigpicture.v1"
     private let encoder = JSONEncoder()
 
     /// Pass nil for a session that must not read or write saved progress.
@@ -40,6 +45,36 @@ final class ProgressStore: ObservableObject {
                 lastResultByLevelID: $0.lastResultByLevelID
             )
         } ?? .empty
+        if let data = defaults?.data(forKey: bigPictureStorageKey),
+           let decoded = try? decoder.decode([String: [Int]].self, from: data) {
+            self.bigPictureCells = decoded.mapValues { Set($0) }
+        }
+    }
+
+    // MARK: - Big pictures
+
+    func completedCells(for picture: BigPicture) -> Set<Int> {
+        // Union with star records so a cell finished through the puzzle
+        // engine always counts, even if this store was not yet synced.
+        var cells = bigPictureCells[picture.id] ?? []
+        for cell in picture.cells where isCompleted(picture.levelID(forCell: cell.index)) {
+            cells.insert(cell.index)
+        }
+        return cells
+    }
+
+    func markCellCompleted(_ index: Int, for picture: BigPicture) {
+        var cells = bigPictureCells[picture.id] ?? []
+        guard cells.insert(index).inserted else { return }
+        bigPictureCells[picture.id] = cells
+        persistBigPictureCells()
+    }
+
+    private func persistBigPictureCells() {
+        guard let defaults else { return }
+        let plain = bigPictureCells.mapValues { Array($0).sorted() }
+        guard let data = try? encoder.encode(plain) else { return }
+        defaults.set(data, forKey: bigPictureStorageKey)
     }
 
     func stars(for levelID: String) -> Int {
@@ -144,7 +179,9 @@ final class ProgressStore: ObservableObject {
     func resetAll() {
         snapshot = .empty
         activePuzzles = [:]
+        bigPictureCells = [:]
         defaults?.removeObject(forKey: storageKey)
+        defaults?.removeObject(forKey: bigPictureStorageKey)
     }
 
     private func persist() {

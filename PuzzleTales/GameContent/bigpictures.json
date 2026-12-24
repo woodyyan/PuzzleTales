@@ -1,0 +1,123 @@
+{
+  "pictures": [
+    {
+      "id": "town",
+      "titles": {
+        "zh-Hans": "云端小镇的一天",
+        "zh-Hant": "雲端小鎮的一天",
+        "en": "A Day in the Cloud Town",
+        "ja": "雲の町の一日",
+        "ko": "구름 마을의 하루"
+      },
+      "subtitles": {
+        "zh-Hans": "拼齐九块，揭开整座小镇",
+        "zh-Hant": "拼齊九塊，揭開整座小鎮",
+        "en": "Complete all nine pieces to reveal the town",
+        "ja": "9ピース集めて町をひらこう",
+        "ko": "아홉 조각을 모아 마을을 열어 보세요"
+      },
+      "fullImage": "GameContent/Images/bigpicture/town/full.webp",
+      "cells": [
+        {
+          "index": 0,
+          "image": "GameContent/Images/bigpicture/town/p01.webp",
+          "captions": {
+            "zh-Hans": "缆车带回清晨的风",
+            "zh-Hant": "纜車帶回清晨的風",
+            "en": "The cable car brings the morning breeze",
+            "ja": "ケーブルカーが朝の風を運ぶ",
+            "ko": "케이블카가 아침 바람을 실어 와요"
+          }
+        },
+        {
+          "index": 1,
+          "image": "GameContent/Images/bigpicture/town/p02.webp",
+          "captions": {
+            "zh-Hans": "面包房飘出香味",
+            "zh-Hant": "麵包房飄出香味",
+            "en": "Warm bread scents the street",
+            "ja": "パン屋からいい香り",
+            "ko": "빵집에서 고소한 향기가 나요"
+          }
+        },
+        {
+          "index": 2,
+          "image": "GameContent/Images/bigpicture/town/p03.webp",
+          "captions": {
+            "zh-Hans": "瀑布叫醒了小河",
+            "zh-Hant": "瀑布叫醒了小河",
+            "en": "The waterfall wakes the river",
+            "ja": "滝が川を目覚めさせる",
+            "ko": "폭포가 강을 깨워요"
+          }
+        },
+        {
+          "index": 3,
+          "image": "GameContent/Images/bigpicture/town/p04.webp",
+          "captions": {
+            "zh-Hans": "巨树下野餐开始了",
+            "zh-Hant": "巨樹下野餐開始了",
+            "en": "A picnic begins under the great tree",
+            "ja": "大樹の下でピクニック開始",
+            "ko": "큰 나무 아래 소풍이 시작돼요"
+          }
+        },
+        {
+          "index": 4,
+          "image": "GameContent/Images/bigpicture/town/p05.webp",
+          "captions": {
+            "zh-Hans": "钟声响起，市集开张",
+            "zh-Hant": "鐘聲響起，市集開張",
+            "en": "The bell rings, the market opens",
+            "ja": "鐘が鳴り、市場が開く",
+            "ko": "종이 울리고 시장이 열려요"
+          }
+        },
+        {
+          "index": 5,
+          "image": "GameContent/Images/bigpicture/town/p06.webp",
+          "captions": {
+            "zh-Hans": "小火车进站啦",
+            "zh-Hant": "小火車進站啦",
+            "en": "The little train rolls in",
+            "ja": "小さな列車が到着",
+            "ko": "꼬마 기차가 역에 들어와요"
+          }
+        },
+        {
+          "index": 6,
+          "image": "GameContent/Images/bigpicture/town/p07.webp",
+          "captions": {
+            "zh-Hans": "灯笼亮起，船靠岸",
+            "zh-Hant": "燈籠亮起，船靠岸",
+            "en": "Lanterns glow as the boat docks",
+            "ja": "提灯が灯り、船が着く",
+            "ko": "등불이 켜지고 배가 닿아요"
+          }
+        },
+        {
+          "index": 7,
+          "image": "GameContent/Images/bigpicture/town/p08.webp",
+          "captions": {
+            "zh-Hans": "屋顶的猫在打盹",
+            "zh-Hant": "屋頂的貓在打盹",
+            "en": "A cat naps on the rooftop",
+            "ja": "屋根の猫がうたた寝",
+            "ko": "지붕 위 고양이가 졸고 있어요"
+          }
+        },
+        {
+          "index": 8,
+          "image": "GameContent/Images/bigpicture/town/p09.webp",
+          "captions": {
+            "zh-Hans": "向日葵朝着小镇笑",
+            "zh-Hant": "向日葵朝著小鎮笑",
+            "en": "Sunflowers smile at the town",
+            "ja": "ひまわりが町に微笑む",
+            "ko": "해바라기가 마을을 향해 웃어요"
+          }
+        }
+      ]
+    }
+  ]
+}

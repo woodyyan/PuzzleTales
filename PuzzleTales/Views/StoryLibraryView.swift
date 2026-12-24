@@ -6,6 +6,7 @@ struct StoryLibraryView: View {
     @EnvironmentObject private var settingsStore: SettingsStore
     @Environment(\.scenePhase) private var scenePhase
     @State private var isSettingsPresented = false
+    @State private var bigPictures: [BigPicture] = []
 
     let imageStore: StoryImageStore
 
@@ -32,15 +33,25 @@ struct StoryLibraryView: View {
                         )
                     } else {
                         ScrollView {
-                            // One lazy container only. Nesting a LazyVGrid inside
-                            // a LazyVStack makes the scroll content height change
-                            // while scrolling and bounces the user back.
-                            LibraryGrid(
-                                sections: viewModel.sections,
-                                layout: layout,
-                                viewModel: viewModel,
-                                imageStore: imageStore
-                            )
+                            VStack(spacing: 18) {
+                                ForEach(bigPictures) { picture in
+                                    NavigationLink {
+                                        BigPictureOverviewView(picture: picture, imageStore: imageStore)
+                                    } label: {
+                                        BigPictureCard(picture: picture, imageStore: imageStore)
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                                // One lazy container only. Nesting a LazyVGrid inside
+                                // a LazyVStack makes the scroll content height change
+                                // while scrolling and bounces the user back.
+                                LibraryGrid(
+                                    sections: viewModel.sections,
+                                    layout: layout,
+                                    viewModel: viewModel,
+                                    imageStore: imageStore
+                                )
+                            }
                             .padding(.horizontal, layout.horizontalPadding)
                             .padding(.vertical, 12)
                         }
@@ -90,6 +101,7 @@ struct StoryLibraryView: View {
                 }
             }
             .task {
+                bigPictures = BigPictureRepository.load()
                 viewModel.apply(sort: settingsStore.librarySortMode)
                 viewModel.load()
                 SoundService.shared.prepareBackgroundMusic()
@@ -282,6 +294,74 @@ private struct StoryCard: View {
             .foregroundStyle(.secondary)
             .padding(layout.isNarrow ? 10 : 16)
         }
+        .background(Color.appCard)
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .stroke(Color.primary.opacity(0.08), lineWidth: 1)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+
+/// Home-screen entry for a big picture: the thumbnail itself carries the
+/// cloud cover, so the card doubles as a progress hook.
+private struct BigPictureCard: View {
+    @EnvironmentObject private var progressStore: ProgressStore
+    @EnvironmentObject private var settingsStore: SettingsStore
+
+    let picture: BigPicture
+    let imageStore: StoryImageStore
+
+    var body: some View {
+        let completed = progressStore.completedCells(for: picture)
+        let isComplete = completed.count >= BigPicture.cellCount
+        HStack(spacing: 16) {
+            BigPictureArtworkView(
+                picture: picture,
+                imageStore: imageStore,
+                completed: completed,
+                centerUnlocked: isComplete || completed.count >= BigPicture.cellCount - 1,
+                reduceMotion: settingsStore.reduceMotion
+            )
+            .frame(width: 92)
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+            VStack(alignment: .leading, spacing: 6) {
+                Label("Big Picture Puzzle", systemImage: "cloud.fill")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(Color(red: 0.85, green: 0.62, blue: 0.16))
+                Text(picture.title)
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                Text(picture.subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                HStack(spacing: 8) {
+                    ProgressView(value: Double(completed.count), total: Double(BigPicture.cellCount))
+                        .tint(isComplete ? .green : .accentColor)
+                    Text(verbatim: "\(completed.count)/\(BigPicture.cellCount)")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(isComplete ? Color.green : Color.accentColor)
+                    if isComplete {
+                        Text("Collected")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(Color.green, in: Capsule())
+                    }
+                }
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(14)
         .background(Color.appCard)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))

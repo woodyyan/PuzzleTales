@@ -27,6 +27,8 @@ struct PuzzleView: View {
     let arrivalFromHotspot: Bool
     let onNextLevel: () -> Void
     let onReadStory: () -> Void
+    /// Set for big-picture cells: completion returns to the overview.
+    var completionPrimaryTitle: LocalizedStringKey? = nil
 
     init(
         story: Story,
@@ -145,7 +147,8 @@ struct PuzzleView: View {
                     onReplay: viewModel.restart,
                     onSave: savePhoto,
                     onClose: { dismiss() },
-                    onSettled: viewModel.revealCompletionChrome
+                    onSettled: viewModel.revealCompletionChrome,
+                    primaryTitleOverride: completionPrimaryTitle
                 )
                 // iPhone Duo fold / camera regions: keep the caption capsule and
                 // action bar out of reserved regions.
