@@ -10,7 +10,8 @@ struct CompletionReviewTests {
         imageName: "missing-image.webp",
         maxColumns: 4,
         maxRows: 5,
-        caption: "A finished page"
+        caption: "A finished page",
+        hotspot: nil
     )
 
     private func makeStore(completed: Bool = false) -> ProgressStore {

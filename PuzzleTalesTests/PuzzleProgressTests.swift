@@ -10,7 +10,8 @@ struct PuzzleProgressTests {
         imageName: "missing-image.webp",
         maxColumns: 4,
         maxRows: 5,
-        caption: "An unfinished page"
+        caption: "An unfinished page",
+        hotspot: nil
     )
     private let boardSize = CGSize(width: 400, height: 600)
 
@@ -336,7 +337,8 @@ struct PuzzleProgressTests {
             imageName: "missing-image.webp",
             maxColumns: 4,
             maxRows: 5,
-            caption: "Another page"
+            caption: "Another page",
+            hotspot: nil
         )
         let firstSaved = board()
         var secondSaved = board(columns: 3, rows: 3, moves: 11, seconds: 61)
