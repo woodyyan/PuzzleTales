@@ -118,6 +118,125 @@
           }
         }
       ]
+    },
+    {
+      "id": "seapost",
+      "titles": {
+        "zh-Hans": "海底邮局的夜班",
+        "zh-Hant": "海底郵局的夜班",
+        "en": "Night Shift at the Sea Post",
+        "ja": "海底郵便局の夜勤",
+        "ko": "해저 우체국의 야간 근무"
+      },
+      "subtitles": {
+        "zh-Hans": "拼齐九块，揭开海底邮局",
+        "zh-Hant": "拼齊九塊，揭開海底郵局",
+        "en": "Complete all nine pieces to reveal the post office",
+        "ja": "9ピース集めて郵便局をひらこう",
+        "ko": "아홉 조각을 모아 우체국을 열어 보세요"
+      },
+      "fullImage": "GameContent/Images/bigpicture/seapost/full-hd.webp",
+      "cells": [
+        {
+          "index": 0,
+          "image": "GameContent/Images/bigpicture/seapost/p01-hd.webp",
+          "captions": {
+            "zh-Hans": "月光把信送到海底",
+            "zh-Hant": "月光把信送到海底",
+            "en": "Moonlight delivers letters undersea",
+            "ja": "月明かりが海底へ手紙を運ぶ",
+            "ko": "달빛이 해저로 편지를 전해요"
+          }
+        },
+        {
+          "index": 1,
+          "image": "GameContent/Images/bigpicture/seapost/p02-hd.webp",
+          "captions": {
+            "zh-Hans": "鲸鱼背着漂流瓶来",
+            "zh-Hant": "鯨魚背著漂流瓶來",
+            "en": "The whale brings drift bottles",
+            "ja": "クジラが漂流瓶を運んでくる",
+            "ko": "고래가 유리병 편지를 실어 와요"
+          }
+        },
+        {
+          "index": 2,
+          "image": "GameContent/Images/bigpicture/seapost/p03-hd.webp",
+          "captions": {
+            "zh-Hans": "海马敲响珊瑚门",
+            "zh-Hant": "海馬敲響珊瑚門",
+            "en": "The seahorse knocks on coral doors",
+            "ja": "タツノオトシゴがサンゴの扉を叩く",
+            "ko": "해마가 산호 문을 두드려요"
+          }
+        },
+        {
+          "index": 3,
+          "image": "GameContent/Images/bigpicture/seapost/p04-hd.webp",
+          "captions": {
+            "zh-Hans": "章鱼分拣着包裹",
+            "zh-Hant": "章魚分揀著包裹",
+            "en": "The octopus sorts the parcels",
+            "ja": "タコが荷物を仕分け中",
+            "ko": "문어가 소포를 분류해요"
+          }
+        },
+        {
+          "index": 4,
+          "image": "GameContent/Images/bigpicture/seapost/p05-hd.webp",
+          "captions": {
+            "zh-Hans": "邮局亮灯，鲸鱼到站",
+            "zh-Hant": "郵局亮燈，鯨魚到站",
+            "en": "Post office lit, the whale arrives",
+            "ja": "郵便局に灯り、クジラ到着",
+            "ko": "우체국 불빛, 고래 도착"
+          }
+        },
+        {
+          "index": 5,
+          "image": "GameContent/Images/bigpicture/seapost/p06-hd.webp",
+          "captions": {
+            "zh-Hans": "沉船咖啡还热着",
+            "zh-Hant": "沉船咖啡還熱著",
+            "en": "Shipwreck coffee is still warm",
+            "ja": "沈没船カフェはまだ温かい",
+            "ko": "난파선 커피는 아직 따뜻해요"
+          }
+        },
+        {
+          "index": 6,
+          "image": "GameContent/Images/bigpicture/seapost/p07-hd.webp",
+          "captions": {
+            "zh-Hans": "螃蟹乐队开演啦",
+            "zh-Hant": "螃蟹樂隊開演啦",
+            "en": "The crab band is on",
+            "ja": "カニバンド開演",
+            "ko": "게 밴드 공연 시작"
+          }
+        },
+        {
+          "index": 7,
+          "image": "GameContent/Images/bigpicture/seapost/p08-hd.webp",
+          "captions": {
+            "zh-Hans": "小贩车卖贝壳糖",
+            "zh-Hant": "小販車賣貝殼糖",
+            "en": "The cart sells shell candy",
+            "ja": "屋台は貝殻キャンディー",
+            "ko": "수레에서 조개 사탕을 팔아요"
+          }
+        },
+        {
+          "index": 8,
+          "image": "GameContent/Images/bigpicture/seapost/p09-hd.webp",
+          "captions": {
+            "zh-Hans": "海葵替星星值夜",
+            "zh-Hant": "海葵替星星值夜",
+            "en": "Anemones keep watch for stars",
+            "ja": "イソギンチャクが星の夜番",
+            "ko": "말미잘이 별 대신 밤을 지켜요"
+          }
+        }
+      ]
     }
   ]
 }
