@@ -113,6 +113,7 @@ struct BigPictureOverviewView: View {
             centerUnlocked: centerUnlocked,
             revealCell: revealCell,
             reduceMotion: settingsStore.reduceMotion,
+            isPaused: isGalleryPresented,
             onTapCell: tapCell
         )
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
@@ -193,6 +194,7 @@ struct BigPictureArtworkView: View {
     var centerUnlocked: Bool = true
     var revealCell: Int? = nil
     var reduceMotion: Bool = false
+    var isPaused: Bool = false
     var onTapCell: ((Int) -> Void)? = nil
 
     var body: some View {
@@ -236,6 +238,7 @@ struct BigPictureArtworkView: View {
                         CloudCoverView(
                             seed: index,
                             reduceMotion: reduceMotion,
+                            isPaused: isPaused,
                             isRevealing: revealCell == index
                         )
                         // Spill past the grid lines so neighbouring lit
@@ -293,10 +296,11 @@ struct BigPictureArtworkView: View {
 private struct CloudCoverView: View {
     let seed: Int
     let reduceMotion: Bool
+    var isPaused: Bool = false
     let isRevealing: Bool
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 20.0, paused: reduceMotion)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 20.0, paused: reduceMotion || isPaused)) { timeline in
             let time = reduceMotion ? 0 : timeline.date.timeIntervalSinceReferenceDate
             let phase = Double(seed) * 1.37
             let drift = sin(time * 0.22 + phase) * 16
@@ -413,6 +417,7 @@ struct BigPictureGalleryView: View {
     @State private var isSaving = false
     @State private var didSave = false
     @State private var saveError: PhotoSaveError?
+    @State private var shareURL: URL?
 
     var body: some View {
         ZStack {
@@ -488,6 +493,7 @@ struct BigPictureGalleryView: View {
             }
             .padding(16)
         }
+        .task { await prepareShareURL() }
         .alert("Couldn't Save Image", isPresented: saveErrorPresented) {
             Button("OK", role: .cancel) { saveError = nil }
         } message: {
@@ -502,13 +508,24 @@ struct BigPictureGalleryView: View {
         )
     }
 
-    private var shareURL: URL? {
-        guard let image = imageStore.image(named: picture.fullImage),
-              let data = image.jpegData(compressionQuality: 0.92) else { return nil }
-        let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("bigpicture-\(picture.id).jpg")
-        try? data.write(to: url)
-        return url
+    /// Encode the share file once, off the main actor. This used to be a
+    /// computed property referenced from body, so every zoom/drag frame
+    /// re-encoded the full-size image and rewrote the temp file.
+    private func prepareShareURL() async {
+        guard shareURL == nil,
+              let image = imageStore.image(named: picture.fullImage) else { return }
+        let fileName = "bigpicture-\(picture.id).jpg"
+        shareURL = await Task.detached(priority: .utility) {
+            guard let data = image.jpegData(compressionQuality: 0.92) else { return nil }
+            let url = FileManager.default.temporaryDirectory
+                .appendingPathComponent(fileName)
+            do {
+                try data.write(to: url)
+                return url
+            } catch {
+                return nil
+            }
+        }.value
     }
 
     private var magnifyGesture: some Gesture {
