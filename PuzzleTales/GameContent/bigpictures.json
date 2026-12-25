@@ -16,11 +16,11 @@
         "ja": "9ピース集めて町をひらこう",
         "ko": "아홉 조각을 모아 마을을 열어 보세요"
       },
-      "fullImage": "GameContent/Images/bigpicture/town/full.webp",
+      "fullImage": "GameContent/Images/bigpicture/town/full-hd.webp",
       "cells": [
         {
           "index": 0,
-          "image": "GameContent/Images/bigpicture/town/p01.webp",
+          "image": "GameContent/Images/bigpicture/town/p01-hd.webp",
           "captions": {
             "zh-Hans": "缆车带回清晨的风",
             "zh-Hant": "纜車帶回清晨的風",
@@ -31,7 +31,7 @@
         },
         {
           "index": 1,
-          "image": "GameContent/Images/bigpicture/town/p02.webp",
+          "image": "GameContent/Images/bigpicture/town/p02-hd.webp",
           "captions": {
             "zh-Hans": "面包房飘出香味",
             "zh-Hant": "麵包房飄出香味",
@@ -42,7 +42,7 @@
         },
         {
           "index": 2,
-          "image": "GameContent/Images/bigpicture/town/p03.webp",
+          "image": "GameContent/Images/bigpicture/town/p03-hd.webp",
           "captions": {
             "zh-Hans": "瀑布叫醒了小河",
             "zh-Hant": "瀑布叫醒了小河",
@@ -53,7 +53,7 @@
         },
         {
           "index": 3,
-          "image": "GameContent/Images/bigpicture/town/p04.webp",
+          "image": "GameContent/Images/bigpicture/town/p04-hd.webp",
           "captions": {
             "zh-Hans": "巨树下野餐开始了",
             "zh-Hant": "巨樹下野餐開始了",
@@ -64,7 +64,7 @@
         },
         {
           "index": 4,
-          "image": "GameContent/Images/bigpicture/town/p05.webp",
+          "image": "GameContent/Images/bigpicture/town/p05-hd.webp",
           "captions": {
             "zh-Hans": "钟声响起，市集开张",
             "zh-Hant": "鐘聲響起，市集開張",
@@ -75,7 +75,7 @@
         },
         {
           "index": 5,
-          "image": "GameContent/Images/bigpicture/town/p06.webp",
+          "image": "GameContent/Images/bigpicture/town/p06-hd.webp",
           "captions": {
             "zh-Hans": "小火车进站啦",
             "zh-Hant": "小火車進站啦",
@@ -86,7 +86,7 @@
         },
         {
           "index": 6,
-          "image": "GameContent/Images/bigpicture/town/p07.webp",
+          "image": "GameContent/Images/bigpicture/town/p07-hd.webp",
           "captions": {
             "zh-Hans": "灯笼亮起，船靠岸",
             "zh-Hant": "燈籠亮起，船靠岸",
@@ -97,7 +97,7 @@
         },
         {
           "index": 7,
-          "image": "GameContent/Images/bigpicture/town/p08.webp",
+          "image": "GameContent/Images/bigpicture/town/p08-hd.webp",
           "captions": {
             "zh-Hans": "屋顶的猫在打盹",
             "zh-Hant": "屋頂的貓在打盹",
@@ -108,7 +108,7 @@
         },
         {
           "index": 8,
-          "image": "GameContent/Images/bigpicture/town/p09.webp",
+          "image": "GameContent/Images/bigpicture/town/p09-hd.webp",
           "captions": {
             "zh-Hans": "向日葵朝着小镇笑",
             "zh-Hant": "向日葵朝著小鎮笑",
