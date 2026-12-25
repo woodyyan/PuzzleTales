@@ -2590,168 +2590,324 @@
     "ko": "아기 곰의 포근한 목도리 가게"
    },
    "subtitle": {
-    "en": "A kind bear knits warmth for the whole forest, and the forest knits some back.",
-    "zh-Hans": "小熊为整片森林织出温暖，森林也把温暖织还给了它。",
-    "zh-Hant": "小熊為整片森林織出溫暖，森林也把溫暖織還給了它。",
-    "ja": "優しいクマが森じゅうにぬくもりを編み、森もそのぬくもりを編み返します。",
-    "ko": "다정한 곰이 숲 전체에 온기를 짜고, 숲도 그 온기를 다시 짜서 돌려줍니다."
+    "en": "Snow is about to seal the road. Woolly sets out with a red scarf, sharing warmth all along the way.",
+    "zh-Hans": "初雪要封路了，阿绒带着红围巾出发，一路上把温暖一条条分出去。",
+    "zh-Hant": "初雪要封路了，阿絨帶著紅圍巾出發，一路上把溫暖一條條分出去。",
+    "ja": "初雪で道が閉ざされる前に、ウーリーは赤いマフラーを持って出発し、道中でぬくもりを分けていきます。",
+    "ko": "첫눈이 길을 막기 전에 울리는 빨간 목도리를 들고 출발해 길마다 온기를 나눠 줍니다."
    },
-   "coverImage": "GameContent/Images/scarves/p01.webp",
+   "coverImage": "GameContent/Images/scarves/p01-v2.webp",
    "pages": [
     {
      "id": "scarves-01",
-     "imageName": "GameContent/Images/scarves/p01.webp",
+     "imageName": "GameContent/Images/scarves/p01-v2.webp",
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "As the autumn wind rises, Woolly the bear sees the little animals shivering and decides to knit scarves for everyone.",
-      "zh-Hans": "秋风起，小熊阿绒看见森林里的小动物冻得发抖，决心为大家织围巾。",
-      "zh-Hant": "秋風起，小熊阿絨看見森林裡的小動物凍得發抖，決心為大家織圍巾。",
-      "ja": "秋風が吹き始め、クマのウーリーは震える小さな動物たちを見て、みんなにマフラーを編むことに決めます。",
-      "ko": "가을바람이 불기 시작하자 곰 울리는 떨고 있는 작은 동물들을 보고 모두에게 목도리를 짜 주기로 합니다."
+      "en": "The first snow has come early, and tonight the mountain road will be sealed shut.",
+      "zh-Hans": "初雪提前了，今晚山路就会被雪封住。",
+      "zh-Hant": "初雪提前了，今晚山路就會被雪封住。",
+      "ja": "初雪が早く来て、今夜には山道が雪で閉ざされてしまいます。",
+      "ko": "첫눈이 일찍 와서 오늘 밤 산길이 눈으로 막혀 버립니다."
+     },
+     "hotspot": {
+      "x": 0.72,
+      "y": 0.48,
+      "radius": 0.16,
+      "targetPage": 1,
+      "hint": {
+       "en": "Tap the red scarf",
+       "zh-Hans": "点红围巾",
+       "zh-Hant": "點紅圍巾",
+       "ja": "赤いマフラーへ",
+       "ko": "빨간 목도리를 눌러요"
+      }
      }
     },
     {
      "id": "scarves-02",
-     "imageName": "GameContent/Images/scarves/p02.webp",
+     "imageName": "GameContent/Images/scarves/p02-v2.webp",
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "He tidies the little workshop in his treehouse attic, ready to turn it into a cozy scarf shop.",
-      "zh-Hans": "他收拾树屋阁楼的小工坊，准备把它变成温暖的围巾铺。",
-      "zh-Hant": "他收拾樹屋閣樓的小工坊，準備把它變成溫暖的圍巾鋪。",
-      "ja": "ウーリーはツリーハウスの屋根裏の小さな工房を片づけ、居心地のいいマフラー屋さんにしようとしています。",
-      "ko": "울리는 트리하우스 다락방의 작은 작업실을 정리하며 아늑한 목도리 가게로 만들 준비를 합니다."
+      "en": "The red scarf is for Grandma, plus four spares — he must arrive before dark.",
+      "zh-Hans": "红围巾是给奶奶的，再带上四条备用的，天黑前赶到。",
+      "zh-Hant": "紅圍巾是給奶奶的，再帶上四條備用的，天黑前趕到。",
+      "ja": "赤いマフラーはおばあちゃんへ。予備を4本持って、暗くなる前に着かなければ。",
+      "ko": "빨간 목도리는 할머니 것, 여분 네 개를 챙겨 어두워지기 전에 도착해야 해요."
+     },
+     "hotspot": {
+      "x": 0.52,
+      "y": 0.72,
+      "radius": 0.1,
+      "targetPage": 2,
+      "hint": {
+       "en": "Tap the cottage",
+       "zh-Hans": "点小屋图标",
+       "zh-Hant": "點小屋圖標",
+       "ja": "小屋の印へ",
+       "ko": "오두막을 눌러요"
+      }
      }
     },
     {
      "id": "scarves-03",
-     "imageName": "GameContent/Images/scarves/p03.webp",
+     "imageName": "GameContent/Images/scarves/p03-v2.webp",
      "maxColumns": 7,
      "maxRows": 8,
      "caption": {
-      "en": "The cupboard swings open and colorful balls of yarn tumble everywhere. Woolly can't stop smiling.",
-      "zh-Hans": "柜门一开，五颜六色的毛线球滚了满地，阿绒笑得合不拢嘴。",
-      "zh-Hant": "櫃門一開，五顏六色的毛線球滾了滿地，阿絨笑得合不攏嘴。",
-      "ja": "戸棚が開くと、色とりどりの毛糸玉があちこちに転がり、ウーリーは笑いが止まりません。",
-      "ko": "찬장이 열리자 알록달록한 털실 뭉치들이 사방으로 굴러가고, 울리는 웃음을 멈추지 못합니다."
+      "en": "The little rabbit is shivering, so Woolly gives it the first scarf.",
+      "zh-Hans": "小兔子冻得发抖，阿绒分给它第一条围巾。",
+      "zh-Hant": "小兔子凍得發抖，阿絨分給牠第一條圍巾。",
+      "ja": "小さなウサギが震えているので、ウーリーは最初のマフラーを分けてあげます。",
+      "ko": "작은 토끼가 떨고 있어 울리는 첫 번째 목도리를 나눠 줍니다."
+     },
+     "hotspot": {
+      "x": 0.68,
+      "y": 0.88,
+      "radius": 0.14,
+      "targetPage": 3,
+      "hint": {
+       "en": "Tap the sled",
+       "zh-Hans": "点小雪橇",
+       "zh-Hant": "點小雪橇",
+       "ja": "そりへ",
+       "ko": "썰매를 눌러요"
+      }
      }
     },
     {
      "id": "scarves-04",
-     "imageName": "GameContent/Images/scarves/p04.webp",
+     "imageName": "GameContent/Images/scarves/p04-v2.webp",
      "maxColumns": 7,
      "maxRows": 8,
      "caption": {
-      "en": "He sets the old loom by the window and carefully threads the very first strand.",
-      "zh-Hans": "他把旧织机架到窗边，仔细穿好第一根彩线。",
-      "zh-Hant": "他把舊織機架到窗邊，仔細穿好第一根綵線。",
-      "ja": "ウーリーは古い織り機を窓辺に置き、最初の一本を丁寧に通します。",
-      "ko": "울리는 오래된 베틀을 창가에 놓고 첫 실을 정성껏 꿰어 넣습니다."
+      "en": "The rabbit's sled flies like the wind, reaching the deep ravine in no time.",
+      "zh-Hans": "兔子的雪橇快得像风，一下就到了深沟边。",
+      "zh-Hant": "兔子的雪橇快得像風，一下就到了深溝邊。",
+      "ja": "ウサギのそりは風のように速く、あっという間に深い谷のふちに着きました。",
+      "ko": "토끼의 썰매는 바람처럼 빨라 금세 깊은 골짜기 가에 도착했습니다."
+     },
+     "hotspot": {
+      "x": 0.9,
+      "y": 0.25,
+      "radius": 0.12,
+      "targetPage": 4,
+      "hint": {
+       "en": "Tap the rope bridge",
+       "zh-Hans": "点绳桥",
+       "zh-Hant": "點繩橋",
+       "ja": "つり橋へ",
+       "ko": "밧줄다리를 눌러요"
+      }
      }
     },
     {
      "id": "scarves-05",
-     "imageName": "GameContent/Images/scarves/p05.webp",
+     "imageName": "GameContent/Images/scarves/p05-v2.webp",
      "maxColumns": 7,
      "maxRows": 9,
      "caption": {
-      "en": "The first orange scarf is finished. Wrapped around the little rabbit's neck, it feels toasty warm.",
-      "zh-Hans": "第一条橙色围巾织好了，围在小兔子脖子上，暖烘烘的。",
-      "zh-Hant": "第一條橙色圍巾織好了，圍在小兔子脖子上，暖烘烘的。",
-      "ja": "最初のオレンジ色のマフラーができあがり、小さなウサギの首に巻くとぽかぽか暖かくなります。",
-      "ko": "첫 주황색 목도리가 완성되어 작은 토끼의 목에 두르니 따뜻해집니다."
+      "en": "The squirrel is frozen stiff mid-bridge, until the second scarf wraps around it.",
+      "zh-Hans": "松鼠冻僵在桥中央，第二条围巾围住了它。",
+      "zh-Hant": "松鼠凍僵在橋中央，第二條圍巾圍住了牠。",
+      "ja": "リスは橋の真ん中で凍えていましたが、2本目のマフラーが包んでくれました。",
+      "ko": "다람쥐는 다리 한가운데서 얼어붙어 있었지만 두 번째 목도리가 감싸 주었습니다."
+     },
+     "hotspot": {
+      "x": 0.09,
+      "y": 0.47,
+      "radius": 0.12,
+      "targetPage": 5,
+      "hint": {
+       "en": "Tap the tree slide",
+       "zh-Hans": "点树洞滑道",
+       "zh-Hant": "點樹洞滑道",
+       "ja": "木の滑り台へ",
+       "ko": "나무 미끄럼틀을 눌러요"
+      }
      }
     },
     {
      "id": "scarves-06",
-     "imageName": "GameContent/Images/scarves/p06.webp",
+     "imageName": "GameContent/Images/scarves/p06-v2.webp",
      "maxColumns": 7,
      "maxRows": 9,
      "caption": {
-      "en": "The squirrel gets a blueberry-blue scarf, and her fluffy tail is never cold again.",
-      "zh-Hans": "小松鼠得到一条蓝莓色围巾，蓬松的尾巴再也不怕冷了。",
-      "zh-Hant": "小松鼠得到一條藍莓色圍巾，蓬鬆的尾巴再也不怕冷了。",
-      "ja": "リスはブルーベリー色のマフラーをもらい、ふわふわのしっぽはもう寒くありません。",
-      "ko": "다람쥐는 블루베리색 목도리를 받아, 복슬복슬한 꼬리가 더 이상 춥지 않습니다."
+      "en": "The beaver shivers by the icy stream, and the third scarf earns them an ice boat.",
+      "zh-Hans": "河狸守着冰溪发抖，第三条围巾换来一条冰船。",
+      "zh-Hant": "河狸守著冰溪發抖，第三條圍巾換來一條冰船。",
+      "ja": "ビーバーは凍った小川のそばで震えていて、3本目のマフラーで氷の船を出してくれました。",
+      "ko": "비버는 얼음 개울가에서 떨고 있었고, 세 번째 목도리로 얼음 배를 내주었습니다."
+     },
+     "hotspot": {
+      "x": 0.52,
+      "y": 0.64,
+      "radius": 0.15,
+      "targetPage": 6,
+      "hint": {
+       "en": "Tap the ice boat",
+       "zh-Hans": "点小冰船",
+       "zh-Hant": "點小冰船",
+       "ja": "氷の船へ",
+       "ko": "얼음 배를 눌러요"
+      }
      }
     },
     {
      "id": "scarves-07",
-     "imageName": "GameContent/Images/scarves/p07.webp",
+     "imageName": "GameContent/Images/scarves/p07-v2.webp",
      "maxColumns": 8,
      "maxRows": 10,
      "caption": {
-      "en": "Late at night, Woolly is still knitting a star-covered scarf by lamplight, the little rabbit quietly by his side.",
-      "zh-Hans": "夜深了，阿绒还在灯下织着缀满星星的围巾，小兔子静静陪在一旁。",
-      "zh-Hant": "夜深了，阿絨還在燈下織著綴滿星星的圍巾，小兔子靜靜陪在一旁。",
-      "ja": "夜遅くまで、ウーリーは明かりの下で星模様のマフラーを編み、小さなウサギが静かにそばにいます。",
-      "ko": "밤이 깊도록 울리는 불빛 아래에서 별무늬 목도리를 짜고, 작은 토끼가 조용히 곁에 있습니다."
+      "en": "Darkness is falling and the night forest has no path — but two eyes watch from the reeds.",
+      "zh-Hans": "天快黑了，夜林里没有路，芦苇丛里有双眼睛在看他。",
+      "zh-Hant": "天快黑了，夜林裡沒有路，蘆葦叢裡有雙眼睛在看他。",
+      "ja": "日が暮れかけ、夜の森に道はありません。でも葦の茂みから二つの目が見ています。",
+      "ko": "날이 저물고 밤 숲에는 길이 없는데, 갈대숲에서 두 눈이 그를 보고 있습니다."
+     },
+     "hotspot": {
+      "x": 0.78,
+      "y": 0.14,
+      "radius": 0.12,
+      "targetPage": 7,
+      "hint": {
+       "en": "Tap the reeds",
+       "zh-Hans": "点芦苇丛",
+       "zh-Hant": "點蘆葦叢",
+       "ja": "葦の茂みへ",
+       "ko": "갈대숲을 눌러요"
+      }
      }
     },
     {
      "id": "scarves-08",
-     "imageName": "GameContent/Images/scarves/p08.webp",
+     "imageName": "GameContent/Images/scarves/p08-v2.webp",
      "maxColumns": 8,
      "maxRows": 10,
      "caption": {
-      "en": "The yarn is running out, so the forest friends line up with balls of yarn from their own homes.",
-      "zh-Hans": "毛线快用完了，森林朋友们抱着自家的毛线球排队送来。",
-      "zh-Hant": "毛線快用完了，森林朋友們抱著自家的毛線球排隊送來。",
-      "ja": "毛糸が足りなくなると、森の友だちが家から毛糸玉を持って列を作ってやって来ます。",
-      "ko": "털실이 부족해지자 숲 친구들이 집에서 털실 뭉치를 가져와 줄을 서서 찾아옵니다."
+      "en": "The last scarf goes to the owl, who carries a lantern through the night forest.",
+      "zh-Hans": "最后一条围巾给了猫头鹰，它提着灯带阿绒穿过夜林。",
+      "zh-Hant": "最後一條圍巾給了貓頭鷹，牠提著燈帶阿絨穿過夜林。",
+      "ja": "最後のマフラーはフクロウへ。ランタンを提げて夜の森を案内してくれます。",
+      "ko": "마지막 목도리는 부엉이에게, 부엉이는 등불을 들고 밤 숲을 안내합니다."
+     },
+     "hotspot": {
+      "x": 0.595,
+      "y": 0.26,
+      "radius": 0.13,
+      "targetPage": 8,
+      "hint": {
+       "en": "Tap the wind gap",
+       "zh-Hans": "点风口",
+       "zh-Hant": "點風口",
+       "ja": "風の峠へ",
+       "ko": "바람 고개를 눌러요"
+      }
      }
     },
     {
      "id": "scarves-09",
-     "imageName": "GameContent/Images/scarves/p09.webp",
+     "imageName": "GameContent/Images/scarves/p09-v2.webp",
      "maxColumns": 8,
      "maxRows": 11,
      "caption": {
-      "en": "Everyone sits in a circle knitting together, and the little workshop fills with laughter.",
-      "zh-Hans": "大家围坐成一圈一起织围巾，小工坊里满是笑声。",
-      "zh-Hant": "大家圍坐成一圈一起織圍巾，小工坊裡滿是笑聲。",
-      "ja": "みんなで輪になって一緒に編み物をし、小さな工房は笑い声でいっぱいになります。",
-      "ko": "모두가 둥글게 앉아 함께 목도리를 짜며, 작은 작업실은 웃음소리로 가득해집니다."
+      "en": "The wind is too strong — the red scarf unravels and its yarn ball rolls down the cliff.",
+      "zh-Hans": "风太大了，红围巾散了线，线团滚下了悬崖。",
+      "zh-Hant": "風太大了，紅圍巾散了線，線團滾下了懸崖。",
+      "ja": "風が強すぎて赤いマフラーがほどけ、毛糸玉が崖を転がり落ちました。",
+      "ko": "바람이 너무 세서 빨간 목도리가 풀리고 털실 뭉치가 절벽 아래로 굴러갔습니다."
+     },
+     "hotspot": {
+      "x": 0.772,
+      "y": 0.774,
+      "radius": 0.12,
+      "targetPage": 9,
+      "hint": {
+       "en": "Tap the yarn ball",
+       "zh-Hans": "点红线团",
+       "zh-Hant": "點紅線團",
+       "ja": "赤い毛糸玉へ",
+       "ko": "빨간 털실 뭉치를 눌러요"
+      }
      }
     },
     {
      "id": "scarves-10",
-     "imageName": "GameContent/Images/scarves/p10.webp",
+     "imageName": "GameContent/Images/scarves/p10-v2.webp",
      "maxColumns": 8,
      "maxRows": 11,
      "caption": {
-      "en": "The first snow falls, and every animal in the square wears a colorful scarf.",
-      "zh-Hans": "初雪落下，广场上的每个小动物都围着彩色围巾。",
-      "zh-Hant": "初雪落下，廣場上的每個小動物都圍著彩色圍巾。",
-      "ja": "初雪が降り、広場の動物たちはみんな色とりどりのマフラーを巻いています。",
-      "ko": "첫눈이 내리고, 광장의 동물들은 모두 알록달록한 목도리를 두르고 있습니다."
+      "en": "Woolly wraps Grandma's red scarf all around the baby bird's nest.",
+      "zh-Hans": "阿绒把给奶奶的红围巾，整个裹住了小鸟的巢。",
+      "zh-Hant": "阿絨把給奶奶的紅圍巾，整個裹住了小鳥的巢。",
+      "ja": "ウーリーはおばあちゃんへの赤いマフラーを、まるごと小鳥の巣に巻きました。",
+      "ko": "울리는 할머니에게 줄 빨간 목도리를 통째로 아기 새 둥지에 감았습니다."
+     },
+     "hotspot": {
+      "x": 0.405,
+      "y": 0.764,
+      "radius": 0.16,
+      "targetPage": 10,
+      "hint": {
+       "en": "Tap the nest",
+       "zh-Hans": "点鸟巢",
+       "zh-Hant": "點鳥巢",
+       "ja": "鳥の巣へ",
+       "ko": "새 둥지를 눌러요"
+      }
      }
     },
     {
      "id": "scarves-11",
-     "imageName": "GameContent/Images/scarves/p11.webp",
+     "imageName": "GameContent/Images/scarves/p11-v2.webp",
      "maxColumns": 8,
      "maxRows": 12,
      "caption": {
-      "en": "Together the friends knit a rainbow scarf and secretly wrap it around Woolly's neck.",
-      "zh-Hans": "朋友们合力织成一条彩虹围巾，悄悄围到阿绒的脖子上。",
-      "zh-Hant": "朋友們合力織成一條彩虹圍巾，悄悄圍到阿絨的脖子上。",
-      "ja": "友だちみんなで虹色のマフラーを編み、そっとウーリーの首に巻いてあげます。",
-      "ko": "친구들이 함께 무지개색 목도리를 짜서 살며시 울리의 목에 둘러 줍니다."
+      "en": "Woolly stands empty-pawed at Grandma's door, as sled sounds come from behind.",
+      "zh-Hans": "阿绒空着手站在奶奶门前，身后传来了雪橇声。",
+      "zh-Hant": "阿絨空著手站在奶奶門前，身後傳來了雪橇聲。",
+      "ja": "ウーリーは手ぶらでおばあちゃんのドアの前に立つと、後ろからそりの音がしました。",
+      "ko": "울리가 빈손으로 할머니 문 앞에 서 있는데 뒤에서 썰매 소리가 들려왔습니다."
+     },
+     "hotspot": {
+      "x": 0.782,
+      "y": 0.6,
+      "radius": 0.13,
+      "targetPage": 11,
+      "hint": {
+       "en": "Tap the door",
+       "zh-Hans": "点小屋的门",
+       "zh-Hant": "點小屋的門",
+       "ja": "小屋のドアへ",
+       "ko": "오두막 문을 눌러요"
+      }
      }
     },
     {
      "id": "scarves-12",
-     "imageName": "GameContent/Images/scarves/p12.webp",
+     "imageName": "GameContent/Images/scarves/p12-v2.webp",
      "maxColumns": 9,
      "maxRows": 12,
      "caption": {
-      "en": "The long table is full of hot cocoa. Wearing their scarves, everyone sits in the snowy square, warm all over.",
-      "zh-Hans": "长桌摆满热可可，大家戴着围巾坐在飘雪的广场上，暖意融融。",
-      "zh-Hant": "長桌擺滿熱可可，大家戴著圍巾坐在飄雪的廣場上，暖意融融。",
-      "ja": "長いテーブルにはホットココアが並び、みんなマフラーを巻いて雪の広場に座り、体中ぽかぽかです。",
-      "ko": "긴 테이블에는 핫초코가 가득하고, 모두 목도리를 두른 채 눈 내리는 광장에 앉아 온몸이 따뜻합니다."
+      "en": "Everyone's yarn becomes one long scarf, wrapping Grandma and Woolly together.",
+      "zh-Hans": "大家的线织成一条长围巾，围住了奶奶，也围住了阿绒。",
+      "zh-Hant": "大家的線織成一條長圍巾，圍住了奶奶，也圍住了阿絨。",
+      "ja": "みんなの糸で長いマフラーが編み上がり、おばあちゃんとウーリーを一緒に包みました。",
+      "ko": "모두의 실로 긴 목도리가 짜여 할머니와 울리를 함께 감쌌습니다."
+     },
+     "hotspot": {
+      "x": 0.482,
+      "y": 0.637,
+      "radius": 0.13,
+      "targetPage": -1,
+      "hint": {
+       "en": "Tap the scarf knot",
+       "zh-Hans": "点围巾结",
+       "zh-Hant": "點圍巾結",
+       "ja": "マフラーの結び目へ",
+       "ko": "목도리 매듭을 눌러요"
+      }
      }
     }
    ]
