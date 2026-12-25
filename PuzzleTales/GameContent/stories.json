@@ -9049,6 +9049,338 @@
      }
     }
    ]
+  },
+  {
+   "id": "redpanda",
+   "title": {
+    "en": "The Red Panda and the Starcore Expedition",
+    "zh-Hans": "小熊猫与星核远征",
+    "zh-Hant": "小熊貓與星核遠征",
+    "ja": "レッサーパンダと星核の遠征",
+    "ko": "레서판다와 별핵 원정"
+   },
+   "subtitle": {
+    "en": "The land has fractured and the star roads gone dark. Maple crosses glaciers and lava to light four anchor towers.",
+    "zh-Hans": "大地断裂、星轨熄灭，枫团穿越冰川与熔岩，点亮四座锚塔。",
+    "zh-Hant": "大地斷裂、星軌熄滅，楓團穿越冰川與熔岩，點亮四座錨塔。",
+    "ja": "大地が裂け星の道が消えた世界で、メイプルは氷河と溶岩を越えて4つの錨塔を灯します。",
+    "ko": "대지가 갈라지고 별길이 꺼진 세상, 메이플은 빙하와 용암을 건너 네 개의 닻탑을 밝힙니다."
+   },
+   "coverImage": "GameContent/Images/redpanda/p01-v3.webp",
+   "pages": [
+    {
+     "id": "redpanda-01",
+     "imageName": "GameContent/Images/redpanda/p01-v3.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The Great Fracture begins, and the star roads on the map go dark one by one.",
+      "zh-Hans": "大断裂开始了，星图上的星轨道路一条条熄灭。",
+      "zh-Hant": "大斷裂開始了，星圖上的星軌道路一條條熄滅。",
+      "ja": "大断裂が始まり、星図の星の道が次々と消えていきます。",
+      "ko": "대단열이 시작되고 별지도의 별길이 하나씩 꺼져 갑니다."
+     },
+     "hotspot": {
+      "x": 0.62,
+      "y": 0.18,
+      "radius": 0.16,
+      "targetPage": 1,
+      "hint": {
+       "en": "Tap the star map",
+       "zh-Hans": "点星图",
+       "zh-Hant": "點星圖",
+       "ja": "星図へ",
+       "ko": "별지도를 눌러요"
+      }
+     }
+    },
+    {
+     "id": "redpanda-02",
+     "imageName": "GameContent/Images/redpanda/p02-v3.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Maple takes the starcore compass and boards the expedition train.",
+      "zh-Hans": "枫团带上星核罗盘，登上远征列车出发。",
+      "zh-Hant": "楓團帶上星核羅盤，登上遠征列車出發。",
+      "ja": "メイプルは星核の羅針盤を持って、遠征列車に乗り込みます。",
+      "ko": "메이플은 별핵 나침반을 들고 원정 열차에 오릅니다."
+     },
+     "hotspot": {
+      "x": 0.07,
+      "y": 0.3,
+      "radius": 0.13,
+      "targetPage": 2,
+      "hint": {
+       "en": "Tap the headlamp",
+       "zh-Hans": "点头灯",
+       "zh-Hant": "點頭燈",
+       "ja": "前照灯へ",
+       "ko": "전조등을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "redpanda-03",
+     "imageName": "GameContent/Images/redpanda/p03-v3.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The compass beam cuts through the snow, pointing to the glacier anchor tower.",
+      "zh-Hans": "罗盘的光束穿过风雪，指向冰川锚塔。",
+      "zh-Hant": "羅盤的光束穿過風雪，指向冰川錨塔。",
+      "ja": "羅針盤の光が吹雪を貫き、氷河の錨塔を指します。",
+      "ko": "나침반의 빛줄기가 눈보라를 뚫고 빙하 닻탑을 가리킵니다."
+     },
+     "hotspot": {
+      "x": 0.87,
+      "y": 0.23,
+      "radius": 0.14,
+      "targetPage": 3,
+      "hint": {
+       "en": "Tap the ice tower",
+       "zh-Hans": "点冰塔",
+       "zh-Hant": "點冰塔",
+       "ja": "氷の塔へ",
+       "ko": "얼음 탑을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "redpanda-04",
+     "imageName": "GameContent/Images/redpanda/p04-v3.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The sled skids to a stop before the ice tower — the first anchor tower lights up.",
+      "zh-Hans": "雪橇刹停在冰塔前，第一座锚塔被点亮了。",
+      "zh-Hant": "雪橇剎停在冰塔前，第一座錨塔被點亮了。",
+      "ja": "そりが氷の塔の前で止まり、最初の錨塔に火が灯ります。",
+      "ko": "썰매가 얼음 탑 앞에 멈추고 첫 번째 닻탑이 밝혀집니다."
+     },
+     "hotspot": {
+      "x": 0.78,
+      "y": 0.24,
+      "radius": 0.15,
+      "targetPage": 4,
+      "hint": {
+       "en": "Tap the ice crystal",
+       "zh-Hans": "点冰晶",
+       "zh-Hant": "點冰晶",
+       "ja": "氷晶へ",
+       "ko": "얼음 결정을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "redpanda-05",
+     "imageName": "GameContent/Images/redpanda/p05-v3.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Maple spreads the glider wings and rides the rising air over the waterfall canyon.",
+      "zh-Hans": "枫团张开滑翔翼，乘着上升气流越过巨瀑峡谷。",
+      "zh-Hant": "楓團張開滑翔翼，乘著上升氣流越過巨瀑峽谷。",
+      "ja": "メイプルは滑空翼を広げ、上昇気流に乗って滝の峡谷を越えます。",
+      "ko": "메이플은 활공 날개를 펴고 상승 기류를 타 폭포 협곡을 건넙니다."
+     },
+     "hotspot": {
+      "x": 0.52,
+      "y": 0.12,
+      "radius": 0.14,
+      "targetPage": 5,
+      "hint": {
+       "en": "Tap the rainbow gate",
+       "zh-Hans": "点彩虹门",
+       "zh-Hant": "點彩虹門",
+       "ja": "虹の門へ",
+       "ko": "무지개 문을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "redpanda-06",
+     "imageName": "GameContent/Images/redpanda/p06-v3.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "In the glowing forest, the jellyfish crowns' light tendrils show Maple the way.",
+      "zh-Hans": "夜光森林里，水母伞的光须为枫团指路。",
+      "zh-Hant": "夜光森林裡，水母傘的光鬚為楓團指路。",
+      "ja": "光る森では、クラゲ傘の光の触手がメイプルを導きます。",
+      "ko": "빛나는 숲에서 해파리 우산의 빛 촉수가 메이플의 길을 안내합니다."
+     },
+     "hotspot": {
+      "x": 0.58,
+      "y": 0.21,
+      "radius": 0.15,
+      "targetPage": 6,
+      "hint": {
+       "en": "Tap the light heart",
+       "zh-Hans": "点光心",
+       "zh-Hant": "點光心",
+       "ja": "光の心へ",
+       "ko": "빛 심장을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "redpanda-07",
+     "imageName": "GameContent/Images/redpanda/p07-v3.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Maple leaps across the stone bridge over the lava river and lights the second tower.",
+      "zh-Hans": "枫团跳过熔岩河上的石桥，点亮第二座锚塔。",
+      "zh-Hant": "楓團跳過熔岩河上的石橋，點亮第二座錨塔。",
+      "ja": "メイプルは溶岩の川の石橋を跳び越え、2つ目の錨塔を灯します。",
+      "ko": "메이플은 용암 강 위 돌다리를 뛰어넘어 두 번째 닻탑을 밝힙니다."
+     },
+     "hotspot": {
+      "x": 0.82,
+      "y": 0.14,
+      "radius": 0.14,
+      "targetPage": 7,
+      "hint": {
+       "en": "Tap the flame",
+       "zh-Hans": "点火种",
+       "zh-Hant": "點火種",
+       "ja": "火種へ",
+       "ko": "불씨를 눌러요"
+      }
+     }
+    },
+    {
+     "id": "redpanda-08",
+     "imageName": "GameContent/Images/redpanda/p08-v3.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The ancient city's gears have stopped — together, they set them turning again.",
+      "zh-Hans": "机械古城的齿轮停转了，大家合力把它重新转起来。",
+      "zh-Hant": "機械古城的齒輪停轉了，大家合力把它重新轉起來。",
+      "ja": "機械古城の歯車が止まってしまい、みんなで力を合わせて回し直します。",
+      "ko": "기계 고성의 톱니바퀴가 멈춰 모두 힘을 합쳐 다시 돌립니다."
+     },
+     "hotspot": {
+      "x": 0.84,
+      "y": 0.6,
+      "radius": 0.15,
+      "targetPage": 8,
+      "hint": {
+       "en": "Tap the gear",
+       "zh-Hans": "点齿轮",
+       "zh-Hant": "點齒輪",
+       "ja": "歯車へ",
+       "ko": "톱니바퀴를 눌러요"
+      }
+     }
+    },
+    {
+     "id": "redpanda-09",
+     "imageName": "GameContent/Images/redpanda/p09-v3.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Only one tower remains. Maple rows the little boat along the star river by night.",
+      "zh-Hans": "只剩最后一座塔了，枫团划着小舟沿星河夜行。",
+      "zh-Hant": "只剩最後一座塔了，楓團划著小舟沿星河夜行。",
+      "ja": "残る塔はあと1つ。メイプルは小舟を漕いで星の川を夜に進みます。",
+      "ko": "이제 마지막 탑 하나만 남았어요. 메이플은 작은 배를 저어 별 강을 밤새 갑니다."
+     },
+     "hotspot": {
+      "x": 0.74,
+      "y": 0.45,
+      "radius": 0.14,
+      "targetPage": 9,
+      "hint": {
+       "en": "Tap the tower shadow",
+       "zh-Hans": "点塔影",
+       "zh-Hant": "點塔影",
+       "ja": "塔の影へ",
+       "ko": "탑 그림자를 눌러요"
+      }
+     }
+    },
+    {
+     "id": "redpanda-10",
+     "imageName": "GameContent/Images/redpanda/p10-v3.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The tower heart is broken, so Maple sets his own starcore into it.",
+      "zh-Hans": "塔心坏了，枫团把自己的星核嵌入了塔心。",
+      "zh-Hant": "塔心壞了，楓團把自己的星核嵌入了塔心。",
+      "ja": "塔の心が壊れていて、メイプルは自分の星核をはめ込みます。",
+      "ko": "탑의 심장이 고장 나 메이플은 자신의 별핵을 끼워 넣습니다."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.29,
+      "radius": 0.15,
+      "targetPage": 10,
+      "hint": {
+       "en": "Tap the starcore",
+       "zh-Hans": "点星核",
+       "zh-Hant": "點星核",
+       "ja": "星核へ",
+       "ko": "별핵을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "redpanda-11",
+     "imageName": "GameContent/Images/redpanda/p11-v3.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Four chains of light span the land, and the broken world is connected again.",
+      "zh-Hans": "四道光链横贯大地，断开的世界重新连回来了。",
+      "zh-Hant": "四道光鏈橫貫大地，斷開的世界重新連回來了。",
+      "ja": "4つの光の鎖が大地を横切り、壊れた世界が再びつながります。",
+      "ko": "네 줄기 빛 사슬이 대지를 가로질러 끊어진 세상이 다시 이어집니다."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.43,
+      "radius": 0.16,
+      "targetPage": 11,
+      "hint": {
+       "en": "Tap the light chains",
+       "zh-Hans": "点光链",
+       "zh-Hant": "點光鏈",
+       "ja": "光の鎖へ",
+       "ko": "빛 사슬을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "redpanda-12",
+     "imageName": "GameContent/Images/redpanda/p12-v3.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The new map is complete, and Maple is now a true mapmaker.",
+      "zh-Hans": "新地图绘成了，枫团成了正式的地图师。",
+      "zh-Hant": "新地圖繪成了，楓團成了正式的地圖師。",
+      "ja": "新しい地図が完成し、メイプルは正式な地図師になりました。",
+      "ko": "새 지도가 완성되고 메이플은 정식 지도 제작자가 되었습니다."
+     },
+     "hotspot": {
+      "x": 0.55,
+      "y": 0.16,
+      "radius": 0.17,
+      "targetPage": -1,
+      "hint": {
+       "en": "Tap the lit star map",
+       "zh-Hans": "点全亮星图",
+       "zh-Hant": "點全亮星圖",
+       "ja": "光る星図へ",
+       "ko": "밝아진 별지도를 눌러요"
+      }
+     }
+    }
+   ]
   }
  ]
 }
