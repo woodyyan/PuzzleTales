@@ -51,6 +51,29 @@ struct SettingsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+
+                Section("More Apps") {
+                    Link(destination: buttonIslandsURL) {
+                        HStack(spacing: 12) {
+                            Image(systemName: "bubble.left.and.bubble.right.fill")
+                                .font(.title3)
+                                .foregroundStyle(.white)
+                                .frame(width: 40, height: 40)
+                                .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 9))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Button Islands: AI Group Chat")
+                                    .foregroundStyle(.primary)
+                                Text("Direct a cast of AI characters in a group-chat theater.")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
             }
             .scrollContentBackground(.hidden)
             .appScreenBackground()
@@ -73,6 +96,15 @@ struct SettingsView: View {
                 Text("Completed puzzles and stars will be removed from this device.")
             }
         }
+    }
+
+    /// Button Islands is not on the mainland China storefront, where the
+    /// generic link opens an empty page; point those users at Hong Kong.
+    private var buttonIslandsURL: URL {
+        if Locale.current.region?.identifier == "CN" {
+            return URL(string: "https://apps.apple.com/hk/app/id6749531309")!
+        }
+        return URL(string: "https://apps.apple.com/app/id6749531309")!
     }
 
     private var appVersion: String {
