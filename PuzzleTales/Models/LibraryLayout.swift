@@ -53,11 +53,23 @@ enum StorySectionKind: String, CaseIterable {
 }
 
 /// A stable, session-scoped snapshot of one section of the library.
+/// Big pictures sort by the same rules as stories — only the gameplay
+/// differs — so a section carries both kinds of card.
 struct StorySection: Identifiable, Equatable {
     let kind: StorySectionKind
     let storyIDs: [String]
+    let bigPictureIDs: [String]
+
+    init(kind: StorySectionKind, storyIDs: [String], bigPictureIDs: [String] = []) {
+        self.kind = kind
+        self.storyIDs = storyIDs
+        self.bigPictureIDs = bigPictureIDs
+    }
 
     var id: StorySectionKind { kind }
+
+    /// Cards shown in the section header count.
+    var cardCount: Int { storyIDs.count + bigPictureIDs.count }
 }
 
 /// Pure, testable layout rules shared by the library view and the prototype.

@@ -6,7 +6,6 @@ struct StoryLibraryView: View {
     @EnvironmentObject private var settingsStore: SettingsStore
     @Environment(\.scenePhase) private var scenePhase
     @State private var isSettingsPresented = false
-    @State private var bigPictures: [BigPicture] = []
 
     let imageStore: StoryImageStore
 
@@ -38,7 +37,6 @@ struct StoryLibraryView: View {
                                 // a LazyVStack makes the scroll content height change
                                 // while scrolling and bounces the user back.
                                 LibraryGrid(
-                                    bigPictures: bigPictures,
                                     sections: viewModel.sections,
                                     layout: layout,
                                     viewModel: viewModel,
@@ -94,7 +92,6 @@ struct StoryLibraryView: View {
                 }
             }
             .task {
-                bigPictures = BigPictureRepository.load()
                 viewModel.apply(sort: settingsStore.librarySortMode)
                 viewModel.load()
                 SoundService.shared.prepareBackgroundMusic()
@@ -122,7 +119,7 @@ private struct LibrarySectionHeader: View {
                 .frame(width: 8, height: 8)
             Text(section.kind.title)
                 .font(layout.isCompact ? .subheadline.weight(.bold) : .headline)
-            Text(verbatim: "\(section.storyIDs.count)")
+            Text(verbatim: "\(section.cardCount)")
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 8)
@@ -147,11 +144,47 @@ private struct LibrarySectionHeader: View {
 private struct LibraryGrid: View {
     @EnvironmentObject private var progressStore: ProgressStore
 
-    let bigPictures: [BigPicture]
     let sections: [StorySection]
     let layout: LibraryLayout
     let viewModel: LibraryViewModel
     let imageStore: StoryImageStore
+
+    /// One card in a section, story or big picture. Both sort by the
+    /// same rules; only the gameplay (and the gold badge) differs.
+    private enum Item: Identifiable {
+        case story(Story)
+        case bigPicture(BigPicture)
+
+        var id: String {
+            switch self {
+            case .story(let story): return "story-\(story.id)"
+            case .bigPicture(let picture): return "bigpicture-\(picture.id)"
+            }
+        }
+
+        var title: String {
+            switch self {
+            case .story(let story): return story.title
+            case .bigPicture(let picture): return picture.title
+            }
+        }
+    }
+
+    private func items(in section: StorySection) -> [Item] {
+        let pictures = section.bigPictureIDs
+            .compactMap { viewModel.bigPicture(withID: $0) }
+            .map(Item.bigPicture)
+        let stories = section.storyIDs
+            .compactMap { viewModel.story(withID: $0) }
+            .map(Item.story)
+        if section.kind == .title {
+            return (pictures + stories).sorted {
+                $0.title.localizedStandardCompare($1.title) == .orderedAscending
+            }
+        }
+        // Big pictures lead their section, told apart by their badge.
+        return pictures + stories
+    }
 
     var body: some View {
         LazyVGrid(
@@ -162,22 +195,23 @@ private struct LibraryGrid: View {
             spacing: layout.rowSpacing,
             pinnedViews: layout.isCompact ? [.sectionHeaders] : []
         ) {
-            ForEach(Array(sections.enumerated()), id: \.offset) { sectionIndex, section in
+            ForEach(sections) { section in
                 Section {
-                    // Big pictures sit in the list like ordinary stories,
-                    // first in the first section, told apart by their badge.
-                    if sectionIndex == 0 {
-                        ForEach(bigPictures) { picture in
+                    ForEach(items(in: section)) { item in
+                        switch item {
+                        case .bigPicture(let picture):
                             NavigationLink {
                                 BigPictureOverviewView(picture: picture, imageStore: imageStore)
                             } label: {
-                                BigPictureCard(picture: picture, imageStore: imageStore, layout: layout)
+                                BigPictureCard(
+                                    picture: picture,
+                                    imageStore: imageStore,
+                                    layout: layout,
+                                    badge: badge(for: section)
+                                )
                             }
                             .buttonStyle(.plain)
-                        }
-                    }
-                    ForEach(section.storyIDs, id: \.self) { id in
-                        if let story = viewModel.story(withID: id) {
+                        case .story(let story):
                             NavigationLink {
                                 StoryDetailView(story: story, imageStore: imageStore)
                             } label: {
@@ -322,6 +356,7 @@ private struct BigPictureCard: View {
     let picture: BigPicture
     let imageStore: StoryImageStore
     let layout: LibraryLayout
+    let badge: StoryCardBadge?
 
     var body: some View {
         let completed = progressStore.completedCells(for: picture)
@@ -370,6 +405,16 @@ private struct BigPictureCard: View {
                         .padding(.horizontal, 9)
                         .padding(.vertical, 4)
                         .background(Color.black.opacity(0.6), in: Capsule())
+                        .padding(layout.isNarrow ? 8 : 10)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                } else if badge == .ongoing {
+                    // Same Continue badge an ongoing story carries.
+                    Text(StoryCardBadge.ongoing.title)
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 4)
+                        .background(Color.accentColor, in: Capsule())
                         .padding(layout.isNarrow ? 8 : 10)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 }

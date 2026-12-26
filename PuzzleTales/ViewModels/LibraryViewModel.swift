@@ -4,6 +4,7 @@ import Combine
 @MainActor
 final class LibraryViewModel: ObservableObject {
     @Published private(set) var stories: [Story] = []
+    @Published private(set) var bigPictures: [BigPicture] = []
     /// Session-scoped order. Progress changes refresh card counts but never this snapshot.
     @Published private(set) var sections: [StorySection] = []
     @Published private(set) var sortMode: LibrarySortMode = .default
@@ -11,12 +12,20 @@ final class LibraryViewModel: ObservableObject {
 
     private let repository: StoryRepository
     private let progressStore: ProgressStore
+    /// Nil loads the bundled catalog in `load()`; tests may inject pictures.
+    private let injectedBigPictures: [BigPicture]?
     private var storyByID: [String: Story] = [:]
+    private var bigPictureByID: [String: BigPicture] = [:]
 
-    init(progressStore: ProgressStore, repository: StoryRepository? = nil) {
+    init(
+        progressStore: ProgressStore,
+        repository: StoryRepository? = nil,
+        bigPictures: [BigPicture]? = nil
+    ) {
         // Resolve the default inside the actor-isolated initializer.
         self.repository = repository ?? StoryRepository()
         self.progressStore = progressStore
+        self.injectedBigPictures = bigPictures
     }
 
     /// Convenience inits for callers that have no progress to display.
@@ -33,11 +42,17 @@ final class LibraryViewModel: ObservableObject {
             let loaded = try repository.loadStories()
             stories = loaded
             storyByID = Dictionary(uniqueKeysWithValues: loaded.map { ($0.id, $0) })
+            // A big-picture decode failure yields an empty list, never an
+            // error screen: the story library must survive it.
+            bigPictures = injectedBigPictures ?? BigPictureRepository.load()
+            bigPictureByID = Dictionary(uniqueKeysWithValues: bigPictures.map { ($0.id, $0) })
             loadError = nil
             recompute()
         } catch {
             stories = []
             storyByID = [:]
+            bigPictures = []
+            bigPictureByID = [:]
             sections = []
             loadError = error.localizedDescription
         }
@@ -45,6 +60,10 @@ final class LibraryViewModel: ObservableObject {
 
     func story(withID id: String) -> Story? {
         storyByID[id]
+    }
+
+    func bigPicture(withID id: String) -> BigPicture? {
+        bigPictureByID[id]
     }
 
     /// A user-initiated sort change: safe to animate because the user expects it.
@@ -68,21 +87,32 @@ final class LibraryViewModel: ObservableObject {
     private func computeSections() -> [StorySection] {
         switch sortMode {
         case .catalog:
-            return [StorySection(kind: .catalog, storyIDs: stories.map(\.id))]
+            return [StorySection(
+                kind: .catalog,
+                storyIDs: stories.map(\.id),
+                bigPictureIDs: bigPictures.map(\.id)
+            )]
         case .title:
             let ids = stories.map(\.id).sorted {
                 (storyByID[$0]?.title ?? "").localizedStandardCompare(storyByID[$1]?.title ?? "") == .orderedAscending
             }
-            return [StorySection(kind: .title, storyIDs: ids)]
+            // The view interleaves big pictures by title, like stories.
+            return [StorySection(kind: .title, storyIDs: ids, bigPictureIDs: bigPictures.map(\.id))]
         case .default:
             var groups: [StorySectionKind: [String]] = [:]
             for story in stories {
                 groups[sectionKind(for: story), default: []].append(story.id)
             }
+            var pictureGroups: [StorySectionKind: [String]] = [:]
+            for picture in bigPictures {
+                pictureGroups[sectionKind(for: picture), default: []].append(picture.id)
+            }
             // Group iteration follows catalog order, so each section is stable.
             return [StorySectionKind.ongoing, .notStarted, .completed].compactMap { kind in
-                guard let ids = groups[kind], !ids.isEmpty else { return nil }
-                return StorySection(kind: kind, storyIDs: ids)
+                let ids = groups[kind] ?? []
+                let pictureIDs = pictureGroups[kind] ?? []
+                guard !ids.isEmpty || !pictureIDs.isEmpty else { return nil }
+                return StorySection(kind: kind, storyIDs: ids, bigPictureIDs: pictureIDs)
             }
         }
     }
@@ -92,6 +122,18 @@ final class LibraryViewModel: ObservableObject {
         if completed == story.pages.count { return .completed }
         let hasResumableBoard = story.pages.contains {
             progressStore.activePuzzle(for: $0.id)?.isPlayable == true
+        }
+        if completed > 0 || hasResumableBoard { return .ongoing }
+        return .notStarted
+    }
+
+    /// Same rules as a story, counted in cells: 0 not started,
+    /// 1–8 (or a resumable board) ongoing, 9/9 completed.
+    private func sectionKind(for picture: BigPicture) -> StorySectionKind {
+        let completed = progressStore.completedCells(for: picture).count
+        if completed >= BigPicture.cellCount { return .completed }
+        let hasResumableBoard = picture.cells.contains {
+            progressStore.activePuzzle(for: picture.levelID(forCell: $0.index))?.isPlayable == true
         }
         if completed > 0 || hasResumableBoard { return .ongoing }
         return .notStarted

@@ -55,6 +55,34 @@ struct LibrarySortOrderTests {
         #expect(viewModel.sections[1].storyIDs == [story.id])
     }
 
+    @Test func bigPicturesSortIntoSameSectionsAsStories() throws {
+        let (viewModel, progress, _) = try makeLibrary()
+        let pictures = viewModel.bigPictures
+        try #require(pictures.count >= 2)
+
+        // Untouched big pictures start in Not Started, like stories.
+        let notStarted = viewModel.sections.first { $0.kind == .notStarted }
+        #expect(notStarted?.bigPictureIDs == pictures.map(\.id))
+
+        for cell in 0..<5 {
+            progress.markCellCompleted(cell, for: pictures[0])
+        }
+        for cell in 0..<BigPicture.cellCount {
+            progress.markCellCompleted(cell, for: pictures[1])
+        }
+        viewModel.recompute()
+
+        #expect(viewModel.sections.first { $0.kind == .ongoing }?.bigPictureIDs == [pictures[0].id])
+        #expect(viewModel.sections.first { $0.kind == .completed }?.bigPictureIDs == [pictures[1].id])
+        let remaining = viewModel.sections.first { $0.kind == .notStarted }?.bigPictureIDs ?? []
+        #expect(remaining == Array(pictures.dropFirst(2)).map(\.id))
+        // Header counts cover big-picture cards too.
+        #expect(
+            viewModel.sections.reduce(0) { $0 + $1.cardCount }
+                == viewModel.stories.count + pictures.count
+        )
+    }
+
     @Test func sortModesCanBeAppliedAndRestored() throws {
         let (viewModel, _, stories) = try makeLibrary()
         viewModel.apply(sort: .catalog)
