@@ -2,7 +2,7 @@
 //  ScreenshotTests.swift
 //  PuzzleTalesUITests
 //
-//  App Store screenshot automation: 5 languages x 10 scenes, one launch per
+//  App Store screenshot automation: 5 languages x 12 scenes, one launch per
 //  combination. Each capture is stored as an XCTAttachment named
 //  "<lang>-<scene>" (lifetime .keepAlways); appstore/tools/extract-screenshots.py
 //  pulls them out of the .xcresult into <lang>/<scene>.png.
@@ -44,6 +44,8 @@ final class ScreenshotTests: XCTestCase {
         Scene(name: "reader-underglow", readyIdentifier: "story-reader.caption.underglow-05", settleSeconds: 1.0),
         Scene(name: "detail-mill", readyIdentifier: "story-detail.read", settleSeconds: 1.0),
         Scene(name: "puzzle-cat-01", readyIdentifier: "puzzle.piece-count", settleSeconds: 1.5),
+        Scene(name: "bigpicture-overview-town", readyIdentifier: "bigpicture.overview", settleSeconds: 1.5),
+        Scene(name: "bigpicture-gallery-seapost", readyIdentifier: "bigpicture.gallery", settleSeconds: 1.5),
     ]
 
     override func setUpWithError() throws {

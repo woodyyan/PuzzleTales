@@ -84,6 +84,7 @@ struct BigPictureOverviewView: View {
         .animation(.easeInOut(duration: 0.35), value: captionCell)
         .animation(.easeInOut(duration: 0.35), value: showsLockedHint)
         .onAppear(perform: handleReturn)
+        .accessibilityIdentifier("bigpicture.overview")
     }
 
     private var header: some View {
@@ -493,6 +494,7 @@ struct BigPictureGalleryView: View {
             }
             .padding(16)
         }
+        .accessibilityIdentifier("bigpicture.gallery")
         .task { await prepareShareURL() }
         .alert("Couldn't Save Image", isPresented: saveErrorPresented) {
             Button("OK", role: .cancel) { saveError = nil }

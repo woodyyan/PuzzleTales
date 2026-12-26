@@ -148,13 +148,16 @@ private struct ScreenshotSceneView: View {
     let scene: String
     let imageStore: StoryImageStore
     private let stories: [Story]
+    private let bigPictures: [BigPicture]
 
     init(scene: String, imageStore: StoryImageStore) {
         self.scene = scene
         self.imageStore = imageStore
         let loaded = (try? StoryRepository().loadStories()) ?? []
         self.stories = loaded
-        _progressStore = StateObject(wrappedValue: Self.makeProgress(scene: scene, stories: loaded))
+        let pictures = BigPictureRepository.load()
+        self.bigPictures = pictures
+        _progressStore = StateObject(wrappedValue: Self.makeProgress(scene: scene, stories: loaded, bigPictures: pictures))
         _settingsStore = StateObject(wrappedValue: Self.makeSettings())
     }
 
@@ -181,6 +184,13 @@ private struct ScreenshotSceneView: View {
                 reader(storyID: "whale", pageIndex: 5)
             case "reader-underglow":
                 reader(storyID: "underglow", pageIndex: 4)
+            case "bigpicture-overview-town":
+                // Seeded 5/9 below (centre still locked): lit cells beside
+                // drifting white clouds over the unfinished ones.
+                bigPictureOverview(pictureID: "town")
+            case "bigpicture-gallery-seapost":
+                // Seeded 9/9 below: full-screen admiration mode.
+                bigPictureGallery(pictureID: "seapost")
             default:
                 // "library" and anything unknown: the story library.
                 StoryLibraryView(imageStore: imageStore, progressStore: progressStore)
@@ -217,6 +227,20 @@ private struct ScreenshotSceneView: View {
         }
     }
 
+    @ViewBuilder private func bigPictureOverview(pictureID: String) -> some View {
+        if let picture = bigPictures.first(where: { $0.id == pictureID }) {
+            NavigationStack {
+                BigPictureOverviewView(picture: picture, imageStore: imageStore)
+            }
+        }
+    }
+
+    @ViewBuilder private func bigPictureGallery(pictureID: String) -> some View {
+        if let picture = bigPictures.first(where: { $0.id == pictureID }) {
+            BigPictureGalleryView(picture: picture, imageStore: imageStore)
+        }
+    }
+
     private func story(_ id: String) -> Story? {
         stories.first { $0.id == id }
     }
@@ -240,8 +264,25 @@ private struct ScreenshotSceneView: View {
         }
     }
 
-    private static func makeProgress(scene: String, stories: [Story]) -> ProgressStore {
+    /// Big-picture cells to seed per scene (in-memory store, independent
+    /// big-picture key). Overview seeds 5 of 9 with the centre (index 4)
+    /// still locked; gallery seeds all 9.
+    private static func seedBigPictureCells(scene: String) -> [String: [Int]] {
+        switch scene {
+        case "bigpicture-overview-town": return ["town": [0, 1, 2, 3, 5]]
+        case "bigpicture-gallery-seapost": return ["seapost": Array(0..<BigPicture.cellCount)]
+        default: return [:]
+        }
+    }
+
+    private static func makeProgress(scene: String, stories: [Story], bigPictures: [BigPicture]) -> ProgressStore {
         let store = ProgressStore(defaults: nil)
+        for (pictureID, cells) in seedBigPictureCells(scene: scene) {
+            guard let picture = bigPictures.first(where: { $0.id == pictureID }) else { continue }
+            for cell in cells {
+                store.markCellCompleted(cell, for: picture)
+            }
+        }
         for (storyID, count) in seedCounts(scene: scene) {
             guard let story = stories.first(where: { $0.id == storyID }) else { continue }
             for (index, page) in story.pages.prefix(count).enumerated() {
