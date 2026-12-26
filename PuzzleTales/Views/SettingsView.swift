@@ -98,13 +98,8 @@ struct SettingsView: View {
         }
     }
 
-    /// Button Islands is not on the mainland China storefront, where the
-    /// generic link opens an empty page; point those users at Hong Kong.
     private var buttonIslandsURL: URL {
-        if Locale.current.region?.identifier == "CN" {
-            return URL(string: "https://apps.apple.com/hk/app/id6749531309")!
-        }
-        return URL(string: "https://apps.apple.com/app/id6749531309")!
+        URL(string: "https://apps.apple.com/app/id6749531309")!
     }
 
     private var appVersion: String {
