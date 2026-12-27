@@ -152,7 +152,7 @@ struct PaywallView: View {
     private func productDescription(_ productID: String) -> LocalizedStringKey {
         switch productID {
         case EntitlementStore.completeProductID:
-            return "Every story released so far, including both big pictures. Future story seasons can be added one at a time."
+            return "Every story released so far. Future story seasons can be added one at a time."
         case EntitlementStore.supporterProductID:
             return "Everything in the Complete Edition, plus the next story season, an exclusive wallpaper pack, and your name in the credits. Thank you for supporting an indie developer."
         default:

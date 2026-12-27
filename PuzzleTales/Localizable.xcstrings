@@ -3915,41 +3915,6 @@
         }
       }
     },
-    "Every story released so far, including both big pictures. Future story seasons can be added one at a time.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every story released so far, including both big pictures. Future story seasons can be added one at a time."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "解锁迄今上架的全部故事，含两张九宫格大图。未来的故事季可以逐季添加。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "解鎖迄今上架的全部故事，含兩張九宮格大圖。未來的故事季可以逐季添加。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "これまでに配信された全ストーリーと大きな絵2点が含まれます。今後のシーズンは1つずつ追加できます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "지금까지 출시된 모든 스토리와 빅 픽처 2종이 포함됩니다. 이후 시즌은 하나씩 추가할 수 있습니다."
-          }
-        }
-      }
-    },
     "Everything in the Complete Edition, plus the next story season, an exclusive wallpaper pack, and your name in the credits. Thank you for supporting an indie developer.": {
       "extractionState": "manual",
       "localizations": {
@@ -4261,6 +4226,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "스토리"
+          }
+        }
+      }
+    },
+    "Every story released so far. Future story seasons can be added one at a time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every story released so far. Future story seasons can be added one at a time."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解锁迄今上架的全部故事。未来的故事季可以逐季添加。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解鎖迄今上架的全部故事。未來的故事季可以逐季添加。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これまでに配信された全ストーリーが解放されます。今後のシーズンは1つずつ追加できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금까지 출시된 모든 스토리가 잠금 해제됩니다. 이후 시즌은 하나씩 추가할 수 있습니다."
           }
         }
       }
