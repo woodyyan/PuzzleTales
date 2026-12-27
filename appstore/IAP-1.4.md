@@ -8,7 +8,7 @@ cat / mill / seapost 大图），完整版滚动目录，老用户不回收。
 
 - 产品 ID：`com.woodystudio.PuzzleTales.complete`
 - 类型：非消耗型
-- 价格：$9.99（美区基准；区域覆盖见文末定价表）
+- 价格：$7.99（美区基准；区域覆盖见文末定价表）
 - 参考名称：Complete Edition
 
 | 语言 | 显示名称 | 描述 |
@@ -23,7 +23,7 @@ cat / mill / seapost 大图），完整版滚动目录，老用户不回收。
 
 - 产品 ID：`com.woodystudio.PuzzleTales.supporter`
 - 类型：非消耗型
-- 价格：$19.99（美区基准；区域覆盖见文末定价表）
+- 价格：$14.99（美区基准；区域覆盖见文末定价表）
 - 参考名称：Supporter Edition
 
 | 语言 | 显示名称 | 描述 |
@@ -45,8 +45,8 @@ cat / mill / seapost 大图），完整版滚动目录，老用户不回收。
 ## 审核备注（Review Notes）
 
 Puzzle Tales is a cozy story jigsaw game. Six stories are free.
-The Complete Edition ($9.99, non-consumable) unlocks all stories
-released so far; the Supporter Edition ($19.99, non-consumable) adds
+The Complete Edition ($7.99, non-consumable) unlocks all stories
+released so far; the Supporter Edition ($14.99, non-consumable) adds
 the next story season, wallpapers and a credits mention. There is no
 subscription and no advertising. To test: tap any story with a lock
 badge in the library to open the paywall, or use Settings > Stories >
@@ -58,16 +58,16 @@ without purchasing.
 
 用付费墙页面截图（点任意带锁故事进入），1320×2868 即可。
 
-## 区域定价表（2026-12-27 Woody 确认）
+## 区域定价表（2026-12-27 Woody 定版）
 
-Apple 自动换算按汇率不考虑购买力：中国 ¥68、韩国约 ₩14,000–15,000
-对拼图游戏偏高，手动覆盖；日本 ¥1,500 在独立游戏常见带内，保留。
-未列地区用 Apple 自动价。
+完整版基准 $7.99 / 中国大陆 ¥28，支持者版 $14.99。Apple 自动换算
+按汇率不考虑购买力，中国、韩国手动覆盖；未列地区用 Apple 自动价。
+两个商品已于 2026-12-27 在 App Store Connect 建好。
 
 | 地区 | 完整版 | 支持者版 | 故事季包 |
 |---|---|---|---|
-| 美国 | $9.99 | $19.99 | $4.99 |
-| 中国大陆 | ¥45 | ¥88 | ¥25 |
-| 日本 | ¥1,500 | ¥3,000 | ¥800 |
-| 韩国 | ₩11,000 | ₩22,000 | ₩5,500 |
-| 德国/欧元区 | €9.99 | €19.99 | €4.99 |
+| 美国 | $7.99 | $14.99 | $4.99 |
+| 中国大陆 | ¥28 | ¥58 | ¥18 |
+| 日本 | ¥1,200 | ¥2,400 | ¥800 |
+| 韩国 | ₩9,000 | ₩17,000 | ₩5,500 |
+| 德国/欧元区 | €7.99 | €14.99 | €4.99 |
