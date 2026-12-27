@@ -6,6 +6,8 @@ struct SettingsView: View {
     @EnvironmentObject private var progressStore: ProgressStore
     @EnvironmentObject private var entitlements: EntitlementStore
     @State private var isPaywallPresented = false
+
+    var imageStore: StoryImageStore? = nil
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var isResetConfirmationPresented = false
@@ -56,6 +58,20 @@ struct SettingsView: View {
                         Button("Unlock Stories") {
                             isPaywallPresented = true
                         }
+                    }
+                    if entitlements.hasSupporterEdition, let imageStore {
+                        NavigationLink {
+                            SupporterView(imageStore: imageStore)
+                        } label: {
+                            Label("Supporter Wallpapers & Credits", systemImage: "heart.fill")
+                        }
+                    } else if !entitlements.hasSupporterEdition {
+                        Button {
+                            isPaywallPresented = true
+                        } label: {
+                            Label("Supporter Wallpapers & Credits", systemImage: "lock.fill")
+                        }
+                        .foregroundStyle(.primary)
                     }
                     Button("Restore Purchases") {
                         Task { await entitlements.restorePurchases() }

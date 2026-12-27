@@ -94,7 +94,7 @@ struct StoryLibraryView: View {
                     }
                 }
                 .sheet(isPresented: $isSettingsPresented) {
-                    SettingsView()
+                    SettingsView(imageStore: imageStore)
                         .presentationDetents([.large])
                 }
                 .sheet(isPresented: $isPaywallPresented) {
