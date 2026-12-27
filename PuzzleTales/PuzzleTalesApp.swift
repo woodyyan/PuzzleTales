@@ -14,8 +14,20 @@ struct PuzzleTalesApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var progressStore = ProgressStore()
     @StateObject private var settingsStore = SettingsStore()
+    @StateObject private var entitlementStore = Self.makeEntitlementStore()
     
     private let imageStore = StoryImageStore()
+
+    /// Screenshot runs get in-memory grandfathered entitlements so
+    /// captures show no locks and real defaults are never touched.
+    private static func makeEntitlementStore() -> EntitlementStore {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--screenshot-scene") {
+            return EntitlementStore(defaults: nil, grandfatheredOverride: true)
+        }
+        #endif
+        return EntitlementStore()
+    }
     
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
@@ -34,6 +46,18 @@ struct PuzzleTalesApp: App {
         WindowGroup {
             rootView
                 .environmentObject(settingsStore)
+                .environmentObject(entitlementStore)
+                .task {
+                    // Screenshot fixtures use in-memory entitlements and
+                    // must not touch the real store or its defaults.
+                    #if DEBUG
+                    if debugScreenshotScene == nil {
+                        entitlementStore.start()
+                    }
+                    #else
+                    entitlementStore.start()
+                    #endif
+                }
                 .appScreenBackground()
                 .onChange(of: scenePhase) { oldPhase, newPhase in
                     if newPhase == .background {
@@ -145,6 +169,10 @@ private struct DebugStoryReaderFixture: View {
 private struct ScreenshotSceneView: View {
     @StateObject private var progressStore: ProgressStore
     @StateObject private var settingsStore: SettingsStore
+    @StateObject private var entitlementStore = EntitlementStore(
+        defaults: nil,
+        grandfatheredOverride: true
+    )
     let scene: String
     let imageStore: StoryImageStore
     private let stories: [Story]
@@ -198,6 +226,7 @@ private struct ScreenshotSceneView: View {
         }
         .environmentObject(progressStore)
         .environmentObject(settingsStore)
+        .environmentObject(entitlementStore)
     }
 
     @ViewBuilder private func detail(storyID: String) -> some View {

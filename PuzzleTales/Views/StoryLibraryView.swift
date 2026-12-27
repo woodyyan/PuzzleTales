@@ -4,6 +4,9 @@ struct StoryLibraryView: View {
     @StateObject private var viewModel: LibraryViewModel
     @EnvironmentObject private var progressStore: ProgressStore
     @EnvironmentObject private var settingsStore: SettingsStore
+    @EnvironmentObject private var entitlements: EntitlementStore
+    @State private var paywallLockedTitle: String?
+    @State private var isPaywallPresented = false
     @Environment(\.scenePhase) private var scenePhase
     @State private var isSettingsPresented = false
 
@@ -40,7 +43,11 @@ struct StoryLibraryView: View {
                                     sections: viewModel.sections,
                                     layout: layout,
                                     viewModel: viewModel,
-                                    imageStore: imageStore
+                                    imageStore: imageStore,
+                                    onLockedTap: { title in
+                                        paywallLockedTitle = title
+                                        isPaywallPresented = true
+                                    }
                                 )
                             }
                             .padding(.horizontal, layout.horizontalPadding)
@@ -89,6 +96,9 @@ struct StoryLibraryView: View {
                 .sheet(isPresented: $isSettingsPresented) {
                     SettingsView()
                         .presentationDetents([.medium])
+                }
+                .sheet(isPresented: $isPaywallPresented) {
+                    PaywallView(lockedTitle: paywallLockedTitle)
                 }
             }
             .task {
@@ -143,11 +153,13 @@ private struct LibrarySectionHeader: View {
 
 private struct LibraryGrid: View {
     @EnvironmentObject private var progressStore: ProgressStore
+    @EnvironmentObject private var entitlements: EntitlementStore
 
     let sections: [StorySection]
     let layout: LibraryLayout
     let viewModel: LibraryViewModel
     let imageStore: StoryImageStore
+    var onLockedTap: (String) -> Void = { _ in }
 
     /// One card in a section, story or big picture. Both sort by the
     /// same rules; only the gameplay (and the gold badge) differs.
@@ -200,30 +212,63 @@ private struct LibraryGrid: View {
                     ForEach(items(in: section)) { item in
                         switch item {
                         case .bigPicture(let picture):
-                            NavigationLink {
-                                BigPictureOverviewView(picture: picture, imageStore: imageStore)
-                            } label: {
-                                BigPictureCard(
-                                    picture: picture,
-                                    imageStore: imageStore,
-                                    layout: layout,
-                                    badge: badge(for: section)
-                                )
+                            if entitlements.isUnlocked(bigPictureID: picture.id) {
+                                NavigationLink {
+                                    BigPictureOverviewView(picture: picture, imageStore: imageStore)
+                                } label: {
+                                    BigPictureCard(
+                                        picture: picture,
+                                        imageStore: imageStore,
+                                        layout: layout,
+                                        badge: badge(for: section)
+                                    )
+                                }
+                                .buttonStyle(.plain)
+                            } else {
+                                Button {
+                                    onLockedTap(picture.title)
+                                } label: {
+                                    BigPictureCard(
+                                        picture: picture,
+                                        imageStore: imageStore,
+                                        layout: layout,
+                                        badge: badge(for: section),
+                                        isLocked: true
+                                    )
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("library.locked.\(picture.id)")
                             }
-                            .buttonStyle(.plain)
                         case .story(let story):
-                            NavigationLink {
-                                StoryDetailView(story: story, imageStore: imageStore)
-                            } label: {
-                                StoryCard(
-                                    story: story,
-                                    image: imageStore.image(named: story.coverImage),
-                                    completedCount: progressStore.completedCount(in: story),
-                                    layout: layout,
-                                    badge: badge(for: section)
-                                )
+                            if entitlements.isUnlocked(storyID: story.id) {
+                                NavigationLink {
+                                    StoryDetailView(story: story, imageStore: imageStore)
+                                } label: {
+                                    StoryCard(
+                                        story: story,
+                                        image: imageStore.image(named: story.coverImage),
+                                        completedCount: progressStore.completedCount(in: story),
+                                        layout: layout,
+                                        badge: badge(for: section)
+                                    )
+                                }
+                                .buttonStyle(.plain)
+                            } else {
+                                Button {
+                                    onLockedTap(story.title)
+                                } label: {
+                                    StoryCard(
+                                        story: story,
+                                        image: imageStore.image(named: story.coverImage),
+                                        completedCount: progressStore.completedCount(in: story),
+                                        layout: layout,
+                                        badge: badge(for: section),
+                                        isLocked: true
+                                    )
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("library.locked.\(story.id)")
                             }
-                            .buttonStyle(.plain)
                         }
                     }
                 } header: {
@@ -260,6 +305,7 @@ private struct StoryCard: View {
     let completedCount: Int
     let layout: LibraryLayout
     let badge: StoryCardBadge?
+    var isLocked: Bool = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -284,6 +330,17 @@ private struct StoryCard: View {
                     endPoint: .bottom
                 )
                 .frame(height: layout.coverHeight)
+
+                if isLocked {
+                    Label("Locked", systemImage: "lock.fill")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 4)
+                        .background(Color.black.opacity(0.62), in: Capsule())
+                        .padding(layout.isNarrow ? 8 : 10)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                }
 
                 if story.pages.contains(where: { $0.hotspot != nil }) {
                     Label("Explore", systemImage: "sparkles")
@@ -357,6 +414,7 @@ private struct BigPictureCard: View {
     let imageStore: StoryImageStore
     let layout: LibraryLayout
     let badge: StoryCardBadge?
+    var isLocked: Bool = false
 
     var body: some View {
         let completed = progressStore.completedCells(for: picture)
@@ -398,7 +456,16 @@ private struct BigPictureCard: View {
                     .padding(layout.isNarrow ? 8 : 10)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
 
-                if isComplete {
+                if isLocked {
+                    Label("Locked", systemImage: "lock.fill")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 4)
+                        .background(Color.black.opacity(0.62), in: Capsule())
+                        .padding(layout.isNarrow ? 8 : 10)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                } else if isComplete {
                     Text("Collected")
                         .font(.caption2.weight(.bold))
                         .foregroundStyle(.white)

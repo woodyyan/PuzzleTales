@@ -4,6 +4,8 @@ import UIKit
 struct SettingsView: View {
     @EnvironmentObject private var settingsStore: SettingsStore
     @EnvironmentObject private var progressStore: ProgressStore
+    @EnvironmentObject private var entitlements: EntitlementStore
+    @State private var isPaywallPresented = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var isResetConfirmationPresented = false
@@ -37,6 +39,27 @@ struct SettingsView: View {
                     Text("Language")
                 } footer: {
                     Text("Puzzle Tales follows your device language. To use a different language for this app only, change it in Settings.")
+                }
+
+                Section("Stories") {
+                    if entitlements.hasSupporterEdition {
+                        LabeledContent("Supporter Edition") {
+                            Label("Unlocked", systemImage: "checkmark.circle.fill")
+                                .foregroundStyle(.green)
+                        }
+                    } else if entitlements.hasCompleteEdition {
+                        LabeledContent("Complete Edition") {
+                            Label("Unlocked", systemImage: "checkmark.circle.fill")
+                                .foregroundStyle(.green)
+                        }
+                    } else {
+                        Button("Unlock Stories") {
+                            isPaywallPresented = true
+                        }
+                    }
+                    Button("Restore Purchases") {
+                        Task { await entitlements.restorePurchases() }
+                    }
                 }
 
                 Section("Progress") {
@@ -82,6 +105,9 @@ struct SettingsView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
                 }
+            }
+            .sheet(isPresented: $isPaywallPresented) {
+                PaywallView()
             }
             .confirmationDialog(
                 "Reset all puzzle progress?",
