@@ -95,7 +95,7 @@ struct StoryLibraryView: View {
                 }
                 .sheet(isPresented: $isSettingsPresented) {
                     SettingsView()
-                        .presentationDetents([.medium])
+                        .presentationDetents([.large])
                 }
                 .sheet(isPresented: $isPaywallPresented) {
                     PaywallView(lockedTitle: paywallLockedTitle)
