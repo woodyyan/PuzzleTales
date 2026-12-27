@@ -8,6 +8,14 @@ final class LibraryViewModel: ObservableObject {
     /// Session-scoped order. Progress changes refresh card counts but never this snapshot.
     @Published private(set) var sections: [StorySection] = []
     @Published private(set) var sortMode: LibrarySortMode = .default
+    /// Players without the full catalog see the free stories first in
+    /// each section, so the free offer is visible without scrolling.
+    /// Set by the library view from the entitlement state.
+    var prioritizesFreeStories = false {
+        didSet {
+            if prioritizesFreeStories != oldValue { recompute() }
+        }
+    }
     @Published private(set) var loadError: String?
 
     private let repository: StoryRepository
@@ -109,12 +117,21 @@ final class LibraryViewModel: ObservableObject {
             }
             // Group iteration follows catalog order, so each section is stable.
             return [StorySectionKind.ongoing, .notStarted, .completed].compactMap { kind in
-                let ids = groups[kind] ?? []
-                let pictureIDs = pictureGroups[kind] ?? []
+                var ids = groups[kind] ?? []
+                var pictureIDs = pictureGroups[kind] ?? []
+                if prioritizesFreeStories {
+                    ids = freeFirst(ids, freeIDs: EntitlementStore.freeStoryIDs)
+                    pictureIDs = freeFirst(pictureIDs, freeIDs: EntitlementStore.freeBigPictureIDs)
+                }
                 guard !ids.isEmpty || !pictureIDs.isEmpty else { return nil }
                 return StorySection(kind: kind, storyIDs: ids, bigPictureIDs: pictureIDs)
             }
         }
+    }
+
+    /// Stable partition: free items first, catalog order otherwise.
+    private func freeFirst(_ ids: [String], freeIDs: Set<String>) -> [String] {
+        ids.filter { freeIDs.contains($0) } + ids.filter { !freeIDs.contains($0) }
     }
 
     private func sectionKind(for story: Story) -> StorySectionKind {

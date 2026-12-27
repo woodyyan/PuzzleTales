@@ -102,12 +102,18 @@ struct StoryLibraryView: View {
                 }
             }
             .task {
+                viewModel.prioritizesFreeStories = !entitlements.hasCompleteEdition
+                    && !entitlements.isGrandfathered
                 viewModel.apply(sort: settingsStore.librarySortMode)
                 viewModel.load()
                 SoundService.shared.prepareBackgroundMusic()
             }
             .onChange(of: settingsStore.librarySortMode) { _, mode in
                 viewModel.apply(sort: mode)
+            }
+            .onChange(of: entitlements.hasCompleteEdition) { _, hasComplete in
+                viewModel.prioritizesFreeStories = !hasComplete
+                    && !entitlements.isGrandfathered
             }
             // Only a cold start or a return from background may reshuffle cards.
             // Display mode changes only recompute `LibraryLayout` in body.
@@ -220,7 +226,8 @@ private struct LibraryGrid: View {
                                         picture: picture,
                                         imageStore: imageStore,
                                         layout: layout,
-                                        badge: badge(for: section)
+                                        badge: badge(for: section),
+                                        isFree: showsFreeBadge(bigPictureID: picture.id)
                                     )
                                 }
                                 .buttonStyle(.plain)
@@ -249,7 +256,8 @@ private struct LibraryGrid: View {
                                         image: imageStore.image(named: story.coverImage),
                                         completedCount: progressStore.completedCount(in: story),
                                         layout: layout,
-                                        badge: badge(for: section)
+                                        badge: badge(for: section),
+                                        isFree: showsFreeBadge(storyID: story.id)
                                     )
                                 }
                                 .buttonStyle(.plain)
@@ -276,6 +284,17 @@ private struct LibraryGrid: View {
                 }
             }
         }
+    }
+
+    /// The Free badge only matters to players who still see locks.
+    private func showsFreeBadge(storyID: String) -> Bool {
+        !entitlements.hasCompleteEdition && !entitlements.isGrandfathered
+            && EntitlementStore.freeStoryIDs.contains(storyID)
+    }
+
+    private func showsFreeBadge(bigPictureID: String) -> Bool {
+        !entitlements.hasCompleteEdition && !entitlements.isGrandfathered
+            && EntitlementStore.freeBigPictureIDs.contains(bigPictureID)
     }
 
     private func badge(for section: StorySection) -> StoryCardBadge? {
@@ -306,6 +325,7 @@ private struct StoryCard: View {
     let layout: LibraryLayout
     let badge: StoryCardBadge?
     var isLocked: Bool = false
+    var isFree: Bool = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -330,6 +350,17 @@ private struct StoryCard: View {
                     endPoint: .bottom
                 )
                 .frame(height: layout.coverHeight)
+
+                if isFree && badge == nil {
+                    Label("Free", systemImage: "gift.fill")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 4)
+                        .background(Color.green.opacity(0.92), in: Capsule())
+                        .padding(layout.isNarrow ? 8 : 10)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                }
 
                 if isLocked {
                     Label("Locked", systemImage: "lock.fill")
@@ -415,6 +446,7 @@ private struct BigPictureCard: View {
     let layout: LibraryLayout
     let badge: StoryCardBadge?
     var isLocked: Bool = false
+    var isFree: Bool = false
 
     var body: some View {
         let completed = progressStore.completedCells(for: picture)
@@ -456,7 +488,16 @@ private struct BigPictureCard: View {
                     .padding(layout.isNarrow ? 8 : 10)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
 
-                if isLocked {
+                if isFree && !isComplete && badge != .ongoing {
+                    Label("Free", systemImage: "gift.fill")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 4)
+                        .background(Color.green.opacity(0.92), in: Capsule())
+                        .padding(layout.isNarrow ? 8 : 10)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                } else if isLocked {
                     Label("Locked", systemImage: "lock.fill")
                         .font(.caption2.weight(.bold))
                         .foregroundStyle(.white)
