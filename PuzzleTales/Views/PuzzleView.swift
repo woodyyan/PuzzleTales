@@ -405,6 +405,7 @@ private struct PuzzleHUD: View {
 private struct PuzzleControls: View {
     @ObservedObject var viewModel: PuzzleViewModel
     let settingsStore: SettingsStore
+    @State private var isShuffleConfirmationPresented = false
 
     private static let haptics = HapticsService()
 
@@ -434,11 +435,29 @@ private struct PuzzleControls: View {
                 reduceMotion: viewModel.reduceMotionEnabled
             ) {
                 tap()
-                viewModel.restart()
+                // Shuffling discards the current board; confirm first
+                // when there is progress to lose.
+                if viewModel.moveCount > 0 {
+                    isShuffleConfirmationPresented = true
+                } else {
+                    viewModel.restart()
+                }
             }
         }
         .frame(maxWidth: 400)
         .padding(.top, 2)
+        .confirmationDialog(
+            "Shuffle the pieces?",
+            isPresented: $isShuffleConfirmationPresented,
+            titleVisibility: .visible
+        ) {
+            Button("Shuffle", role: .destructive) {
+                viewModel.restart()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Your current progress on this puzzle will be lost.")
+        }
         // After completion the floating bar takes this spot.
         .opacity(viewModel.isCompleted ? 0 : 1)
         .disabled(viewModel.isCompleted)
