@@ -2,6 +2,14 @@ import SwiftUI
 
 struct StoryDetailView: View {
     @EnvironmentObject private var progressStore: ProgressStore
+    @EnvironmentObject private var entitlements: EntitlementStore
+    @State private var isPaywallPresented = false
+
+    /// Locked stories open as a preview: cover, subtitle and the first
+    /// page's artwork are visible, playing needs the full collection.
+    private var isLocked: Bool {
+        !entitlements.isUnlocked(storyID: story.id)
+    }
 
     let story: Story
     let imageStore: StoryImageStore
@@ -15,7 +23,11 @@ struct StoryDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 StoryHeader(story: story, image: imageStore.image(named: story.coverImage))
-                readerEntry(progress: progress)
+                if isLocked {
+                    unlockBanner
+                } else {
+                    readerEntry(progress: progress)
+                }
 
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Story Path")
@@ -25,24 +37,45 @@ struct StoryDetailView: View {
                         let unlocked = progressStore.isUnlocked(levelIndex: index, in: story)
                         let stars = progressStore.stars(for: level.id)
 
-                        NavigationLink {
-                            StoryPuzzleFlowView(
-                                story: story,
-                                startIndex: index,
-                                imageStore: imageStore
-                            )
-                        } label: {
-                            StoryLevelRow(
-                                level: level,
-                                index: index,
-                                image: stars > 0 ? imageStore.image(named: level.imageName) : nil,
-                                stars: stars,
-                                isUnlocked: unlocked
-                            )
+                        if isLocked {
+                            // Preview: only the first page's artwork shows,
+                            // captions stay hidden, any tap opens the paywall.
+                            Button {
+                                isPaywallPresented = true
+                            } label: {
+                                StoryLevelRow(
+                                    level: level,
+                                    index: index,
+                                    image: index == 0
+                                        ? imageStore.image(named: level.imageName)
+                                        : nil,
+                                    stars: 0,
+                                    isUnlocked: false,
+                                    isPreview: index == 0
+                                )
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("story-level.\(level.id)")
+                        } else {
+                            NavigationLink {
+                                StoryPuzzleFlowView(
+                                    story: story,
+                                    startIndex: index,
+                                    imageStore: imageStore
+                                )
+                            } label: {
+                                StoryLevelRow(
+                                    level: level,
+                                    index: index,
+                                    image: stars > 0 ? imageStore.image(named: level.imageName) : nil,
+                                    stars: stars,
+                                    isUnlocked: unlocked
+                                )
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(!unlocked)
+                            .accessibilityIdentifier("story-level.\(level.id)")
                         }
-                        .buttonStyle(.plain)
-                        .disabled(!unlocked)
-                        .accessibilityIdentifier("story-level.\(level.id)")
                     }
                 }
             }
@@ -52,6 +85,9 @@ struct StoryDetailView: View {
         .appScreenBackground()
         .navigationTitle(story.title)
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $isPaywallPresented) {
+            PaywallView(lockedTitle: story.title)
+        }
         .fullScreenCover(isPresented: $isReaderPresented, onDismiss: handleReaderExit) {
             StoryReaderView(story: story, imageStore: imageStore, progressStore: progressStore) {
                 readerExit = $0
@@ -62,6 +98,35 @@ struct StoryDetailView: View {
                 StoryPuzzleFlowView(story: story, startIndex: index, imageStore: imageStore)
             }
         }
+    }
+
+    private var unlockBanner: some View {
+        Button {
+            isPaywallPresented = true
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "lock.fill")
+                    .font(.title3)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Unlock this story")
+                        .font(.headline)
+                    Text("This story is part of the full collection.")
+                        .font(.subheadline)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .font(.subheadline.weight(.semibold))
+                    .accessibilityHidden(true)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 18))
+            .contentShape(RoundedRectangle(cornerRadius: 18))
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(Color.accentColor)
+        .accessibilityIdentifier("story-detail.unlock")
     }
 
     private func readerEntry(progress: StoryReadingProgress) -> some View {
@@ -150,6 +215,7 @@ private struct StoryLevelRow: View {
     let image: UIImage?
     let stars: Int
     let isUnlocked: Bool
+    var isPreview: Bool = false
 
     var body: some View {
         HStack(spacing: 14) {
@@ -177,7 +243,9 @@ private struct StoryLevelRow: View {
                         }
                     }
                 } else {
-                    Text(LocalizedStringKey(isUnlocked ? "Ready to Play" : "Locked"))
+                    Text(LocalizedStringKey(
+                        isPreview ? "Preview" : (isUnlocked ? "Ready to Play" : "Locked")
+                    ))
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(.secondary)
                 }

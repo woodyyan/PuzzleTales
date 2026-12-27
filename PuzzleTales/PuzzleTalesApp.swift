@@ -144,6 +144,7 @@ private struct DebugStoryReaderFixture: View {
             StoryDetailView(story: story, imageStore: imageStore)
         }
         .environmentObject(progressStore)
+        .environmentObject(EntitlementStore(defaults: nil, grandfatheredOverride: true))
     }
 
     private static func makeProgress(story: Story, count: Int) -> ProgressStore {

@@ -262,8 +262,10 @@ private struct LibraryGrid: View {
                                 }
                                 .buttonStyle(.plain)
                             } else {
-                                Button {
-                                    onLockedTap(story.title)
+                                // Locked stories open a preview detail page;
+                                // the paywall lives inside it.
+                                NavigationLink {
+                                    StoryDetailView(story: story, imageStore: imageStore)
                                 } label: {
                                     StoryCard(
                                         story: story,
