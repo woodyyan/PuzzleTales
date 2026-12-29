@@ -386,38 +386,29 @@ struct CompletionOverlay: View {
                 }
                 .accessibilityIdentifier("puzzle.wish-sequel")
             }
-            // Three equal slots, side by side: Story Map / Save / Replay.
+            // Equal slots, side by side: Story Map / Save / Replay / Share.
+            // Vertical icon-over-label so long localized labels keep the
+            // full slot width instead of sharing it with the icon.
             HStack(spacing: 8) {
-                if primaryTitleOverride == nil {
-                    secondaryButton("Story Map", icon: "map", identifier: "puzzle.story-map", height: hotspot == nil ? 44 : 56, action: onClose)
+                // When the primary button already is Story Map, don't
+                // repeat it here.
+                if primaryTitleOverride == nil && primaryKind != .storyMap {
+                    secondaryButton("Story Map", icon: "map", identifier: "puzzle.story-map", action: onClose)
                 }
                 secondaryButton(
-                    isSavingPhoto ? "Saving…" : "Save to Photos",
+                    isSavingPhoto ? "Saving…" : "Save",
                     icon: "arrow.down.to.line",
                     identifier: "puzzle.save-photo",
-                    height: hotspot == nil ? 44 : 56,
+                    accessibilityLabel: "Save to Photos",
                     action: onSave
                 )
                 .disabled(isSavingPhoto)
-                secondaryButton("Replay", icon: "arrow.counterclockwise", identifier: "puzzle.replay", height: hotspot == nil ? 44 : 56, action: onReplay)
+                secondaryButton("Replay", icon: "arrow.counterclockwise", identifier: "puzzle.replay", action: onReplay)
                 if let shareURL {
                     ShareLink(item: shareURL) {
-                        HStack(spacing: 5) {
-                            Image(systemName: "square.and.arrow.up")
-                                .font(.system(size: 14, weight: .semibold))
-                            Text("Share")
-                                .font(.system(size: 13.5, weight: .semibold))
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.8)
-                        }
-                        .foregroundStyle(Color.primary.opacity(0.9))
-                        .frame(maxWidth: .infinity)
-                        .frame(height: hotspot == nil ? 44 : 56)
-                        .background(
-                            RoundedRectangle(cornerRadius: 15, style: .continuous)
-                                .fill(Color.primary.opacity(0.07))
-                        )
+                        secondaryLabel("Share", icon: "square.and.arrow.up")
                     }
+                    .buttonStyle(PressableButtonStyle())
                     .accessibilityIdentifier("puzzle.share")
                 }
             }
@@ -471,28 +462,35 @@ struct CompletionOverlay: View {
         _ title: LocalizedStringKey,
         icon: String,
         identifier: String,
-        height: CGFloat = 44,
+        accessibilityLabel: LocalizedStringKey? = nil,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            HStack(spacing: 5) {
-                Image(systemName: icon)
-                    .font(.system(size: 14, weight: .semibold))
-                Text(title)
-                    .font(.system(size: 13.5, weight: .semibold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-            }
-            .foregroundStyle(Color.primary.opacity(0.9))
-            .frame(maxWidth: .infinity)
-            .frame(height: height)
-            .background(
-                RoundedRectangle(cornerRadius: 15, style: .continuous)
-                    .fill(Color.primary.opacity(0.07))
-            )
+            secondaryLabel(title, icon: icon)
         }
         .buttonStyle(PressableButtonStyle())
         .accessibilityIdentifier(identifier)
+        .accessibilityLabel(accessibilityLabel ?? title)
+    }
+
+    /// Shared vertical icon-over-label chrome for the secondary row
+    /// (also used by the ShareLink so all slots match).
+    private func secondaryLabel(_ title: LocalizedStringKey, icon: String) -> some View {
+        VStack(spacing: 4) {
+            Image(systemName: icon)
+                .font(.system(size: 18, weight: .semibold))
+            Text(title)
+                .font(.system(size: 12, weight: .semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .foregroundStyle(Color.primary.opacity(0.9))
+        .frame(maxWidth: .infinity)
+        .frame(height: 56)
+        .background(
+            RoundedRectangle(cornerRadius: 15, style: .continuous)
+                .fill(Color.primary.opacity(0.07))
+        )
     }
 
     // MARK: - Timeline
