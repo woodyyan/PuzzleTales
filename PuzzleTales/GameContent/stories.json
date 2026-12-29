@@ -9414,7 +9414,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.35,
+      "y": 0.400,
       "radius": 0.15,
       "targetPage": 1,
       "hint": {
@@ -9440,7 +9440,7 @@
      },
      "hotspot": {
       "x": 0.7,
-      "y": 0.3,
+      "y": 0.367,
       "radius": 0.15,
       "targetPage": 2,
       "hint": {
@@ -9466,7 +9466,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.4,
+      "y": 0.433,
       "radius": 0.15,
       "targetPage": 3,
       "hint": {
@@ -9492,7 +9492,7 @@
      },
      "hotspot": {
       "x": 0.6,
-      "y": 0.65,
+      "y": 0.600,
       "radius": 0.15,
       "targetPage": 4,
       "hint": {
@@ -9518,7 +9518,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.7,
+      "y": 0.633,
       "radius": 0.15,
       "targetPage": 5,
       "hint": {
@@ -9544,7 +9544,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.3,
+      "y": 0.367,
       "radius": 0.15,
       "targetPage": 6,
       "hint": {
@@ -9570,7 +9570,7 @@
      },
      "hotspot": {
       "x": 0.75,
-      "y": 0.45,
+      "y": 0.467,
       "radius": 0.15,
       "targetPage": 7,
       "hint": {
@@ -9596,7 +9596,7 @@
      },
      "hotspot": {
       "x": 0.7,
-      "y": 0.35,
+      "y": 0.400,
       "radius": 0.15,
       "targetPage": 8,
       "hint": {
@@ -9622,7 +9622,7 @@
      },
      "hotspot": {
       "x": 0.6,
-      "y": 0.5,
+      "y": 0.500,
       "radius": 0.15,
       "targetPage": 9,
       "hint": {
@@ -9648,7 +9648,7 @@
      },
      "hotspot": {
       "x": 0.45,
-      "y": 0.5,
+      "y": 0.500,
       "radius": 0.15,
       "targetPage": 10,
       "hint": {
@@ -9674,7 +9674,7 @@
      },
      "hotspot": {
       "x": 0.6,
-      "y": 0.3,
+      "y": 0.367,
       "radius": 0.15,
       "targetPage": 11,
       "hint": {
@@ -9700,7 +9700,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.45,
+      "y": 0.467,
       "radius": 0.15,
       "targetPage": 11,
       "hint": {
@@ -9746,7 +9746,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.45,
+      "y": 0.467,
       "radius": 0.15,
       "targetPage": 1,
       "hint": {
@@ -9772,7 +9772,7 @@
      },
      "hotspot": {
       "x": 0.75,
-      "y": 0.4,
+      "y": 0.433,
       "radius": 0.15,
       "targetPage": 2,
       "hint": {
@@ -9798,7 +9798,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.3,
+      "y": 0.367,
       "radius": 0.15,
       "targetPage": 3,
       "hint": {
@@ -9824,7 +9824,7 @@
      },
      "hotspot": {
       "x": 0.55,
-      "y": 0.45,
+      "y": 0.467,
       "radius": 0.15,
       "targetPage": 4,
       "hint": {
@@ -9850,7 +9850,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.7,
+      "y": 0.633,
       "radius": 0.15,
       "targetPage": 5,
       "hint": {
@@ -9876,7 +9876,7 @@
      },
      "hotspot": {
       "x": 0.65,
-      "y": 0.4,
+      "y": 0.433,
       "radius": 0.15,
       "targetPage": 6,
       "hint": {
@@ -9902,7 +9902,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.6,
+      "y": 0.567,
       "radius": 0.15,
       "targetPage": 7,
       "hint": {
@@ -9928,7 +9928,7 @@
      },
      "hotspot": {
       "x": 0.7,
-      "y": 0.35,
+      "y": 0.400,
       "radius": 0.15,
       "targetPage": 8,
       "hint": {
@@ -9954,7 +9954,7 @@
      },
      "hotspot": {
       "x": 0.6,
-      "y": 0.35,
+      "y": 0.400,
       "radius": 0.15,
       "targetPage": 9,
       "hint": {
@@ -9980,7 +9980,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.25,
+      "y": 0.333,
       "radius": 0.15,
       "targetPage": 10,
       "hint": {
@@ -10006,7 +10006,7 @@
      },
      "hotspot": {
       "x": 0.55,
-      "y": 0.45,
+      "y": 0.467,
       "radius": 0.15,
       "targetPage": 11,
       "hint": {
@@ -10032,7 +10032,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.6,
+      "y": 0.567,
       "radius": 0.15,
       "targetPage": 11,
       "hint": {
@@ -10078,7 +10078,7 @@
      },
      "hotspot": {
       "x": 0.45,
-      "y": 0.45,
+      "y": 0.467,
       "radius": 0.15,
       "targetPage": 1,
       "hint": {
@@ -10104,7 +10104,7 @@
      },
      "hotspot": {
       "x": 0.6,
-      "y": 0.55,
+      "y": 0.533,
       "radius": 0.15,
       "targetPage": 2,
       "hint": {
@@ -10130,7 +10130,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.65,
+      "y": 0.600,
       "radius": 0.15,
       "targetPage": 3,
       "hint": {
@@ -10156,7 +10156,7 @@
      },
      "hotspot": {
       "x": 0.75,
-      "y": 0.4,
+      "y": 0.433,
       "radius": 0.15,
       "targetPage": 4,
       "hint": {
@@ -10182,7 +10182,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.35,
+      "y": 0.400,
       "radius": 0.15,
       "targetPage": 5,
       "hint": {
@@ -10208,7 +10208,7 @@
      },
      "hotspot": {
       "x": 0.7,
-      "y": 0.3,
+      "y": 0.367,
       "radius": 0.15,
       "targetPage": 6,
       "hint": {
@@ -10234,7 +10234,7 @@
      },
      "hotspot": {
       "x": 0.6,
-      "y": 0.55,
+      "y": 0.533,
       "radius": 0.15,
       "targetPage": 7,
       "hint": {
@@ -10260,7 +10260,7 @@
      },
      "hotspot": {
       "x": 0.65,
-      "y": 0.45,
+      "y": 0.467,
       "radius": 0.15,
       "targetPage": 8,
       "hint": {
@@ -10286,7 +10286,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.45,
+      "y": 0.467,
       "radius": 0.15,
       "targetPage": 9,
       "hint": {
@@ -10312,7 +10312,7 @@
      },
      "hotspot": {
       "x": 0.33,
-      "y": 0.6,
+      "y": 0.567,
       "radius": 0.15,
       "targetPage": 10,
       "hint": {
@@ -10338,7 +10338,7 @@
      },
      "hotspot": {
       "x": 0.42,
-      "y": 0.15,
+      "y": 0.267,
       "radius": 0.15,
       "targetPage": 11,
       "hint": {
@@ -10364,7 +10364,7 @@
      },
      "hotspot": {
       "x": 0.56,
-      "y": 0.38,
+      "y": 0.420,
       "radius": 0.15,
       "targetPage": 11,
       "hint": {
