@@ -150,7 +150,8 @@ struct PuzzleView: View {
                     onSave: savePhoto,
                     onClose: { dismiss() },
                     onSettled: viewModel.revealCompletionChrome,
-                    primaryTitleOverride: completionPrimaryTitle
+                    primaryTitleOverride: completionPrimaryTitle,
+                    storyTitle: story.title
                 )
                 // iPhone Duo fold / camera regions: keep the caption capsule and
                 // action bar out of reserved regions.

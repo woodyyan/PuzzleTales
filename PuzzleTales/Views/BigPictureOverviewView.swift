@@ -486,8 +486,7 @@ struct BigPictureGalleryView: View {
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 12)
                         }
-                        .buttonStyle(.bordered)
-                        .foregroundStyle(.white)
+                        .buttonStyle(.borderedProminent)
                     }
                 }
                 .padding(.top, 12)
@@ -516,18 +515,12 @@ struct BigPictureGalleryView: View {
     private func prepareShareURL() async {
         guard shareURL == nil,
               let image = imageStore.image(named: picture.fullImage) else { return }
-        let fileName = "bigpicture-\(picture.id).jpg"
-        shareURL = await Task.detached(priority: .utility) {
-            guard let data = image.jpegData(compressionQuality: 0.92) else { return nil }
-            let url = FileManager.default.temporaryDirectory
-                .appendingPathComponent(fileName)
-            do {
-                try data.write(to: url)
-                return url
-            } catch {
-                return nil
-            }
-        }.value
+        // Branded card (artwork + title + store link), same as story pages.
+        shareURL = ShareCardRenderer.makeFile(
+            image: image,
+            title: picture.title,
+            fileName: "bigpicture-\(picture.id).jpg"
+        )
     }
 
     private var magnifyGesture: some Gesture {

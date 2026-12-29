@@ -17,6 +17,7 @@ struct StoryDetailView: View {
     @State private var isReaderPresented = false
     @State private var readerExit: StoryReaderExit?
     @State private var readerPuzzleIndex: Int?
+    @State private var isWishPresented = false
 
     var body: some View {
         let progress = progressStore.readingProgress(in: story)
@@ -27,6 +28,7 @@ struct StoryDetailView: View {
                     unlockBanner
                 } else {
                     readerEntry(progress: progress)
+                    wishEntry
                 }
 
                 VStack(alignment: .leading, spacing: 12) {
@@ -97,6 +99,38 @@ struct StoryDetailView: View {
             if let index = readerPuzzleIndex {
                 StoryPuzzleFlowView(story: story, startIndex: index, imageStore: imageStore)
             }
+        }
+    }
+
+    private var wishEntry: some View {
+        Button {
+            isWishPresented = true
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "sparkles")
+                    .font(.title3)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Wish for a Sequel")
+                        .font(.headline)
+                    Text("The most-wished stories come first.")
+                        .font(.subheadline)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .font(.subheadline.weight(.semibold))
+                    .accessibilityHidden(true)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.appCard, in: RoundedRectangle(cornerRadius: 18))
+            .contentShape(RoundedRectangle(cornerRadius: 18))
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(Color.accentColor)
+        .accessibilityIdentifier("story-detail.wish")
+        .sheet(isPresented: $isWishPresented) {
+            WishSheet(storyTitle: story.title)
         }
     }
 

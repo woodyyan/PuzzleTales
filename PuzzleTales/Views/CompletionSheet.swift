@@ -52,6 +52,8 @@ struct CompletionOverlay: View {
     /// Big-picture cells replace the story flow's primary action with a
     /// single "back to the big picture" action (and drop the Story Map slot).
     var primaryTitleOverride: LocalizedStringKey? = nil
+    /// Story title for the branded share card and the sequel wish.
+    var storyTitle: String = ""
 
     /// Settle progress: 0 = solved board frame, 1 = stage card. The card is
     /// never larger than the board, so this only shrinks and lifts.
@@ -71,6 +73,8 @@ struct CompletionOverlay: View {
     @State private var dive: CGFloat = 0
     @State private var diveFlash: CGFloat = 0
     @State private var isDiving = false
+    @State private var shareURL: URL?
+    @State private var isWishPresented = false
 
     var body: some View {
         GeometryReader { proxy in
@@ -124,6 +128,19 @@ struct CompletionOverlay: View {
             }
         }
         .task(id: animationToken) { await runReveal() }
+        .task(id: animationToken) {
+            // Branded share card, rendered once per completion.
+            if let image {
+                shareURL = ShareCardRenderer.makeFile(
+                    image: image,
+                    title: storyTitle,
+                    fileName: "puzzle-tales-share.jpg"
+                )
+            }
+        }
+        .sheet(isPresented: $isWishPresented) {
+            WishSheet(storyTitle: storyTitle.isEmpty ? nil : storyTitle)
+        }
     }
 
     // MARK: - Artwork
@@ -360,6 +377,15 @@ struct CompletionOverlay: View {
             if hotspot == nil || primaryKind != .next {
                 primaryButton
             }
+            if primaryKind == .fullStory && primaryTitleOverride == nil {
+                Button {
+                    isWishPresented = true
+                } label: {
+                    Label("Wish for a Sequel", systemImage: "sparkles")
+                        .font(.system(size: 14, weight: .semibold))
+                }
+                .accessibilityIdentifier("puzzle.wish-sequel")
+            }
             // Three equal slots, side by side: Story Map / Save / Replay.
             HStack(spacing: 8) {
                 if primaryTitleOverride == nil {
@@ -374,6 +400,26 @@ struct CompletionOverlay: View {
                 )
                 .disabled(isSavingPhoto)
                 secondaryButton("Replay", icon: "arrow.counterclockwise", identifier: "puzzle.replay", height: hotspot == nil ? 44 : 56, action: onReplay)
+                if let shareURL {
+                    ShareLink(item: shareURL) {
+                        HStack(spacing: 5) {
+                            Image(systemName: "square.and.arrow.up")
+                                .font(.system(size: 14, weight: .semibold))
+                            Text("Share")
+                                .font(.system(size: 13.5, weight: .semibold))
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                        }
+                        .foregroundStyle(Color.primary.opacity(0.9))
+                        .frame(maxWidth: .infinity)
+                        .frame(height: hotspot == nil ? 44 : 56)
+                        .background(
+                            RoundedRectangle(cornerRadius: 15, style: .continuous)
+                                .fill(Color.primary.opacity(0.07))
+                        )
+                    }
+                    .accessibilityIdentifier("puzzle.share")
+                }
             }
         }
         .padding(.horizontal, 24)
