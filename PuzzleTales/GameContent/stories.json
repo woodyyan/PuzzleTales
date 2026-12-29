@@ -11041,6 +11041,338 @@
      }
     }
    ]
+  },
+  {
+   "id": "moth",
+   "title": {
+    "en": "Amu and the Last Film",
+    "zh-Hans": "阿幕与最后一场电影",
+    "zh-Hant": "阿幕與最後一場電影",
+    "ja": "アムと最後の映画",
+    "ko": "아무와 마지막 영화"
+   },
+   "subtitle": {
+    "en": "On the cinema's last night, a little moth gathers a scattered film — and brings the whole town back to be seen.",
+    "zh-Hans": "影院最后一夜，小飞蛾阿幕逐格找回吹散的胶片，也把全镇的人请回来，看见彼此。",
+    "zh-Hant": "影院最後一夜，小飛蛾阿幕逐格找回吹散的膠片，也把全鎮的人請回來，看見彼此。",
+    "ja": "映画館最後の夜、小さな蛾アムが散らばったフィルムを集め、町のみんなを連れて戻る。",
+    "ko": "영화관 마지막 밤, 작은 나방 아무가 흩어진 필름을 모으고 마을 사람들을 데려와요."
+   },
+   "coverImage": "GameContent/Images/moth/p01.webp",
+   "pages": [
+    {
+     "id": "moth-01",
+     "imageName": "GameContent/Images/moth/p01.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Tonight is the last showing.",
+      "zh-Hans": "今晚，是最后一场。",
+      "zh-Hant": "今晚，是最後一場。",
+      "ja": "今夜が、最後の上映。",
+      "ko": "오늘 밤이 마지막 상영이에요."
+     },
+     "hotspot": {
+      "x": 0.72,
+      "y": 0.38,
+      "radius": 0.15,
+      "targetPage": 1,
+      "hint": {
+       "en": "Tap the star",
+       "zh-Hans": "点亮星星",
+       "zh-Hant": "點亮星星",
+       "ja": "星をタップ",
+       "ko": "별을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "moth-02",
+     "imageName": "GameContent/Images/moth/p02.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Filmed for fifty years, shown for the first time tonight.",
+      "zh-Hans": "拍了五十年，今晚第一次放。",
+      "zh-Hant": "拍了五十年，今晚第一次放。",
+      "ja": "五十年撮って、今夜が初上映。",
+      "ko": "50년 찍고, 오늘 밤 처음 틀어요."
+     },
+     "hotspot": {
+      "x": 0.7,
+      "y": 0.32,
+      "radius": 0.15,
+      "targetPage": 2,
+      "hint": {
+       "en": "See the seats",
+       "zh-Hans": "看看观众席",
+       "zh-Hant": "看看觀眾席",
+       "ja": "客席を見よう",
+       "ko": "객석을 봐요"
+      }
+     }
+    },
+    {
+     "id": "moth-03",
+     "imageName": "GameContent/Images/moth/p03.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The wind scattered the film!",
+      "zh-Hans": "风把电影吹散了！",
+      "zh-Hant": "風把電影吹散了！",
+      "ja": "風が映画を吹き散らした！",
+      "ko": "바람이 영화를 흩어버렸어요!"
+     },
+     "hotspot": {
+      "x": 0.63,
+      "y": 0.31,
+      "radius": 0.15,
+      "targetPage": 3,
+      "hint": {
+       "en": "Chase that frame",
+       "zh-Hans": "追上那一格",
+       "zh-Hant": "追上那一格",
+       "ja": "あのコマを追おう",
+       "ko": "그 장면을 쫓아가요"
+      }
+     }
+    },
+    {
+     "id": "moth-04",
+     "imageName": "GameContent/Images/moth/p04.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Every frame is glowing.",
+      "zh-Hans": "每一格，都在发光。",
+      "zh-Hant": "每一格，都在發光。",
+      "ja": "どのコマも、光っている。",
+      "ko": "모든 장면이 빛나고 있어요."
+     },
+     "hotspot": {
+      "x": 0.88,
+      "y": 0.28,
+      "radius": 0.15,
+      "targetPage": 4,
+      "hint": {
+       "en": "The frame on the window",
+       "zh-Hans": "窗上那一格",
+       "zh-Hant": "窗上那一格",
+       "ja": "窓のコマへ",
+       "ko": "창문의 장면을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "moth-05",
+     "imageName": "GameContent/Images/moth/p05.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The flour on his nose, unwiped for fifty years.",
+      "zh-Hans": "鼻尖的面粉，五十年没擦掉。",
+      "zh-Hant": "鼻尖的麵粉，五十年沒擦掉。",
+      "ja": "鼻先の粉、五十年そのまま。",
+      "ko": "코끝의 밀가루, 50년째 그대로예요."
+     },
+     "hotspot": {
+      "x": 0.6,
+      "y": 0.6,
+      "radius": 0.15,
+      "targetPage": 5,
+      "hint": {
+       "en": "To the station",
+       "zh-Hans": "去车站",
+       "zh-Hant": "去車站",
+       "ja": "駅へ行こう",
+       "ko": "역으로 가요"
+      }
+     }
+    },
+    {
+     "id": "moth-06",
+     "imageName": "GameContent/Images/moth/p06.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The train left; he still stands straight.",
+      "zh-Hans": "车走了，他还站得笔直。",
+      "zh-Hant": "車走了，他還站得筆直。",
+      "ja": "列車は去っても、背筋はまっすぐ。",
+      "ko": "기차는 떠났지만, 그는 꼿꼿이 서 있어요."
+     },
+     "hotspot": {
+      "x": 0.58,
+      "y": 0.42,
+      "radius": 0.15,
+      "targetPage": 6,
+      "hint": {
+       "en": "Follow that frame",
+       "zh-Hans": "跟上那一格",
+       "zh-Hant": "跟上那一格",
+       "ja": "あのコマについて行こう",
+       "ko": "그 장면을 따라가요"
+      }
+     }
+    },
+    {
+     "id": "moth-07",
+     "imageName": "GameContent/Images/moth/p07.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The last frame got wet.",
+      "zh-Hans": "最后一格，湿了。",
+      "zh-Hant": "最後一格，濕了。",
+      "ja": "最後のコマが、濡れてしまった。",
+      "ko": "마지막 장면이 젖어버렸어요."
+     },
+     "hotspot": {
+      "x": 0.52,
+      "y": 0.82,
+      "radius": 0.15,
+      "targetPage": 7,
+      "hint": {
+       "en": "Who is inside?",
+       "zh-Hans": "看看里面是谁",
+       "zh-Hant": "看看裡面是誰",
+       "ja": "中は誰だろう",
+       "ko": "안에 누가 있을까요"
+      }
+     }
+    },
+    {
+     "id": "moth-08",
+     "imageName": "GameContent/Images/moth/p08.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "All along, he was behind the camera.",
+      "zh-Hans": "原来，他一直在镜头后面。",
+      "zh-Hant": "原來，他一直在鏡頭後面。",
+      "ja": "彼はずっと、カメラの後ろにいた。",
+      "ko": "그는 내내 카메라 뒤에 있었어요."
+     },
+     "hotspot": {
+      "x": 0.8,
+      "y": 0.42,
+      "radius": 0.15,
+      "targetPage": 8,
+      "hint": {
+       "en": "Bring it home",
+       "zh-Hans": "带它回家",
+       "zh-Hant": "帶它回家",
+       "ja": "持って帰ろう",
+       "ko": "집으로 가져가요"
+      }
+     }
+    },
+    {
+     "id": "moth-09",
+     "imageName": "GameContent/Images/moth/p09.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "He brought everyone back.",
+      "zh-Hans": "他把人，都请回来了。",
+      "zh-Hant": "他把人，都請回來了。",
+      "ja": "彼はみんなを、連れて戻った。",
+      "ko": "그는 모두를 데려왔어요."
+     },
+     "hotspot": {
+      "x": 0.82,
+      "y": 0.22,
+      "radius": 0.15,
+      "targetPage": 9,
+      "hint": {
+       "en": "Into the cinema",
+       "zh-Hans": "走进影院",
+       "zh-Hant": "走進影院",
+       "ja": "映画館へ入ろう",
+       "ko": "영화관으로 들어가요"
+      }
+     }
+    },
+    {
+     "id": "moth-10",
+     "imageName": "GameContent/Images/moth/p10.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "One frame missing. Show it anyway.",
+      "zh-Hans": "少一格，也放。",
+      "zh-Hant": "少一格，也放。",
+      "ja": "一コマ足りなくても、上映しよう。",
+      "ko": "한 장면이 없어도, 상영해요."
+     },
+     "hotspot": {
+      "x": 0.68,
+      "y": 0.72,
+      "radius": 0.15,
+      "targetPage": 10,
+      "hint": {
+       "en": "Press the switch",
+       "zh-Hans": "按下开关",
+       "zh-Hant": "按下開關",
+       "ja": "スイッチを押そう",
+       "ko": "스위치를 눌러요"
+      }
+     }
+    },
+    {
+     "id": "moth-11",
+     "imageName": "GameContent/Images/moth/p11.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The last frame is now.",
+      "zh-Hans": "最后一格，是现在。",
+      "zh-Hant": "最後一格，是現在。",
+      "ja": "最後のコマは、今この瞬間。",
+      "ko": "마지막 장면은 지금이에요."
+     },
+     "hotspot": {
+      "x": 0.38,
+      "y": 0.48,
+      "radius": 0.15,
+      "targetPage": 11,
+      "hint": {
+       "en": "The show ends",
+       "zh-Hans": "散场了",
+       "zh-Hant": "散場了",
+       "ja": "上映が終わった",
+       "ko": "상영이 끝났어요"
+      }
+     }
+    },
+    {
+     "id": "moth-12",
+     "imageName": "GameContent/Images/moth/p12.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The cinema closed. The film didn't.",
+      "zh-Hans": "影院关了，电影没有。",
+      "zh-Hant": "影院關了，電影沒有。",
+      "ja": "映画館は閉まっても、映画は終わらない。",
+      "ko": "영화관은 닫혔지만, 영화는 끝나지 않았어요."
+     },
+     "hotspot": {
+      "x": 0.62,
+      "y": 0.18,
+      "radius": 0.15,
+      "targetPage": -1,
+      "hint": {
+       "en": "Tap the star still lit",
+       "zh-Hans": "点还亮着的星",
+       "zh-Hant": "點還亮著的星",
+       "ja": "まだ光る星をタップ",
+       "ko": "아직 빛나는 별을 눌러요"
+      }
+     }
+    }
+   ]
   }
  ]
 }
