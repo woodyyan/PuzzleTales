@@ -1,242 +1,361 @@
 {
-  "pictures": [
+ "pictures": [
+  {
+   "id": "town",
+   "titles": {
+    "zh-Hans": "云端小镇的一天",
+    "zh-Hant": "雲端小鎮的一天",
+    "en": "A Day in the Cloud Town",
+    "ja": "雲の町の一日",
+    "ko": "구름 마을의 하루"
+   },
+   "subtitles": {
+    "zh-Hans": "拼齐九块，揭开整座小镇",
+    "zh-Hant": "拼齊九塊，揭開整座小鎮",
+    "en": "Complete all nine pieces to reveal the town",
+    "ja": "9ピース集めて町をひらこう",
+    "ko": "아홉 조각을 모아 마을을 열어 보세요"
+   },
+   "fullImage": "GameContent/Images/bigpicture/town/full-hd.webp",
+   "cells": [
     {
-      "id": "town",
-      "titles": {
-        "zh-Hans": "云端小镇的一天",
-        "zh-Hant": "雲端小鎮的一天",
-        "en": "A Day in the Cloud Town",
-        "ja": "雲の町の一日",
-        "ko": "구름 마을의 하루"
-      },
-      "subtitles": {
-        "zh-Hans": "拼齐九块，揭开整座小镇",
-        "zh-Hant": "拼齊九塊，揭開整座小鎮",
-        "en": "Complete all nine pieces to reveal the town",
-        "ja": "9ピース集めて町をひらこう",
-        "ko": "아홉 조각을 모아 마을을 열어 보세요"
-      },
-      "fullImage": "GameContent/Images/bigpicture/town/full-hd.webp",
-      "cells": [
-        {
-          "index": 0,
-          "image": "GameContent/Images/bigpicture/town/p01-hd.webp",
-          "captions": {
-            "zh-Hans": "缆车带回清晨的风",
-            "zh-Hant": "纜車帶回清晨的風",
-            "en": "The cable car brings the morning breeze",
-            "ja": "ケーブルカーが朝の風を運ぶ",
-            "ko": "케이블카가 아침 바람을 실어 와요"
-          }
-        },
-        {
-          "index": 1,
-          "image": "GameContent/Images/bigpicture/town/p02-hd.webp",
-          "captions": {
-            "zh-Hans": "面包房飘出香味",
-            "zh-Hant": "麵包房飄出香味",
-            "en": "Warm bread scents the street",
-            "ja": "パン屋からいい香り",
-            "ko": "빵집에서 고소한 향기가 나요"
-          }
-        },
-        {
-          "index": 2,
-          "image": "GameContent/Images/bigpicture/town/p03-hd.webp",
-          "captions": {
-            "zh-Hans": "瀑布叫醒了小河",
-            "zh-Hant": "瀑布叫醒了小河",
-            "en": "The waterfall wakes the river",
-            "ja": "滝が川を目覚めさせる",
-            "ko": "폭포가 강을 깨워요"
-          }
-        },
-        {
-          "index": 3,
-          "image": "GameContent/Images/bigpicture/town/p04-hd.webp",
-          "captions": {
-            "zh-Hans": "巨树下野餐开始了",
-            "zh-Hant": "巨樹下野餐開始了",
-            "en": "A picnic begins under the great tree",
-            "ja": "大樹の下でピクニック開始",
-            "ko": "큰 나무 아래 소풍이 시작돼요"
-          }
-        },
-        {
-          "index": 4,
-          "image": "GameContent/Images/bigpicture/town/p05-hd.webp",
-          "captions": {
-            "zh-Hans": "钟声响起，市集开张",
-            "zh-Hant": "鐘聲響起，市集開張",
-            "en": "The bell rings, the market opens",
-            "ja": "鐘が鳴り、市場が開く",
-            "ko": "종이 울리고 시장이 열려요"
-          }
-        },
-        {
-          "index": 5,
-          "image": "GameContent/Images/bigpicture/town/p06-hd.webp",
-          "captions": {
-            "zh-Hans": "小火车进站啦",
-            "zh-Hant": "小火車進站啦",
-            "en": "The little train rolls in",
-            "ja": "小さな列車が到着",
-            "ko": "꼬마 기차가 역에 들어와요"
-          }
-        },
-        {
-          "index": 6,
-          "image": "GameContent/Images/bigpicture/town/p07-hd.webp",
-          "captions": {
-            "zh-Hans": "灯笼亮起，船靠岸",
-            "zh-Hant": "燈籠亮起，船靠岸",
-            "en": "Lanterns glow as the boat docks",
-            "ja": "提灯が灯り、船が着く",
-            "ko": "등불이 켜지고 배가 닿아요"
-          }
-        },
-        {
-          "index": 7,
-          "image": "GameContent/Images/bigpicture/town/p08-hd.webp",
-          "captions": {
-            "zh-Hans": "屋顶的猫在打盹",
-            "zh-Hant": "屋頂的貓在打盹",
-            "en": "A cat naps on the rooftop",
-            "ja": "屋根の猫がうたた寝",
-            "ko": "지붕 위 고양이가 졸고 있어요"
-          }
-        },
-        {
-          "index": 8,
-          "image": "GameContent/Images/bigpicture/town/p09-hd.webp",
-          "captions": {
-            "zh-Hans": "向日葵朝着小镇笑",
-            "zh-Hant": "向日葵朝著小鎮笑",
-            "en": "Sunflowers smile at the town",
-            "ja": "ひまわりが町に微笑む",
-            "ko": "해바라기가 마을을 향해 웃어요"
-          }
-        }
-      ]
+     "index": 0,
+     "image": "GameContent/Images/bigpicture/town/p01-hd.webp",
+     "captions": {
+      "zh-Hans": "缆车带回清晨的风",
+      "zh-Hant": "纜車帶回清晨的風",
+      "en": "The cable car brings the morning breeze",
+      "ja": "ケーブルカーが朝の風を運ぶ",
+      "ko": "케이블카가 아침 바람을 실어 와요"
+     }
     },
     {
-      "id": "seapost",
-      "titles": {
-        "zh-Hans": "海底邮局的夜班",
-        "zh-Hant": "海底郵局的夜班",
-        "en": "Night Shift at the Sea Post",
-        "ja": "海底郵便局の夜勤",
-        "ko": "해저 우체국의 야간 근무"
-      },
-      "subtitles": {
-        "zh-Hans": "拼齐九块，揭开海底邮局",
-        "zh-Hant": "拼齊九塊，揭開海底郵局",
-        "en": "Complete all nine pieces to reveal the post office",
-        "ja": "9ピース集めて郵便局をひらこう",
-        "ko": "아홉 조각을 모아 우체국을 열어 보세요"
-      },
-      "fullImage": "GameContent/Images/bigpicture/seapost/full-hd.webp",
-      "cells": [
-        {
-          "index": 0,
-          "image": "GameContent/Images/bigpicture/seapost/p01-hd.webp",
-          "captions": {
-            "zh-Hans": "月光把信送到海底",
-            "zh-Hant": "月光把信送到海底",
-            "en": "Moonlight delivers letters undersea",
-            "ja": "月明かりが海底へ手紙を運ぶ",
-            "ko": "달빛이 해저로 편지를 전해요"
-          }
-        },
-        {
-          "index": 1,
-          "image": "GameContent/Images/bigpicture/seapost/p02-hd.webp",
-          "captions": {
-            "zh-Hans": "鲸鱼背着漂流瓶来",
-            "zh-Hant": "鯨魚背著漂流瓶來",
-            "en": "The whale brings drift bottles",
-            "ja": "クジラが漂流瓶を運んでくる",
-            "ko": "고래가 유리병 편지를 실어 와요"
-          }
-        },
-        {
-          "index": 2,
-          "image": "GameContent/Images/bigpicture/seapost/p03-hd.webp",
-          "captions": {
-            "zh-Hans": "海马敲响珊瑚门",
-            "zh-Hant": "海馬敲響珊瑚門",
-            "en": "The seahorse knocks on coral doors",
-            "ja": "タツノオトシゴがサンゴの扉を叩く",
-            "ko": "해마가 산호 문을 두드려요"
-          }
-        },
-        {
-          "index": 3,
-          "image": "GameContent/Images/bigpicture/seapost/p04-hd.webp",
-          "captions": {
-            "zh-Hans": "章鱼分拣着包裹",
-            "zh-Hant": "章魚分揀著包裹",
-            "en": "The octopus sorts the parcels",
-            "ja": "タコが荷物を仕分け中",
-            "ko": "문어가 소포를 분류해요"
-          }
-        },
-        {
-          "index": 4,
-          "image": "GameContent/Images/bigpicture/seapost/p05-hd.webp",
-          "captions": {
-            "zh-Hans": "邮局亮灯，鲸鱼到站",
-            "zh-Hant": "郵局亮燈，鯨魚到站",
-            "en": "Post office lit, the whale arrives",
-            "ja": "郵便局に灯り、クジラ到着",
-            "ko": "우체국 불빛, 고래 도착"
-          }
-        },
-        {
-          "index": 5,
-          "image": "GameContent/Images/bigpicture/seapost/p06-hd.webp",
-          "captions": {
-            "zh-Hans": "沉船咖啡还热着",
-            "zh-Hant": "沉船咖啡還熱著",
-            "en": "Shipwreck coffee is still warm",
-            "ja": "沈没船カフェはまだ温かい",
-            "ko": "난파선 커피는 아직 따뜻해요"
-          }
-        },
-        {
-          "index": 6,
-          "image": "GameContent/Images/bigpicture/seapost/p07-hd.webp",
-          "captions": {
-            "zh-Hans": "螃蟹乐队开演啦",
-            "zh-Hant": "螃蟹樂隊開演啦",
-            "en": "The crab band is on",
-            "ja": "カニバンド開演",
-            "ko": "게 밴드 공연 시작"
-          }
-        },
-        {
-          "index": 7,
-          "image": "GameContent/Images/bigpicture/seapost/p08-hd.webp",
-          "captions": {
-            "zh-Hans": "小贩车卖贝壳糖",
-            "zh-Hant": "小販車賣貝殼糖",
-            "en": "The cart sells shell candy",
-            "ja": "屋台は貝殻キャンディー",
-            "ko": "수레에서 조개 사탕을 팔아요"
-          }
-        },
-        {
-          "index": 8,
-          "image": "GameContent/Images/bigpicture/seapost/p09-hd.webp",
-          "captions": {
-            "zh-Hans": "海葵替星星值夜",
-            "zh-Hant": "海葵替星星值夜",
-            "en": "Anemones keep watch for stars",
-            "ja": "イソギンチャクが星の夜番",
-            "ko": "말미잘이 별 대신 밤을 지켜요"
-          }
-        }
-      ]
+     "index": 1,
+     "image": "GameContent/Images/bigpicture/town/p02-hd.webp",
+     "captions": {
+      "zh-Hans": "面包房飘出香味",
+      "zh-Hant": "麵包房飄出香味",
+      "en": "Warm bread scents the street",
+      "ja": "パン屋からいい香り",
+      "ko": "빵집에서 고소한 향기가 나요"
+     }
+    },
+    {
+     "index": 2,
+     "image": "GameContent/Images/bigpicture/town/p03-hd.webp",
+     "captions": {
+      "zh-Hans": "瀑布叫醒了小河",
+      "zh-Hant": "瀑布叫醒了小河",
+      "en": "The waterfall wakes the river",
+      "ja": "滝が川を目覚めさせる",
+      "ko": "폭포가 강을 깨워요"
+     }
+    },
+    {
+     "index": 3,
+     "image": "GameContent/Images/bigpicture/town/p04-hd.webp",
+     "captions": {
+      "zh-Hans": "巨树下野餐开始了",
+      "zh-Hant": "巨樹下野餐開始了",
+      "en": "A picnic begins under the great tree",
+      "ja": "大樹の下でピクニック開始",
+      "ko": "큰 나무 아래 소풍이 시작돼요"
+     }
+    },
+    {
+     "index": 4,
+     "image": "GameContent/Images/bigpicture/town/p05-hd.webp",
+     "captions": {
+      "zh-Hans": "钟声响起，市集开张",
+      "zh-Hant": "鐘聲響起，市集開張",
+      "en": "The bell rings, the market opens",
+      "ja": "鐘が鳴り、市場が開く",
+      "ko": "종이 울리고 시장이 열려요"
+     }
+    },
+    {
+     "index": 5,
+     "image": "GameContent/Images/bigpicture/town/p06-hd.webp",
+     "captions": {
+      "zh-Hans": "小火车进站啦",
+      "zh-Hant": "小火車進站啦",
+      "en": "The little train rolls in",
+      "ja": "小さな列車が到着",
+      "ko": "꼬마 기차가 역에 들어와요"
+     }
+    },
+    {
+     "index": 6,
+     "image": "GameContent/Images/bigpicture/town/p07-hd.webp",
+     "captions": {
+      "zh-Hans": "灯笼亮起，船靠岸",
+      "zh-Hant": "燈籠亮起，船靠岸",
+      "en": "Lanterns glow as the boat docks",
+      "ja": "提灯が灯り、船が着く",
+      "ko": "등불이 켜지고 배가 닿아요"
+     }
+    },
+    {
+     "index": 7,
+     "image": "GameContent/Images/bigpicture/town/p08-hd.webp",
+     "captions": {
+      "zh-Hans": "屋顶的猫在打盹",
+      "zh-Hant": "屋頂的貓在打盹",
+      "en": "A cat naps on the rooftop",
+      "ja": "屋根の猫がうたた寝",
+      "ko": "지붕 위 고양이가 졸고 있어요"
+     }
+    },
+    {
+     "index": 8,
+     "image": "GameContent/Images/bigpicture/town/p09-hd.webp",
+     "captions": {
+      "zh-Hans": "向日葵朝着小镇笑",
+      "zh-Hant": "向日葵朝著小鎮笑",
+      "en": "Sunflowers smile at the town",
+      "ja": "ひまわりが町に微笑む",
+      "ko": "해바라기가 마을을 향해 웃어요"
+     }
     }
-  ]
+   ]
+  },
+  {
+   "id": "seapost",
+   "titles": {
+    "zh-Hans": "海底邮局的夜班",
+    "zh-Hant": "海底郵局的夜班",
+    "en": "Night Shift at the Sea Post",
+    "ja": "海底郵便局の夜勤",
+    "ko": "해저 우체국의 야간 근무"
+   },
+   "subtitles": {
+    "zh-Hans": "拼齐九块，揭开海底邮局",
+    "zh-Hant": "拼齊九塊，揭開海底郵局",
+    "en": "Complete all nine pieces to reveal the post office",
+    "ja": "9ピース集めて郵便局をひらこう",
+    "ko": "아홉 조각을 모아 우체국을 열어 보세요"
+   },
+   "fullImage": "GameContent/Images/bigpicture/seapost/full-hd.webp",
+   "cells": [
+    {
+     "index": 0,
+     "image": "GameContent/Images/bigpicture/seapost/p01-hd.webp",
+     "captions": {
+      "zh-Hans": "月光把信送到海底",
+      "zh-Hant": "月光把信送到海底",
+      "en": "Moonlight delivers letters undersea",
+      "ja": "月明かりが海底へ手紙を運ぶ",
+      "ko": "달빛이 해저로 편지를 전해요"
+     }
+    },
+    {
+     "index": 1,
+     "image": "GameContent/Images/bigpicture/seapost/p02-hd.webp",
+     "captions": {
+      "zh-Hans": "鲸鱼背着漂流瓶来",
+      "zh-Hant": "鯨魚背著漂流瓶來",
+      "en": "The whale brings drift bottles",
+      "ja": "クジラが漂流瓶を運んでくる",
+      "ko": "고래가 유리병 편지를 실어 와요"
+     }
+    },
+    {
+     "index": 2,
+     "image": "GameContent/Images/bigpicture/seapost/p03-hd.webp",
+     "captions": {
+      "zh-Hans": "海马敲响珊瑚门",
+      "zh-Hant": "海馬敲響珊瑚門",
+      "en": "The seahorse knocks on coral doors",
+      "ja": "タツノオトシゴがサンゴの扉を叩く",
+      "ko": "해마가 산호 문을 두드려요"
+     }
+    },
+    {
+     "index": 3,
+     "image": "GameContent/Images/bigpicture/seapost/p04-hd.webp",
+     "captions": {
+      "zh-Hans": "章鱼分拣着包裹",
+      "zh-Hant": "章魚分揀著包裹",
+      "en": "The octopus sorts the parcels",
+      "ja": "タコが荷物を仕分け中",
+      "ko": "문어가 소포를 분류해요"
+     }
+    },
+    {
+     "index": 4,
+     "image": "GameContent/Images/bigpicture/seapost/p05-hd.webp",
+     "captions": {
+      "zh-Hans": "邮局亮灯，鲸鱼到站",
+      "zh-Hant": "郵局亮燈，鯨魚到站",
+      "en": "Post office lit, the whale arrives",
+      "ja": "郵便局に灯り、クジラ到着",
+      "ko": "우체국 불빛, 고래 도착"
+     }
+    },
+    {
+     "index": 5,
+     "image": "GameContent/Images/bigpicture/seapost/p06-hd.webp",
+     "captions": {
+      "zh-Hans": "沉船咖啡还热着",
+      "zh-Hant": "沉船咖啡還熱著",
+      "en": "Shipwreck coffee is still warm",
+      "ja": "沈没船カフェはまだ温かい",
+      "ko": "난파선 커피는 아직 따뜻해요"
+     }
+    },
+    {
+     "index": 6,
+     "image": "GameContent/Images/bigpicture/seapost/p07-hd.webp",
+     "captions": {
+      "zh-Hans": "螃蟹乐队开演啦",
+      "zh-Hant": "螃蟹樂隊開演啦",
+      "en": "The crab band is on",
+      "ja": "カニバンド開演",
+      "ko": "게 밴드 공연 시작"
+     }
+    },
+    {
+     "index": 7,
+     "image": "GameContent/Images/bigpicture/seapost/p08-hd.webp",
+     "captions": {
+      "zh-Hans": "小贩车卖贝壳糖",
+      "zh-Hant": "小販車賣貝殼糖",
+      "en": "The cart sells shell candy",
+      "ja": "屋台は貝殻キャンディー",
+      "ko": "수레에서 조개 사탕을 팔아요"
+     }
+    },
+    {
+     "index": 8,
+     "image": "GameContent/Images/bigpicture/seapost/p09-hd.webp",
+     "captions": {
+      "zh-Hans": "海葵替星星值夜",
+      "zh-Hant": "海葵替星星值夜",
+      "en": "Anemones keep watch for stars",
+      "ja": "イソギンチャクが星の夜番",
+      "ko": "말미잘이 별 대신 밤을 지켜요"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seasontree",
+   "titles": {
+    "en": "The Four Seasons Giant Tree Garden",
+    "zh-Hans": "四季巨树花园",
+    "zh-Hant": "四季巨樹花園",
+    "ja": "四季の大樹ガーデン",
+    "ko": "사계절 거대 나무 정원"
+   },
+   "subtitles": {
+    "en": "Complete all nine pieces to reveal the giant tree",
+    "zh-Hans": "拼齐九块，揭开四季巨树",
+    "zh-Hant": "拼齐九块，揭開四季巨樹",
+    "ja": "9ピース集めて大樹をひらこう",
+    "ko": "아홉 조각을 모아 거대 나무를 열어 보세요"
+   },
+   "fullImage": "GameContent/Images/bigpicture/seasontree/full.webp",
+   "cells": [
+    {
+     "index": 0,
+     "image": "GameContent/Images/bigpicture/seasontree/p01.webp",
+     "captions": {
+      "en": "Cherry blossoms and a swing in spring",
+      "zh-Hans": "春樱花下秋千轻晃",
+      "zh-Hant": "春櫻花下秋千轻晃",
+      "ja": "春の桜とブランコ",
+      "ko": "봄 벚꽃 아래 그네가 흔들려요"
+     }
+    },
+    {
+     "index": 1,
+     "image": "GameContent/Images/bigpicture/seasontree/p02.webp",
+     "captions": {
+      "en": "Summer leaves shade the treehouse window",
+      "zh-Hans": "夏绿叶遮着树屋圆窗",
+      "zh-Hant": "夏绿葉遮著樹屋圆窗",
+      "ja": "夏の葉が木の家の窓を覆う",
+      "ko": "여름 잎이 나무집 창을 가려요"
+     }
+    },
+    {
+     "index": 2,
+     "image": "GameContent/Images/bigpicture/seasontree/p03.webp",
+     "captions": {
+      "en": "Lanterns glow among deep green leaves",
+      "zh-Hans": "绿叶间灯笼亮起",
+      "zh-Hant": "绿葉间燈笼亮起",
+      "ja": "緑の葉の間に提灯",
+      "ko": "초록 잎 사이 등불이 켜져요"
+     }
+    },
+    {
+     "index": 3,
+     "image": "GameContent/Images/bigpicture/seasontree/p04.webp",
+     "captions": {
+      "en": "Red maples frame the quiet bridge",
+      "zh-Hans": "红枫映着安静小桥",
+      "zh-Hant": "红楓映著安静小橋",
+      "ja": "紅葉と静かな橋",
+      "ko": "단풍이 조용한 다리를 감싸요"
+     }
+    },
+    {
+     "index": 4,
+     "image": "GameContent/Images/bigpicture/seasontree/p05.webp",
+     "captions": {
+      "en": "The treehouse door waits to open last",
+      "zh-Hans": "树洞圆门最后揭晓",
+      "zh-Hant": "樹洞圆門最後揭晓",
+      "ja": "木の洞の扉は最後に開く",
+      "ko": "나무 구멍 문은 마지막에 열려요"
+     }
+    },
+    {
+     "index": 5,
+     "image": "GameContent/Images/bigpicture/seasontree/p06.webp",
+     "captions": {
+      "en": "An owl watches from snowy branches",
+      "zh-Hans": "猫头鹰站在雪枝上",
+      "zh-Hant": "貓头鷹站在雪枝上",
+      "ja": "フクロウが雪の枝にいる",
+      "ko": "부엉이가 눈 가지에 앉았어요"
+     }
+    },
+    {
+     "index": 6,
+     "image": "GameContent/Images/bigpicture/seasontree/p07.webp",
+     "captions": {
+      "en": "Squirrels gather acorns for autumn",
+      "zh-Hans": "松鼠收集橡果过秋",
+      "zh-Hant": "松鼠收集橡果過秋",
+      "ja": "リスがドングリを集める",
+      "ko": "다람쥐가 도토리를 모아요"
+     }
+    },
+    {
+     "index": 7,
+     "image": "GameContent/Images/bigpicture/seasontree/p08.webp",
+     "captions": {
+      "en": "Tea time on the stone steps",
+      "zh-Hans": "石阶旁小猫小鼠喝茶",
+      "zh-Hant": "石阶旁小貓小鼠喝茶",
+      "ja": "石段でお茶の時間",
+      "ko": "돌계단 옆에서 차를 마셔요"
+     }
+    },
+    {
+     "index": 8,
+     "image": "GameContent/Images/bigpicture/seasontree/p09.webp",
+     "captions": {
+      "en": "Mushrooms and snowflakes end the year",
+      "zh-Hans": "蘑菇与雪花收尾四季",
+      "zh-Hant": "蘑菇与雪花收尾四季",
+      "ja": "キノコと雪で一年が終わる",
+      "ko": "버섯과 눈송이로 한 해가 마무리돼요"
+     }
+    }
+   ]
+  }
+ ]
 }

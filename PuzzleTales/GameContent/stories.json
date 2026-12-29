@@ -9381,6 +9381,1002 @@
      }
     }
    ]
+  },
+  {
+   "id": "sky4",
+   "title": {
+    "en": "The Sky Island Treasure Hunt 4: Song of Two Trees",
+    "zh-Hans": "天空岛寻宝记4：两棵树的歌",
+    "zh-Hant": "天空島寻宝记4：两棵樹的歌",
+    "ja": "空島の宝探し4：二本の木の歌",
+    "ko": "하늘섬 보물찾기 4: 두 나무의 노래"
+   },
+   "subtitle": {
+    "en": "Follow a song across the clouds to reunite two brothers and two trees.",
+    "zh-Hans": "循着歌声穿过云海，让两兄弟与两棵树重逢。",
+    "zh-Hant": "循著歌聲穿過雲海，让两兄弟与两棵樹重逢。",
+    "ja": "歌をたどって雲を渡り、兄弟と二本の木を再会させよう。",
+    "ko": "노래를 따라 구름을 건너 두 형제와 두 나무를 만나게 해요."
+   },
+   "coverImage": "GameContent/Images/sky4/p01.webp",
+   "pages": [
+    {
+     "id": "sky4-01",
+     "imageName": "GameContent/Images/sky4/p01.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "At dawn by the Echo Well, notes point the way and Grandpa Hedgehog packs his bag.",
+      "zh-Hans": "回声井边清晨，音符指向远方，刺猬爷爷背上小包袱。",
+      "zh-Hant": "回聲井邊清晨，音符指向遠方，刺猬爷爷背上小包袱。",
+      "ja": "夜明けのこだまの井戸、音符が道を示し、おじいさんは荷物を背負う。",
+      "ko": "새벽 메아리 우물, 음표가 길을 가리키고 할아버지가 짐을 챙겨요."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.35,
+      "radius": 0.15,
+      "targetPage": 1,
+      "hint": {
+       "en": "Tap the notes",
+       "zh-Hans": "点音符",
+       "zh-Hant": "點音符",
+       "ja": "音符をタップ",
+       "ko": "音符 눌러요"
+      }
+     }
+    },
+    {
+     "id": "sky4-02",
+     "imageName": "GameContent/Images/sky4/p02.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "High above the clouds, glowing notes form a road to follow.",
+      "zh-Hans": "高空云海之上，发光音符排成一条路。",
+      "zh-Hant": "高空雲海之上，發光音符排成一条路。",
+      "ja": "雲海の上、光る音符が道になる。",
+      "ko": "구름 위, 빛나는 음표가 길이 돼요."
+     },
+     "hotspot": {
+      "x": 0.7,
+      "y": 0.3,
+      "radius": 0.15,
+      "targetPage": 2,
+      "hint": {
+       "en": "Tap the far note",
+       "zh-Hans": "点远处音符",
+       "zh-Hant": "點遠处音符",
+       "ja": "远处音符をタップ",
+       "ko": "远处音符 눌러요"
+      }
+     }
+    },
+    {
+     "id": "sky4-03",
+     "imageName": "GameContent/Images/sky4/p03.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "On Fog Island, a great bell tangled in vines has fallen silent.",
+      "zh-Hans": "雾岛上，大钟被藤蔓缠住，不再响了。",
+      "zh-Hant": "霧島上，大鐘被藤蔓缠住，不再响了。",
+      "ja": "霧の島で、つたに絡んだ大きな鐘が鳴らない。",
+      "ko": "안개섬, 덩굴에 감긴 큰 종이 울리지 않아요."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.4,
+      "radius": 0.15,
+      "targetPage": 3,
+      "hint": {
+       "en": "Tap the bell",
+       "zh-Hans": "点大钟",
+       "zh-Hant": "點大鐘",
+       "ja": "大钟をタップ",
+       "ko": "大钟 눌러요"
+      }
+     }
+    },
+    {
+     "id": "sky4-04",
+     "imageName": "GameContent/Images/sky4/p04.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The fog lifts to a star-river bridge where glowing fish swim below.",
+      "zh-Hans": "雾散后露出星河桥，桥下发光鱼群游过。",
+      "zh-Hant": "霧散後露出星河橋，橋下發光魚群游過。",
+      "ja": "霧が晴れて星の橋、光る魚が泳ぐ。",
+      "ko": "안개가 걷히고 별다리 아래 빛나는 물고기가 헤엄쳐요."
+     },
+     "hotspot": {
+      "x": 0.6,
+      "y": 0.65,
+      "radius": 0.15,
+      "targetPage": 4,
+      "hint": {
+       "en": "Tap the glowing fish",
+       "zh-Hans": "点发光鱼",
+       "zh-Hant": "點發光魚",
+       "ja": "发光鱼をタップ",
+       "ko": "发光鱼 눌러요"
+      }
+     }
+    },
+    {
+     "id": "sky4-05",
+     "imageName": "GameContent/Images/sky4/p05.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "After rain, every puddle reflects a different island.",
+      "zh-Hans": "雨后满岛水洼，每洼倒映着不同的岛。",
+      "zh-Hant": "雨後滿島水洼，每洼倒映著不同的島。",
+      "ja": "雨上がり、水たまりごとに違う島が映る。",
+      "ko": "비 온 뒤 웅덩이마다 다른 섬이 비쳐요."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.7,
+      "radius": 0.15,
+      "targetPage": 5,
+      "hint": {
+       "en": "Tap the singing tree",
+       "zh-Hans": "点唱歌树",
+       "zh-Hant": "點唱歌樹",
+       "ja": "唱歌树をタップ",
+       "ko": "唱歌树 눌러요"
+      }
+     }
+    },
+    {
+     "id": "sky4-06",
+     "imageName": "GameContent/Images/sky4/p06.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "In the reflection world, notes drift from glowing roots in the sky.",
+      "zh-Hans": "倒影世界里，音符从发光树根飘出。",
+      "zh-Hant": "倒影世界裡，音符从發光樹根飘出。",
+      "ja": "映った世界では、光る根から音符が漂う。",
+      "ko": "반사된 세상, 빛나는 뿌리에서 음표가 떠올라요."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.3,
+      "radius": 0.15,
+      "targetPage": 6,
+      "hint": {
+       "en": "Tap the roots",
+       "zh-Hans": "点树根",
+       "zh-Hant": "點樹根",
+       "ja": "树根をタップ",
+       "ko": "树根 눌러요"
+      }
+     }
+    },
+    {
+     "id": "sky4-07",
+     "imageName": "GameContent/Images/sky4/p07.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "In Wind Canyon, gusts scatter the notes between spinning windmills.",
+      "zh-Hans": "风洞峡谷里，风把音符吹得七零八落。",
+      "zh-Hant": "風洞峡谷裡，風把音符吹得七零八落。",
+      "ja": "風の峡谷で音符が散らばる。",
+      "ko": "바람 협곡에서 음표가 흩어져요."
+     },
+     "hotspot": {
+      "x": 0.75,
+      "y": 0.45,
+      "radius": 0.15,
+      "targetPage": 7,
+      "hint": {
+       "en": "Tap the wind eye",
+       "zh-Hans": "点风眼",
+       "zh-Hant": "點風眼",
+       "ja": "风眼をタップ",
+       "ko": "风眼 눌러요"
+      }
+     }
+    },
+    {
+     "id": "sky4-08",
+     "imageName": "GameContent/Images/sky4/p08.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "In the calm, notes line up again toward a glowing tree far away.",
+      "zh-Hans": "静风区里音符重新排队，远处大树发光。",
+      "zh-Hant": "静風区裡音符重新排队，遠处大樹發光。",
+      "ja": "静かな風の中で音符が並び、遠くに光る木。",
+      "ko": "고요한 곳에서 음표가 다시 줄 서고 멀리 빛나는 나무가 보여요."
+     },
+     "hotspot": {
+      "x": 0.7,
+      "y": 0.35,
+      "radius": 0.15,
+      "targetPage": 8,
+      "hint": {
+       "en": "Tap the glowing tree",
+       "zh-Hans": "点发光树",
+       "zh-Hant": "點發光樹",
+       "ja": "发光树をタップ",
+       "ko": "发光树 눌러요"
+      }
+     }
+    },
+    {
+     "id": "sky4-09",
+     "imageName": "GameContent/Images/sky4/p09.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "At the fence of Brother's island hang letters never sent.",
+      "zh-Hans": "弟弟岛的篱笆上，挂满没寄出的信。",
+      "zh-Hant": "弟弟島的篱笆上，挂滿没寄出的信。",
+      "ja": "弟の島の柵には、送れなかった手紙がいっぱい。",
+      "ko": "동생 섬 울타리에는 보내지 못한 편지가 가득해요."
+     },
+     "hotspot": {
+      "x": 0.6,
+      "y": 0.5,
+      "radius": 0.15,
+      "targetPage": 9,
+      "hint": {
+       "en": "Tap the newest letter",
+       "zh-Hans": "点最新的信",
+       "zh-Hant": "點最新的信",
+       "ja": "最新的信をタップ",
+       "ko": "最新的信 눌러요"
+      }
+     }
+    },
+    {
+     "id": "sky4-10",
+     "imageName": "GameContent/Images/sky4/p10.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "By the cottage, Brother naps beneath his tree.",
+      "zh-Hans": "小屋旁，弟弟在树下睡午觉。",
+      "zh-Hant": "小屋旁，弟弟在樹下睡午觉。",
+      "ja": "小屋のそば、弟は木の下で昼寝中。",
+      "ko": "오두막 옆, 동생이 나무 아래서 낮잠 자요."
+     },
+     "hotspot": {
+      "x": 0.45,
+      "y": 0.5,
+      "radius": 0.15,
+      "targetPage": 10,
+      "hint": {
+       "en": "Tap the doorbell",
+       "zh-Hans": "点门铃",
+       "zh-Hant": "點門铃",
+       "ja": "门铃をタップ",
+       "ko": "门铃 눌러요"
+      }
+     }
+    },
+    {
+     "id": "sky4-11",
+     "imageName": "GameContent/Images/sky4/p11.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The brothers meet again under the tree as its fruit begins to glow.",
+      "zh-Hans": "两兄弟在树下重逢，树上果子发光。",
+      "zh-Hant": "两兄弟在樹下重逢，樹上果子發光。",
+      "ja": "兄弟は木の下で再会し、実が光る。",
+      "ko": "형제가 나무 아래서 다시 만나고 열매가 빛나요."
+     },
+     "hotspot": {
+      "x": 0.6,
+      "y": 0.3,
+      "radius": 0.15,
+      "targetPage": 11,
+      "hint": {
+       "en": "Tap the glowing fruit",
+       "zh-Hans": "点发光果子",
+       "zh-Hant": "點發光果子",
+       "ja": "发光果子をタップ",
+       "ko": "发光果子 눌러요"
+      }
+     }
+    },
+    {
+     "id": "sky4-12",
+     "imageName": "GameContent/Images/sky4/p12.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Two songs meet over the clouds and notes weave a bridge between islands.",
+      "zh-Hans": "两棵树的歌声相遇，音符汇成桥连接两岛。",
+      "zh-Hant": "两棵樹的歌聲相遇，音符汇成橋连接两島。",
+      "ja": "二本の木の歌が出会い、音符の橋が島をつなぐ。",
+      "ko": "두 나무의 노래가 만나 음표 다리가 섬을 이어요."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.45,
+      "radius": 0.15,
+      "targetPage": 11,
+      "hint": {
+       "en": "Tap the note bridge",
+       "zh-Hans": "点音符桥",
+       "zh-Hant": "點音符橋",
+       "ja": "音符桥をタップ",
+       "ko": "音符桥 눌러요"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gingerbread",
+   "title": {
+    "en": "The Gingerbread Train of Snowy Town",
+    "zh-Hans": "雪夜小镇的姜饼火车",
+    "zh-Hant": "雪夜小鎮的薑餅火車",
+    "ja": "雪の町のジンジャーブレッド列車",
+    "ko": "눈 내리는 마을의 진저브레드 기차"
+   },
+   "subtitle": {
+    "en": "A little hedgehog baker drives a gingerbread train through the snowy night.",
+    "zh-Hans": "小刺猬面包师开着姜饼火车，穿过雪夜小镇送点心。",
+    "zh-Hant": "小刺猬面包师開著薑餅火車，穿過雪夜小鎮送點心。",
+    "ja": "小さなハリネズミのパン屋が、雪の夜に列車でお菓子を届ける。",
+    "ko": "작은 고슴도치 제빵사가 눈 오는 밤 기차로 간식을 전해요."
+   },
+   "coverImage": "GameContent/Images/gingerbread/p01.webp",
+   "pages": [
+    {
+     "id": "gingerbread-01",
+     "imageName": "GameContent/Images/gingerbread/p01.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Fresh from the oven, the gingerbread train sparkles with a sugar star.",
+      "zh-Hans": "姜饼火车刚出炉，车头糖霜星星闪闪发亮。",
+      "zh-Hant": "薑餅火車刚出炉，車头糖霜星星闪闪發亮。",
+      "ja": "焼きたての列車、砂糖の星がきらめく。",
+      "ko": "갓 구운 기차, 설탕 별이 반짝여요."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.45,
+      "radius": 0.15,
+      "targetPage": 1,
+      "hint": {
+       "en": "Tap the sugar star",
+       "zh-Hans": "点糖霜星星",
+       "zh-Hant": "點糖霜星星",
+       "ja": "糖霜星星をタップ",
+       "ko": "糖霜星星 눌러요"
+      }
+     }
+    },
+    {
+     "id": "gingerbread-02",
+     "imageName": "GameContent/Images/gingerbread/p02.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Snowy streets glow as neighbors wave the little train onward.",
+      "zh-Hans": "雪地街道亮起灯，居民挥手送火车出发。",
+      "zh-Hant": "雪地街道亮起燈，居民挥手送火車出發。",
+      "ja": "雪の通りが光り、みんなが手を振る。",
+      "ko": "눈 덮인 거리에 불이 켜지고 이웃이 손 흔들어요."
+     },
+     "hotspot": {
+      "x": 0.75,
+      "y": 0.4,
+      "radius": 0.15,
+      "targetPage": 2,
+      "hint": {
+       "en": "Tap the street lamp",
+       "zh-Hans": "点路灯",
+       "zh-Hant": "點路燈",
+       "ja": "路灯をタップ",
+       "ko": "路灯 눌러요"
+      }
+     }
+    },
+    {
+     "id": "gingerbread-03",
+     "imageName": "GameContent/Images/gingerbread/p03.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The winter market bustles beneath the carousel's colored lights.",
+      "zh-Hans": "冬夜市集热闹，旋转木马彩灯闪烁。",
+      "zh-Hant": "冬夜市集熱闹，旋转木马彩燈闪烁。",
+      "ja": "冬の市はにぎやか、回転木馬の明かり。",
+      "ko": "겨울 시장이 북적이고 회전목마 불빛이 반짝여요."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.3,
+      "radius": 0.15,
+      "targetPage": 3,
+      "hint": {
+       "en": "Tap the carousel lights",
+       "zh-Hans": "点彩灯",
+       "zh-Hant": "點彩燈",
+       "ja": "彩灯をタップ",
+       "ko": "彩灯 눌러요"
+      }
+     }
+    },
+    {
+     "id": "gingerbread-04",
+     "imageName": "GameContent/Images/gingerbread/p04.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Children build a snowman with a bright carrot nose.",
+      "zh-Hans": "孩子们堆雪人，胡萝卜鼻子最醒目。",
+      "zh-Hant": "孩子們堆雪人，胡萝卜鼻子最醒目。",
+      "ja": "子どもたちが雪だるまを作る。",
+      "ko": "아이들이 당근 코 눈사람을 만들어요."
+     },
+     "hotspot": {
+      "x": 0.55,
+      "y": 0.45,
+      "radius": 0.15,
+      "targetPage": 4,
+      "hint": {
+       "en": "Tap the carrot nose",
+       "zh-Hans": "点胡萝卜鼻子",
+       "zh-Hant": "點胡萝卜鼻子",
+       "ja": "胡萝卜鼻子をタップ",
+       "ko": "胡萝卜鼻子 눌러요"
+      }
+     }
+    },
+    {
+     "id": "gingerbread-05",
+     "imageName": "GameContent/Images/gingerbread/p05.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The train crosses a stone bridge over moonlit ice.",
+      "zh-Hans": "火车过石桥，冰面映着金色月亮。",
+      "zh-Hant": "火車過石橋，冰面映著金色月亮。",
+      "ja": "石橋を渡り、氷に月が映る。",
+      "ko": "기차가 돌다리를 건너고 얼음에 달이 비쳐요."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.7,
+      "radius": 0.15,
+      "targetPage": 5,
+      "hint": {
+       "en": "Tap the moon reflection",
+       "zh-Hans": "点月亮倒影",
+       "zh-Hant": "點月亮倒影",
+       "ja": "月亮倒影をタップ",
+       "ko": "月亮倒影 눌러요"
+      }
+     }
+    },
+    {
+     "id": "gingerbread-06",
+     "imageName": "GameContent/Images/gingerbread/p06.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Through snowy pines, deer watch with a lantern on their antlers.",
+      "zh-Hans": "雪松林间，鹿角上挂着小灯笼。",
+      "zh-Hant": "雪松林间，鹿角上挂著小燈笼。",
+      "ja": "雪の松林、鹿の角に提灯。",
+      "ko": "눈 소나무 숲, 사슴 뿔에 작은 등불이 걸렸어요."
+     },
+     "hotspot": {
+      "x": 0.65,
+      "y": 0.4,
+      "radius": 0.15,
+      "targetPage": 6,
+      "hint": {
+       "en": "Tap the lantern",
+       "zh-Hans": "点灯笼",
+       "zh-Hant": "點燈笼",
+       "ja": "灯笼をタップ",
+       "ko": "灯笼 눌러요"
+      }
+     }
+    },
+    {
+     "id": "gingerbread-07",
+     "imageName": "GameContent/Images/gingerbread/p07.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Friends roast marshmallows around a warm campfire.",
+      "zh-Hans": "林间篝火旁，大家烤着棉花糖。",
+      "zh-Hant": "林间篝火旁，大家烤著棉花糖。",
+      "ja": "焚き火のそばでマシュマロを焼く。",
+      "ko": "모닥불 옆에서 마시멜로를 구워요."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.6,
+      "radius": 0.15,
+      "targetPage": 7,
+      "hint": {
+       "en": "Tap the campfire",
+       "zh-Hans": "点篝火",
+       "zh-Hant": "點篝火",
+       "ja": "篝火をタップ",
+       "ko": "篝火 눌러요"
+      }
+     }
+    },
+    {
+     "id": "gingerbread-08",
+     "imageName": "GameContent/Images/gingerbread/p08.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The train climbs the zigzag snowy road toward a signal light.",
+      "zh-Hans": "火车爬上之字雪道，山腰信号灯亮着。",
+      "zh-Hant": "火車爬上之字雪道，山腰信号燈亮著。",
+      "ja": "雪の坂道を登り、信号灯が光る。",
+      "ko": "기차가 지그재그 눈길을 오르고 신호등이 빛나요."
+     },
+     "hotspot": {
+      "x": 0.7,
+      "y": 0.35,
+      "radius": 0.15,
+      "targetPage": 8,
+      "hint": {
+       "en": "Tap the signal light",
+       "zh-Hans": "点信号灯",
+       "zh-Hant": "點信号燈",
+       "ja": "信号灯をタップ",
+       "ko": "信号灯 눌러요"
+      }
+     }
+    },
+    {
+     "id": "gingerbread-09",
+     "imageName": "GameContent/Images/gingerbread/p09.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Wind at the summit blows a piece of frosting into the air.",
+      "zh-Hans": "山顶风口，糖霜碎片被吹起。",
+      "zh-Hant": "山頂風口，糖霜碎片被吹起。",
+      "ja": "山頂の風で砂糖が舞う。",
+      "ko": "산 정상 바람에 설탕 조각이 날려요."
+     },
+     "hotspot": {
+      "x": 0.6,
+      "y": 0.35,
+      "radius": 0.15,
+      "targetPage": 9,
+      "hint": {
+       "en": "Tap the frosting",
+       "zh-Hans": "点糖霜碎片",
+       "zh-Hant": "點糖霜碎片",
+       "ja": "糖霜碎片をタップ",
+       "ko": "糖霜碎片 눌러요"
+      }
+     }
+    },
+    {
+     "id": "gingerbread-10",
+     "imageName": "GameContent/Images/gingerbread/p10.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "In a quiet cave, a baby bear wakes for a sweet treat.",
+      "zh-Hans": "避风山洞里，熊宝宝醒来讨点心。",
+      "zh-Hant": "避風山洞裡，熊宝宝醒來讨點心。",
+      "ja": "洞窟で子グマが目覚める。",
+      "ko": "동굴에서 아기 곰이 간식을 찾아 깨어나요."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.25,
+      "radius": 0.15,
+      "targetPage": 10,
+      "hint": {
+       "en": "Tap the icicle",
+       "zh-Hans": "点冰凌",
+       "zh-Hant": "點冰凌",
+       "ja": "冰凌をタップ",
+       "ko": "冰凌 눌러요"
+      }
+     }
+    },
+    {
+     "id": "gingerbread-11",
+     "imageName": "GameContent/Images/gingerbread/p11.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "At the lighthouse cottage, Grandma Owl knits by a glowing window.",
+      "zh-Hans": "灯塔小屋里，猫头鹰奶奶在窗边织围巾。",
+      "zh-Hant": "燈塔小屋裡，貓头鷹奶奶在窗邊織圍巾。",
+      "ja": "灯台の小屋でフクロウのおばあさんが編み物。",
+      "ko": "등대 오두막에서 부엉이 할머니가 뜨개질해요."
+     },
+     "hotspot": {
+      "x": 0.55,
+      "y": 0.45,
+      "radius": 0.15,
+      "targetPage": 11,
+      "hint": {
+       "en": "Tap the glowing window",
+       "zh-Hans": "点发光窗户",
+       "zh-Hant": "點發光窗户",
+       "ja": "发光窗户をタップ",
+       "ko": "发光窗户 눌러요"
+      }
+     }
+    },
+    {
+     "id": "gingerbread-12",
+     "imageName": "GameContent/Images/gingerbread/p12.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Inside, gingerbread is shared as town lights twinkle outside.",
+      "zh-Hans": "小屋里分姜饼，窗外小镇灯火与星空。",
+      "zh-Hant": "小屋裡分薑餅，窗外小鎮燈火与星空。",
+      "ja": "小屋でお菓子を分け合う。",
+      "ko": "오두막에서 진저브레드를 나눠 먹어요."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.6,
+      "radius": 0.15,
+      "targetPage": 11,
+      "hint": {
+       "en": "Tap the star cookie",
+       "zh-Hans": "点星星姜饼",
+       "zh-Hant": "點星星薑餅",
+       "ja": "星星姜饼をタップ",
+       "ko": "星星姜饼 눌러요"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tram",
+   "title": {
+    "en": "The Old Town Tram Through Four Seasons",
+    "zh-Hans": "老城电车的四季",
+    "zh-Hant": "老城电車的四季",
+    "ja": "旧市街トラムの四季",
+    "ko": "옛 마을 트램의 사계절"
+   },
+   "subtitle": {
+    "en": "Ride an old tram with Otter the conductor through spring, summer, autumn and snow.",
+    "zh-Hans": "跟着水獭车长乘老电车，走过春夏秋冬。",
+    "zh-Hant": "跟著水獭車長乘老电車，走過春夏秋冬。",
+    "ja": "カワウソ車掌とトラムで春夏秋冬を巡ろう。",
+    "ko": "수달 차장과 트램을 타고 봄여름가을겨울을 지나요."
+   },
+   "coverImage": "GameContent/Images/tram/p01.webp",
+   "pages": [
+    {
+     "id": "tram-01",
+     "imageName": "GameContent/Images/tram/p01.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Spring blossoms fall as the tram bell rings for departure.",
+      "zh-Hans": "春花飘落，电车铃响，准备出发。",
+      "zh-Hant": "春花飘落，电車铃响，准备出發。",
+      "ja": "春の花が舞い、トラムの鈴が鳴る。",
+      "ko": "봄꽃이 떨어지고 트램 종이 울려요."
+     },
+     "hotspot": {
+      "x": 0.45,
+      "y": 0.45,
+      "radius": 0.15,
+      "targetPage": 1,
+      "hint": {
+       "en": "Tap the tram bell",
+       "zh-Hans": "点电车铃",
+       "zh-Hant": "點电車铃",
+       "ja": "电车铃をタップ",
+       "ko": "电车铃 눌러요"
+      }
+     }
+    },
+    {
+     "id": "tram-02",
+     "imageName": "GameContent/Images/tram/p02.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Grandma Rabbit boards with a pot of pink flowers.",
+      "zh-Hans": "兔奶奶抱着粉色花盆上车。",
+      "zh-Hant": "兔奶奶抱著粉色花盆上車。",
+      "ja": "ウサギのおばあさんが花鉢を持って乗る。",
+      "ko": "토끼 할머니가 분홍 꽃 화분을 들고 타요."
+     },
+     "hotspot": {
+      "x": 0.6,
+      "y": 0.55,
+      "radius": 0.15,
+      "targetPage": 2,
+      "hint": {
+       "en": "Tap the flower pot",
+       "zh-Hans": "点花盆",
+       "zh-Hant": "點花盆",
+       "ja": "花盆をタップ",
+       "ko": "花盆 눌러요"
+      }
+     }
+    },
+    {
+     "id": "tram-03",
+     "imageName": "GameContent/Images/tram/p03.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The tram waits while ducklings cross the road.",
+      "zh-Hans": "电车停下，等小鸭子一家过马路。",
+      "zh-Hant": "电車停下，等小鴨子一家過马路。",
+      "ja": "子ガモが渡るのをトラムが待つ。",
+      "ko": "트램이 새끼 오리들이 건너길 기다려요."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.65,
+      "radius": 0.15,
+      "targetPage": 3,
+      "hint": {
+       "en": "Tap the lead duckling",
+       "zh-Hans": "点领头小鸭",
+       "zh-Hant": "點领头小鴨",
+       "ja": "领头小鸭をタップ",
+       "ko": "领头小鸭 눌러요"
+      }
+     }
+    },
+    {
+     "id": "tram-04",
+     "imageName": "GameContent/Images/tram/p04.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Summer on the bridge: boats below and ice cream at the corner.",
+      "zh-Hans": "夏日桥上，河里小船，桥头冰淇淋车。",
+      "zh-Hant": "夏日橋上，河裡小船，橋头冰淇淋車。",
+      "ja": "夏の橋、川の船とアイスクリーム屋。",
+      "ko": "여름 다리, 강 위 배와 아이스크림 차가 있어요."
+     },
+     "hotspot": {
+      "x": 0.75,
+      "y": 0.4,
+      "radius": 0.15,
+      "targetPage": 4,
+      "hint": {
+       "en": "Tap the ice-cream umbrella",
+       "zh-Hans": "点冰淇淋伞",
+       "zh-Hant": "點冰淇淋傘",
+       "ja": "冰淇淋伞をタップ",
+       "ko": "冰淇淋伞 눌러요"
+      }
+     }
+    },
+    {
+     "id": "tram-05",
+     "imageName": "GameContent/Images/tram/p05.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Children splash in the old town fountain as pigeons take off.",
+      "zh-Hans": "老城广场喷泉边，孩子玩水鸽子起飞。",
+      "zh-Hant": "老城廣場噴泉邊，孩子玩水鴿子起飞。",
+      "ja": "広場の噴水で子どもが遊び、鳩が飛ぶ。",
+      "ko": "광장 분수에서 아이들이 놀고 비둘기가 날아요."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.35,
+      "radius": 0.15,
+      "targetPage": 5,
+      "hint": {
+       "en": "Tap the fountain",
+       "zh-Hans": "点喷泉水柱",
+       "zh-Hant": "點噴泉水柱",
+       "ja": "喷泉水柱をタップ",
+       "ko": "喷泉水柱 눌러요"
+      }
+     }
+    },
+    {
+     "id": "tram-06",
+     "imageName": "GameContent/Images/tram/p06.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "A cat naps on a rooftop along the grapevine street.",
+      "zh-Hans": "葡萄藤街道边，小猫在屋顶午睡。",
+      "zh-Hant": "葡萄藤街道邊，小貓在屋頂午睡。",
+      "ja": "ブドウの通りで猫が屋根で昼寝。",
+      "ko": "포도덩굴 거리에서 고양이가 지붕에서 자요."
+     },
+     "hotspot": {
+      "x": 0.7,
+      "y": 0.3,
+      "radius": 0.15,
+      "targetPage": 6,
+      "hint": {
+       "en": "Tap the rooftop cat",
+       "zh-Hans": "点屋顶小猫",
+       "zh-Hant": "點屋頂小貓",
+       "ja": "屋顶小猫をタップ",
+       "ko": "屋顶小猫 눌러요"
+      }
+     }
+    },
+    {
+     "id": "tram-07",
+     "imageName": "GameContent/Images/tram/p07.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Autumn leaves swirl as Bear boards hugging a big pumpkin.",
+      "zh-Hans": "枫叶飞舞，小熊抱着大南瓜上车。",
+      "zh-Hant": "楓葉飞舞，小熊抱著大南瓜上車。",
+      "ja": "紅葉の中、クマが大きなカボチャを抱える。",
+      "ko": "단풍이 날리고 곰이 큰 호박을 안고 타요."
+     },
+     "hotspot": {
+      "x": 0.6,
+      "y": 0.55,
+      "radius": 0.15,
+      "targetPage": 7,
+      "hint": {
+       "en": "Tap the pumpkin",
+       "zh-Hans": "点南瓜",
+       "zh-Hant": "點南瓜",
+       "ja": "南瓜をタップ",
+       "ko": "南瓜 눌러요"
+      }
+     }
+    },
+    {
+     "id": "tram-08",
+     "imageName": "GameContent/Images/tram/p08.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "From the hilltop lookout, the whole town glows in autumn color.",
+      "zh-Hans": "山顶观景台上，全城秋色尽收眼底。",
+      "zh-Hant": "山頂觀景臺上，全城秋色尽收眼底。",
+      "ja": "丘の展望台から秋の町が見える。",
+      "ko": "언덕 전망대에서 가을 마을이 보여요."
+     },
+     "hotspot": {
+      "x": 0.65,
+      "y": 0.45,
+      "radius": 0.15,
+      "targetPage": 8,
+      "hint": {
+       "en": "Tap the telescope",
+       "zh-Hans": "点望远镜",
+       "zh-Hant": "點望遠鏡",
+       "ja": "望远镜をタップ",
+       "ko": "望远镜 눌러요"
+      }
+     }
+    },
+    {
+     "id": "tram-09",
+     "imageName": "GameContent/Images/tram/p09.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Rain fogs the tram window, and a passenger draws a smile.",
+      "zh-Hans": "雨天车窗起雾，乘客画了个笑脸。",
+      "zh-Hant": "雨天車窗起霧，乘客畫了個笑臉。",
+      "ja": "雨で曇った窓に笑顔が描かれる。",
+      "ko": "비 오는 날 창에 김이 서리고 웃는 얼굴이 그려져요."
+     },
+     "hotspot": {
+      "x": 0.5,
+      "y": 0.45,
+      "radius": 0.15,
+      "targetPage": 9,
+      "hint": {
+       "en": "Tap the smile",
+       "zh-Hans": "点笑脸",
+       "zh-Hant": "點笑臉",
+       "ja": "笑脸をタップ",
+       "ko": "笑脸 눌러요"
+      }
+     }
+    },
+    {
+     "id": "tram-10",
+     "imageName": "GameContent/Images/tram/p10.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Snow falls at the tunnel exit as headlights light the way.",
+      "zh-Hans": "隧道出口下雪了，车灯照亮雪路。",
+      "zh-Hant": "隧道出口下雪了，車燈照亮雪路。",
+      "ja": "トンネルを出ると雪、ライトが道を照らす。",
+      "ko": "터널을 나오니 눈이 내리고 전조등이 길을 밝혀요."
+     },
+     "hotspot": {
+      "x": 0.33,
+      "y": 0.6,
+      "radius": 0.15,
+      "targetPage": 10,
+      "hint": {
+       "en": "Tap the headlight beam",
+       "zh-Hans": "点车灯光束",
+       "zh-Hant": "點車燈光束",
+       "ja": "车灯光束をタップ",
+       "ko": "车灯光束 눌러요"
+      }
+     }
+    },
+    {
+     "id": "tram-11",
+     "imageName": "GameContent/Images/tram/p11.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "At the winter market, passengers board with gifts under a star light.",
+      "zh-Hans": "冬夜市集站，乘客提着礼物上车，星星灯闪亮。",
+      "zh-Hant": "冬夜市集站，乘客提著禮物上車，星星燈闪亮。",
+      "ja": "冬の市、星の明かりの下で乗客が乗る。",
+      "ko": "겨울 시장, 별빛 아래 승객들이 선물 들고 타요."
+     },
+     "hotspot": {
+      "x": 0.42,
+      "y": 0.15,
+      "radius": 0.15,
+      "targetPage": 11,
+      "hint": {
+       "en": "Tap the star light",
+       "zh-Hans": "点星星灯",
+       "zh-Hant": "點星星燈",
+       "ja": "星星灯をタップ",
+       "ko": "星星灯 눌러요"
+      }
+     }
+    },
+    {
+     "id": "tram-12",
+     "imageName": "GameContent/Images/tram/p12.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Back at the depot, four seasons of photos cover the wall.",
+      "zh-Hans": "电车回车库，四季乘客照片贴满墙。",
+      "zh-Hant": "电車回車庫，四季乘客照片貼滿牆。",
+      "ja": "車庫に戻り、四季の写真が壁いっぱい。",
+      "ko": "차고로 돌아오니 사계절 사진이 벽에 가득해요."
+     },
+     "hotspot": {
+      "x": 0.56,
+      "y": 0.38,
+      "radius": 0.15,
+      "targetPage": 11,
+      "hint": {
+       "en": "Tap the photo wall",
+       "zh-Hans": "点合影墙",
+       "zh-Hant": "點合影牆",
+       "ja": "合影墙をタップ",
+       "ko": "合影墙 눌러요"
+      }
+     }
+    }
+   ]
   }
  ]
 }
