@@ -10377,6 +10377,338 @@
      }
     }
    ]
+  },
+  {
+   "id": "underglow2",
+   "title": {
+    "en": "The Great Underground Adventure 2: Source of the Light River",
+    "zh-Hans": "地下世界大冒险2：光河之源",
+    "zh-Hant": "地下世界大冒險2：光河之源",
+    "ja": "地下世界の大冒険2：光の川の源",
+    "ko": "지하 세계 대모험 2: 빛의 강의 수원"
+   },
+   "subtitle": {
+    "en": "Ali and Aye follow the light river to its source and bring a drop of light home.",
+    "zh-Hans": "阿栗和阿夜顺着光河走到源头，把一滴光带回麦田。",
+    "zh-Hant": "阿栗和阿夜順著光河走到源頭，把一滴光帶回麥田。",
+    "ja": "アリとアイエは光の川を源までたどり、光のしずくを持ち帰る。",
+    "ko": "아리와 아예는 빛의 강을 수원까지 따라가 빛 한 방울을 가져와요."
+   },
+   "coverImage": "GameContent/Images/underglow2/p01.webp",
+   "pages": [
+    {
+     "id": "underglow2-01",
+     "imageName": "GameContent/Images/underglow2/p01.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "At dusk, a glowing leaf falls and Ali reaches for it.",
+      "zh-Hans": "黄昏老树根，芽叶飘落，阿栗伸爪去接。",
+      "zh-Hant": "黃昏老樹根，芽葉飄落，阿栗伸爪去接。",
+      "ja": "夕暮れ、光る葉が舞い、アリが手を伸ばす。",
+      "ko": "해 질 무렵, 빛나는 잎이 떨어지고 아리가 손을 뻗어요."
+     },
+     "hotspot": {
+      "x": 0.55,
+      "y": 0.35,
+      "radius": 0.15,
+      "targetPage": 1,
+      "hint": {
+       "en": "Tap the glowing leaf",
+       "zh-Hans": "点芽叶",
+       "zh-Hant": "點芽葉",
+       "ja": "光る葉をタップ",
+       "ko": "빛나는 잎을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "underglow2-02",
+     "imageName": "GameContent/Images/underglow2/p02.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Catching the leaf, Ali slips down the glowing stream.",
+      "zh-Hans": "接住芽叶脚下一滑，顺光溪滑进裂缝。",
+      "zh-Hant": "接住芽葉腳下一滑，順光溪滑進裂縫。",
+      "ja": "葉をつかんだ瞬間、光る小川を滑り落ちる。",
+      "ko": "잎을 잡는 순간, 빛나는 개울을 미끄러져 내려가요."
+     },
+     "hotspot": {
+      "x": 0.65,
+      "y": 0.3,
+      "radius": 0.15,
+      "targetPage": 2,
+      "hint": {
+       "en": "Tap the stream light",
+       "zh-Hans": "点溪光",
+       "zh-Hant": "點溪光",
+       "ja": "小川の光をタップ",
+       "ko": "개울빛을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "underglow2-03",
+     "imageName": "GameContent/Images/underglow2/p03.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "In the crystal canyon, the leaf sails and Ali drifts behind.",
+      "zh-Hans": "水晶峡谷里，芽叶当帆，阿栗抱浮木漂流。",
+      "zh-Hant": "水晶峽谷裡，芽葉當帆，阿栗抱浮木漂流。",
+      "ja": "水晶の峡谷で、葉の帆を追って漂うアリ。",
+      "ko": "수정 협곡에서 잎 돛을 따라 아리가 떠내려가요."
+     },
+     "hotspot": {
+      "x": 0.6,
+      "y": 0.55,
+      "radius": 0.15,
+      "targetPage": 3,
+      "hint": {
+       "en": "Tap the leaf sail",
+       "zh-Hans": "点芽叶帆",
+       "zh-Hant": "點芽葉帆",
+       "ja": "葉の帆をタップ",
+       "ko": "잎 돛을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "underglow2-04",
+     "imageName": "GameContent/Images/underglow2/p04.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Aye's red scarf pulls Ali ashore.",
+      "zh-Hans": "阿夜用红围巾系住浮木，拉阿栗靠岸。",
+      "zh-Hant": "阿夜用紅圍巾繫住浮木，拉阿栗靠岸。",
+      "ja": "アイエの赤いマフラーが流木を引き寄せる。",
+      "ko": "아예의 빨간 목도리가 유목을 끌어당겨요."
+     },
+     "hotspot": {
+      "x": 0.62,
+      "y": 0.32,
+      "radius": 0.15,
+      "targetPage": 4,
+      "hint": {
+       "en": "Tap the red scarf",
+       "zh-Hans": "点红围巾",
+       "zh-Hant": "點紅圍巾",
+       "ja": "赤いマフラーをタップ",
+       "ko": "빨간 목도리를 눌러요"
+      }
+     }
+    },
+    {
+     "id": "underglow2-05",
+     "imageName": "GameContent/Images/underglow2/p05.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "On the underground bay, the leaf carries a drop of light.",
+      "zh-Hans": "地下海湾，芽叶帆载着一滴光领航。",
+      "zh-Hant": "地下海灣，芽葉帆載著一滴光領航。",
+      "ja": "地下の湾で、葉の帆が光のしずくを運ぶ。",
+      "ko": "지하 만에서 잎 돛이 빛 한 방울을 실어 가요."
+     },
+     "hotspot": {
+      "x": 0.58,
+      "y": 0.38,
+      "radius": 0.15,
+      "targetPage": 5,
+      "hint": {
+       "en": "Tap the light drop",
+       "zh-Hans": "点光滴",
+       "zh-Hant": "點光滴",
+       "ja": "光のしずくをタップ",
+       "ko": "빛 방울을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "underglow2-06",
+     "imageName": "GameContent/Images/underglow2/p06.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Before the upside-down falls, Ali climbs the glowing vines.",
+      "zh-Hans": "倒悬瀑布前，阿栗攀上发光藤蔓梯。",
+      "zh-Hant": "倒懸瀑布前，阿栗攀上發光藤蔓梯。",
+      "ja": "逆さまの滝の前、光るつるを登るアリ。",
+      "ko": "거꾸로 흐르는 폭포 앞에서 아리가 빛나는 덩굴을 올라요."
+     },
+     "hotspot": {
+      "x": 0.62,
+      "y": 0.18,
+      "radius": 0.15,
+      "targetPage": 6,
+      "hint": {
+       "en": "Tap the vine top",
+       "zh-Hans": "点藤蔓梯顶",
+       "zh-Hant": "點藤蔓梯頂",
+       "ja": "つるの先をタップ",
+       "ko": "덩굴 끝을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "underglow2-07",
+     "imageName": "GameContent/Images/underglow2/p07.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Ali pushes open the stone water gate and the river rushes in.",
+      "zh-Hans": "阿栗推开石城水门，河水涌入城内。",
+      "zh-Hant": "阿栗推開石城水門，河水湧入城內。",
+      "ja": "石の水門を開けると、川が街へ流れ込む。",
+      "ko": "아리가 돌 수문을 밀자 강물이 성 안으로 흘러들어요."
+     },
+     "hotspot": {
+      "x": 0.72,
+      "y": 0.42,
+      "radius": 0.15,
+      "targetPage": 7,
+      "hint": {
+       "en": "Tap the gate light",
+       "zh-Hans": "点门缝光",
+       "zh-Hant": "點門縫光",
+       "ja": "門の光をタップ",
+       "ko": "문틈 빛을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "underglow2-08",
+     "imageName": "GameContent/Images/underglow2/p08.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Under steam clouds, Ali hops across floating stones.",
+      "zh-Hans": "蒸汽云桥下，阿栗踩着浮石过河。",
+      "zh-Hant": "蒸汽雲橋下，阿栗踩著浮石過河。",
+      "ja": "蒸気の雲の下、浮石を渡るアリ。",
+      "ko": "수증기 구름 아래, 아리가 뜬돌을 건너요."
+     },
+     "hotspot": {
+      "x": 0.68,
+      "y": 0.28,
+      "radius": 0.15,
+      "targetPage": 8,
+      "hint": {
+       "en": "Tap the far arch",
+       "zh-Hans": "点对岸拱门",
+       "zh-Hant": "點對岸拱門",
+       "ja": "向こうのアーチをタップ",
+       "ko": "건너편 아치를 눌러요"
+      }
+     }
+    },
+    {
+     "id": "underglow2-09",
+     "imageName": "GameContent/Images/underglow2/p09.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "In the aurora hall, light strands brush Ali's lamp.",
+      "zh-Hans": "极光洞厅里，光丝垂到河面拂过矿灯。",
+      "zh-Hant": "極光洞廳裡，光絲垂到河面拂過礦燈。",
+      "ja": "オーロラの洞窟で、光の糸がランプに触れる。",
+      "ko": "오로라 동굴에서 빛줄기가 아리의 램프를 스쳐요."
+     },
+     "hotspot": {
+      "x": 0.42,
+      "y": 0.45,
+      "radius": 0.15,
+      "targetPage": 9,
+      "hint": {
+       "en": "Tap the light strand",
+       "zh-Hans": "点光丝",
+       "zh-Hant": "點光絲",
+       "ja": "光の糸をタップ",
+       "ko": "빛줄기를 눌러요"
+      }
+     }
+    },
+    {
+     "id": "underglow2-10",
+     "imageName": "GameContent/Images/underglow2/p10.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Through the fossil canyon, Ali races along the bone bridge.",
+      "zh-Hans": "化石峡谷中，阿栗沿骨桥奔跑追芽叶帆。",
+      "zh-Hant": "化石峽谷中，阿栗沿骨橋奔跑追芽葉帆。",
+      "ja": "化石の峡谷、骨の橋を駆けるアリ。",
+      "ko": "화석 협곡에서 아리가 뼈 다리를 달려요."
+     },
+     "hotspot": {
+      "x": 0.72,
+      "y": 0.3,
+      "radius": 0.15,
+      "targetPage": 10,
+      "hint": {
+       "en": "Tap the glowing flowers",
+       "zh-Hans": "点发光花",
+       "zh-Hant": "點發光花",
+       "ja": "光る花をタップ",
+       "ko": "빛나는 꽃을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "underglow2-11",
+     "imageName": "GameContent/Images/underglow2/p11.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "At the river's source, Ali scoops up glowing water.",
+      "zh-Hans": "光河之源，阿栗跪下捧起一捧光水。",
+      "zh-Hant": "光河之源，阿栗跪下捧起一捧光水。",
+      "ja": "光の川の源で、アリが光の水をすくう。",
+      "ko": "빛의 강의 수원, 아리가 빛나는 물을 떠요."
+     },
+     "hotspot": {
+      "x": 0.42,
+      "y": 0.72,
+      "radius": 0.15,
+      "targetPage": 11,
+      "hint": {
+       "en": "Tap the light water",
+       "zh-Hans": "点光水",
+       "zh-Hant": "點光水",
+       "ja": "光の水をタップ",
+       "ko": "빛의 물을 눌러요"
+      }
+     }
+    },
+    {
+     "id": "underglow2-12",
+     "imageName": "GameContent/Images/underglow2/p12.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "At dawn, the light water wakes a second glowing leaf.",
+      "zh-Hans": "黎明麦田，光水浇下，嫩芽长出新叶。",
+      "zh-Hant": "黎明麥田，光水澆下，嫩芽長出新葉。",
+      "ja": "夜明け、光の水で二枚目の葉が開く。",
+      "ko": "새벽, 빛의 물을 주자 두 번째 잎이 피어나요."
+     },
+     "hotspot": {
+      "x": 0.72,
+      "y": 0.68,
+      "radius": 0.15,
+      "targetPage": 11,
+      "hint": {
+       "en": "Tap the new leaf",
+       "zh-Hans": "点新叶",
+       "zh-Hant": "點新葉",
+       "ja": "新しい葉をタップ",
+       "ko": "새 잎을 눌러요"
+      }
+     }
+    }
+   ]
   }
  ]
 }
