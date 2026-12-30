@@ -11052,11 +11052,11 @@
     "ko": "아무와 마지막 영화"
    },
    "subtitle": {
-    "en": "On the cinema's last night, a little moth gathers a scattered film — and brings the whole town back to be seen.",
-    "zh-Hans": "影院最后一夜，小飞蛾阿幕逐格找回吹散的胶片，也把全镇的人请回来，看见彼此。",
-    "zh-Hant": "影院最後一夜，小飛蛾阿幕逐格找回吹散的膠片，也把全鎮的人請回來，看見彼此。",
-    "ja": "映画館最後の夜、小さな蛾アムが散らばったフィルムを集め、町のみんなを連れて戻る。",
-    "ko": "영화관 마지막 밤, 작은 나방 아무가 흩어진 필름을 모으고 마을 사람들을 데려와요."
+    "en": "Grandpa Goat filmed the town for fifty years but never showed it. On the cinema's last night, the film scatters — and Amu must gather it.",
+    "zh-Hans": "山羊爷爷拍了小镇五十年却从没放过。影院最后一夜胶片被吹散，阿幕要赶在放映前逐格找回来。",
+    "zh-Hant": "山羊爺爺拍了小鎮五十年卻從沒放過。影院最後一夜膠片被吹散，阿幕要趕在放映前逐格找回來。",
+    "ja": "ヤギじいさんは五十年町を撮り続けて一度も上映しなかった。映画館最後の夜、フィルムが散らばり、アムが集めなければならない。",
+    "ko": "염소 할아버지는 50년 동안 마을을 찍었지만 한 번도 틀지 않았어요. 영화관 마지막 밤 필름이 흩어져, 아무가 모아야 해요."
    },
    "coverImage": "GameContent/Images/moth/p01.webp",
    "pages": [
@@ -11066,11 +11066,11 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "Tonight is the last showing.",
-      "zh-Hans": "今晚，是最后一场。",
-      "zh-Hant": "今晚，是最後一場。",
-      "ja": "今夜が、最後の上映。",
-      "ko": "오늘 밤이 마지막 상영이에요."
+      "en": "The Misty Mountain cinema closes tonight. Grandpa Goat will show one last film, and Amu has come to help.",
+      "zh-Hans": "雾山影院今晚就要关门，山羊爷爷决定放映最后一场电影，阿幕来帮忙。",
+      "zh-Hant": "霧山影院今晚就要關門，山羊爺爺決定放映最後一場電影，阿幕來幫忙。",
+      "ja": "霧山映画館は今夜で閉館。ヤギじいさんは最後の映画を上映することにし、アムが手伝いに来た。",
+      "ko": "안개산 영화관은 오늘 밤 문을 닫아요. 염소 할아버지는 마지막 영화를 틀기로 했고, 아무가 도우러 왔어요."
      },
      "hotspot": {
       "x": 0.72,
@@ -11078,11 +11078,11 @@
       "radius": 0.15,
       "targetPage": 1,
       "hint": {
-       "en": "Tap the star",
-       "zh-Hans": "点亮星星",
-       "zh-Hant": "點亮星星",
-       "ja": "星をタップ",
-       "ko": "별을 눌러요"
+       "en": "Tap the star lamp",
+       "zh-Hans": "点星形灯",
+       "zh-Hant": "點星形燈",
+       "ja": "星のランプをタップ",
+       "ko": "별 램프를 눌러요"
       }
      }
     },
@@ -11092,11 +11092,11 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "Filmed for fifty years, shown for the first time tonight.",
-      "zh-Hans": "拍了五十年，今晚第一次放。",
-      "zh-Hant": "拍了五十年，今晚第一次放。",
-      "ja": "五十年撮って、今夜が初上映。",
-      "ko": "50년 찍고, 오늘 밤 처음 틀어요."
+      "en": "For fifty years Grandpa filmed the townsfolk but never showed it. Tonight he loads that film for the first time.",
+      "zh-Hans": "爷爷五十年一直在拍小镇的人，却从没放过；今晚，他第一次装上这卷胶片。",
+      "zh-Hant": "爺爺五十年一直在拍小鎮的人，卻從沒放過；今晚，他第一次裝上這卷膠片。",
+      "ja": "じいさんは五十年、町の人を撮り続けて一度も上映しなかった。今夜、初めてそのフィルムをかける。",
+      "ko": "할아버지는 50년 동안 마을 사람들을 찍었지만 한 번도 틀지 않았어요. 오늘 밤 처음 그 필름을 걸어요."
      },
      "hotspot": {
       "x": 0.7,
@@ -11118,11 +11118,11 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "The wind scattered the film!",
-      "zh-Hans": "风把电影吹散了！",
-      "zh-Hant": "風把電影吹散了！",
-      "ja": "風が映画を吹き散らした！",
-      "ko": "바람이 영화를 흩어버렸어요!"
+      "en": "But the seats are empty, and a draft scatters the film. Amu must find every frame before the show.",
+      "zh-Hans": "可观众席空无一人，穿堂风又吹散胶片，阿幕必须赶在放映前把每一格找回来。",
+      "zh-Hant": "可觀眾席空無一人，穿堂風又吹散膠片，阿幕必須趕在放映前把每一格找回來。",
+      "ja": "でも客席は空っぽで、風がフィルムを吹き散らした。アムは上映前に全コマを探さなければならない。",
+      "ko": "하지만 객석은 비어 있고, 바람이 필름을 흩어버렸어요. 아무는 상영 전에 모든 장면을 찾아야 해요."
      },
      "hotspot": {
       "x": 0.63,
@@ -11130,11 +11130,11 @@
       "radius": 0.15,
       "targetPage": 3,
       "hint": {
-       "en": "Chase that frame",
-       "zh-Hans": "追上那一格",
-       "zh-Hant": "追上那一格",
-       "ja": "あのコマを追おう",
-       "ko": "그 장면을 쫓아가요"
+       "en": "Chase the scattered film",
+       "zh-Hans": "追吹散的胶片",
+       "zh-Hant": "追吹散的膠片",
+       "ja": "散らばったフィルムを追おう",
+       "ko": "흩어진 필름을 쫓아가요"
       }
      }
     },
@@ -11144,11 +11144,11 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "Every frame is glowing.",
-      "zh-Hans": "每一格，都在发光。",
-      "zh-Hant": "每一格，都在發光。",
-      "ja": "どのコマも、光っている。",
-      "ko": "모든 장면이 빛나고 있어요."
+      "en": "Amu chases them down the old street with an empty can, as frames drift like little lanterns across town.",
+      "zh-Hans": "阿幕抱着空罐追上老街，胶片格像小灯笼一样，飘向镇子的各个角落。",
+      "zh-Hant": "阿幕抱著空罐追上老街，膠片格像小燈籠一樣，飄向鎮子的各個角落。",
+      "ja": "アムは空の缶を抱えて旧市街を追う。コマは小さな灯りのように町のあちこちへ漂っていく。",
+      "ko": "아무는 빈 통을 안고 옛 거리를 쫓아가요. 장면들은 작은 등불처럼 마을 곳곳으로 떠다녀요."
      },
      "hotspot": {
       "x": 0.88,
@@ -11156,11 +11156,11 @@
       "radius": 0.15,
       "targetPage": 4,
       "hint": {
-       "en": "The frame on the window",
-       "zh-Hans": "窗上那一格",
-       "zh-Hant": "窗上那一格",
-       "ja": "窓のコマへ",
-       "ko": "창문의 장면을 눌러요"
+       "en": "Follow to the bakery",
+       "zh-Hans": "跟到面包房",
+       "zh-Hant": "跟到麵包房",
+       "ja": "パン屋へついて行こう",
+       "ko": "빵집으로 따라가요"
       }
      }
     },
@@ -11170,11 +11170,11 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "The flour on his nose, unwiped for fifty years.",
-      "zh-Hans": "鼻尖的面粉，五十年没擦掉。",
-      "zh-Hant": "鼻尖的麵粉，五十年沒擦掉。",
-      "ja": "鼻先の粉、五十年そのまま。",
-      "ko": "코끝의 밀가루, 50년째 그대로예요."
+      "en": "One frame lands at the bakery: young Bear smiles at the camera, flour on his nose — just like old Bear now.",
+      "zh-Hans": "一格落在面包房：年轻的熊面包师对镜头笑，鼻尖的面粉和现在的他一模一样。",
+      "zh-Hant": "一格落在麵包房：年輕的熊麵包師對鏡頭笑，鼻尖的麵粉和現在的他一模一樣。",
+      "ja": "一コマがパン屋に。若いクマのパン職人がカメラに笑い、鼻先の粉は今の彼とそっくり。",
+      "ko": "한 장면이 빵집에 떨어졌어요. 젊은 곰 제빵사가 카메라를 보며 웃고, 코끝 밀가루는 지금과 똑같아요."
      },
      "hotspot": {
       "x": 0.6,
@@ -11182,11 +11182,11 @@
       "radius": 0.15,
       "targetPage": 5,
       "hint": {
-       "en": "To the station",
-       "zh-Hans": "去车站",
-       "zh-Hant": "去車站",
-       "ja": "駅へ行こう",
-       "ko": "역으로 가요"
+       "en": "Go to the station",
+       "zh-Hans": "去车站找下一格",
+       "zh-Hant": "去車站找下一格",
+       "ja": "駅へ次のコマを探しに",
+       "ko": "역으로 다음 장면을 찾으러"
       }
      }
     },
@@ -11196,11 +11196,11 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "The train left; he still stands straight.",
-      "zh-Hans": "车走了，他还站得笔直。",
-      "zh-Hant": "車走了，他還站得筆直。",
-      "ja": "列車は去っても、背筋はまっすぐ。",
-      "ko": "기차는 떠났지만, 그는 꼿꼿이 서 있어요."
+      "en": "At the station, young Stationmaster waves his flag at the camera. The passing train blows the frame toward the river.",
+      "zh-Hans": "车站那格里，年轻站长挥着旗对镜头笑；列车开过，胶片被风卷向河边。",
+      "zh-Hant": "車站那格裡，年輕站長揮著旗對鏡頭笑；列車開過，膠片被風捲向河邊。",
+      "ja": "駅のコマでは若い駅長が旗を振ってカメラに笑う。列車が通り、コマは川の方へ吹かれていく。",
+      "ko": "역의 장면에서는 젊은 역장이 깃발을 흔들며 카메라를 보고 웃어요. 기차가 지나가자 장면이 강가로 날아가요."
      },
      "hotspot": {
       "x": 0.58,
@@ -11208,11 +11208,11 @@
       "radius": 0.15,
       "targetPage": 6,
       "hint": {
-       "en": "Follow that frame",
-       "zh-Hans": "跟上那一格",
-       "zh-Hant": "跟上那一格",
-       "ja": "あのコマについて行こう",
-       "ko": "그 장면을 따라가요"
+       "en": "Chase it to the river",
+       "zh-Hans": "追向河边的胶片",
+       "zh-Hant": "追向河邊的膠片",
+       "ja": "川辺のコマを追おう",
+       "ko": "강가의 장면을 쫓아가요"
       }
      }
     },
@@ -11222,11 +11222,11 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "The last frame got wet.",
-      "zh-Hans": "最后一格，湿了。",
-      "zh-Hant": "最後一格，濕了。",
-      "ja": "最後のコマが、濡れてしまった。",
-      "ko": "마지막 장면이 젖어버렸어요."
+      "en": "The last frame drifts into the river. Amu dives for it, soaking his wings, and half the picture blurs away.",
+      "zh-Hans": "最后一格漂进河里，阿幕扑下去捞，翅膀浸湿了，画面也被水晕开一半。",
+      "zh-Hant": "最後一格漂進河裡，阿幕撲下去撈，翅膀浸濕了，畫面也被水暈開一半。",
+      "ja": "最後のコマが川に漂う。アムは飛び込んで拾い、羽が濡れて、画面の半分がにじんでしまった。",
+      "ko": "마지막 장면이 강으로 떠내려가요. 아무가 뛰어들어 건지지만 날개가 젖고, 화면 절반이 번져버렸어요."
      },
      "hotspot": {
       "x": 0.52,
@@ -11234,11 +11234,11 @@
       "radius": 0.15,
       "targetPage": 7,
       "hint": {
-       "en": "Who is inside?",
-       "zh-Hans": "看看里面是谁",
-       "zh-Hant": "看看裡面是誰",
-       "ja": "中は誰だろう",
-       "ko": "안에 누가 있을까요"
+       "en": "See the damaged picture",
+       "zh-Hans": "看清泡坏的画面",
+       "zh-Hant": "看清泡壞的畫面",
+       "ja": "傷んだ画面を見よう",
+       "ko": "상한 화면을 봐요"
       }
      }
     },
@@ -11248,11 +11248,11 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "All along, he was behind the camera.",
-      "zh-Hans": "原来，他一直在镜头后面。",
-      "zh-Hant": "原來，他一直在鏡頭後面。",
-      "ja": "彼はずっと、カメラの後ろにいた。",
-      "ko": "그는 내내 카메라 뒤에 있었어요."
+      "en": "Grandma filmed this one: young Grandpa laughing. Everyone smiled at the camera — at Grandpa behind it.",
+      "zh-Hans": "这一格是奶奶拍的：年轻爷爷在笑。原来大家对镜头笑时，看的都是镜头后的爷爷。",
+      "zh-Hant": "這一格是奶奶拍的：年輕爺爺在笑。原來大家對鏡頭笑時，看的都是鏡頭後的爺爺。",
+      "ja": "これはおばあさんが撮った一コマ。若いじいさんが笑っている。みんなカメラの後ろのじいさんに笑っていたのだ。",
+      "ko": "이 장면은 할머니가 찍었어요. 젊은 할아버지가 웃고 있어요. 모두 카메라 뒤의 할아버지를 보며 웃었던 거예요."
      },
      "hotspot": {
       "x": 0.8,
@@ -11260,11 +11260,11 @@
       "radius": 0.15,
       "targetPage": 8,
       "hint": {
-       "en": "Bring it home",
-       "zh-Hans": "带它回家",
-       "zh-Hant": "帶它回家",
-       "ja": "持って帰ろう",
-       "ko": "집으로 가져가요"
+       "en": "Bring the film home",
+       "zh-Hans": "带胶片回影院",
+       "zh-Hant": "帶膠片回影院",
+       "ja": "フィルムを持って帰ろう",
+       "ko": "필름을 영화관으로 가져가요"
       }
      }
     },
@@ -11274,11 +11274,11 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "He brought everyone back.",
-      "zh-Hans": "他把人，都请回来了。",
-      "zh-Hant": "他把人，都請回來了。",
-      "ja": "彼はみんなを、連れて戻った。",
-      "ko": "그는 모두를 데려왔어요."
+      "en": "Amu cannot fly, so he walks back carrying the can. The baker, stationmaster and townsfolk follow with lamps.",
+      "zh-Hans": "阿幕飞不起来，只能抱着罐子走回影院；面包师、站长和镇民提着灯跟了上来。",
+      "zh-Hant": "阿幕飛不起來，只能抱著罐子走回影院；麵包師、站長和鎮民提著燈跟了上來。",
+      "ja": "アムは飛べないので缶を抱えて歩いて戻る。パン職人や駅長、町の人たちが灯りを持ってついてくる。",
+      "ko": "아무는 날 수 없어 통을 안고 걸어 돌아가요. 제빵사와 역장, 마을 사람들이 등불을 들고 따라와요."
      },
      "hotspot": {
       "x": 0.82,
@@ -11286,11 +11286,11 @@
       "radius": 0.15,
       "targetPage": 9,
       "hint": {
-       "en": "Into the cinema",
-       "zh-Hans": "走进影院",
-       "zh-Hant": "走進影院",
-       "ja": "映画館へ入ろう",
-       "ko": "영화관으로 들어가요"
+       "en": "Follow everyone inside",
+       "zh-Hans": "跟大家进影院",
+       "zh-Hant": "跟大家進影院",
+       "ja": "みんなと映画館へ",
+       "ko": "모두와 영화관으로"
       }
      }
     },
@@ -11300,11 +11300,11 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "One frame missing. Show it anyway.",
-      "zh-Hans": "少一格，也放。",
-      "zh-Hant": "少一格，也放。",
-      "ja": "一コマ足りなくても、上映しよう。",
-      "ko": "한 장면이 없어도, 상영해요."
+      "en": "Amu says one frame is ruined. Grandpa looks at it a long time, then decides: show it anyway.",
+      "zh-Hans": "阿幕低头说少了一格，爷爷看着泡坏的胶片，还是决定：少一格，也放。",
+      "zh-Hant": "阿幕低頭說少了一格，爺爺看著泡壞的膠片，還是決定：少一格，也放。",
+      "ja": "アムは一コマだめになったと俯く。じいさんは傷んだフィルムを見つめ、それでも上映すると決めた。",
+      "ko": "아무는 한 장면이 상했다고 고개를 숙여요. 할아버지는 상한 필름을 보다가 그래도 상영하기로 해요."
      },
      "hotspot": {
       "x": 0.68,
@@ -11312,11 +11312,11 @@
       "radius": 0.15,
       "targetPage": 10,
       "hint": {
-       "en": "Press the switch",
-       "zh-Hans": "按下开关",
-       "zh-Hant": "按下開關",
-       "ja": "スイッチを押そう",
-       "ko": "스위치를 눌러요"
+       "en": "Press the projector switch",
+       "zh-Hans": "按下放映开关",
+       "zh-Hant": "按下放映開關",
+       "ja": "映写機のスイッチを押そう",
+       "ko": "영사기 스위치를 눌러요"
       }
      }
     },
@@ -11326,11 +11326,11 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "The last frame is now.",
-      "zh-Hans": "最后一格，是现在。",
-      "zh-Hant": "最後一格，是現在。",
-      "ja": "最後のコマは、今この瞬間。",
-      "ko": "마지막 장면은 지금이에요."
+      "en": "The screen turns white. Amu flies into the beam, his shadow a star, and Grandpa steps out to face everyone.",
+      "zh-Hans": "银幕变白时阿幕飞进光束，影子成星；爷爷走出放映间，第一次站到大家面前。",
+      "zh-Hant": "銀幕變白時阿幕飛進光束，影子成星；爺爺走出放映間，第一次站到大家面前。",
+      "ja": "スクリーンが白くなるとアムが光に飛び込み、影が星になる。じいさんも映写室を出て、初めてみんなの前に立つ。",
+      "ko": "스크린이 하얘지자 아무가 빛 속으로 날아들어 그림자가 별이 돼요. 할아버지도 영사실 밖으로 나와 처음 모두 앞에 서요."
      },
      "hotspot": {
       "x": 0.38,
@@ -11338,11 +11338,11 @@
       "radius": 0.15,
       "targetPage": 11,
       "hint": {
-       "en": "The show ends",
-       "zh-Hans": "散场了",
-       "zh-Hant": "散場了",
-       "ja": "上映が終わった",
-       "ko": "상영이 끝났어요"
+       "en": "See the star shadow",
+       "zh-Hans": "看星形影子",
+       "zh-Hant": "看星形影子",
+       "ja": "星の影を見よう",
+       "ko": "별 그림자를 봐요"
       }
      }
     },
@@ -11352,11 +11352,11 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "The cinema closed. The film didn't.",
-      "zh-Hans": "影院关了，电影没有。",
-      "zh-Hant": "影院關了，電影沒有。",
-      "ja": "映画館は閉まっても、映画は終わらない。",
-      "ko": "영화관은 닫혔지만, 영화는 끝나지 않았어요."
+      "en": "The cinema still closes, and Grandpa gives Amu the key. More films wait in the basement to be shown.",
+      "zh-Hans": "影院还是关了，爷爷把钥匙交给阿幕；地下室还有许多胶片，等他们继续放下去。",
+      "zh-Hant": "影院還是關了，爺爺把鑰匙交給阿幕；地下室還有許多膠片，等他們繼續放下去。",
+      "ja": "映画館は閉まり、じいさんはアムに鍵を渡す。地下室にはまだたくさんのフィルムが上映を待っている。",
+      "ko": "영화관은 닫히고 할아버지는 아무에게 열쇠를 줘요. 지하실에는 아직 보여줄 필름이 많이 기다리고 있어요."
      },
      "hotspot": {
       "x": 0.62,
