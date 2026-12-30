@@ -50,6 +50,7 @@ struct StoryReaderView: View {
                     ForEach(progress.pages) { page in
                         StoryReaderPage(
                             page: page,
+                            storyTitle: story.title,
                             imageStore: imageStore,
                             isSavingPhoto: isSavingPhoto,
                             didSave: savedPageID == page.id
@@ -206,7 +207,9 @@ struct StoryReaderView: View {
 
 private struct StoryReaderPage: View {
     let page: PuzzleLevel
+    let storyTitle: String
     let imageStore: StoryImageStore
+    @State private var shareURL: URL?
     let isSavingPhoto: Bool
     let didSave: Bool
     let onSave: () -> Void
@@ -234,10 +237,41 @@ private struct StoryReaderPage: View {
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
             .overlay(alignment: .bottomTrailing) {
-                saveButton
-                    .padding(.trailing, 16)
-                    .padding(.bottom, 8)
+                HStack(spacing: 10) {
+                    shareButton
+                    saveButton
+                }
+                .padding(.trailing, 16)
+                .padding(.bottom, 8)
             }
+            .task(id: page.id) {
+                // Branded share card for this page, rendered once.
+                if shareURL == nil, let image = imageStore.image(named: page.imageName) {
+                    shareURL = ShareCardRenderer.makeFile(
+                        image: image,
+                        title: storyTitle,
+                        fileName: "puzzle-tales-\(page.id).jpg"
+                    )
+                }
+            }
+        }
+    }
+
+    /// Same quiet circle style as save, beside it.
+    @ViewBuilder private var shareButton: some View {
+        if let shareURL {
+            ShareLink(item: shareURL) {
+                Image(systemName: "square.and.arrow.up")
+                    .font(.system(size: 13, weight: .semibold))
+                    .frame(width: 32, height: 32)
+                    .background(.white.opacity(0.08), in: Circle())
+                    .foregroundStyle(.white.opacity(0.38))
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Share")
+            .accessibilityIdentifier("story-reader.share.\(page.id)")
         }
     }
 

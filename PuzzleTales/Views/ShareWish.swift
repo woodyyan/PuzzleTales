@@ -1,10 +1,24 @@
 import SwiftUI
+import CoreImage
+import CoreImage.CIFilterBuiltins
 
 /// Branded share card + sequel wish (1.5).
 /// Sharing sends only the finished artwork as a small branded card —
 /// never progress, stars or times.
 enum ShareCardRenderer {
     static let storeURL = "https://apps.apple.com/app/puzzle-tales-cozy-jigsaw/id6842017955"
+
+    /// Small QR to the App Store page, shown instead of the raw URL.
+    static let qrCodeImage: UIImage? = {
+        let filter = CIFilter.qrCodeGenerator()
+        filter.message = Data(storeURL.utf8)
+        filter.correctionLevel = "M"
+        guard let output = filter.outputImage else { return nil }
+        let scaled = output.transformed(by: CGAffineTransform(scaleX: 12, y: 12))
+        let context = CIContext()
+        guard let cg = context.createCGImage(scaled, from: scaled.extent) else { return nil }
+        return UIImage(cgImage: cg)
+    }()
 
     @MainActor
     static func makeFile(image: UIImage, title: String, fileName: String) -> URL? {
@@ -37,11 +51,33 @@ private struct ShareCardView: View {
                 .foregroundStyle(Color(red: 0.25, green: 0.2, blue: 0.16))
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
-            Text(verbatim: "Puzzle Tales · \(ShareCardRenderer.storeURL)")
-                .font(.system(size: 11, weight: .medium))
-                .foregroundStyle(Color(red: 0.55, green: 0.5, blue: 0.44))
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+            HStack(spacing: 12) {
+                Image("LaunchLogo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 46, height: 46)
+                    .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: "Puzzle Tales")
+                        .font(.system(size: 19, weight: .bold, design: .serif))
+                        .foregroundStyle(Color(red: 0.25, green: 0.2, blue: 0.16))
+                    Text("A movie you piece together")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Color(red: 0.55, green: 0.5, blue: 0.44))
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 8)
+                if let qr = ShareCardRenderer.qrCodeImage {
+                    Image(uiImage: qr)
+                        .interpolation(.none)
+                        .resizable()
+                        .frame(width: 58, height: 58)
+                        .padding(5)
+                        .background(.white, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .accessibilityHidden(true)
+                }
+            }
+            .padding(.horizontal, 4)
         }
         .padding(22)
         .frame(width: 540)
