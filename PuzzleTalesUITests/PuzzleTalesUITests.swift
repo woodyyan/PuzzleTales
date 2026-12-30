@@ -98,8 +98,11 @@ final class PuzzleTalesUITests: XCTestCase {
             let id = String(format: "story-reader.caption.rooftopgarden-%02d", page)
             XCTAssertTrue(app.staticTexts[id].waitForExistence(timeout: 4))
         }
-        XCTAssertTrue(app.staticTexts["story-reader.end"].exists)
+        // The closing-credits page sits after the final artwork page.
+        swipeReaderLeft(in: app)
+        XCTAssertTrue(app.staticTexts["story-reader.end"].waitForExistence(timeout: 4))
         XCTAssertFalse(app.buttons["story-reader.continue"].exists)
+        XCTAssertTrue(app.buttons["story-reader.return"].exists)
         app.buttons["story-reader.restart"].tap()
         XCTAssertTrue(app.staticTexts["story-reader.caption.rooftopgarden-01"].waitForExistence(timeout: 5))
     }

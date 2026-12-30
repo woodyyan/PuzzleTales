@@ -17,6 +17,10 @@ struct StoryReaderView: View {
     @State private var savedPageID: String?
     @State private var saveToastID = 0
     @State private var photoSaveError: PhotoSaveError?
+    @State private var isShowingWish = false
+
+    /// Tag for the closing-credits page after the final artwork page.
+    private let endPageID = "__story_end__"
 
     let story: Story
     let imageStore: StoryImageStore
@@ -41,9 +45,13 @@ struct StoryReaderView: View {
         VStack(spacing: 0) {
             header
             if let firstPage = progress.pages.first {
-                let index = progress.pages.firstIndex { $0.id == selectedPageID } ?? 0
+                // The closing page only exists once every page is collected;
+                // until then the last collected page offers the next puzzle.
+                let isComplete = progress.nextPuzzleIndex == nil
+                let pageIDs = progress.pages.map(\.id) + (isComplete ? [endPageID] : [])
+                let index = pageIDs.firstIndex { $0 == selectedPageID } ?? 0
                 let selection = Binding<String>(
-                    get: { selectedPageID.flatMap { id in progress.pages.first { $0.id == id }?.id } ?? firstPage.id },
+                    get: { selectedPageID.flatMap { id in pageIDs.first { $0 == id } } ?? firstPage.id },
                     set: { selectedPageID = $0 }
                 )
                 TabView(selection: selection) {
@@ -57,11 +65,23 @@ struct StoryReaderView: View {
                         ) { savePage(page) }
                             .tag(page.id)
                     }
+                    if isComplete {
+                        StoryEndPage(
+                            story: story,
+                            pages: progress.pages,
+                            imageStore: imageStore,
+                            onReturn: { exit(.story) },
+                            onRestart: { select(firstPage.id) },
+                            onWish: { isShowingWish = true },
+                            onSelectPage: { select($0) }
+                        )
+                        .tag(endPageID)
+                    }
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
                 .accessibilityIdentifier("story-reader.pages")
 
-                footer(progress: progress, index: index, firstPageID: firstPage.id)
+                footer(progress: progress, pageIDs: pageIDs, index: index)
             } else {
                 ContentUnavailableView("Finish the first puzzle to start reading", systemImage: "book.closed")
             }
@@ -69,6 +89,9 @@ struct StoryReaderView: View {
         .reservedRegionSafeArea()
         .background(Color.black.ignoresSafeArea())
         .preferredColorScheme(.dark)
+        .sheet(isPresented: $isShowingWish) {
+            WishSheet(storyTitle: story.title)
+        }
         .alert("Couldn't Save Image", isPresented: isShowingSaveError) {
             if photoSaveError?.needsSettings == true {
                 Button("Open Settings") {
@@ -111,8 +134,8 @@ struct StoryReaderView: View {
         .foregroundStyle(.white)
     }
 
-    private func footer(progress: StoryReadingProgress, index: Int, firstPageID: String) -> some View {
-        let total = progress.pages.count
+    private func footer(progress: StoryReadingProgress, pageIDs: [String], index: Int) -> some View {
+        let total = pageIDs.count
         return VStack(spacing: 8) {
             Text(verbatim: "\(index + 1) / \(total)")
                 .font(.footnote.monospacedDigit())
@@ -122,40 +145,26 @@ struct StoryReaderView: View {
                 .accessibilityAdjustableAction { direction in
                     switch direction {
                     case .increment where index + 1 < total:
-                        select(progress.pages[index + 1].id)
+                        select(pageIDs[index + 1])
                     case .decrement where index > 0:
-                        select(progress.pages[index - 1].id)
+                        select(pageIDs[index - 1])
                     default:
                         break
                     }
                 }
 
-            if index == total - 1 {
-                if let nextIndex = progress.nextPuzzleIndex {
-                    Button("Continue to Puzzle \(nextIndex + 1)") { exit(.puzzle(nextIndex)) }
-                        .buttonStyle(.borderedProminent)
-                        .accessibilityIdentifier("story-reader.continue")
-                } else {
-                    Text("The End")
-                        .font(.subheadline.weight(.semibold))
-                        .accessibilityIdentifier("story-reader.end")
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: 12) { endActions(firstPageID: firstPageID) }
-                        VStack(spacing: 4) { endActions(firstPageID: firstPageID) }
-                    }
-                }
+            // Only an unfinished story adds a footer action, on its last
+            // collected page. A finished story gets the closing page instead,
+            // so the final artwork page keeps its normal layout.
+            if index == progress.pages.count - 1, let nextIndex = progress.nextPuzzleIndex {
+                Button("Continue to Puzzle \(nextIndex + 1)") { exit(.puzzle(nextIndex)) }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("story-reader.continue")
             }
         }
         .padding(.horizontal, 16)
         .padding(.top, 4)
         .padding(.bottom, 8)
-    }
-
-    @ViewBuilder private func endActions(firstPageID: String) -> some View {
-        Button("Read from the Start") { select(firstPageID) }
-            .accessibilityIdentifier("story-reader.restart")
-        Button("Return to Story") { exit(.story) }
-            .accessibilityIdentifier("story-reader.return")
     }
 
     private func exit(_ destination: StoryReaderExit) {
@@ -310,6 +319,245 @@ private struct StoryReaderPage: View {
         } else {
             Label("Puzzle image is unavailable.", systemImage: "photo")
                 .foregroundStyle(.secondary)
+        }
+    }
+}
+
+/// Closing-credits page after the final artwork page: the film ends,
+/// the lights come up slowly, and the way out is part of the scene
+/// instead of squeezing the last page.
+private struct StoryEndPage: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shareURL: URL?
+    @State private var appeared = false
+
+    let story: Story
+    let pages: [PuzzleLevel]
+    let imageStore: StoryImageStore
+    let onReturn: () -> Void
+    let onRestart: () -> Void
+    let onWish: () -> Void
+    let onSelectPage: (String) -> Void
+
+    private let gold = Color(red: 0.85, green: 0.68, blue: 0.38)
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 18) {
+                Spacer(minLength: 24)
+
+                Image(systemName: "sparkles")
+                    .font(.title3)
+                    .foregroundStyle(gold.opacity(0.9))
+                    .accessibilityHidden(true)
+
+                Text("The End")
+                    .font(.system(.largeTitle, design: .serif).weight(.semibold))
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+                    .accessibilityIdentifier("story-reader.end")
+                    .accessibilityAddTraits(.isHeader)
+
+                ornament
+
+                Text(verbatim: story.title)
+                    .font(.system(.title3, design: .serif))
+                    .foregroundStyle(.white.opacity(0.92))
+                    .multilineTextAlignment(.center)
+                    .lineLimit(3)
+
+                if !story.subtitle.isEmpty {
+                    Text(verbatim: story.subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(.white.opacity(0.6))
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                }
+
+                filmStrip
+                    .padding(.top, 6)
+
+                // Credits, kept quiet like the last lines of a film.
+                VStack(spacing: 6) {
+                    Text("A Puzzle Tales Story")
+                        .font(.caption.weight(.semibold))
+                        .tracking(1.2)
+                        .textCase(.uppercase)
+                    Text("\(pages.count) scenes pieced together")
+                        .font(.caption)
+                    Text("Thanks for watching")
+                        .font(.system(.footnote, design: .serif).italic())
+                        .padding(.top, 4)
+                }
+                .foregroundStyle(.white.opacity(0.55))
+                .multilineTextAlignment(.center)
+
+                actions
+                    .padding(.top, 10)
+
+                Spacer(minLength: 24)
+            }
+            .padding(.horizontal, 28)
+            .frame(maxWidth: 560)
+            .frame(maxWidth: .infinity)
+            .opacity(appeared || reduceMotion ? 1 : 0)
+            .offset(y: appeared || reduceMotion ? 0 : 10)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollIndicators(.hidden)
+        .background {
+            ZStack {
+                Color.black
+                RadialGradient(
+                    colors: [gold.opacity(0.16), .clear],
+                    center: .center,
+                    startRadius: 20,
+                    endRadius: 340
+                )
+                stars
+            }
+            .ignoresSafeArea()
+            .accessibilityHidden(true)
+        }
+        .onAppear {
+            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.7)) {
+                appeared = true
+            }
+        }
+        .onDisappear { appeared = false }
+        .task(id: story.id) {
+            // Share card from the final scene, rendered once.
+            if shareURL == nil, let last = pages.last,
+               let image = imageStore.image(named: last.imageName) {
+                shareURL = ShareCardRenderer.makeFile(
+                    image: image,
+                    title: story.title,
+                    fileName: "puzzle-tales-\(story.id)-end.jpg"
+                )
+            }
+        }
+    }
+
+    private var ornament: some View {
+        HStack(spacing: 10) {
+            Rectangle().fill(gold.opacity(0.5)).frame(width: 44, height: 1)
+            Image(systemName: "diamond.fill")
+                .font(.system(size: 6))
+                .foregroundStyle(gold)
+            Rectangle().fill(gold.opacity(0.5)).frame(width: 44, height: 1)
+        }
+        .accessibilityHidden(true)
+    }
+
+    /// Every scene as a strip of film; tapping a frame replays that page.
+    private var filmStrip: some View {
+        ScrollView(.horizontal) {
+            VStack(spacing: 5) {
+                perforations
+                LazyHStack(spacing: 6) {
+                    ForEach(pages) { page in
+                        Button { onSelectPage(page.id) } label: {
+                            Group {
+                                if let image = imageStore.image(named: page.imageName) {
+                                    Image(uiImage: image)
+                                        .resizable()
+                                        .scaledToFill()
+                                } else {
+                                    Color.white.opacity(0.1)
+                                }
+                            }
+                            .frame(width: 42, height: 62)
+                            .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Reading page \((pages.firstIndex { $0.id == page.id } ?? 0) + 1) of \(pages.count)")
+                    }
+                }
+                perforations
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 7)
+            .background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        }
+        .scrollIndicators(.hidden)
+        .accessibilityIdentifier("story-reader.end-filmstrip")
+    }
+
+    private var perforations: some View {
+        HStack(spacing: 10) {
+            ForEach(0..<(pages.count * 3), id: \.self) { _ in
+                Circle().fill(.white.opacity(0.22)).frame(width: 4, height: 4)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private var actions: some View {
+        VStack(spacing: 12) {
+            Button(action: onReturn) {
+                Text("Return to Story")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 13)
+                    .background(gold, in: Capsule())
+                    .foregroundStyle(.black.opacity(0.85))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("story-reader.return")
+
+            HStack(spacing: 10) {
+                secondaryButton("Read from the Start", systemImage: "arrow.counterclockwise", action: onRestart)
+                    .accessibilityIdentifier("story-reader.restart")
+                secondaryButton("Wish for a Sequel", systemImage: "wand.and.stars", action: onWish)
+                    .accessibilityIdentifier("story-reader.wish")
+            }
+
+            if let shareURL {
+                ShareLink(item: shareURL) {
+                    Label("Share this story", systemImage: "square.and.arrow.up")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.white.opacity(0.75))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("story-reader.end-share")
+            }
+        }
+        .frame(maxWidth: 420)
+    }
+
+    private func secondaryButton(
+        _ title: LocalizedStringKey,
+        systemImage: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: systemImage)
+                .font(.subheadline.weight(.medium))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 11)
+                .padding(.horizontal, 8)
+                .background(.white.opacity(0.09), in: Capsule())
+                .overlay(Capsule().strokeBorder(.white.opacity(0.14)))
+                .foregroundStyle(.white.opacity(0.9))
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// A few still stars, placed deterministically so they never jump.
+    private var stars: some View {
+        GeometryReader { proxy in
+            ForEach(0..<36, id: \.self) { i in
+                let x = Double((i * 73 + 29) % 100) / 100
+                let y = Double((i * 41 + 13) % 100) / 100
+                Circle()
+                    .fill(.white.opacity(0.10 + Double(i % 4) * 0.05))
+                    .frame(width: i % 5 == 0 ? 2.5 : 1.5, height: i % 5 == 0 ? 2.5 : 1.5)
+                    .position(x: proxy.size.width * x, y: proxy.size.height * y)
+            }
         }
     }
 }
