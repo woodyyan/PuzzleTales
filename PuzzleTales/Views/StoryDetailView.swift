@@ -28,7 +28,6 @@ struct StoryDetailView: View {
                     unlockBanner
                 } else {
                     readerEntry(progress: progress)
-                    wishEntry
                 }
 
                 VStack(alignment: .leading, spacing: 12) {
@@ -78,6 +77,13 @@ struct StoryDetailView: View {
                             .disabled(!unlocked)
                             .accessibilityIdentifier("story-level.\(level.id)")
                         }
+                    }
+
+                    // Sequel wish lives at the end of the story path,
+                    // and only once every page is finished.
+                    if !isLocked && !story.pages.isEmpty
+                        && progress.pages.count == story.pages.count {
+                        wishEntry
                     }
                 }
             }

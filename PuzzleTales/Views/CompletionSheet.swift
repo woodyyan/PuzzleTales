@@ -52,7 +52,7 @@ struct CompletionOverlay: View {
     /// Big-picture cells replace the story flow's primary action with a
     /// single "back to the big picture" action (and drop the Story Map slot).
     var primaryTitleOverride: LocalizedStringKey? = nil
-    /// Story title for the branded share card and the sequel wish.
+    /// Story title for the branded share card.
     var storyTitle: String = ""
 
     /// Settle progress: 0 = solved board frame, 1 = stage card. The card is
@@ -74,7 +74,6 @@ struct CompletionOverlay: View {
     @State private var diveFlash: CGFloat = 0
     @State private var isDiving = false
     @State private var shareURL: URL?
-    @State private var isWishPresented = false
 
     var body: some View {
         GeometryReader { proxy in
@@ -137,9 +136,6 @@ struct CompletionOverlay: View {
                     fileName: "puzzle-tales-share.jpg"
                 )
             }
-        }
-        .sheet(isPresented: $isWishPresented) {
-            WishSheet(storyTitle: storyTitle.isEmpty ? nil : storyTitle)
         }
     }
 
@@ -376,15 +372,6 @@ struct CompletionOverlay: View {
             // Next button would compete with it, so it steps aside.
             if hotspot == nil || primaryKind != .next {
                 primaryButton
-            }
-            if primaryKind == .fullStory && primaryTitleOverride == nil {
-                Button {
-                    isWishPresented = true
-                } label: {
-                    Label("Wish for a Sequel", systemImage: "sparkles")
-                        .font(.system(size: 14, weight: .semibold))
-                }
-                .accessibilityIdentifier("puzzle.wish-sequel")
             }
             // Equal slots, side by side: Story Map / Save / Replay / Share.
             // Vertical icon-over-label so long localized labels keep the
