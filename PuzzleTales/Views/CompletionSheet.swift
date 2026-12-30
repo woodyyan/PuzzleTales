@@ -133,6 +133,9 @@ struct CompletionOverlay: View {
                 shareURL = ShareCardRenderer.makeFile(
                     image: image,
                     title: storyTitle,
+                    caption: caption,
+                    sceneNumber: pageNumber,
+                    sceneTotal: pageCount,
                     fileName: "puzzle-tales-share.jpg"
                 )
             }

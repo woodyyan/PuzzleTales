@@ -59,6 +59,8 @@ struct StoryReaderView: View {
                         StoryReaderPage(
                             page: page,
                             storyTitle: story.title,
+                            sceneNumber: (story.pages.firstIndex { $0.id == page.id } ?? 0) + 1,
+                            sceneTotal: story.pages.count,
                             imageStore: imageStore,
                             isSavingPhoto: isSavingPhoto,
                             didSave: savedPageID == page.id
@@ -217,6 +219,8 @@ struct StoryReaderView: View {
 private struct StoryReaderPage: View {
     let page: PuzzleLevel
     let storyTitle: String
+    let sceneNumber: Int
+    let sceneTotal: Int
     let imageStore: StoryImageStore
     @State private var shareURL: URL?
     let isSavingPhoto: Bool
@@ -259,6 +263,9 @@ private struct StoryReaderPage: View {
                     shareURL = ShareCardRenderer.makeFile(
                         image: image,
                         title: storyTitle,
+                        caption: page.caption,
+                        sceneNumber: sceneNumber,
+                        sceneTotal: sceneTotal,
                         fileName: "puzzle-tales-\(page.id).jpg"
                     )
                 }
@@ -432,6 +439,9 @@ private struct StoryEndPage: View {
                 shareURL = ShareCardRenderer.makeFile(
                     image: image,
                     title: story.title,
+                    caption: last.caption,
+                    sceneNumber: pages.count,
+                    sceneTotal: pages.count,
                     fileName: "puzzle-tales-\(story.id)-end.jpg"
                 )
             }

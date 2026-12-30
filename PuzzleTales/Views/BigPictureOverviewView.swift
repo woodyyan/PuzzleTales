@@ -519,6 +519,7 @@ struct BigPictureGalleryView: View {
         shareURL = ShareCardRenderer.makeFile(
             image: image,
             title: picture.title,
+            caption: picture.subtitle,
             fileName: "bigpicture-\(picture.id).jpg"
         )
     }
