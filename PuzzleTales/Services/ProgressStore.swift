@@ -176,6 +176,43 @@ final class ProgressStore: ObservableObject {
         persist()
     }
 
+    /// Drops saved progress for levels/pictures no longer in the catalog
+    /// (e.g. stories removed in an update), so stale IDs from older
+    /// versions can never surface or accumulate. Unknown IDs are already
+    /// harmless (every lookup is by dictionary key); this just cleans up.
+    /// Big-picture entries are kept when `validBigPictureIDs` is empty,
+    /// since that means the big-picture catalog failed to load rather
+    /// than the pictures being removed.
+    func pruneProgress(validLevelIDs: Set<String>, validBigPictureIDs: Set<String>) {
+        func keep(_ levelID: String) -> Bool {
+            validLevelIDs.contains(levelID)
+                || (validBigPictureIDs.isEmpty && levelID.hasPrefix("bigpicture-"))
+        }
+        let stars = snapshot.starsByLevelID.filter { keep($0.key) }
+        let combos = snapshot.bestComboByLevelID.filter { keep($0.key) }
+        let results = snapshot.lastResultByLevelID.filter { keep($0.key) }
+        let boards = activePuzzles.filter { keep($0.key) }
+        if stars.count != snapshot.starsByLevelID.count
+            || combos.count != snapshot.bestComboByLevelID.count
+            || results.count != snapshot.lastResultByLevelID.count
+            || boards.count != activePuzzles.count {
+            snapshot = ProgressSnapshot(
+                starsByLevelID: stars,
+                bestComboByLevelID: combos,
+                lastResultByLevelID: results
+            )
+            activePuzzles = boards
+            persist()
+        }
+        if !validBigPictureIDs.isEmpty {
+            let cells = bigPictureCells.filter { validBigPictureIDs.contains($0.key) }
+            if cells.count != bigPictureCells.count {
+                bigPictureCells = cells
+                persistBigPictureCells()
+            }
+        }
+    }
+
     func resetAll() {
         snapshot = .empty
         activePuzzles = [:]

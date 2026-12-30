@@ -1369,182 +1369,6 @@
    ]
   },
   {
-   "id": "littledragon",
-   "title": {
-    "en": "The Little Dragon Who Couldn't Breathe Fire",
-    "zh-Hans": "不会喷火的小龙",
-    "zh-Hant": "不會噴火的小龍",
-    "ja": "火を吹けない小さな竜",
-    "ko": "불을 뿜지 못하는 작은 용"
-   },
-   "subtitle": {
-    "en": "As the wind currents of the floating islands fade, A-Yi, a young dragon who cannot breathe fire, discovers he can resonate with ancient stone steles and, with Che and the dragon flock, reconnects all three currents.",
-    "zh-Hans": "云上悬空群岛的风脉正在熄灭，不会喷火的小龙阿熠发现自己能让古代遗迹共鸣，于是与伙伴澈、龙群一起让三道风脉重新贯通。",
-    "zh-Hant": "雲上懸空群島的風脈正在熄滅，不會噴火的小龍阿熠發現自己能讓古代遺跡共鳴，於是與夥伴澈、龍群一起讓三道風脈重新貫通。",
-    "ja": "空に浮かぶ島々の風の流れが消えゆく中、火を吹けない若い竜アーイーは古代の石碑と響き合えることに気づき、チェや竜の群れと三つの風の流れをつなぎ直します。",
-    "ko": "하늘에 떠 있는 섬들의 바람길이 꺼져 가는 가운데 불을 뿜지 못하는 어린 용 아이는 고대 석비와 공명할 수 있음을 깨닫고 처와 용 무리와 함께 세 갈래 바람길을 다시 이어요."
-   },
-   "coverImage": "GameContent/Images/littledragon/p01.webp",
-   "pages": [
-    {
-     "id": "littledragon-01",
-     "imageName": "GameContent/Images/littledragon/p01.webp",
-     "maxColumns": 7,
-     "maxRows": 7,
-     "caption": {
-      "en": "Above a sea of clouds on the launching cliff, a dragon formation breathes fire to light the wind-current route; only A-Yi opens his mouth to release a string of cyan-gold light breath, drawn by the high wind into a thin glowing arc.",
-      "zh-Hans": "云海之上的起飞崖，龙群列队喷火点亮风脉航路，唯独阿熠张嘴吹出一串青金色的光之息，被高空气流卷成一道细细的光弧。",
-      "zh-Hant": "雲海之上的起飛崖，龍群列隊噴火點亮風脈航路，唯獨阿熠張嘴吹出一串青金色的光之息，被高空氣流捲成一道細細的光弧。",
-      "ja": "雲海の上の出発の崖で、竜の群れが火を吹いて風の航路を照らす中、アーイーだけが口から青金色の光の息を放ち、高い風に細い光の弧へと巻かれます。",
-      "ko": "구름바다 위 출발 절벽에서 용 무리가 불을 뿜어 바람 항로를 밝히는 가운데 아이만 입에서 청금빛 빛의 숨결을 내뿜고 높은 바람에 가느다란 빛의 호로 말려요."
-     }
-    },
-    {
-     "id": "littledragon-02",
-     "imageName": "GameContent/Images/littledragon/p02.webp",
-     "maxColumns": 7,
-     "maxRows": 7,
-     "caption": {
-      "en": "Before the relief wall of an ancient stone terrace, the wind-keeper apprentice Che ties a resonance stone around A-Yi's neck and points to the three wind currents converging on the sky temple in the mural.",
-      "zh-Hans": "古老石台的浮雕前，风之守望者学徒澈把一枚共鸣石系到阿熠颈间，又抬手指向壁画上汇向天空神殿的三道风脉。",
-      "zh-Hant": "古老石台的浮雕前，風之守望者學徒澈把一枚共鳴石繫到阿熠頸間，又抬手指向壁畫上匯向天空神殿的三道風脈。",
-      "ja": "古代の石台の浮き彫りの前で、風の守り人の弟子チェはアーイーの首に共鳴石を結び、壁画で天空神殿へ集まる三つの風の流れを指さします。",
-      "ko": "고대 석단 부조 앞에서 바람지기 견습생 처는 아이 목에 공명석을 매어 주고 벽화에서 하늘 신전으로 모이는 세 갈래 바람길을 가리켜요."
-     }
-    },
-    {
-     "id": "littledragon-03",
-     "imageName": "GameContent/Images/littledragon/p03.webp",
-     "maxColumns": 7,
-     "maxRows": 8,
-     "caption": {
-      "en": "At night the wind currents break into segments, the floating island rim slowly sinks, and glowing fern woods and drifting light motes go dark one by one; A-Yi and Che stand on the tilted terrace watching the sky temple dim.",
-      "zh-Hans": "夜里风脉断成几截，悬空岛缘缓缓下沉，发光蕨林与浮游光点一盏盏熄灭，阿熠与澈立在倾斜的岩台望向暗下来的天空神殿。",
-      "zh-Hant": "夜裡風脈斷成幾截，懸空島緣緩緩下沉，發光蕨林與浮游光點一盞盞熄滅，阿熠與澈立在傾斜的岩台望向暗下來的天空神殿。",
-      "ja": "夜に風の流れが途切れ、浮島の縁がゆっくり沈み、光るシダの森と漂う光が次々に消える中、アーイーとチェは傾いた石台から暗くなる天空神殿を見つめます。",
-      "ko": "밤에 바람길이 끊기고 떠 있는 섬 가장자리가 천천히 가라앉으며 빛나는 고사리 숲과 떠다니는 빛이 차례로 꺼지자 아이와 처는 기울어진 석단에서 어두워지는 하늘 신전을 바라봐요."
-     }
-    },
-    {
-     "id": "littledragon-04",
-     "imageName": "GameContent/Images/littledragon/p04.webp",
-     "maxColumns": 7,
-     "maxRows": 8,
-     "caption": {
-      "en": "Before the first resonance stele toppled on a grassy slope, A-Yi breathes his light; the geometric wind lines on the stone light up panel by panel, the stele slowly rights itself, and glowing ferns and a six-legged little cloud deer brighten with it.",
-      "zh-Hans": "倒伏在草坡上的第一座共鸣石碑前，阿熠吹出光之息，碑面风纹逐格亮起、石碑缓缓浮正，四周发光蕨与一只六足小云鹿跟着亮起来。",
-      "zh-Hant": "倒伏在草坡上的第一座共鳴石碑前，阿熠吹出光之息，碑面風紋逐格亮起、石碑緩緩浮正，四周發光蕨與一隻六足小雲鹿跟著亮起來。",
-      "ja": "草の坂に倒れた最初の共鳴石碑の前でアーイーが光の息を吹くと、石の風の紋様が一区画ずつ灯り、石碑がゆっくり起き上がり、光るシダと六本脚の小さな雲鹿も明るくなります。",
-      "ko": "풀 언덕에 쓰러진 첫 공명 석비 앞에서 아이가 빛의 숨결을 불자 돌의 바람 무늬가 한 칸씩 켜지고 석비가 천천히 일어나며 빛나는 고사리와 다리 여섯 개 달린 작은 구름 사슴도 밝아져요."
-     }
-    },
-    {
-     "id": "littledragon-05",
-     "imageName": "GameContent/Images/littledragon/p05.webp",
-     "maxColumns": 7,
-     "maxRows": 9,
-     "caption": {
-      "en": "At the first wind-current mouth formed by a giant tree's roots, Che glides into place with his cape while A-Yi breathes light in midair; the stele resonates, the first cyan-gold wind current reconnects, and fields of glowing flowers light up across the slope.",
-      "zh-Hans": "巨树根盘成的第一道风脉口，澈借披风滑翔到位、阿熠在半空吹出光之息，石碑共鸣，第一道青金风脉重新接通，草坡上的发光花海成片亮起。",
-      "zh-Hant": "巨樹根盤成的第一道風脈口，澈借披風滑翔到位、阿熠在半空吹出光之息，石碑共鳴，第一道青金風脈重新接通，草坡上的發光花海成片亮起。",
-      "ja": "大木の根が作る最初の風の流れの入り口で、チェはマントで滑空して位置につき、アーイーは空中で光を吹くと、石碑が響き合い、最初の青金色の風がつながって坂いっぱいに光る花が灯ります。",
-      "ko": "큰 나무뿌리가 만든 첫 바람길 입구에서 처는 망토로 활공해 자리를 잡고 아이는 공중에서 빛을 불자 석비가 공명하며 첫 청금빛 바람길이 이어지고 언덕 가득 빛나는 꽃이 켜져요."
-     }
-    },
-    {
-     "id": "littledragon-06",
-     "imageName": "GameContent/Images/littledragon/p06.webp",
-     "maxColumns": 7,
-     "maxRows": 9,
-     "caption": {
-      "en": "The dragon formation passes through the cloud sea and floating rock arches; A-Yi rides the wind current for the first time, Che glides beside him through cascading clouds, and the older leading dragon Cang looks back from the head of the formation.",
-      "zh-Hans": "龙群编队穿过云海与悬浮岩拱，阿熠头一次借风脉滑起来，澈与他并肩掠过瀑状云流，领飞龙苍在队首回望。",
-      "zh-Hant": "龍群編隊穿過雲海與懸浮岩拱，阿熠頭一次借風脈滑起來，澈與他並肩掠過瀑狀雲流，領飛龍蒼在隊首回望。",
-      "ja": "竜の群れが雲海と浮かぶ岩のアーチを抜ける中、アーイーは初めて風の流れに乗って滑り、チェが隣で滝のような雲をかすめ、先頭の年上の竜ツァンが振り返ります。",
-      "ko": "용 무리가 구름바다와 떠 있는 바위 아치를 지나는 가운데 아이는 처음으로 바람길을 타고 미끄러지고 처가 옆에서 폭포 같은 구름을 스치며 선두의 나이 든 용 창이 돌아봐요."
-     }
-    },
-    {
-     "id": "littledragon-07",
-     "imageName": "GameContent/Images/littledragon/p07.webp",
-     "maxColumns": 8,
-     "maxRows": 10,
-     "caption": {
-      "en": "Inside the hollow heart of a glowing giant tree, A-Yi sends his light breath into the second stele; roots and floating light bodies brighten together, and a second wind current rises along the canopy into the night sky.",
-      "zh-Hans": "发光巨树的树心空腔里，阿熠把光之息送进第二座石碑，根须与浮游光点一同亮起，第二道风脉沿树冠升上夜空。",
-      "zh-Hant": "發光巨樹的樹心空腔裡，阿熠把光之息送進第二座石碑，根鬚與浮游光點一同亮起，第二道風脈沿樹冠升上夜空。",
-      "ja": "光る大木のうろの中でアーイーが二つ目の石碑へ光の息を送ると、根と漂う光が一緒に明るくなり、二つ目の風の流れが樹冠に沿って夜空へ昇ります。",
-      "ko": "빛나는 큰 나무 속 빈 공간에서 아이가 두 번째 석비에 빛의 숨결을 보내자 뿌리와 떠다니는 빛이 함께 밝아지고 두 번째 바람길이 나무 꼭대기를 따라 밤하늘로 올라가요."
-     }
-    },
-    {
-     "id": "littledragon-08",
-     "imageName": "GameContent/Images/littledragon/p08.webp",
-     "maxColumns": 8,
-     "maxRows": 10,
-     "caption": {
-      "en": "A canyon wind gap scatters the light breath and breaks the newly lit second wind current; exhausted, A-Yi falls onto a sinking floating rock, and Che leans down to pull him back into the wind.",
-      "zh-Hans": "峡谷风口卷散了光之息，刚亮起的第二道风脉被吹断，阿熠力竭落在一块下沉的浮岩上，澈俯身把他拉回风里。",
-      "zh-Hant": "峽谷風口捲散了光之息，剛亮起的第二道風脈被吹斷，阿熠力竭落在一塊下沉的浮岩上，澈俯身把他拉回風裡。",
-      "ja": "峡谷の風の隙間が光の息を散らし、灯ったばかりの二つ目の風を断ち切ると、力尽きたアーイーは沈む浮岩に落ち、チェが身をかがめて風の中へ引き戻します。",
-      "ko": "협곡 바람 틈이 빛의 숨결을 흩뜨려 막 켜진 두 번째 바람길을 끊자 지친 아이는 가라앉는 떠 있는 바위에 떨어지고 처가 몸을 숙여 바람 속으로 끌어올려요."
-     }
-    },
-    {
-     "id": "littledragon-09",
-     "imageName": "GameContent/Images/littledragon/p09.webp",
-     "maxColumns": 8,
-     "maxRows": 11,
-     "caption": {
-      "en": "In the moonlight, Che holds the resonance stone out to A-Yi as a dragon flock rises from the clouds into formation; everyone gathers their small lights into the stone, whose full wind pattern appears and points toward the sky temple.",
-      "zh-Hans": "月光下，澈把共鸣石捧到阿熠面前，龙群从云下升起结成编队，众人把各自的一点光汇进石中，石面显出完整风纹，指向天空神殿。",
-      "zh-Hant": "月光下，澈把共鳴石捧到阿熠面前，龍群從雲下升起結成編隊，眾人把各自的一點光匯進石中，石面顯出完整風紋，指向天空神殿。",
-      "ja": "月明かりの中、チェがアーイーへ共鳴石を差し出し、竜の群れが雲の下から上がって隊形を作ると、みんなの小さな光が石に集まり、完全な風の紋様が天空神殿を指します。",
-      "ko": "달빛 아래 처가 아이에게 공명석을 내밀고 용 무리가 구름 아래에서 올라와 대열을 이루자 모두의 작은 빛이 돌에 모이고 온전한 바람 무늬가 하늘 신전을 가리켜요."
-     }
-    },
-    {
-     "id": "littledragon-10",
-     "imageName": "GameContent/Images/littledragon/p10.webp",
-     "maxColumns": 8,
-     "maxRows": 11,
-     "caption": {
-      "en": "On the ring-shaped stone platform of the sky temple, A-Yi sets the resonance stone into the third stele while the dragon formation arcs around to shelter the wind; one long light breath lets all three wind currents meet above the hall.",
-      "zh-Hans": "天空神殿的环形石台上，阿熠把共鸣石嵌入第三座碑，龙群编队绕殿护住风向，一道长长的光之息让三道风脉在殿顶贯通。",
-      "zh-Hant": "天空神殿的環形石台上，阿熠把共鳴石嵌入第三座碑，龍群編隊繞殿護住風向，一道長長的光之息讓三道風脈在殿頂貫通。",
-      "ja": "天空神殿の輪形の石台でアーイーが三つ目の石碑に共鳴石をはめ、竜の群れが風を守るように弧を描くと、長い光の息で三つの風が殿堂の上で出会います。",
-      "ko": "하늘 신전 둥근 석단에서 아이가 세 번째 석비에 공명석을 끼우고 용 무리가 바람을 지키듯 호를 그리자 긴 빛의 숨결로 세 갈래 바람길이 전당 위에서 만나요."
-     }
-    },
-    {
-     "id": "littledragon-11",
-     "imageName": "GameContent/Images/littledragon/p11.webp",
-     "maxColumns": 8,
-     "maxRows": 12,
-     "caption": {
-      "en": "With the three wind currents reconnected, the sunken floating islands rise again, the cloud sea is crossed by cyan-gold light bands, glowing forests and flower fields relight, dragons circle the open sky, and A-Yi and Che glide along the longest current.",
-      "zh-Hans": "三道风脉贯通后，下沉的浮岛重新升起，云海被青金光带贯穿，发光森林与花海全面复亮，龙群在长空编队盘旋，阿熠与澈滑翔在最长一道风脉上。",
-      "zh-Hant": "三道風脈貫通後，下沉的浮島重新升起，雲海被青金光帶貫穿，發光森林與花海全面復亮，龍群在長空編隊盤旋，阿熠與澈滑翔在最長一道風脈上。",
-      "ja": "三つの風がつながると沈んだ浮島が再び浮かび、雲海を青金色の光の帯が横切り、光る森と花畑が再び灯り、竜たちが空を巡る中、アーイーとチェは一番長い風に乗って滑ります。",
-      "ko": "세 갈래 바람길이 이어지자 가라앉았던 섬들이 다시 떠오르고 구름바다를 청금빛 띠가 가로지르며 빛나는 숲과 꽃밭이 다시 켜지고 용들이 하늘을 도는 가운데 아이와 처는 가장 긴 바람길을 타고 미끄러져요."
-     }
-    },
-    {
-     "id": "littledragon-12",
-     "imageName": "GameContent/Images/littledragon/p12.webp",
-     "maxColumns": 9,
-     "maxRows": 12,
-     "caption": {
-      "en": "Back at the launching cliff, A-Yi leads the flight and breathes one long light breath to lay a route for the dragon flock; Che waves his cape from the cliff top, and the resonance stone at A-Yi's neck carries one new wind line.",
-      "zh-Hans": "回到起飞崖，阿熠领飞吹出一道长长光之息为龙群铺开航路，澈在崖顶挥起披风，颈间共鸣石多了一道新的风纹。",
-      "zh-Hant": "回到起飛崖，阿熠領飛吹出一道長長光之息為龍群鋪開航路，澈在崖頂揮起披風，頸間共鳴石多了一道新的風紋。",
-      "ja": "出発の崖に戻り、アーイーは先頭を飛んで長い光の息で竜の群れの航路を敷き、チェは崖の上でマントを振り、アーイーの首の共鳴石には新しい風の紋様がひとつ増えます。",
-      "ko": "출발 절벽으로 돌아와 아이는 선두에서 날며 긴 빛의 숨결로 용 무리의 항로를 깔고 처는 절벽 위에서 망토를 흔들며 아이 목의 공명석에는 새 바람 무늬가 하나 늘어나요."
-     }
-    }
-   ]
-  },
-  {
    "id": "toykingdom",
    "title": {
     "en": "The Forgotten Toy Kingdom",
@@ -1716,182 +1540,6 @@
       "zh-Hant": "恢復光亮的王國廣場上，小錫照舊給玩具士兵上發條，光隙常亮，新玩具加入歡聚的圓圈。",
       "ja": "明るさを取り戻した王国の広場で、シャオシーはいつものようにおもちゃの兵隊にねじを巻き、光の隙間は開いたまま、新しいおもちゃたちが輪に加わります。",
       "ko": "밝아진 왕국 광장에서 샤오시는 평소대로 장난감 병정들에게 태엽을 감고 빛 틈은 열린 채로 새 장난감들이 둥근 모임에 함께해요."
-     }
-    }
-   ]
-  },
-  {
-   "id": "cloudwhale",
-   "title": {
-    "en": "The Whale Upon the Clouds",
-    "zh-Hans": "云朵上的鲸鱼",
-    "zh-Hant": "雲朵上的鯨魚",
-    "ja": "雲の上のクジラ",
-    "ko": "구름 위의 고래"
-   },
-   "subtitle": {
-    "en": "A pod of whales lives in the sky, migrating between clouds and never swimming to the sea.",
-    "zh-Hans": "天空中生活着一群鲸鱼，它们从不游向大海，只在云朵之间迁徙。",
-    "zh-Hant": "天空中生活著一群鯨魚，牠們從不游向大海，只在雲朵之間遷徙。",
-    "ja": "空に暮らすクジラの群れは、海へは泳がず、雲と雲の間を渡って暮らしています。",
-    "ko": "하늘에 사는 고래 무리는 바다로 헤엄치지 않고 구름과 구름 사이를 오가며 살아요."
-   },
-   "coverImage": "GameContent/Images/cloudwhale/p01.webp",
-   "pages": [
-    {
-     "id": "cloudwhale-01",
-     "imageName": "GameContent/Images/cloudwhale/p01.webp",
-     "maxColumns": 7,
-     "maxRows": 7,
-     "caption": {
-      "en": "At dawn in the cloud harbor, Alan the little blue whale in a coral ribbon gathers loose wisps into new clouds as the pod assembles to depart, while the lighthouse on the cloud road stays dark.",
-      "zh-Hans": "晨光里的云港上，戴珊瑚缎带的小蓝鲸阿澜把散落云絮收成新云，鲸群集结待发，云路灯塔却暗着。",
-      "zh-Hant": "晨光裡的雲港上，戴珊瑚緞帶的小藍鯨阿瀾把散落雲絮收成新雲，鯨群集結待發，雲路燈塔卻暗著。",
-      "ja": "夜明けの雲の港で、珊瑚色のリボンをつけた小さな青いクジラのアランは散らばった雲の綿を新しい雲にまとめ、群れが出発の準備をする中、雲の道の灯台は暗いままです。",
-      "ko": "새벽 구름 항구에서 산호 리본을 단 작은 파란 고래 아란은 흩어진 구름 솜을 새 구름으로 모으고 무리가 출발을 준비하는 가운데 구름길 등대는 어두운 채예요."
-     }
-    },
-    {
-     "id": "cloudwhale-02",
-     "imageName": "GameContent/Images/cloudwhale/p02.webp",
-     "maxColumns": 7,
-     "maxRows": 7,
-     "caption": {
-      "en": "In a crimson cloudfall canyon, a translucent sea-blue scale hiding a white wave pattern drops from the falls, and Alan catches it neatly on its tail fluke.",
-      "zh-Hans": "绯红云瀑峡谷里，一片泛着海蓝光、藏着白浪纹的透明云鳞从瀑顶坠下，阿澜用尾鳍稳稳接住。",
-      "zh-Hant": "緋紅雲瀑峽谷裡，一片泛著海藍光、藏著白浪紋的透明雲鱗從瀑頂墜下，阿瀾用尾鰭穩穩接住。",
-      "ja": "深紅の雲の滝の峡谷で、白い波模様を隠した透き通る海色のうろこが滝から落ち、アランは尾びれでぴたりと受け止めます。",
-      "ko": "짙은 붉은 구름 폭포 협곡에서 흰 파도 무늬를 품은 투명한 바다빛 비늘이 폭포에서 떨어지고 아란은 꼬리지느러미로 딱 받아요."
-     }
-    },
-    {
-     "id": "cloudwhale-03",
-     "imageName": "GameContent/Images/cloudwhale/p03.webp",
-     "maxColumns": 7,
-     "maxRows": 8,
-     "caption": {
-      "en": "Inside an indigo thunder-crystal cavern, Alan holds the scale up to the lead whale, whose ancient cloud markings match the wave pattern, yet it gently shakes its head.",
-      "zh-Hans": "靛蓝雷晶洞中，阿澜把云鳞举给领队鲸看，领队背上的古老云纹正与浪纹相合，它却轻轻摇头。",
-      "zh-Hant": "靛藍雷晶洞中，阿瀾把雲鱗舉給領隊鯨看，領隊背上的古老雲紋正與浪紋相合，牠卻輕輕搖頭。",
-      "ja": "藍色の雷水晶の洞窟でアランがリーダーのクジラにうろこを見せると、その背の古い雲模様が波模様と合うのに、リーダーはそっと首を振ります。",
-      "ko": "남색 번개 수정 동굴에서 아란이 우두머리 고래에게 비늘을 보여 주자 그 등에 있는 오래된 구름 무늬가 파도 무늬와 맞는데도 우두머리는 살며시 고개를 저어요."
-     }
-    },
-    {
-     "id": "cloudwhale-04",
-     "imageName": "GameContent/Images/cloudwhale/p04.webp",
-     "maxColumns": 7,
-     "maxRows": 8,
-     "caption": {
-      "en": "By a moon-white mirror-cloud lake, Alan ties its little glass bell to the scale and leaves the pod alone along the shore.",
-      "zh-Hans": "月白镜云湖边，阿澜把小玻璃铃系在云鳞上，独自离队沿湖缘游走。",
-      "zh-Hant": "月白鏡雲湖邊，阿瀾把小玻璃鈴繫在雲鱗上，獨自離隊沿湖緣游走。",
-      "ja": "月白の鏡雲の湖のそばで、アランは小さなガラスの鈴をうろこに結び、ひとり群れを離れて湖の縁を泳いでいきます。",
-      "ko": "달빛처럼 하얀 거울 구름 호숫가에서 아란은 작은 유리 방울을 비늘에 매고 혼자 무리를 떠나 호수 가장자리를 헤엄쳐 가요."
-     }
-    },
-    {
-     "id": "cloudwhale-05",
-     "imageName": "GameContent/Images/cloudwhale/p05.webp",
-     "maxColumns": 7,
-     "maxRows": 9,
-     "caption": {
-      "en": "Through an emerald rainbow cloud gorge, it breasts the currents past spiral air columns and colored cloud steps toward the far side of the sky.",
-      "zh-Hans": "翡翠彩虹云峡里，它顶着气流穿过螺旋气柱与彩色云阶，游向天空的另一端。",
-      "zh-Hant": "翡翠彩虹雲峽裡，牠頂著氣流穿過螺旋氣柱與彩色雲階，游向天空的另一端。",
-      "ja": "翡翠色の虹の雲峡を通り、アランは気流に逆らってらせん状の空気の柱と色とりどりの雲の階段を抜け、空の向こう側へ進みます。",
-      "ko": "비취빛 무지개 구름 협곡을 지나 아란은 기류를 거슬러 나선형 공기 기둥과 알록달록한 구름 계단을 지나 하늘 저편으로 가요."
-     }
-    },
-    {
-     "id": "cloudwhale-06",
-     "imageName": "GameContent/Images/cloudwhale/p06.webp",
-     "maxColumns": 7,
-     "maxRows": 9,
-     "caption": {
-      "en": "In a honey-orange cloud-floss forest, it parts a fibrous vine net to free a pale-blue baby whale, which brings more scales and follows.",
-      "zh-Hans": "蜜橘云絮森林里，它拨开纤维藤网救出浅蓝小鲸，小鲸衔来更多云鳞跟上。",
-      "zh-Hant": "蜜橘雲絮森林裡，牠撥開纖維藤網救出淺藍小鯨，小鯨銜來更多雲鱗跟上。",
-      "ja": "蜂蜜色の雲綿の森で、アランは繊維のつる網を分けて薄青い赤ちゃんクジラを助けると、赤ちゃんはもっとうろこをくわえてついてきます。",
-      "ko": "꿀빛 구름 솜 숲에서 아란이 섬유 덩굴 그물을 헤쳐 연한 파란 아기 고래를 구하자 아기는 비늘을 더 물고 따라와요."
-     }
-    },
-    {
-     "id": "cloudwhale-07",
-     "imageName": "GameContent/Images/cloudwhale/p07.webp",
-     "maxColumns": 8,
-     "maxRows": 10,
-     "caption": {
-      "en": "On an amber windmill plateau, a counter-rotating gale scatters the scales and sweeps the baby away; Alan turns broadside to shield it from the storm.",
-      "zh-Hans": "琥珀风车高原上，逆旋风卷散云鳞、卷走小鲸，阿澜横过身体挡在风暴前。",
-      "zh-Hant": "琥珀風車高原上，逆旋風捲散雲鱗、捲走小鯨，阿瀾橫過身體擋在風暴前。",
-      "ja": "琥珀色の風車高原で逆向きの旋風がうろこを散らし赤ちゃんをさらうと、アランは体を横にして嵐からかばいます。",
-      "ko": "호박빛 풍차 고원에서 반대 방향 회오리바람이 비늘을 흩뜨리고 아기를 휩쓸자 아란은 몸을 가로로 돌려 폭풍을 막아 줘요."
-     }
-    },
-    {
-     "id": "cloudwhale-08",
-     "imageName": "GameContent/Images/cloudwhale/p08.webp",
-     "maxColumns": 8,
-     "maxRows": 10,
-     "caption": {
-      "en": "Beneath a stardust ring of clouds, the scales align along the orbit into a glowing pattern pointing to a faint azure sea below the central cloud opening.",
-      "zh-Hans": "星砂环形云环下，云鳞沿轨道拼成发光纹路，指向中央云洞下隐约的蔚蓝海面。",
-      "zh-Hant": "星砂環形雲環下，雲鱗沿軌道拼成發光紋路，指向中央雲洞下隱約的蔚藍海面。",
-      "ja": "星砂の輪形の雲の下で、うろこが軌道に沿って光る模様に並び、中央の雲の穴の下にかすかに見える青い海を指します。",
-      "ko": "별모래 둥근 구름 아래에서 비늘이 궤도를 따라 빛나는 무늬로 늘어서고 가운데 구름 구멍 아래 희미하게 보이는 푸른 바다를 가리켜요."
-     }
-    },
-    {
-     "id": "cloudwhale-09",
-     "imageName": "GameContent/Images/cloudwhale/p09.webp",
-     "maxColumns": 8,
-     "maxRows": 11,
-     "caption": {
-      "en": "On floating stairs at a coral dusk, Alan looks back at the distant pod, lifts the baby onto its back, gathers the scales and the glass bell, and turns home.",
-      "zh-Hans": "珊瑚黄昏的浮空阶梯上，阿澜回望远处鲸群，驮起小鲸、收拢云鳞与玻璃铃转身回游。",
-      "zh-Hant": "珊瑚黃昏的浮空階梯上，阿瀾回望遠處鯨群，馱起小鯨、收攏雲鱗與玻璃鈴轉身回游。",
-      "ja": "珊瑚色の夕暮れの浮かぶ階段で、アランは遠くの群れを振り返り、赤ちゃんを背に乗せ、うろことガラスの鈴を集めて家へ向きを変えます。",
-      "ko": "산호빛 황혼의 떠 있는 계단에서 아란은 멀리 있는 무리를 돌아보고 아기를 등에 태우며 비늘과 유리 방울을 모아 집 쪽으로 돌아서요."
-     }
-    },
-    {
-     "id": "cloudwhale-10",
-     "imageName": "GameContent/Images/cloudwhale/p10.webp",
-     "maxColumns": 8,
-     "maxRows": 11,
-     "caption": {
-      "en": "In an iridescent vapor workshop, it blows a jet that turns the scales into a glowing cloud bridge, and the whole pod extends the cloud road to the opening.",
-      "zh-Hans": "虹光水汽工场里，它喷水汽把云鳞吹成发光云桥，鲸群合力把云路延伸到云洞边。",
-      "zh-Hant": "虹光水汽工場裡，牠噴水汽把雲鱗吹成發光雲橋，鯨群合力把雲路延伸到雲洞邊。",
-      "ja": "虹色の水蒸気工房で、アランが吹いた水蒸気がうろこを光る雲の橋に変え、群れみんなで雲の道を穴の縁まで伸ばします。",
-      "ko": "무지갯빛 수증기 작업장에서 아란이 뿜은 수증기가 비늘을 빛나는 구름 다리로 바꾸고 무리 모두가 구름길을 구멍 가장자리까지 늘려요."
-     }
-    },
-    {
-     "id": "cloudwhale-11",
-     "imageName": "GameContent/Images/cloudwhale/p11.webp",
-     "maxColumns": 8,
-     "maxRows": 12,
-     "caption": {
-      "en": "Below the opening, the pod sees the azure sea and leaping foam for the first time; the scales become golden rain and the light travels the cloud road to relight the lighthouse.",
-      "zh-Hans": "云洞之下，鲸群第一次看清蔚蓝海面与跃起的浪花，云鳞化作金雨，光顺云路点亮灯塔。",
-      "zh-Hant": "雲洞之下，鯨群第一次看清蔚藍海面與躍起的浪花，雲鱗化作金雨，光順雲路點亮燈塔。",
-      "ja": "穴の下で群れは初めて青い海と跳ねる波しぶきをはっきり見て、うろこは金色の雨になり、光が雲の道を伝って灯台を再び灯します。",
-      "ko": "구멍 아래에서 무리는 처음으로 푸른 바다와 튀어 오르는 물보라를 또렷이 보고 비늘은 황금 비가 되며 빛이 구름길을 따라 등대를 다시 밝혀요."
-     }
-    },
-    {
-     "id": "cloudwhale-12",
-     "imageName": "GameContent/Images/cloudwhale/p12.webp",
-     "maxColumns": 9,
-     "maxRows": 12,
-     "caption": {
-      "en": "The cloud harbor sets out again at dawn; Alan gathers wisps as before, and beneath the lit lighthouse its glass bell holds a tiny piece of sea blue.",
-      "zh-Hans": "晨光里的云港重新启程，阿澜照旧收云絮，点亮的灯塔下，玻璃铃里多了一小片海蓝。",
-      "zh-Hant": "晨光裡的雲港重新啟程，阿瀾照舊收雲絮，點亮的燈塔下，玻璃鈴裡多了一小片海藍。",
-      "ja": "雲の港は夜明けに再び出発し、アランはいつものように雲綿を集め、灯った灯台の下でガラスの鈴には小さな海の青が宿ります。",
-      "ko": "구름 항구는 새벽에 다시 출발하고 아란은 평소대로 구름 솜을 모으며 켜진 등대 아래 유리 방울에는 작은 바다의 파랑이 담겨 있어요."
      }
     }
    ]
@@ -2913,182 +2561,6 @@
    ]
   },
   {
-   "id": "tidegarden",
-   "title": {
-    "en": "Night Visitor of the Tide Garden",
-    "zh-Hans": "潮汐花园的夜访客",
-    "zh-Hant": "潮汐花園的夜訪客",
-    "ja": "潮の庭の夜の訪問者",
-    "ko": "조수 정원의 밤 손님"
-   },
-   "subtitle": {
-    "en": "Who fixes the seaside garden while everyone sleeps? An otter detective finds out.",
-    "zh-Hans": "是谁趁大家睡着时修好了海边花园？水獭侦探要查个明白。",
-    "zh-Hant": "是誰趁大家睡著時修好了海邊花園？水獺偵探要查個明白。",
-    "ja": "みんなが眠っている間に海辺の庭を直しているのは誰でしょう？カワウソ探偵が突き止めます。",
-    "ko": "모두가 잠든 사이 바닷가 정원을 고치는 건 누구일까요? 수달 탐정이 알아냅니다."
-   },
-   "coverImage": "GameContent/Images/tidegarden/p01.webp",
-   "pages": [
-    {
-     "id": "tidegarden-01",
-     "imageName": "GameContent/Images/tidegarden/p01.webp",
-     "maxColumns": 7,
-     "maxRows": 7,
-     "caption": {
-      "en": "Overnight, the toppled fence in the cliffside garden stands upright again, leaving only a trail of wet little footprints in the sand.",
-      "zh-Hans": "海崖花园被吹倒的篱笆一夜之间被扶正，沙地上只留一串湿漉漉的小脚印。",
-      "zh-Hant": "海崖花園被吹倒的籬笆一夜之間被扶正，沙地上只留一串溼漉漉的小腳印。",
-      "ja": "一晩のうちに崖の庭の倒れた柵が再び立ち上がり、砂には濡れた小さな足跡だけが残っています。",
-      "ko": "하룻밤 사이 해안 절벽 정원의 쓰러진 울타리가 다시 세워지고, 모래에는 젖은 작은 발자국만 남아 있습니다."
-     }
-    },
-    {
-     "id": "tidegarden-02",
-     "imageName": "GameContent/Images/tidegarden/p02.webp",
-     "maxColumns": 7,
-     "maxRows": 7,
-     "caption": {
-      "en": "Ripple the otter detective raises her seashell magnifier and follows the prints along a boardwalk hung with colorful glass floats.",
-      "zh-Hans": "小水獭侦探阿涟举起贝壳放大镜，跟着脚印穿过挂满彩色玻璃浮标的木栈道。",
-      "zh-Hant": "小水獺偵探阿漣舉起貝殼放大鏡，跟著腳印穿過掛滿彩色玻璃浮標的木棧道。",
-      "ja": "カワウソ探偵のリップルは貝殻の虫めがねを掲げ、色とりどりのガラスの浮き玉が下がる木道に沿って足跡を追います。",
-      "ko": "수달 탐정 리플은 조개껍데기 돋보기를 들고, 알록달록한 유리 부표가 걸린 나무 산책로를 따라 발자국을 쫓습니다."
-     }
-    },
-    {
-     "id": "tidegarden-03",
-     "imageName": "GameContent/Images/tidegarden/p03.webp",
-     "maxColumns": 7,
-     "maxRows": 8,
-     "caption": {
-      "en": "The broken pinwheel in the flower bed has been fixed too, and beside it lies a blue shell no one has seen before.",
-      "zh-Hans": "花圃里断掉的小风车也被修好了，旁边多出一枚从没见过的蓝贝壳。",
-      "zh-Hant": "花圃裡斷掉的小風車也被修好了，旁邊多出一枚從沒見過的藍貝殼。",
-      "ja": "花壇の壊れた風車も直っていて、そのそばには見たことのない青い貝殻が置かれています。",
-      "ko": "화단의 부러진 바람개비도 고쳐져 있고, 그 곁에는 본 적 없는 파란 조개껍데기가 놓여 있습니다."
-     }
-    },
-    {
-     "id": "tidegarden-04",
-     "imageName": "GameContent/Images/tidegarden/p04.webp",
-     "maxColumns": 7,
-     "maxRows": 8,
-     "caption": {
-      "en": "Under the drying fishing nets, Ripple finds glowing seaweed and half of a round mark.",
-      "zh-Hans": "晾晒的渔网下，阿涟发现会发亮的海藻和半枚圆圆的印痕。",
-      "zh-Hant": "晾曬的漁網下，阿漣發現會發亮的海藻和半枚圓圓的印痕。",
-      "ja": "干してある漁網の下で、リップルは光る海藻と半分だけの丸い跡を見つけます。",
-      "ko": "말리고 있는 어망 아래에서 리플은 빛나는 해초와 반쪽만 남은 둥근 자국을 발견합니다."
-     }
-    },
-    {
-     "id": "tidegarden-05",
-     "imageName": "GameContent/Images/tidegarden/p05.webp",
-     "maxColumns": 7,
-     "maxRows": 9,
-     "caption": {
-      "en": "The neighbors gossip about the \"night visitor\" in the square while Ripple measures the footprints in the sand.",
-      "zh-Hans": "邻居们在广场议论「夜访者」，阿涟在沙地上比对着那串脚印的大小。",
-      "zh-Hant": "鄰居們在廣場議論「夜訪者」，阿漣在沙地上比對著那串腳印的大小。",
-      "ja": "広場で近所の動物たちが「夜の訪問者」のうわさをしている間、リップルは砂の足跡の大きさを測ります。",
-      "ko": "광장에서 이웃들이 '밤 손님'에 대해 수군거리는 동안, 리플은 모래 위 발자국의 크기를 잽니다."
-     }
-    },
-    {
-     "id": "tidegarden-06",
-     "imageName": "GameContent/Images/tidegarden/p06.webp",
-     "maxColumns": 7,
-     "maxRows": 9,
-     "caption": {
-      "en": "At dusk, Ripple hides in the colorful greenhouse. A blurry little shadow darts past the window.",
-      "zh-Hans": "黄昏，阿涟躲在彩色花房里守候，窗外一个模糊的小影子匆匆掠过。",
-      "zh-Hant": "黃昏，阿漣躲在彩色花房裡守候，窗外一個模糊的小影子匆匆掠過。",
-      "ja": "夕暮れ、リップルは色とりどりの温室に隠れ、窓の外をぼんやりした小さな影がさっと通り過ぎます。",
-      "ko": "황혼 무렵 리플은 알록달록한 온실에 숨고, 창밖으로 흐릿한 작은 그림자가 재빨리 지나갑니다."
-     }
-    },
-    {
-     "id": "tidegarden-07",
-     "imageName": "GameContent/Images/tidegarden/p07.webp",
-     "maxColumns": 8,
-     "maxRows": 10,
-     "caption": {
-      "en": "At the tide pool, the prints vanish behind barnacle-covered rocks, leaving only a wet trail into a crack.",
-      "zh-Hans": "追到潮池边，脚印在覆满藤壶的礁石后消失，只剩一道水痕通向石缝。",
-      "zh-Hant": "追到潮池邊，腳印在覆滿藤壺的礁石後消失，只剩一道水痕通向石縫。",
-      "ja": "潮だまりでは、足跡がフジツボに覆われた岩の後ろで消え、岩の割れ目へ続く濡れた跡だけが残ります。",
-      "ko": "조수 웅덩이에서는 발자국이 따개비로 덮인 바위 뒤에서 사라지고, 바위 틈으로 이어지는 젖은 자국만 남습니다."
-     }
-    },
-    {
-     "id": "tidegarden-08",
-     "imageName": "GameContent/Images/tidegarden/p08.webp",
-     "maxColumns": 8,
-     "maxRows": 10,
-     "caption": {
-      "en": "Through a curtain of seaweed, a shy little octopus stands on tiptoe, mending the crab's wooden house.",
-      "zh-Hans": "钻过海藻帘，岩洞里一只害羞的小章鱼正踮脚修补小螃蟹的木屋。",
-      "zh-Hant": "鑽過海藻簾，巖洞裡一隻害羞的小章魚正踮腳修補小螃蟹的木屋。",
-      "ja": "海藻のカーテンの向こうで、恥ずかしがり屋の小さなタコがつま先立ちでカニの木の家を直しています。",
-      "ko": "해초 커튼 너머에서 수줍은 작은 문어가 발끝으로 서서 게의 나무집을 고치고 있습니다."
-     }
-    },
-    {
-     "id": "tidegarden-09",
-     "imageName": "GameContent/Images/tidegarden/p09.webp",
-     "maxColumns": 8,
-     "maxRows": 11,
-     "caption": {
-      "en": "The truth comes out: the octopus is shy by day and quietly fixes things at night, hoping to make friends.",
-      "zh-Hans": "真相揭开：小章鱼白天怕生，只在夜里悄悄帮大家修东西，是想交个朋友。",
-      "zh-Hant": "真相揭開：小章魚白天怕生，只在夜裡悄悄幫大家修東西，是想交個朋友。",
-      "ja": "友だちになりたくて夜にこっそり物を直していた、恥ずかしがり屋のタコがその訪問者でした。",
-      "ko": "친구가 되고 싶어 밤마다 몰래 물건들을 고쳐 온 수줍은 문어가 바로 그 손님이었습니다."
-     }
-    },
-    {
-     "id": "tidegarden-10",
-     "imageName": "GameContent/Images/tidegarden/p10.webp",
-     "maxColumns": 8,
-     "maxRows": 11,
-     "caption": {
-      "en": "Ripple lifts her little lamp and, for the first time, lights up the octopus's bashful smile and a floor full of tools.",
-      "zh-Hans": "阿涟举起小灯，第一次照亮小章鱼不好意思的笑脸和满地的修理工具。",
-      "zh-Hant": "阿漣舉起小燈，第一次照亮小章魚不好意思的笑臉和滿地的修理工具。",
-      "ja": "リップルが小さなランプを掲げると、タコのはにかんだ笑顔と床いっぱいの道具が初めて照らされます。",
-      "ko": "리플이 작은 램프를 들자, 문어의 수줍은 미소와 바닥 가득한 도구들이 처음 환히 드러납니다."
-     }
-    },
-    {
-     "id": "tidegarden-11",
-     "imageName": "GameContent/Images/tidegarden/p11.webp",
-     "maxColumns": 8,
-     "maxRows": 12,
-     "caption": {
-      "en": "The next morning, everyone saves their chores for daytime and sets out tea and snacks to wait for it.",
-      "zh-Hans": "第二天清晨，大家把活儿留到白天，摆好茶点一起等它来。",
-      "zh-Hant": "第二天清晨，大家把活兒留到白天，擺好茶點一起等它來。",
-      "ja": "翌朝、みんなは仕事を昼間に回し、お茶とおやつを用意してタコを待ちます。",
-      "ko": "다음 날 아침, 모두는 일을 낮으로 미루고 차와 간식을 차려 문어를 기다립니다."
-     }
-    },
-    {
-     "id": "tidegarden-12",
-     "imageName": "GameContent/Images/tidegarden/p12.webp",
-     "maxColumns": 9,
-     "maxRows": 12,
-     "caption": {
-      "en": "In the sunny seaside garden, the little octopus finally sits with everyone as the colorful floats sway in the breeze.",
-      "zh-Hans": "阳光下的海边花园，小章鱼终于和大家坐在一起，彩色浮标在风里轻轻摇晃。",
-      "zh-Hant": "陽光下的海邊花園，小章魚終於和大家坐在一起，彩色浮標在風裡輕輕搖晃。",
-      "ja": "日差しの海辺の庭で、小さなタコはついにみんなと一緒に座り、色とりどりの浮き玉が風に揺れます。",
-      "ko": "햇살 가득한 바닷가 정원에서 작은 문어는 마침내 모두와 함께 앉고, 알록달록한 부표들이 바람에 흔들립니다."
-     }
-    }
-   ]
-  },
-  {
    "id": "amberwood",
    "title": {
     "en": "The Lost Shadows of Amberwood",
@@ -3265,182 +2737,6 @@
    ]
   },
   {
-   "id": "moonclock",
-   "title": {
-    "en": "The Moonlight Star Lantern Mystery",
-    "zh-Hans": "月光星灯塔谜案",
-    "zh-Hant": "月光星燈塔謎案",
-    "ja": "月明かりの星ランタン事件",
-    "ko": "달빛 별 랜턴 사건"
-   },
-   "subtitle": {
-    "en": "The lighthouse lantern has gone dark, and a fox detective follows a trail of stardust.",
-    "zh-Hans": "星灯塔突然熄灭，小狐狸侦探循着星尘寻找真相。",
-    "zh-Hant": "星燈塔突然熄滅，小狐狸偵探循著星塵尋找真相。",
-    "ja": "灯台の明かりが消えてしまい、キツネ探偵が星くずの跡を追います。",
-    "ko": "등대의 불이 꺼지고, 여우 탐정이 별가루 자취를 쫓습니다."
-   },
-   "coverImage": "GameContent/Images/moonclock/p01.webp",
-   "pages": [
-    {
-     "id": "moonclock-01",
-     "imageName": "GameContent/Images/moonclock/p01.webp",
-     "maxColumns": 7,
-     "maxRows": 7,
-     "caption": {
-      "en": "The Star Lantern Tower in Moonlight Town suddenly goes dark. At its foot, Scout the fox detective finds twinkling stardust.",
-      "zh-Hans": "月光镇的星灯塔忽然熄灭，小狐狸侦探阿寻在塔下发现了闪烁的星尘。",
-      "zh-Hant": "月光鎮的星燈塔忽然熄滅，小狐狸偵探阿尋在塔下發現了閃爍的星塵。",
-      "ja": "月明かりの町の星ランタンの塔が突然暗くなり、そのふもとでキツネ探偵のスカウトがきらめく星くずを見つけます。",
-      "ko": "달빛 마을의 별 랜턴 탑이 갑자기 어두워지고, 그 아래에서 여우 탐정 스카우트가 반짝이는 별가루를 발견합니다."
-     }
-    },
-    {
-     "id": "moonclock-02",
-     "imageName": "GameContent/Images/moonclock/p02.webp",
-     "maxColumns": 7,
-     "maxRows": 7,
-     "caption": {
-      "en": "Scout follows the stardust inside the tower, where a sliver of blue crystal hides among the colorful gears.",
-      "zh-Hans": "阿寻跟着星尘走进塔内，彩色齿轮间藏着一片蓝色水晶碎屑。",
-      "zh-Hant": "阿尋跟著星塵走進塔內，彩色齒輪間藏著一片藍色水晶碎屑。",
-      "ja": "スカウトは星くずを追って塔の中へ入り、色とりどりの歯車の間に青い水晶のかけらを見つけます。",
-      "ko": "스카우트는 별가루를 따라 탑 안으로 들어가, 알록달록한 톱니바퀴 사이에서 파란 수정 조각을 발견합니다."
-     }
-    },
-    {
-     "id": "moonclock-03",
-     "imageName": "GameContent/Images/moonclock/p03.webp",
-     "maxColumns": 7,
-     "maxRows": 8,
-     "caption": {
-      "en": "The stardust drifts through the alleys of the hanging gardens and vanishes at a half-open round door.",
-      "zh-Hans": "星尘穿过悬空花园的小巷，在一扇半开的圆门前消失了。",
-      "zh-Hant": "星塵穿過懸空花園的小巷，在一扇半開的圓門前消失了。",
-      "ja": "星くずは空中庭園の路地を漂い、半分開いた丸い扉の前で消えてしまいます。",
-      "ko": "별가루는 공중 정원 골목을 떠다니다 반쯤 열린 둥근 문 앞에서 사라집니다."
-     }
-    },
-    {
-     "id": "moonclock-04",
-     "imageName": "GameContent/Images/moonclock/p04.webp",
-     "maxColumns": 7,
-     "maxRows": 8,
-     "caption": {
-      "en": "On the canal's stone bridge lies a tiny footprint, and someone seems to be hurrying away in the distance.",
-      "zh-Hans": "运河石桥上留着一枚小小的脚印，远处似乎有谁正匆匆离开。",
-      "zh-Hant": "運河石橋上留著一枚小小的腳印，遠處似乎有誰正匆匆離開。",
-      "ja": "運河の石橋には小さな足跡が残り、遠くでは誰かが急いで離れていくようです。",
-      "ko": "운하 돌다리에는 작은 발자국이 남아 있고, 멀리에서는 누군가 서둘러 떠나가는 듯합니다."
-     }
-    },
-    {
-     "id": "moonclock-05",
-     "imageName": "GameContent/Images/moonclock/p05.webp",
-     "maxColumns": 7,
-     "maxRows": 9,
-     "caption": {
-      "en": "A giant gear door swings open, and Scout chases into a secret passage full of pipes and crystal lamps.",
-      "zh-Hans": "一扇巨大的齿轮门转开，阿寻追进布满管道和晶灯的秘密通道。",
-      "zh-Hant": "一扇巨大的齒輪門轉開，阿尋追進佈滿管道和晶燈的秘密通道。",
-      "ja": "大きな歯車の扉が開き、スカウトはパイプと水晶ランプでいっぱいの秘密の通路へ追いかけます。",
-      "ko": "커다란 톱니바퀴 문이 열리고, 스카우트는 파이프와 수정 램프로 가득한 비밀 통로로 쫓아 들어갑니다."
-     }
-    },
-    {
-     "id": "moonclock-06",
-     "imageName": "GameContent/Images/moonclock/p06.webp",
-     "maxColumns": 7,
-     "maxRows": 9,
-     "caption": {
-      "en": "In the underground observatory, the star-shaped lamp stand is empty, and firefly-like sparks point deeper still.",
-      "zh-Hans": "地下观测室里，星形灯座空空如也，萤火虫般的光点指向更深处。",
-      "zh-Hant": "地下觀測室裡，星形燈座空空如也，螢火蟲般的光點指向更深處。",
-      "ja": "地下の観測室では星形のランプ台が空っぽで、ホタルのような光がさらに奥を指しています。",
-      "ko": "지하 관측실에서는 별 모양 램프 받침이 비어 있고, 반딧불이 같은 빛이 더 깊은 곳을 가리킵니다."
-     }
-    },
-    {
-     "id": "moonclock-07",
-     "imageName": "GameContent/Images/moonclock/p07.webp",
-     "maxColumns": 8,
-     "maxRows": 10,
-     "caption": {
-      "en": "Scout crawls through a tunnel of colorful pipes, and gentle starlight glows behind a round hatch at the end.",
-      "zh-Hans": "阿寻钻过彩色管道隧道，尽头的圆舱门后透出温柔星光。",
-      "zh-Hant": "阿尋鑽過彩色管道隧道，盡頭的圓艙門後透出溫柔星光。",
-      "ja": "スカウトは色とりどりのパイプのトンネルをくぐり、奥の丸いハッチの向こうに優しい星明かりが光ります。",
-      "ko": "스카우트는 알록달록한 파이프 터널을 기어 지나고, 끝의 둥근 해치 너머에서 부드러운 별빛이 빛납니다."
-     }
-    },
-    {
-     "id": "moonclock-08",
-     "imageName": "GameContent/Images/moonclock/p08.webp",
-     "maxColumns": 8,
-     "maxRows": 10,
-     "caption": {
-      "en": "In the rooftop greenhouse, the missing star lantern rests in a nest of vines, guarded by a nervous little dormouse mechanic.",
-      "zh-Hans": "屋顶温室里，失踪的星灯躺在藤蔓鸟巢中，小睡鼠修理师紧张地守在旁边。",
-      "zh-Hant": "屋頂溫室裡，失蹤的星燈躺在藤蔓鳥巢中，小睡鼠修理師緊張地守在旁邊。",
-      "ja": "屋上の温室では、行方不明の星ランタンがつるの巣に置かれ、小さなヤマネの修理屋が緊張して見守っています。",
-      "ko": "옥상 온실에서는 사라진 별 랜턴이 덩굴 둥지에 놓여 있고, 작은 겨울잠쥐 수리공이 긴장한 채 지키고 있습니다."
-     }
-    },
-    {
-     "id": "moonclock-09",
-     "imageName": "GameContent/Images/moonclock/p09.webp",
-     "maxColumns": 8,
-     "maxRows": 11,
-     "caption": {
-      "en": "The truth comes out: the lantern wasn't stolen. It was borrowed to keep a family of lost baby fireflies warm.",
-      "zh-Hans": "真相揭开：星灯不是被偷走，它被借来为一窝迷路的小萤火虫取暖。",
-      "zh-Hant": "真相揭開：星燈不是被偷走，它被借來為一窩迷路的小螢火蟲取暖。",
-      "ja": "星ランタンは盗まれたのではなく、迷子の赤ちゃんホタルたちを暖めるために借りられていたのです。",
-      "ko": "별 랜턴은 도둑맞은 것이 아니라, 길 잃은 아기 반딧불이들을 따뜻하게 해 주려고 빌려 간 것이었습니다."
-     }
-    },
-    {
-     "id": "moonclock-10",
-     "imageName": "GameContent/Images/moonclock/p10.webp",
-     "maxColumns": 8,
-     "maxRows": 11,
-     "caption": {
-      "en": "Scout and the dormouse fix the lantern together until it shines bright and warm again.",
-      "zh-Hans": "阿寻和小睡鼠一起修好星灯，让它重新发出明亮温暖的光。",
-      "zh-Hant": "阿尋和小睡鼠一起修好星燈，讓它重新發出明亮溫暖的光。",
-      "ja": "スカウトとヤマネは一緒に星ランタンを直し、再び明るく暖かく輝かせます。",
-      "ko": "스카우트와 겨울잠쥐는 함께 별 랜턴을 고쳐 다시 밝고 따뜻하게 빛나게 합니다."
-     }
-    },
-    {
-     "id": "moonclock-11",
-     "imageName": "GameContent/Images/moonclock/p11.webp",
-     "maxColumns": 8,
-     "maxRows": 12,
-     "caption": {
-      "en": "They carry the lantern up the spiral stairs, the fireflies following behind in a glowing line.",
-      "zh-Hans": "他们带着修好的星灯登上螺旋塔梯，萤火虫们在身后排成发光的队伍。",
-      "zh-Hant": "他們帶著修好的星燈登上螺旋塔梯，螢火蟲們在身後排成發光的隊伍。",
-      "ja": "二人は星ランタンをらせん階段の上へ運び、ホタルたちが光の列になって後ろをついてきます。",
-      "ko": "두 사람은 별 랜턴을 나선 계단 위로 나르고, 반딧불이들이 빛나는 줄을 이루어 뒤를 따릅니다."
-     }
-    },
-    {
-     "id": "moonclock-12",
-     "imageName": "GameContent/Images/moonclock/p12.webp",
-     "maxColumns": 9,
-     "maxRows": 12,
-     "caption": {
-      "en": "The star lantern lights up Moonlight Town once more. The lost fireflies find their way, and Scout finds the answer.",
-      "zh-Hans": "星灯再度照亮月光镇，迷路的小萤火虫找到方向，阿寻也找到了谜题的答案。",
-      "zh-Hant": "星燈再度照亮月光鎮，迷路的小螢火蟲找到方向，阿尋也找到了謎題的答案。",
-      "ja": "星ランタンが再び月明かりの町を照らし、迷子のホタルたちは道を見つけ、スカウトも答えを見つけます。",
-      "ko": "별 랜턴이 다시 달빛 마을을 비추고, 길 잃은 반딧불이들은 길을 찾으며, 스카우트도 답을 찾습니다."
-     }
-    }
-   ]
-  },
-  {
    "id": "paintbrush",
    "title": {
     "en": "The Missing Paintbrushes",
@@ -3612,182 +2908,6 @@
       "zh-Hant": "金色清晨，阿繪放下放大鏡，和朋友們一起畫真正的森林日出——原來最好的線索，是關心。",
       "ja": "金色の朝、ダブズは虫めがねを置いて友だちと本物の森の日の出を描き、一番の手がかりは思いやりだったことに気づきます。",
       "ko": "황금빛 아침, 댑스는 돋보기를 내려놓고 친구들과 진짜 숲의 일출을 그리며, 가장 좋은 단서는 배려였다는 것을 깨닫습니다."
-     }
-    }
-   ]
-  },
-  {
-   "id": "scarecrow",
-   "title": {
-    "en": "The Scarecrow's Secret Night Walks",
-    "zh-Hans": "稻草人的神秘夜行",
-    "zh-Hant": "稻草人的神秘夜行",
-    "ja": "かかしのふしぎな夜のおさんぽ",
-    "ko": "허수아비의 신비한 밤 산책"
-   },
-   "subtitle": {
-    "en": "The scarecrow keeps moving and its hat keeps vanishing. Is the wheat field haunted?",
-    "zh-Hans": "稻草人会自己转身、草帽会消失——麦田真的闹鬼了吗？",
-    "zh-Hant": "稻草人會自己轉身、草帽會消失——麥田真的鬧鬼了嗎？",
-    "ja": "かかしは向きを変え、麦わら帽子は消えてしまう。麦畑には本当におばけがいるの？",
-    "ko": "허수아비는 자꾸 돌아서고 밀짚모자는 사라져요. 밀밭에 정말 귀신이 있는 걸까요?"
-   },
-   "coverImage": "GameContent/Images/scarecrow/p01.webp",
-   "pages": [
-    {
-     "id": "scarecrow-01",
-     "imageName": "GameContent/Images/scarecrow/p01.webp",
-     "maxColumns": 7,
-     "maxRows": 7,
-     "caption": {
-      "en": "In a little town by the wheat fields lives Peek, a fox detective who loves watching the scarecrow.",
-      "zh-Hans": "麦田边的小镇，小狐狸阿察是个小侦探，它最爱在麦田边观察稻草人。",
-      "zh-Hant": "麥田邊的小鎮，小狐狸阿察是個小偵探，它最愛在麥田邊觀察稻草人。",
-      "ja": "麦畑のそばの小さな町に、かかしを眺めるのが大好きなキツネの探偵ピークが住んでいた。",
-      "ko": "밀밭 옆 작은 마을에 허수아비 구경하기를 좋아하는 여우 탐정 픽이 살고 있었어요."
-     }
-    },
-    {
-     "id": "scarecrow-02",
-     "imageName": "GameContent/Images/scarecrow/p02.webp",
-     "maxColumns": 7,
-     "maxRows": 7,
-     "caption": {
-      "en": "One morning, Peek notices the scarecrow has moved. Yesterday it faced east; today it faces south.",
-      "zh-Hans": "一天早晨，阿察发现稻草人的位置变了——昨天它还面朝东方，今天却面朝南方。",
-      "zh-Hant": "一天早晨，阿察發現稻草人的位置變了——昨天它還面朝東方，今天卻面朝南方。",
-      "ja": "ある朝、ピークはかかしの向きが変わっているのに気づいた。昨日は東を向いていたのに、今日は南を向いている。",
-      "ko": "어느 날 아침, 픽은 허수아비의 방향이 바뀐 걸 알아챘어요. 어제는 동쪽을 보고 있었는데 오늘은 남쪽을 보고 있었거든요."
-     }
-    },
-    {
-     "id": "scarecrow-03",
-     "imageName": "GameContent/Images/scarecrow/p03.webp",
-     "maxColumns": 7,
-     "maxRows": 8,
-     "caption": {
-      "en": "The next day, the scarecrow's straw hat is gone, leaving only a bare head.",
-      "zh-Hans": "第二天，稻草人的草帽不见了，只剩光秃秃的脑袋。",
-      "zh-Hant": "第二天，稻草人的草帽不見了，只剩光禿禿的腦袋。",
-      "ja": "次の日、かかしの麦わら帽子が消えて、つるつるの頭だけが残っていた。",
-      "ko": "다음 날, 허수아비의 밀짚모자가 사라지고 맨머리만 덩그러니 남아 있었어요."
-     }
-    },
-    {
-     "id": "scarecrow-04",
-     "imageName": "GameContent/Images/scarecrow/p04.webp",
-     "maxColumns": 7,
-     "maxRows": 8,
-     "caption": {
-      "en": "Peek keeps watch all night and sees the hat floating in the air, with tiny shadows moving about.",
-      "zh-Hans": "夜里，阿察蹲在麦田边守了一夜，看见草帽在空中飘，还有小小的影子在动。",
-      "zh-Hant": "夜裡，阿察蹲在麥田邊守了一夜，看見草帽在空中飄，還有小小的影子在動。",
-      "ja": "ピークは一晩中見張り、帽子が空中をふわふわ漂い、小さな影が動き回るのを見た。",
-      "ko": "픽은 밤새 지켜보다가 모자가 공중에 둥둥 떠다니고 작은 그림자들이 움직이는 것을 보았어요."
-     }
-    },
-    {
-     "id": "scarecrow-05",
-     "imageName": "GameContent/Images/scarecrow/p05.webp",
-     "maxColumns": 7,
-     "maxRows": 9,
-     "caption": {
-      "en": "The townsfolk say the scarecrow is haunted, and no one dares go near the field.",
-      "zh-Hans": "镇上的人都说稻草人闹鬼了，谁也不敢靠近麦田。",
-      "zh-Hant": "鎮上的人都說稻草人鬧鬼了，誰也不敢靠近麥田。",
-      "ja": "町の人たちはかかしにおばけがついたと言い、誰も麦畑に近づこうとしなかった。",
-      "ko": "마을 사람들은 허수아비에 귀신이 붙었다며 아무도 밀밭 근처에 가려 하지 않았어요."
-     }
-    },
-    {
-     "id": "scarecrow-06",
-     "imageName": "GameContent/Images/scarecrow/p06.webp",
-     "maxColumns": 7,
-     "maxRows": 9,
-     "caption": {
-      "en": "Peek doesn't believe it. In daylight, Peek climbs the scarecrow and finds a few small feathers under the brim.",
-      "zh-Hans": "阿察不信，白天它爬上稻草人仔细检查，在帽檐下发现了几根小羽毛。",
-      "zh-Hant": "阿察不信，白天它爬上稻草人仔細檢查，在帽簷下發現了幾根小羽毛。",
-      "ja": "ピークは信じなかった。昼間にかかしによじ登って調べると、帽子のつばの下に小さな羽が何枚かあった。",
-      "ko": "픽은 믿지 않았어요. 낮에 허수아비에 올라가 살펴보니 모자챙 아래에 작은 깃털이 몇 개 있었어요."
-     }
-    },
-    {
-     "id": "scarecrow-07",
-     "imageName": "GameContent/Images/scarecrow/p07.webp",
-     "maxColumns": 8,
-     "maxRows": 10,
-     "caption": {
-      "en": "That night, Peek finally sees it: little sparrows carrying twigs are flying into the scarecrow's hat.",
-      "zh-Hans": "夜里，阿察终于看见：几只小麻雀衔着树枝，正飞进稻草人的帽子里。",
-      "zh-Hant": "夜裡，阿察終於看見：幾隻小麻雀銜著樹枝，正飛進稻草人的帽子裡。",
-      "ja": "その夜、ピークはついに見た。小さなスズメたちが小枝をくわえて、かかしの帽子へ飛び込んでいくところを。",
-      "ko": "그날 밤, 픽은 드디어 보았어요. 작은 참새들이 나뭇가지를 물고 허수아비 모자 속으로 날아드는 모습을요."
-     }
-    },
-    {
-     "id": "scarecrow-08",
-     "imageName": "GameContent/Images/scarecrow/p08.webp",
-     "maxColumns": 8,
-     "maxRows": 10,
-     "caption": {
-      "en": "It isn't a ghost at all. The sparrows are building a nest in the hat, and carrying twigs makes it wobble about.",
-      "zh-Hans": "原来不是闹鬼，是麻雀们在草帽里筑巢安家，搬树枝时把帽子顶得动来动去。",
-      "zh-Hant": "原來不是鬧鬼，是麻雀們在草帽裡築巢安家，搬樹枝時把帽子頂得動來動去。",
-      "ja": "おばけなんかじゃなかった。スズメたちが帽子の中に巣を作っていて、小枝を運ぶたびに帽子が揺れていたのだ。",
-      "ko": "귀신이 아니었어요. 참새들이 모자 속에 둥지를 짓고 있었고, 나뭇가지를 나를 때마다 모자가 흔들렸던 거예요."
-     }
-    },
-    {
-     "id": "scarecrow-09",
-     "imageName": "GameContent/Images/scarecrow/p09.webp",
-     "maxColumns": 8,
-     "maxRows": 11,
-     "caption": {
-      "en": "Peek climbs onto the scarecrow's arm and peeks inside: a warm little nest with a few eggs.",
-      "zh-Hans": "阿察爬上稻草人的手臂往里看——帽子里是暖暖的小窝，还躺着几颗蛋。",
-      "zh-Hant": "阿察爬上稻草人的手臂往裡看——帽子裡是暖暖的小窩，還躺著幾顆蛋。",
-      "ja": "ピークはかかしの腕によじ登って中をのぞいた。暖かい小さな巣に、卵がいくつか並んでいた。",
-      "ko": "픽은 허수아비 팔에 올라가 안을 들여다보았어요. 따뜻한 작은 둥지에 알이 몇 개 놓여 있었어요."
-     }
-    },
-    {
-     "id": "scarecrow-10",
-     "imageName": "GameContent/Images/scarecrow/p10.webp",
-     "maxColumns": 8,
-     "maxRows": 11,
-     "caption": {
-      "en": "Peek leaves them in peace, climbs down quietly, and props up some wheat stalks to block the wind.",
-      "zh-Hans": "阿察没有惊动它们，悄悄退下来，还用麦秆帮它们挡住了风。",
-      "zh-Hant": "阿察沒有驚動它們，悄悄退下來，還用麥稈幫它們擋住了風。",
-      "ja": "ピークはそっと降りて、麦の茎を立てかけて風よけにしてあげた。",
-      "ko": "픽은 방해하지 않고 조용히 내려와, 밀 줄기를 세워 바람막이를 만들어 주었어요."
-     }
-    },
-    {
-     "id": "scarecrow-11",
-     "imageName": "GameContent/Images/scarecrow/p11.webp",
-     "maxColumns": 8,
-     "maxRows": 12,
-     "caption": {
-      "en": "A few days later, the chicks hatch and chirp on the brim, like a hat that can sing.",
-      "zh-Hans": "几天后，小鸟孵出来了，站在帽檐上叽叽喳喳，像戴了一顶会唱歌的帽子。",
-      "zh-Hant": "幾天後，小鳥孵出來了，站在帽簷上嘰嘰喳喳，像戴了一頂會唱歌的帽子。",
-      "ja": "数日後、ひながかえって帽子のつばでちゅんちゅん鳴いた。まるで歌う帽子みたいだった。",
-      "ko": "며칠 뒤 아기 새들이 부화해 모자챙 위에서 짹짹거렸어요. 마치 노래하는 모자 같았지요."
-     }
-    },
-    {
-     "id": "scarecrow-12",
-     "imageName": "GameContent/Images/scarecrow/p12.webp",
-     "maxColumns": 9,
-     "maxRows": 12,
-     "caption": {
-      "en": "From then on, the scarecrow is the field's \"bird apartment.\" The townsfolk say: it was never a ghost, it was a home.",
-      "zh-Hans": "从此稻草人成了麦田的「小鸟公寓」，镇上的人都说：那不是鬼，是家。",
-      "zh-Hant": "從此稻草人成了麥田的「小鳥公寓」，鎮上的人都說：那不是鬼，是家。",
-      "ja": "それからかかしは麦畑の「小鳥のアパート」になった。町の人は言う。あれはおばけじゃなくて、家だったんだね。",
-      "ko": "그 뒤로 허수아비는 밀밭의 '새 아파트'가 되었어요. 마을 사람들은 말해요. 귀신이 아니라 집이었구나, 하고요."
      }
     }
    ]
@@ -6348,182 +5468,6 @@
       "zh-Hant": "從此黃昏成了森林的樹梢約會時間，阿夜和阿晝每天黃昏分享橡果和月光，小動物們在樹下笑著看。",
       "ja": "それ以来、夕暮れは森のてっぺんの待ち合わせ時間になり、二匹は毎晩ドングリと月明かりを分け合い、下では動物たちがにこにこ見守りました。",
       "ko": "그 뒤로 황혼은 숲 꼭대기의 만남 시간이 되었고, 둘은 매일 저녁 도토리와 달빛을 나누었으며 아래에서는 동물들이 미소 지으며 지켜보았어요."
-     }
-    }
-   ]
-  },
-  {
-   "id": "bridge",
-   "title": {
-    "en": "The Wishing Bridge",
-    "zh-Hans": "心愿桥",
-    "zh-Hant": "心願橋",
-    "ja": "願いの橋",
-    "ko": "소원 다리"
-   },
-   "subtitle": {
-    "en": "The old bridge is cracked and set for demolition, until a name appears inside the crack.",
-    "zh-Hans": "老桥裂了，要拆了，直到裂缝里露出一个名字。",
-    "zh-Hant": "老橋裂了，要拆了，直到裂縫裡露出一個名字。",
-    "ja": "古い橋にひびが入り、取り壊しが決まったそのとき、ひびの中から名前が現れました。",
-    "ko": "오래된 다리에 금이 가 철거가 결정됐을 때, 그 틈 속에서 이름 하나가 나타났어요."
-   },
-   "coverImage": "GameContent/Images/bridge/p01.webp",
-   "pages": [
-    {
-     "id": "bridge-01",
-     "imageName": "GameContent/Images/bridge/p01.webp",
-     "maxColumns": 7,
-     "maxRows": 7,
-     "caption": {
-      "en": "Every day after school, Xiaoqiao runs across the old bridge.",
-      "zh-Hans": "小桥每天放学，都从这座老桥上跑过。",
-      "zh-Hant": "小橋每天放學，都從這座老橋上跑過。",
-      "ja": "シャオチャオは毎日、放課後に古い橋を走って渡ります。",
-      "ko": "샤오차오는 매일 방과 후 오래된 다리를 달려 건너요."
-     }
-    },
-    {
-     "id": "bridge-02",
-     "imageName": "GameContent/Images/bridge/p02.webp",
-     "maxColumns": 7,
-     "maxRows": 7,
-     "caption": {
-      "en": "Wooden plaques hang on the railing, each one a wish.",
-      "zh-Hans": "桥栏上挂着木牌，每一块都是一个心愿。",
-      "zh-Hant": "橋欄上掛著木牌，每一塊都是一個心願。",
-      "ja": "欄干には木の札が掛かり、一枚一枚が願いです。",
-      "ko": "난간에는 나무 팻말이 걸려 있고, 하나하나가 소원이에요."
-     }
-    },
-    {
-     "id": "bridge-03",
-     "imageName": "GameContent/Images/bridge/p03.webp",
-     "maxColumns": 7,
-     "maxRows": 8,
-     "caption": {
-      "en": "After a storm, a crack splits the old bridge.",
-      "zh-Hans": "一场暴雨后，桥身裂开了一道缝。",
-      "zh-Hant": "一場暴雨後，橋身裂開了一道縫。",
-      "ja": "嵐のあと、古い橋にひびが入ります。",
-      "ko": "폭풍우가 지난 뒤, 오래된 다리에 금이 가요."
-     }
-    },
-    {
-     "id": "bridge-04",
-     "imageName": "GameContent/Images/bridge/p04.webp",
-     "maxColumns": 7,
-     "maxRows": 8,
-     "caption": {
-      "en": "A notice goes up: next month, the bridge comes down.",
-      "zh-Hans": "告示贴出来：下个月，拆桥。",
-      "zh-Hant": "告示貼出來：下個月，拆橋。",
-      "ja": "「来月、この橋は取り壊されます」という掲示が出ます。",
-      "ko": "“다음 달, 이 다리는 철거됩니다”라는 안내문이 붙어요."
-     }
-    },
-    {
-     "id": "bridge-05",
-     "imageName": "GameContent/Images/bridge/p05.webp",
-     "maxColumns": 7,
-     "maxRows": 9,
-     "caption": {
-      "en": "At night, Xiaoqiao brings a lamp and touches the crack.",
-      "zh-Hans": "夜里，小桥提着灯，摸了摸那道裂缝。",
-      "zh-Hant": "夜裡，小橋提著燈，摸了摸那道裂縫。",
-      "ja": "夜、シャオチャオはランプを持ってきて、ひびにそっと触れます。",
-      "ko": "밤에 샤오차오는 등불을 들고 와 금에 살며시 손을 대요."
-     }
-    },
-    {
-     "id": "bridge-06",
-     "imageName": "GameContent/Images/bridge/p06.webp",
-     "maxColumns": 7,
-     "maxRows": 9,
-     "caption": {
-      "en": "Inside the crack, a name is carved in the stone.",
-      "zh-Hans": "裂缝里面，刻着一个名字。",
-      "zh-Hant": "裂縫裡面，刻著一個名字。",
-      "ja": "ひびの中の石には、名前が刻まれています。",
-      "ko": "금 속 돌에는 이름이 새겨져 있어요."
-     }
-    },
-    {
-     "id": "bridge-07",
-     "imageName": "GameContent/Images/bridge/p07.webp",
-     "maxColumns": 8,
-     "maxRows": 10,
-     "caption": {
-      "en": "She makes a rubbing of the name and asks all over town: who is this?",
-      "zh-Hans": "她拓下名字，跑遍小镇问：这是谁？",
-      "zh-Hant": "她拓下名字，跑遍小鎮問：這是誰？",
-      "ja": "シャオチャオは名前を写し取り、町中を回って「これは誰ですか」と聞きます。",
-      "ko": "샤오차오는 이름을 본떠 적어 마을 곳곳을 다니며 “이분은 누구예요?”라고 물어요."
-     }
-    },
-    {
-     "id": "bridge-08",
-     "imageName": "GameContent/Images/bridge/p08.webp",
-     "maxColumns": 8,
-     "maxRows": 10,
-     "caption": {
-      "en": "Grandma says: that was the first person to cross, three hundred years ago.",
-      "zh-Hans": "老奶奶说：那是三百年前，第一个过桥的人。",
-      "zh-Hant": "老奶奶說：那是三百年前，第一個過橋的人。",
-      "ja": "おばあさんは「三百年前に、最初にこの橋を渡った人だよ」と言います。",
-      "ko": "할머니는 “삼백 년 전에 이 다리를 처음 건넌 사람이란다”라고 말해요."
-     }
-    },
-    {
-     "id": "bridge-09",
-     "imageName": "GameContent/Images/bridge/p09.webp",
-     "maxColumns": 8,
-     "maxRows": 11,
-     "caption": {
-      "en": "Every stone of the bridge carries a name.",
-      "zh-Hans": "原来桥的每一块石头里，都刻着一个名字。",
-      "zh-Hant": "原來橋的每一塊石頭裡，都刻著一個名字。",
-      "ja": "橋の石の一つ一つに、名前が刻まれています。",
-      "ko": "다리의 돌 하나하나에 이름이 새겨져 있어요."
-     }
-    },
-    {
-     "id": "bridge-10",
-     "imageName": "GameContent/Images/bridge/p10.webp",
-     "maxColumns": 8,
-     "maxRows": 11,
-     "caption": {
-      "en": "Among the names, the demolition captain finds his grandfather.",
-      "zh-Hans": "拆桥队长在名字里，找到了他爷爷。",
-      "zh-Hant": "拆橋隊長在名字裡，找到了他爺爺。",
-      "ja": "名前の中から、取り壊しの隊長は自分のおじいさんの名前を見つけます。",
-      "ko": "이름들 속에서 철거 대장은 자기 할아버지의 이름을 찾아내요."
-     }
-    },
-    {
-     "id": "bridge-11",
-     "imageName": "GameContent/Images/bridge/p11.webp",
-     "maxColumns": 8,
-     "maxRows": 12,
-     "caption": {
-      "en": "The machines leave. The people who mend the bridge stay.",
-      "zh-Hans": "机器开走了，修桥的人留了下来。",
-      "zh-Hant": "機器開走了，修橋的人留了下來。",
-      "ja": "機械は去り、橋を直す人たちが残ります。",
-      "ko": "기계는 떠나고, 다리를 고치는 사람들이 남아요."
-     }
-    },
-    {
-     "id": "bridge-12",
-     "imageName": "GameContent/Images/bridge/p12.webp",
-     "maxColumns": 9,
-     "maxRows": 12,
-     "caption": {
-      "en": "At dusk, wishes cover the bridge and stars drift down the river.",
-      "zh-Hans": "黄昏，桥上挂满心愿，河里漂满星星。",
-      "zh-Hant": "黃昏，橋上掛滿心願，河裡漂滿星星。",
-      "ja": "夕暮れ、橋は願いでいっぱいになり、川には星が流れます。",
-      "ko": "해 질 무렵 다리는 소원으로 가득 차고, 강에는 별이 흘러요."
      }
     }
    ]
@@ -9414,7 +8358,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.400,
+      "y": 0.4,
       "radius": 0.15,
       "targetPage": 1,
       "hint": {
@@ -9492,7 +8436,7 @@
      },
      "hotspot": {
       "x": 0.6,
-      "y": 0.600,
+      "y": 0.6,
       "radius": 0.15,
       "targetPage": 4,
       "hint": {
@@ -9596,7 +8540,7 @@
      },
      "hotspot": {
       "x": 0.7,
-      "y": 0.400,
+      "y": 0.4,
       "radius": 0.15,
       "targetPage": 8,
       "hint": {
@@ -9622,7 +8566,7 @@
      },
      "hotspot": {
       "x": 0.6,
-      "y": 0.500,
+      "y": 0.5,
       "radius": 0.15,
       "targetPage": 9,
       "hint": {
@@ -9648,7 +8592,7 @@
      },
      "hotspot": {
       "x": 0.45,
-      "y": 0.500,
+      "y": 0.5,
       "radius": 0.15,
       "targetPage": 10,
       "hint": {
@@ -9928,7 +8872,7 @@
      },
      "hotspot": {
       "x": 0.7,
-      "y": 0.400,
+      "y": 0.4,
       "radius": 0.15,
       "targetPage": 8,
       "hint": {
@@ -9954,7 +8898,7 @@
      },
      "hotspot": {
       "x": 0.6,
-      "y": 0.400,
+      "y": 0.4,
       "radius": 0.15,
       "targetPage": 9,
       "hint": {
@@ -10130,7 +9074,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.600,
+      "y": 0.6,
       "radius": 0.15,
       "targetPage": 3,
       "hint": {
@@ -10182,7 +9126,7 @@
      },
      "hotspot": {
       "x": 0.5,
-      "y": 0.400,
+      "y": 0.4,
       "radius": 0.15,
       "targetPage": 5,
       "hint": {
@@ -10364,7 +9308,7 @@
      },
      "hotspot": {
       "x": 0.56,
-      "y": 0.420,
+      "y": 0.42,
       "radius": 0.15,
       "targetPage": 11,
       "hint": {

@@ -54,6 +54,15 @@ final class LibraryViewModel: ObservableObject {
             // error screen: the story library must survive it.
             bigPictures = injectedBigPictures ?? BigPictureRepository.load()
             bigPictureByID = Dictionary(uniqueKeysWithValues: bigPictures.map { ($0.id, $0) })
+            // Forget progress for stories removed from the catalog so
+            // upgraders never see or carry stale entries.
+            progressStore.pruneProgress(
+                validLevelIDs: Set(loaded.flatMap { $0.pages.map(\.id) })
+                    .union(bigPictures.flatMap { picture in
+                        picture.cells.map { picture.levelID(forCell: $0.index) }
+                    }),
+                validBigPictureIDs: Set(bigPictures.map(\.id))
+            )
             loadError = nil
             recompute()
         } catch {
