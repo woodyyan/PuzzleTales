@@ -20,3 +20,17 @@ __pycache__/
 # 例外：截图文案是 tools 脚本的唯一公开输入，上架后本就公开
 !/appstore/metadata/shot-list.json
 /appstore/monetization-2.0.html
+
+# 密钥 / 证书
+*.pem
+*.p8
+*.p12
+
+# Xcode 构建与测试产物
+/build/
+
+# App Store 原始截图（约 197MB），不入库（本地保留）
+/appstore/screenshots/
+
+# 内部调研：仓库为 public，不入库（本地保留）
+/research/
