@@ -5,9 +5,12 @@ import Foundation
 /// pitch can follow the combo streak. Tones are rendered offline into PCM
 /// buffers and played through a small pool of player nodes so effects overlap.
 ///
-/// A dedicated player node carries the background music: one looping
-/// 16-second upbeat bed, rendered once and cached. Music and effects share the same
-/// engine, audio session, and serial queue, so there is never a session fight.
+/// Four dedicated player nodes carry the background music as synchronised
+/// stems (pad / bass / arpeggio / lead) of one looping 16-second bed,
+/// rendered once and cached. Stem volumes follow the story's three-act
+/// structure, so the score builds and resolves like a film's. Music and
+/// effects share the same engine, audio session, and serial queue, so there
+/// is never a session fight.
 ///
 /// Not main-actor bound: audio session activation, engine start, and synthesis
 /// all run on a private serial queue so they never block the UI.
@@ -23,11 +26,58 @@ nonisolated final class SoundService: @unchecked Sendable {
     private var nextPlayerIndex = 0
     private var isPrepared = false
 
-    private var musicPlayer: AVAudioPlayerNode?
-    private var musicBuffer: AVAudioPCMBuffer?
+    /// One stem of the score. All four loops are the same length and start
+    /// together, so they stay sample-aligned while their volumes move.
+    private enum MusicStem: CaseIterable {
+        case pad, bass, arpeggio, lead
+    }
+
+    /// Where the player is in the story's three acts. The valley is the
+    /// dark moment late in act two; the finale is the last scene.
+    enum MusicAct {
+        case opening, rising, valley, climax, finale
+
+        /// Maps a scene to an act by proportion, so 12-scene stories get
+        /// 1-3 / 4-7 / 8-9 / 10-11 / 12 and shorter or grid stories still
+        /// build and resolve sensibly.
+        static func forScene(index: Int, count: Int) -> MusicAct {
+            guard count > 1 else { return .opening }
+            if index >= count - 1 { return .finale }
+            let position = Double(index) / Double(count)
+            switch position {
+            case ..<0.25: return .opening
+            case ..<0.58: return .rising
+            case ..<0.75: return .valley
+            default: return .climax
+            }
+        }
+
+        /// Relative stem gains for this act; multiplied by the master fade.
+        var stemGains: [MusicStem: Float] {
+            switch self {
+            case .opening: // quiet establishment: pad and a sparse melody
+                return [.pad: 1.0, .bass: 0.25, .arpeggio: 0.0, .lead: 0.55]
+            case .rising: // adventure under way: pulse and motion join
+                return [.pad: 0.9, .bass: 1.0, .arpeggio: 1.0, .lead: 0.85]
+            case .valley: // dark moment: motion drops away
+                return [.pad: 1.0, .bass: 0.5, .arpeggio: 0.0, .lead: 0.35]
+            case .climax: // full score
+                return [.pad: 1.0, .bass: 1.0, .arpeggio: 1.0, .lead: 1.15]
+            case .finale: // resolve back toward the pad
+                return [.pad: 1.0, .bass: 0.4, .arpeggio: 0.25, .lead: 0.8]
+            }
+        }
+    }
+
+    private var musicPlayers: [MusicStem: AVAudioPlayerNode] = [:]
+    private var musicStemBuffers: [MusicStem: AVAudioPCMBuffer] = [:]
     private var isMusicPlaying = false
     private var wantsMusic = false
     private var musicToken = 0
+    private var musicAct: MusicAct = .opening
+    /// Master fade level (0...musicVolume); stem volumes are this times the
+    /// current act's gains.
+    private var musicMasterVolume: Float = 0
     private let musicVolume: Float = 0.36
 
     private enum Waveform {
@@ -123,8 +173,23 @@ nonisolated final class SoundService: @unchecked Sendable {
     /// once instead of waiting for synthesis. Safe to call repeatedly.
     func prepareBackgroundMusic() {
         queue.async { [self] in
-            guard musicBuffer == nil else { return }
-            musicBuffer = renderMusicLoop()
+            guard musicStemBuffers.isEmpty else { return }
+            musicStemBuffers = renderMusicStems()
+        }
+    }
+
+    /// Moves the score to the act matching the current scene. Stem volumes
+    /// ramp over two seconds, so crossing an act boundary feels like the
+    /// music breathing rather than a track change. Safe before music starts:
+    /// the act is remembered and applied on start.
+    func setMusicScene(index: Int, count: Int) {
+        queue.async { [self] in
+            let act = MusicAct.forScene(index: index, count: count)
+            guard act != musicAct else { return }
+            musicAct = act
+            guard isMusicPlaying else { return }
+            musicToken += 1
+            fadeMusic(to: musicVolume, duration: 2.0, token: musicToken)
         }
     }
 
@@ -152,7 +217,7 @@ nonisolated final class SoundService: @unchecked Sendable {
             if active {
                 guard wantsMusic else { return }
                 guard !isMusicPlaying || !engine.isRunning else { return }
-                musicPlayer?.stop()
+                musicPlayers.values.forEach { $0.stop() }
                 isMusicPlaying = false
                 startMusicOnQueue()
             } else {
@@ -172,22 +237,22 @@ nonisolated final class SoundService: @unchecked Sendable {
 
         prepareIfNeeded()
 
-        let buffer: AVAudioPCMBuffer
-        if let cached = musicBuffer {
-            buffer = cached
-        } else if let rendered = renderMusicLoop() {
-            musicBuffer = rendered
-            buffer = rendered
-        } else {
-            return
+        if musicStemBuffers.isEmpty {
+            musicStemBuffers = renderMusicStems()
         }
+        guard !musicStemBuffers.isEmpty else { return }
+        guard engine.isRunning || startEngine() else { return }
 
-        guard engine.isRunning || startEngine(), let player = musicPlayer else { return }
-
-        player.stop()
-        player.volume = 0
-        player.scheduleBuffer(buffer, at: nil, options: [.loops], completionHandler: nil)
-        player.play()
+        // Schedule every stem before playing any, so they start together
+        // and stay aligned for the whole session.
+        for stem in MusicStem.allCases {
+            guard let player = musicPlayers[stem], let buffer = musicStemBuffers[stem] else { continue }
+            player.stop()
+            player.volume = 0
+            player.scheduleBuffer(buffer, at: nil, options: [.loops], completionHandler: nil)
+        }
+        musicMasterVolume = 0
+        for stem in MusicStem.allCases { musicPlayers[stem]?.play() }
         isMusicPlaying = true
 
         musicToken += 1
@@ -200,30 +265,42 @@ nonisolated final class SoundService: @unchecked Sendable {
         guard isMusicPlaying else { return }
 
         if !fadeOut {
-            musicPlayer?.stop()
-            musicPlayer?.volume = 0
+            musicPlayers.values.forEach { $0.stop(); $0.volume = 0 }
+            musicMasterVolume = 0
             isMusicPlaying = false
             return
         }
 
         fadeMusic(to: 0, duration: 1.2, token: token) { [self] in
             guard musicToken == token else { return }
-            musicPlayer?.stop()
+            musicPlayers.values.forEach { $0.stop() }
             isMusicPlaying = false
         }
     }
 
-    /// AVAudioPlayerNode has no built-in fade, so ramp its volume in small steps
-    /// on the same queue. A token invalidates stale steps when playback changes.
+    /// AVAudioPlayerNode has no built-in fade, so ramp volumes in small steps
+    /// on the same queue. Each stem ramps from its current volume to the
+    /// master target times the current act's gain, which covers fade-in,
+    /// fade-out, and act changes with one mechanism. A token invalidates
+    /// stale steps when playback changes.
     private func fadeMusic(to target: Float, duration: Double, token: Int, completion: (() -> Void)? = nil) {
-        let steps = 24
-        let from = musicPlayer?.volume ?? 0
+        let steps = 40
+        let gains = musicAct.stemGains
+        var from: [MusicStem: Float] = [:]
+        for stem in MusicStem.allCases { from[stem] = musicPlayers[stem]?.volume ?? 0 }
         let interval = duration / Double(steps)
 
         for step in 1...steps {
             queue.asyncAfter(deadline: .now() + interval * Double(step)) { [self] in
                 guard musicToken == token else { return }
-                musicPlayer?.volume = from + (target - from) * Float(step) / Float(steps)
+                let progress = Float(step) / Float(steps)
+                // Smoothstep so act changes ease in and out.
+                let eased = progress * progress * (3 - 2 * progress)
+                musicMasterVolume = target
+                for stem in MusicStem.allCases {
+                    let goal = target * (gains[stem] ?? 0)
+                    musicPlayers[stem]?.volume = (from[stem] ?? 0) + (goal - (from[stem] ?? 0)) * eased
+                }
                 if step == steps { completion?() }
             }
         }
@@ -280,13 +357,16 @@ nonisolated final class SoundService: @unchecked Sendable {
     /// start. The result is periodic by construction: no seam, no doubled
     /// notes, no fade at the loop point. Rendered once, then cached.
     /// Internal rather than private so tests can check length and headroom.
-    func renderMusicLoop() -> AVAudioPCMBuffer? {
+    func renderMusicStems() -> [MusicStem: AVAudioPCMBuffer] {
         let loopFrames = Int(Music.loopSeconds * sampleRate)
-        guard loopFrames > 0 else { return nil }
-        var loop = [Float](repeating: 0, count: loopFrames)
+        guard loopFrames > 0 else { return [:] }
+        var loops: [MusicStem: [Float]] = [:]
+        for stem in MusicStem.allCases {
+            loops[stem] = [Float](repeating: 0, count: loopFrames)
+        }
 
         /// A decaying tone with a click-free attack; `harmonics` shapes timbre.
-        func addTone(start: Double, frequency: Double, duration: Double,
+        func addTone(stem: MusicStem, start: Double, frequency: Double, duration: Double,
                      harmonics: [(Double, Double)], attack: Double,
                      decay: Double, volume: Float) {
             let first = Int(start * sampleRate)
@@ -297,7 +377,7 @@ nonisolated final class SoundService: @unchecked Sendable {
                 var wave = sin(phase)
                 for (ratio, gain) in harmonics { wave += gain * sin(ratio * phase) }
                 let envelope = min(1, t / attack) * exp(-decay * t)
-                loop[(first + offset) % loopFrames] += Float(wave * envelope) * volume
+                loops[stem]?[(first + offset) % loopFrames] += Float(wave * envelope) * volume
             }
         }
 
@@ -320,7 +400,7 @@ nonisolated final class SoundService: @unchecked Sendable {
                 }
                 let phase = 2 * .pi * frequency * t
                 let wave = sin(phase) + 0.20 * sin(2 * phase)
-                loop[(first + offset) % loopFrames] += Float(wave * envelope) * volume
+                loops[.pad]?[(first + offset) % loopFrames] += Float(wave * envelope) * volume
             }
         }
 
@@ -339,7 +419,7 @@ nonisolated final class SoundService: @unchecked Sendable {
 
             // Oom-pah: a short root pluck on every beat.
             for beatIndex in 0..<Int(Music.barSeconds / Music.beat) {
-                addTone(start: start + Double(beatIndex) * Music.beat,
+                addTone(stem: .bass, start: start + Double(beatIndex) * Music.beat,
                         frequency: chord[0], duration: Music.bassDuration,
                         harmonics: bassHarmonics, attack: 0.004, decay: 9,
                         volume: Music.bassVolume)
@@ -349,7 +429,7 @@ nonisolated final class SoundService: @unchecked Sendable {
             for step in 0..<Int(Music.barSeconds / Music.eighth) {
                 let at = start + Double(step) * Music.eighth
                 let note = chord[Music.arpeggio[step % Music.arpeggio.count]] * 2
-                addTone(start: at, frequency: note, duration: Music.pluckDuration,
+                addTone(stem: .arpeggio, start: at, frequency: note, duration: Music.pluckDuration,
                         harmonics: pluckHarmonics, attack: 0.004, decay: 14,
                         volume: step % 4 == 0 ? Music.arpAccent : Music.arpVolume)
             }
@@ -358,23 +438,48 @@ nonisolated final class SoundService: @unchecked Sendable {
             let phrase = Music.melody[bar % Music.melody.count]
             for (index, frequency) in phrase.enumerated() where frequency > 0 {
                 let at = start + Double(index) * Music.beat
-                addTone(start: at, frequency: frequency, duration: Music.leadDuration,
+                addTone(stem: .lead, start: at, frequency: frequency, duration: Music.leadDuration,
                         harmonics: leadHarmonics, attack: 0.003, decay: 7,
                         volume: Music.leadVolume)
-                addTone(start: at + 0.18, frequency: frequency, duration: Music.leadDuration,
+                addTone(stem: .lead, start: at + 0.18, frequency: frequency, duration: Music.leadDuration,
                         harmonics: leadHarmonics, attack: 0.003, decay: 7,
                         volume: Music.leadVolume * 0.10)
             }
         }
 
+        var buffers: [MusicStem: AVAudioPCMBuffer] = [:]
+        for stem in MusicStem.allCases {
+            guard
+                let loop = loops[stem],
+                let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(loopFrames)),
+                let samples = buffer.floatChannelData?[0]
+            else { return [:] }
+            buffer.frameLength = AVAudioFrameCount(loopFrames)
+            for index in 0..<loopFrames {
+                samples[index] = min(max(loop[index] * Music.gain, -0.95), 0.95)
+            }
+            buffers[stem] = buffer
+        }
+        return buffers
+    }
+
+    /// The full mix, for tests that check loop length and headroom.
+    func renderMusicLoop() -> AVAudioPCMBuffer? {
+        let stems = renderMusicStems()
+        guard let first = stems[.pad] else { return nil }
+        let frames = Int(first.frameLength)
         guard
-            let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(loopFrames)),
+            let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(frames)),
             let samples = buffer.floatChannelData?[0]
         else { return nil }
-
-        buffer.frameLength = AVAudioFrameCount(loopFrames)
-        for index in 0..<loopFrames {
-            samples[index] = min(max(loop[index] * Music.gain, -0.95), 0.95)
+        buffer.frameLength = AVAudioFrameCount(frames)
+        for index in 0..<frames { samples[index] = 0 }
+        for stem in MusicStem.allCases {
+            guard let stemSamples = stems[stem]?.floatChannelData?[0] else { continue }
+            for index in 0..<frames { samples[index] += stemSamples[index] }
+        }
+        for index in 0..<frames {
+            samples[index] = min(max(samples[index], -0.95), 0.95)
         }
         return buffer
     }
@@ -415,10 +520,12 @@ nonisolated final class SoundService: @unchecked Sendable {
             players.append(player)
         }
 
-        let music = AVAudioPlayerNode()
-        engine.attach(music)
-        engine.connect(music, to: engine.mainMixerNode, format: format)
-        musicPlayer = music
+        for stem in MusicStem.allCases {
+            let music = AVAudioPlayerNode()
+            engine.attach(music)
+            engine.connect(music, to: engine.mainMixerNode, format: format)
+            musicPlayers[stem] = music
+        }
     }
 
     @discardableResult

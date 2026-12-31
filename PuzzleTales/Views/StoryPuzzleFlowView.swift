@@ -59,10 +59,16 @@ struct StoryPuzzleFlowView: View {
         .onChange(of: settingsStore.musicEnabled) { _, _ in
             updateBackgroundMusic()
         }
+        // The score follows the three acts: entering a new scene may move
+        // the stem mix (opening / rising / valley / climax / finale).
+        .onChange(of: currentIndex) { _, index in
+            SoundService.shared.setMusicScene(index: index, count: story.pages.count)
+        }
     }
 
     private func updateBackgroundMusic() {
         if settingsStore.musicEnabled {
+            SoundService.shared.setMusicScene(index: currentIndex, count: story.pages.count)
             SoundService.shared.startBackgroundMusic()
         } else {
             SoundService.shared.stopBackgroundMusic()
