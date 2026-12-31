@@ -36,9 +36,11 @@ enum ShareCardRenderer {
             sceneNumber: sceneNumber,
             sceneTotal: sceneTotal
         ))
-        renderer.scale = 2
+        // Render at 3x so the artwork stays crisp when the card is
+        // opened full-screen — the picture is the point of sharing.
+        renderer.scale = 3
         guard let rendered = renderer.uiImage,
-              let data = rendered.jpegData(compressionQuality: 0.92) else { return nil }
+              let data = rendered.jpegData(compressionQuality: 0.95) else { return nil }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(fileName)
         do {
             try data.write(to: url)
@@ -49,9 +51,10 @@ enum ShareCardRenderer {
     }
 }
 
-/// A film still worth keeping: black card, sprocket holes, gold frame,
-/// the story title and this scene's line — like a collectible frame
-/// from the movie, with the brand row unchanged at the bottom.
+/// A film still worth keeping: the artwork fills the card edge to
+/// edge — people share it to see the picture big and clear — with
+/// the story title, this scene's line and the brand row kept compact
+/// underneath, like a caption strip on a collectible frame.
 private struct ShareCardView: View {
     let image: UIImage
     let title: String
@@ -63,48 +66,34 @@ private struct ShareCardView: View {
     private let cream = Color(red: 0.96, green: 0.92, blue: 0.84)
 
     var body: some View {
-        VStack(spacing: 16) {
-            // Marquee line, quiet like opening credits.
-            HStack(spacing: 10) {
-                Rectangle().fill(gold.opacity(0.45)).frame(height: 1)
-                Text("A Puzzle Tales Story")
-                    .font(.system(size: 11, weight: .semibold))
-                    .tracking(2.4)
-                    .textCase(.uppercase)
-                    .foregroundStyle(gold.opacity(0.9))
-                    .lineLimit(1)
-                    .fixedSize()
-                Rectangle().fill(gold.opacity(0.45)).frame(height: 1)
-            }
-
+        VStack(spacing: 10) {
             filmStill
 
-            VStack(spacing: 9) {
+            VStack(spacing: 4) {
                 Text(verbatim: title)
-                    .font(.system(size: 26, weight: .semibold, design: .serif))
+                    .font(.system(size: 21, weight: .semibold, design: .serif))
                     .foregroundStyle(cream)
                     .multilineTextAlignment(.center)
-                    .lineLimit(2)
-
-                ornament
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.65)
 
                 if let caption, !caption.isEmpty {
                     Text(verbatim: "\u{201C}\(caption)\u{201D}")
-                        .font(.system(size: 16, design: .serif).italic())
+                        .font(.system(size: 14.5, design: .serif).italic())
                         .foregroundStyle(cream.opacity(0.82))
                         .multilineTextAlignment(.center)
-                        .lineSpacing(4)
-                        .lineLimit(3)
-                        .padding(.horizontal, 12)
+                        .lineSpacing(2)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
+                        .padding(.horizontal, 8)
                 }
 
                 if let sceneNumber, let sceneTotal, sceneTotal > 1 {
                     Text("Scene \(sceneNumber) of \(sceneTotal)")
-                        .font(.system(size: 11, weight: .semibold))
-                        .tracking(2)
+                        .font(.system(size: 10, weight: .semibold))
+                        .tracking(1.8)
                         .textCase(.uppercase)
                         .foregroundStyle(gold.opacity(0.85))
-                        .padding(.top, 2)
                 }
             }
 
@@ -112,20 +101,22 @@ private struct ShareCardView: View {
 
             brandRow
         }
-        .padding(26)
-        .frame(width: 540)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 14)
+        .frame(width: 560)
         .background(Color(red: 0.04, green: 0.035, blue: 0.03))
         .overlay {
             RoundedRectangle(cornerRadius: 6, style: .continuous)
                 .strokeBorder(gold.opacity(0.55), lineWidth: 1.5)
-                .padding(10)
+                .padding(6)
         }
     }
 
-    /// The artwork as a film frame: sprocket holes down both sides,
-    /// thin gold frame, barely rounded corners.
+    /// The artwork as a film frame: slim sprocket holes down both
+    /// sides, thin gold frame, barely rounded corners. The holes are
+    /// kept narrow so the picture itself gets nearly the full width.
     private var filmStill: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 6) {
             sprockets
             Image(uiImage: image)
                 .resizable()
@@ -140,42 +131,31 @@ private struct ShareCardView: View {
     }
 
     private var sprockets: some View {
-        VStack(spacing: 20) {
-            ForEach(0..<18, id: \.self) { _ in
-                RoundedRectangle(cornerRadius: 3, style: .continuous)
+        VStack(spacing: 18) {
+            ForEach(0..<22, id: \.self) { _ in
+                RoundedRectangle(cornerRadius: 2, style: .continuous)
                     .fill(cream.opacity(0.16))
-                    .frame(width: 12, height: 18)
+                    .frame(width: 7, height: 16)
             }
         }
         .accessibilityHidden(true)
     }
 
-    private var ornament: some View {
-        HStack(spacing: 10) {
-            Rectangle().fill(gold.opacity(0.5)).frame(width: 40, height: 1)
-            Image(systemName: "diamond.fill")
-                .font(.system(size: 6))
-                .foregroundStyle(gold)
-            Rectangle().fill(gold.opacity(0.5)).frame(width: 40, height: 1)
-        }
-        .accessibilityHidden(true)
-    }
-
     /// Brand row: same logo, name, tagline and QR as before,
-    /// re-lit for the black card.
+    /// compact so the artwork keeps the room.
     private var brandRow: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 10) {
             Image("LaunchLogo")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 46, height: 46)
-                .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
-            VStack(alignment: .leading, spacing: 2) {
+                .frame(width: 36, height: 36)
+                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+            VStack(alignment: .leading, spacing: 1) {
                 Text(verbatim: "Puzzle Tales")
-                    .font(.system(size: 19, weight: .bold, design: .serif))
+                    .font(.system(size: 16, weight: .bold, design: .serif))
                     .foregroundStyle(cream)
                 Text("A movie you piece together")
-                    .font(.system(size: 12, weight: .medium))
+                    .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(cream.opacity(0.55))
                     .lineLimit(1)
             }
@@ -184,13 +164,13 @@ private struct ShareCardView: View {
                 Image(uiImage: qr)
                     .interpolation(.none)
                     .resizable()
-                    .frame(width: 58, height: 58)
-                    .padding(5)
-                    .background(.white, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .frame(width: 46, height: 46)
+                    .padding(4)
+                    .background(.white, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                     .accessibilityHidden(true)
             }
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, 2)
     }
 }
 
