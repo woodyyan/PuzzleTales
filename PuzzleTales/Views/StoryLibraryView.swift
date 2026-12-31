@@ -8,6 +8,22 @@ struct StoryLibraryView: View {
     @State private var paywallLockedTitle: String?
     @State private var isPaywallPresented = false
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var palette: CinemaPalette { CinemaPalette(colorScheme: colorScheme) }
+
+    /// Hero feature: the newest story, falling back to the catalog tail.
+    private var heroStory: Story? {
+        viewModel.story(withID: "moth2") ?? viewModel.story(withID: "sky5") ?? viewModel.stories.last
+    }
+
+    /// First ongoing story for the Continue Exploring strip (default sort only).
+    private var continueStory: Story? {
+        guard settingsStore.librarySortMode == .default,
+              let section = viewModel.sections.first(where: { $0.kind == .ongoing }),
+              let id = section.storyIDs.first else { return nil }
+        return viewModel.story(withID: id)
+    }
     @State private var isSettingsPresented = false
 
     let imageStore: StoryImageStore
@@ -35,7 +51,19 @@ struct StoryLibraryView: View {
                         )
                     } else {
                         ScrollView {
-                            VStack(spacing: 18) {
+                            VStack(alignment: .leading, spacing: 22) {
+                                BrandHeader(palette: palette)
+                                if let heroStory {
+                                    HeroCard(story: heroStory, imageStore: imageStore, palette: palette)
+                                }
+                                if let continueStory {
+                                    ContinueExploringCard(
+                                        story: continueStory,
+                                        completedCount: progressStore.completedCount(in: continueStory),
+                                        imageStore: imageStore,
+                                        palette: palette
+                                    )
+                                }
                                 // One lazy container only. Nesting a LazyVGrid inside
                                 // a LazyVStack makes the scroll content height change
                                 // while scrolling and bounces the user back.
@@ -44,6 +72,7 @@ struct StoryLibraryView: View {
                                     layout: layout,
                                     viewModel: viewModel,
                                     imageStore: imageStore,
+                                    palette: palette,
                                     onLockedTap: { title in
                                         paywallLockedTitle = title
                                         isPaywallPresented = true
@@ -56,9 +85,10 @@ struct StoryLibraryView: View {
                         .scrollContentBackground(.hidden)
                     }
                 }
-                .appScreenBackground()
-                .navigationTitle("Puzzle Tales")
-                .navigationBarTitleDisplayMode(layout.isCompact ? .inline : .large)
+                .background(palette.background.ignoresSafeArea())
+                .navigationTitle("")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbarBackground(palette.background, for: .navigationBar)
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
                         Menu {
@@ -127,33 +157,20 @@ struct StoryLibraryView: View {
 private struct LibrarySectionHeader: View {
     let section: StorySection
     let layout: LibraryLayout
+    let palette: CinemaPalette
 
     var body: some View {
-        HStack(spacing: 8) {
-            Circle()
-                .fill(accent)
-                .frame(width: 8, height: 8)
+        HStack(spacing: 14) {
             Text(section.kind.title)
-                .font(layout.isCompact ? .subheadline.weight(.bold) : .headline)
-            Text(verbatim: "\(section.cardCount)")
-                .font(.caption.weight(.bold))
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 1)
-                .background(Color.primary.opacity(0.06), in: Capsule())
-            Spacer()
+                .font(.system(layout.isCompact ? .title3 : .title2, design: .serif).weight(.semibold))
+                .foregroundStyle(palette.foreground)
+            Rectangle()
+                .fill(palette.gold.opacity(0.55))
+                .frame(height: 1)
         }
-        .padding(.vertical, layout.isCompact ? 5 : 7)
-        .background(Color.appBackground.opacity(0.94))
+        .padding(.vertical, layout.isCompact ? 6 : 8)
+        .background(palette.background.opacity(0.96))
         .accessibilityAddTraits(.isHeader)
-    }
-
-    private var accent: Color {
-        switch section.kind {
-        case .ongoing: return Color.accentColor
-        case .completed: return .green
-        default: return .secondary
-        }
     }
 }
 
@@ -165,6 +182,7 @@ private struct LibraryGrid: View {
     let layout: LibraryLayout
     let viewModel: LibraryViewModel
     let imageStore: StoryImageStore
+    let palette: CinemaPalette
     var onLockedTap: (String) -> Void = { _ in }
 
     /// One card in a section, story or big picture. Both sort by the
@@ -282,7 +300,7 @@ private struct LibraryGrid: View {
                         }
                     }
                 } header: {
-                    LibrarySectionHeader(section: section, layout: layout)
+                    LibrarySectionHeader(section: section, layout: layout, palette: palette)
                 }
             }
         }
@@ -300,11 +318,9 @@ private struct LibraryGrid: View {
     }
 
     private func badge(for section: StorySection) -> StoryCardBadge? {
-        switch section.kind {
-        case .ongoing: return .ongoing
-        case .completed: return .completed
-        default: return nil
-        }
+        // Ongoing cards sit under the Continue Exploring header already;
+        // only completed cards keep a badge (the collected gold frame).
+        section.kind == .completed ? .completed : nil
     }
 }
 
@@ -314,8 +330,8 @@ private enum StoryCardBadge {
 
     var title: LocalizedStringKey {
         switch self {
-        case .ongoing: return "Continue"
-        case .completed: return "Completed"
+        case .ongoing: return "Continue Exploring"
+        case .completed: return "Collected"
         }
     }
 }
@@ -329,31 +345,44 @@ private struct StoryCard: View {
     var isLocked: Bool = false
     var isFree: Bool = false
 
+    private var posterHeight: CGFloat { min(layout.columnWidth * 1.5, 460) }
+    private var isCompleted: Bool { completedCount >= story.pages.count }
+    private var hasHotspot: Bool { story.pages.contains { $0.hotspot != nil } }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            ZStack(alignment: .bottomLeading) {
-                if let image {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(maxWidth: .infinity)
-                        .frame(height: layout.coverHeight)
-                        .clipped()
-                        // scaledToFill overflows; keep touches inside the frame.
-                        .contentShape(Rectangle())
-                } else {
-                    Color.secondary.opacity(0.12)
-                        .frame(height: layout.coverHeight)
-                }
+        ZStack(alignment: .bottomLeading) {
+            if let image {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(maxWidth: .infinity)
+                    .frame(height: posterHeight)
+                    .clipped()
+                    // scaledToFill overflows; keep touches inside the frame.
+                    .contentShape(Rectangle())
+            } else {
+                Color.secondary.opacity(0.12)
+                    .frame(height: posterHeight)
+            }
 
-                LinearGradient(
-                    colors: [.clear, .black.opacity(0.56)],
-                    startPoint: .center,
-                    endPoint: .bottom
-                )
-                .frame(height: layout.coverHeight)
+            LinearGradient(
+                colors: [.clear, .black.opacity(0.72)],
+                startPoint: .center,
+                endPoint: .bottom
+            )
+            .frame(height: posterHeight)
+            .allowsHitTesting(false)
 
-                if isFree && badge == nil {
+            if isLocked {
+                Label("Locked", systemImage: "lock.fill")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 4)
+                    .background(Color.black.opacity(0.62), in: Capsule())
+                    .padding(layout.isNarrow ? 8 : 10)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            } else if isFree && badge == nil {
                     Label("Free", systemImage: "gift.fill")
                         .font(.caption2.weight(.bold))
                         .foregroundStyle(.white)
@@ -364,29 +393,7 @@ private struct StoryCard: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 }
 
-                if isLocked {
-                    Label("Locked", systemImage: "lock.fill")
-                        .font(.caption2.weight(.bold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 4)
-                        .background(Color.black.opacity(0.62), in: Capsule())
-                        .padding(layout.isNarrow ? 8 : 10)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                }
-
-                if story.pages.contains(where: { $0.hotspot != nil }) {
-                    Label("Explore", systemImage: "sparkles")
-                        .font(.caption2.weight(.bold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 4)
-                        .background(Color(red: 0.85, green: 0.62, blue: 0.16).opacity(0.92), in: Capsule())
-                        .padding(layout.isNarrow ? 8 : 10)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-                }
-
-                if let badge {
+            if let badge, !isLocked {
                     Text(badge.title)
                         .font(.caption2.weight(.bold))
                         .foregroundStyle(.white)
@@ -397,39 +404,54 @@ private struct StoryCard: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 }
 
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(story.title)
-                        .font(layout.isNarrow ? .subheadline.weight(.semibold) : .headline)
-                        .foregroundStyle(.white)
-                    if !layout.isNarrow {
-                        Text(story.subtitle)
-                            .font(.subheadline)
-                            .foregroundStyle(.white.opacity(0.86))
-                            .lineLimit(layout.isCompact ? 1 : 2)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(story.title)
+                    .font(.system(layout.isNarrow ? .subheadline : .headline, design: .serif).weight(.semibold))
+                    .foregroundStyle(.white)
+                    .lineLimit(2)
+                if !layout.isNarrow {
+                    Text(story.subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(.white.opacity(0.86))
+                        .lineLimit(layout.isCompact ? 1 : 2)
+                }
+                HStack(spacing: 4) {
+                    if hasHotspot {
+                        Text(verbatim: "✦")
+                        Text("Explore")
+                        Text(verbatim: "·")
+                    }
+                    Text("\(story.pages.count) scenes")
+                    Spacer()
+                    if completedCount > 0 {
+                        Text(verbatim: "\(completedCount)/\(story.pages.count)")
                     }
                 }
-                .padding(layout.isNarrow ? 10 : 16)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(CinemaPalette.gold)
             }
-
-            HStack {
-                if !layout.isNarrow {
-                    Label("\(story.pages.count) scenes", systemImage: "puzzlepiece.extension")
-                }
-                Spacer()
-                Text(verbatim: "\(completedCount)/\(story.pages.count)")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(completedCount == story.pages.count ? Color.green : Color.accentColor)
-            }
-            .font(.subheadline)
-            .foregroundStyle(.secondary)
             .padding(layout.isNarrow ? 10 : 16)
+            .padding(.bottom, 4)
+
+            if completedCount > 0 {
+                GeometryReader { geo in
+                    ZStack(alignment: .leading) {
+                        Rectangle().fill(Color.white.opacity(0.35))
+                        Rectangle().fill(CinemaPalette.gold)
+                            .frame(width: geo.size.width * CGFloat(completedCount) / CGFloat(max(story.pages.count, 1)))
+                    }
+                }
+                .frame(height: 3)
+                .allowsHitTesting(false)
+            }
         }
         .background(Color.appCard)
-        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay {
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .stroke(Color.primary.opacity(0.08), lineWidth: 1)
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .stroke(isCompleted ? CinemaPalette.gold.opacity(0.9) : Color.primary.opacity(0.08),
+                        lineWidth: isCompleted ? 1.5 : 1)
         }
         .accessibilityElement(children: .combine)
     }
@@ -450,119 +472,325 @@ private struct BigPictureCard: View {
     var isLocked: Bool = false
     var isFree: Bool = false
 
+    private var posterHeight: CGFloat { min(layout.columnWidth * 1.5, 460) }
+
     var body: some View {
         let completed = progressStore.completedCells(for: picture)
         let isComplete = completed.count >= BigPicture.cellCount
-        VStack(alignment: .leading, spacing: 0) {
-            ZStack(alignment: .bottomLeading) {
-                // Same treatment as story covers: the full artwork
-                // scaled to fill the cover band, centre-cropped. The
-                // centre band is the clock-tower square row, the most
-                // representative slice of the town. No clouds here.
-                if let image = imageStore.image(named: picture.fullImage) {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(maxWidth: .infinity)
-                        .frame(height: layout.coverHeight)
-                        .clipped()
-                        // scaledToFill overflows; keep touches inside the frame.
-                        .contentShape(Rectangle())
-                } else {
-                    Color.secondary.opacity(0.12)
-                        .frame(height: layout.coverHeight)
-                }
+        ZStack(alignment: .bottomLeading) {
+            // Full artwork scaled to fill the poster, centre-cropped.
+            // No clouds here; clouds live on the overview page only.
+            if let image = imageStore.image(named: picture.fullImage) {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(maxWidth: .infinity)
+                    .frame(height: posterHeight)
+                    .clipped()
+                    .contentShape(Rectangle())
+            } else {
+                Color.secondary.opacity(0.12)
+                    .frame(height: posterHeight)
+            }
 
-                LinearGradient(
-                    colors: [.clear, .black.opacity(0.56)],
-                    startPoint: .center,
-                    endPoint: .bottom
-                )
-                .frame(height: layout.coverHeight)
-                .allowsHitTesting(false)
+            LinearGradient(
+                colors: [.clear, .black.opacity(0.72)],
+                startPoint: .center,
+                endPoint: .bottom
+            )
+            .frame(height: posterHeight)
+            .allowsHitTesting(false)
 
-                Label("Big Picture", systemImage: "sparkles")
+            Label("Big Picture", systemImage: "sparkles")
+                .font(.caption2.weight(.bold))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 9)
+                .padding(.vertical, 4)
+                .background(CinemaPalette.gold.opacity(0.92), in: Capsule())
+                .padding(layout.isNarrow ? 8 : 10)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+
+            if isLocked {
+                Label("Locked", systemImage: "lock.fill")
                     .font(.caption2.weight(.bold))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 9)
                     .padding(.vertical, 4)
-                    .background(Color(red: 0.85, green: 0.62, blue: 0.16).opacity(0.92), in: Capsule())
+                    .background(Color.black.opacity(0.62), in: Capsule())
                     .padding(layout.isNarrow ? 8 : 10)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            } else if isFree && !isComplete {
+                Label("Free", systemImage: "gift.fill")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 4)
+                    .background(Color.green.opacity(0.92), in: Capsule())
+                    .padding(layout.isNarrow ? 8 : 10)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            } else if isComplete {
+                Text("Collected")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 4)
+                    .background(Color.black.opacity(0.6), in: Capsule())
+                    .padding(layout.isNarrow ? 8 : 10)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            }
 
-                if isFree && !isComplete && badge != .ongoing {
-                    Label("Free", systemImage: "gift.fill")
-                        .font(.caption2.weight(.bold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 4)
-                        .background(Color.green.opacity(0.92), in: Capsule())
-                        .padding(layout.isNarrow ? 8 : 10)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                } else if isLocked {
-                    Label("Locked", systemImage: "lock.fill")
-                        .font(.caption2.weight(.bold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 4)
-                        .background(Color.black.opacity(0.62), in: Capsule())
-                        .padding(layout.isNarrow ? 8 : 10)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                } else if isComplete {
-                    Text("Collected")
-                        .font(.caption2.weight(.bold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 4)
-                        .background(Color.black.opacity(0.6), in: Capsule())
-                        .padding(layout.isNarrow ? 8 : 10)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                } else if badge == .ongoing {
-                    // Same Continue badge an ongoing story carries.
-                    Text(StoryCardBadge.ongoing.title)
-                        .font(.caption2.weight(.bold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 4)
-                        .background(Color.accentColor, in: Capsule())
-                        .padding(layout.isNarrow ? 8 : 10)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(picture.title)
+                    .font(.system(layout.isNarrow ? .subheadline : .headline, design: .serif).weight(.semibold))
+                    .foregroundStyle(.white)
+                    .lineLimit(2)
+                if !layout.isNarrow {
+                    Text(picture.subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(.white.opacity(0.86))
+                        .lineLimit(layout.isCompact ? 1 : 2)
                 }
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(picture.title)
-                        .font(layout.isNarrow ? .subheadline.weight(.semibold) : .headline)
-                        .foregroundStyle(.white)
-                    if !layout.isNarrow {
-                        Text(picture.subtitle)
-                            .font(.subheadline)
-                            .foregroundStyle(.white.opacity(0.86))
-                            .lineLimit(layout.isCompact ? 1 : 2)
+                HStack(spacing: 4) {
+                    Text("\(BigPicture.cellCount) puzzles")
+                    Spacer()
+                    if !completed.isEmpty {
+                        Text(verbatim: "\(completed.count)/\(BigPicture.cellCount)")
                     }
                 }
-                .padding(layout.isNarrow ? 10 : 16)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(CinemaPalette.gold)
             }
-
-            HStack {
-                if !layout.isNarrow {
-                    Label("\(BigPicture.cellCount) puzzles", systemImage: "puzzlepiece.extension")
-                }
-                Spacer()
-                Text(verbatim: "\(completed.count)/\(BigPicture.cellCount)")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(isComplete ? Color.green : Color.accentColor)
-            }
-            .font(.subheadline)
-            .foregroundStyle(.secondary)
             .padding(layout.isNarrow ? 10 : 16)
+            .padding(.bottom, 4)
+
+            if !completed.isEmpty {
+                GeometryReader { geo in
+                    ZStack(alignment: .leading) {
+                        Rectangle().fill(Color.white.opacity(0.35))
+                        Rectangle().fill(CinemaPalette.gold)
+                            .frame(width: geo.size.width * CGFloat(completed.count) / CGFloat(BigPicture.cellCount))
+                    }
+                }
+                .frame(height: 3)
+                .allowsHitTesting(false)
+            }
         }
         .background(Color.appCard)
-        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay {
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .stroke(Color.primary.opacity(0.08), lineWidth: 1)
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .stroke(isComplete ? CinemaPalette.gold.opacity(0.9) : Color.primary.opacity(0.08),
+                        lineWidth: isComplete ? 1.5 : 1)
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: - Cinema home (phase 1 + Hero)
+
+/// Home palette follows the system: warm ivory lobby in light,
+/// near-black warm cinema in dark. Gold is shared by both.
+private struct CinemaPalette {
+    static let gold = Color(red: 0.85, green: 0.62, blue: 0.16)
+    let background: Color
+    let foreground: Color
+    let secondary: Color
+    var gold: Color { Self.gold }
+
+    init(colorScheme: ColorScheme) {
+        if colorScheme == .dark {
+            background = Color(red: 0.055, green: 0.05, blue: 0.043)
+            foreground = Color(red: 0.96, green: 0.93, blue: 0.87)
+            secondary = Color.white.opacity(0.62)
+        } else {
+            background = Color(red: 0.961, green: 0.937, blue: 0.890)
+            foreground = Color(red: 0.16, green: 0.13, blue: 0.10)
+            secondary = Color.black.opacity(0.55)
+        }
+    }
+}
+
+private struct BrandHeader: View {
+    let palette: CinemaPalette
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(verbatim: "PUZZLE TALES")
+                .font(.title2.weight(.bold))
+                .tracking(4)
+                .foregroundStyle(palette.foreground)
+            Text("A movie you piece together")
+                .font(.system(.subheadline, design: .serif))
+                .foregroundStyle(palette.gold)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct HeroCard: View {
+    let story: Story
+    let imageStore: StoryImageStore
+    let palette: CinemaPalette
+
+    var body: some View {
+        NavigationLink {
+            StoryDetailView(story: story, imageStore: imageStore)
+        } label: {
+            ZStack(alignment: .bottomLeading) {
+                if let image = imageStore.image(named: story.coverImage) {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 400)
+                        .clipped()
+                        .contentShape(Rectangle())
+                } else {
+                    Color.secondary.opacity(0.12).frame(height: 400)
+                }
+
+                LinearGradient(
+                    colors: [.clear, .black.opacity(0.78)],
+                    startPoint: .center,
+                    endPoint: .bottom
+                )
+                .frame(height: 400)
+                .allowsHitTesting(false)
+
+                Text("New Story")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.black.opacity(0.85))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 5)
+                    .background(palette.gold.opacity(0.95), in: Capsule())
+                    .padding(14)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(story.title)
+                        .font(.system(.title, design: .serif).weight(.bold))
+                        .foregroundStyle(.white)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                    HStack(alignment: .bottom, spacing: 12) {
+                        HStack(spacing: 4) {
+                            if story.pages.contains(where: { $0.hotspot != nil }) {
+                                Text(verbatim: "✦")
+                                Text("Explore")
+                                Text(verbatim: "·")
+                            }
+                            Text("\(story.pages.count) scenes")
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.white.opacity(0.9))
+
+                        Spacer()
+
+                        Label("Start Exploring", systemImage: "play.fill")
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(.black.opacity(0.88))
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 11)
+                            .background(Color.white.opacity(0.96), in: Capsule())
+                    }
+                }
+                .padding(18)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .stroke(palette.gold.opacity(0.45), lineWidth: 1)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("library.hero.\(story.id)")
+    }
+}
+
+private struct ContinueExploringCard: View {
+    let story: Story
+    let completedCount: Int
+    let imageStore: StoryImageStore
+    let palette: CinemaPalette
+
+    private var nextScene: Int { min(completedCount + 1, story.pages.count) }
+    private var nextImageName: String {
+        guard !story.pages.isEmpty else { return story.coverImage }
+        return story.pages[min(completedCount, story.pages.count - 1)].imageName
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 14) {
+                Text("Continue Exploring")
+                    .font(.system(.title3, design: .serif).weight(.semibold))
+                    .foregroundStyle(palette.foreground)
+                Rectangle()
+                    .fill(palette.gold.opacity(0.55))
+                    .frame(height: 1)
+            }
+
+            NavigationLink {
+                StoryDetailView(story: story, imageStore: imageStore)
+            } label: {
+                ZStack(alignment: .bottomLeading) {
+                    if let image = imageStore.image(named: nextImageName) {
+                        Image(uiImage: image)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 170)
+                            .clipped()
+                            .contentShape(Rectangle())
+                    } else {
+                        Color.secondary.opacity(0.12).frame(height: 170)
+                    }
+
+                    LinearGradient(
+                        colors: [.clear, .black.opacity(0.72)],
+                        startPoint: .center,
+                        endPoint: .bottom
+                    )
+                    .frame(height: 170)
+                    .allowsHitTesting(false)
+
+                    HStack(alignment: .bottom, spacing: 12) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(story.title)
+                                .font(.system(.headline, design: .serif).weight(.semibold))
+                                .foregroundStyle(.white)
+                                .lineLimit(2)
+                                .multilineTextAlignment(.leading)
+                            Text("Next · Scene \(nextScene)")
+                                .font(.subheadline)
+                                .foregroundStyle(.white.opacity(0.88))
+                        }
+                        Spacer()
+                        Image(systemName: "play.fill")
+                            .font(.headline)
+                            .foregroundStyle(.black.opacity(0.88))
+                            .frame(width: 48, height: 48)
+                            .background(Color.white.opacity(0.96), in: Circle())
+                    }
+                    .padding(16)
+                    .padding(.bottom, 4)
+
+                    GeometryReader { geo in
+                        ZStack(alignment: .leading) {
+                            Rectangle().fill(Color.white.opacity(0.35))
+                            Rectangle().fill(palette.gold)
+                                .frame(width: geo.size.width * CGFloat(completedCount) / CGFloat(max(story.pages.count, 1)))
+                        }
+                    }
+                    .frame(height: 3)
+                    .allowsHitTesting(false)
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("library.continue.\(story.id)")
+        }
     }
 }

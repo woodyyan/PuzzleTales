@@ -43,9 +43,9 @@ enum StorySectionKind: String, CaseIterable {
 
     var title: LocalizedStringKey {
         switch self {
-        case .ongoing: return "Continue"
+        case .ongoing: return "Continue Exploring"
         case .notStarted: return "Not Started"
-        case .completed: return "Completed"
+        case .completed: return "Collected"
         case .catalog: return "All Stories · Catalog Order"
         case .title: return "All Stories · By Title"
         }
