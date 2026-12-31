@@ -9,6 +9,7 @@ struct SettingsView: View {
 
     var imageStore: StoryImageStore? = nil
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.openURL) private var openURL
     @State private var isResetConfirmationPresented = false
 
@@ -25,6 +26,8 @@ struct SettingsView: View {
                 } footer: {
                     Text("A soft melody loops while you solve a puzzle.")
                 }
+                .listRowBackground(rowBackground)
+                .listRowSeparatorTint(separatorColor)
 
                 Section {
                     Button {
@@ -42,6 +45,8 @@ struct SettingsView: View {
                 } footer: {
                     Text("Puzzle Tales follows your device language. To use a different language for this app only, change it in Settings.")
                 }
+                .listRowBackground(rowBackground)
+                .listRowSeparatorTint(separatorColor)
 
                 Section("Stories") {
                     if entitlements.hasSupporterEdition {
@@ -77,12 +82,16 @@ struct SettingsView: View {
                         Task { await entitlements.restorePurchases() }
                     }
                 }
+                .listRowBackground(rowBackground)
+                .listRowSeparatorTint(separatorColor)
 
                 Section("Progress") {
                     Button("Reset all progress", role: .destructive) {
                         isResetConfirmationPresented = true
                     }
                 }
+                .listRowBackground(rowBackground)
+                .listRowSeparatorTint(separatorColor)
 
                 Section("About") {
                     LabeledContent("Version", value: appVersion)
@@ -111,6 +120,8 @@ struct SettingsView: View {
                     }
                     .accessibilityIdentifier("settings.officialWebsite")
                 }
+                .listRowBackground(rowBackground)
+                .listRowSeparatorTint(separatorColor)
 
                 Section("More Apps") {
                     Link(destination: buttonIslandsURL) {
@@ -134,9 +145,12 @@ struct SettingsView: View {
                         }
                     }
                 }
+                .listRowBackground(rowBackground)
+                .listRowSeparatorTint(separatorColor)
             }
             .scrollContentBackground(.hidden)
-            .appScreenBackground()
+            .background(pageBackground.ignoresSafeArea())
+            .toolbarBackground(pageBackground, for: .navigationBar)
             .navigationTitle("Settings")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -159,6 +173,26 @@ struct SettingsView: View {
                 Text("Completed puzzles and stars will be removed from this device.")
             }
         }
+    }
+
+    // Cinema lobby palette, matching the home screen: warm ivory in
+    // light (no pure-white rows), near-black warm cinema in dark.
+    private var pageBackground: Color {
+        colorScheme == .dark
+            ? Color(red: 0.055, green: 0.05, blue: 0.043)
+            : Color(red: 0.961, green: 0.937, blue: 0.890)
+    }
+
+    private var rowBackground: Color {
+        colorScheme == .dark
+            ? Color(red: 0.13, green: 0.115, blue: 0.10)
+            : Color(red: 0.992, green: 0.980, blue: 0.953)
+    }
+
+    private var separatorColor: Color {
+        colorScheme == .dark
+            ? Color.white.opacity(0.10)
+            : Color(red: 0.85, green: 0.62, blue: 0.16).opacity(0.22)
     }
 
     /// Official site, in the language the app is currently displayed in.
