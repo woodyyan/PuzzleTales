@@ -10317,6 +10317,338 @@
      }
     }
    ]
+  },
+  {
+   "id": "moth2",
+   "title": {
+    "en": "Amu Cinema: The Spring No One Heard",
+    "zh-Hans": "阿幕影院：听不见的春天",
+    "zh-Hant": "阿幕影院：聽不見的春天",
+    "ja": "アム映画館：聞こえない春",
+    "ko": "아무 극장: 들리지 않는 봄"
+   },
+   "subtitle": {
+    "en": "Amu's first open-air screening is a spring concert filmed fifty years ago — but the old camera recorded no sound, and its last bar was never finished.",
+    "zh-Hans": "阿幕第一场露天放映选了五十年前的春天音乐会，可老摄影机录不了声音，最后一小节也从没奏完。",
+    "zh-Hant": "阿幕第一場露天放映選了五十年前的春天音樂會，可老攝影機錄不了聲音，最後一小節也從沒奏完。",
+    "ja": "アム初の野外上映は五十年前の春の音楽会。でも古いカメラは音を録れず、最後の小節は終わらなかった。",
+    "ko": "아무의 첫 야외 상영은 50년 전 봄 음악회예요. 하지만 옛 카메라는 소리를 녹음하지 못했고, 마지막 마디는 끝나지 않았어요."
+   },
+   "coverImage": "GameContent/Images/moth2/p01.webp",
+   "pages": [
+    {
+     "id": "moth2-01",
+     "imageName": "GameContent/Images/moth2/p01.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The cinema is closed, but Amu is preparing tonight's first open-air screening before the screen on its outer wall.",
+      "zh-Hans": "影院关着门，阿幕在外墙银幕前准备今晚第一场露天放映。",
+      "zh-Hant": "影院關著門，阿幕在外牆銀幕前準備今晚第一場露天放映。",
+      "ja": "映画館は閉まっているが、アムは外壁のスクリーンの前で今夜初の野外上映を準備している。",
+      "ko": "극장은 닫혀 있지만, 아무는 외벽 스크린 앞에서 오늘 밤 첫 야외 상영을 준비해요."
+     },
+     "hotspot": {
+      "x": 0.68,
+      "y": 0.8,
+      "radius": 0.15,
+      "targetPage": 1,
+      "hint": {
+       "en": "Open this reel",
+       "zh-Hans": "打开这卷",
+       "zh-Hant": "打開這卷",
+       "ja": "このフィルムを開こう",
+       "ko": "이 필름을 열어요"
+      }
+     }
+    },
+    {
+     "id": "moth2-02",
+     "imageName": "GameContent/Images/moth2/p02.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "On screen the musicians all play, yet there is no sound — the old camera could not record it.",
+      "zh-Hans": "银幕上乐手们都在演奏却没有声音——老摄影机录不了声音。",
+      "zh-Hant": "銀幕上樂手們都在演奏卻沒有聲音——老攝影機錄不了聲音。",
+      "ja": "スクリーンでは楽手たちが演奏しているのに音がない——古いカメラは音を録れなかった。",
+      "ko": "스크린 속 연주자들은 모두 연주하지만 소리가 없어요——옛 카메라는 소리를 녹음할 수 없었어요."
+     },
+     "hotspot": {
+      "x": 0.49,
+      "y": 0.3,
+      "radius": 0.15,
+      "targetPage": 2,
+      "hint": {
+       "en": "Look at the film",
+       "zh-Hans": "看看胶片",
+       "zh-Hant": "看看膠片",
+       "ja": "フィルムを見よう",
+       "ko": "필름을 봐요"
+      }
+     }
+    },
+    {
+     "id": "moth2-03",
+     "imageName": "GameContent/Images/moth2/p03.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The last bar was cut short by a storm fifty years ago. Amu decides to have it played live tonight.",
+      "zh-Hans": "最后一小节五十年前被暴雨打断，阿幕决定请人今晚现场奏出来。",
+      "zh-Hant": "最後一小節五十年前被暴雨打斷，阿幕決定請人今晚現場奏出來。",
+      "ja": "最後の小節は五十年前、暴雨に中断された。アムは今夜、生演奏で奏でてもらうことにした。",
+      "ko": "마지막 마디는 50년 전 폭우로 끊겼어요. 아무는 오늘 밤 직접 연주해 달라고 하기로 해요."
+     },
+     "hotspot": {
+      "x": 0.56,
+      "y": 0.42,
+      "radius": 0.15,
+      "targetPage": 3,
+      "hint": {
+       "en": "Find the cello first",
+       "zh-Hans": "先找大提琴",
+       "zh-Hant": "先找大提琴",
+       "ja": "まずチェロを探そう",
+       "ko": "먼저 첼로를 찾아요"
+      }
+     }
+    },
+    {
+     "id": "moth2-04",
+     "imageName": "GameContent/Images/moth2/p04.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The fawn plays her mother's cello, and the first part of the melody returns. She promises to come tonight.",
+      "zh-Hans": "小鹿拉起母亲的大提琴，第一段旋律回来了，她答应今晚来。",
+      "zh-Hant": "小鹿拉起母親的大提琴，第一段旋律回來了，她答應今晚來。",
+      "ja": "子鹿が母のチェロを弾くと、旋律の最初が戻ってきた。今夜来ると約束してくれた。",
+      "ko": "아기 사슴이 어머니의 첼로를 켜자 첫 선율이 돌아왔어요. 오늘 밤 오겠다고 약속해요."
+     },
+     "hotspot": {
+      "x": 0.78,
+      "y": 0.59,
+      "radius": 0.15,
+      "targetPage": 4,
+      "hint": {
+       "en": "Find the drummer",
+       "zh-Hans": "去找鼓手",
+       "zh-Hant": "去找鼓手",
+       "ja": "ドラマーを探そう",
+       "ko": "드러머를 찾아요"
+      }
+     }
+    },
+    {
+     "id": "moth2-05",
+     "imageName": "GameContent/Images/moth2/p05.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The mole remembers rhythm through vibrations in his feet, and the second part of the melody returns.",
+      "zh-Hans": "鼹鼠靠脚掌感受震动记住节奏，第二段旋律也回来了。",
+      "zh-Hant": "鼴鼠靠腳掌感受震動記住節奏，第二段旋律也回來了。",
+      "ja": "モグラは足の裏で振動を感じてリズムを覚えている。旋律の二つ目も戻ってきた。",
+      "ko": "두더지는 발바닥으로 진동을 느껴 리듬을 기억해요. 두 번째 선율도 돌아왔어요."
+     },
+     "hotspot": {
+      "x": 0.52,
+      "y": 0.16,
+      "radius": 0.15,
+      "targetPage": 5,
+      "hint": {
+       "en": "Follow the bottle",
+       "zh-Hans": "跟上瓶子",
+       "zh-Hant": "跟上瓶子",
+       "ja": "瓶について行こう",
+       "ko": "병을 따라가요"
+      }
+     }
+    },
+    {
+     "id": "moth2-06",
+     "imageName": "GameContent/Images/moth2/p06.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The raccoon remembers the third part, only he plays too fast. Just the last bar of the score remains empty.",
+      "zh-Hans": "浣熊记得第三段旋律，就是拉得太快，谱纸只剩最后一小节。",
+      "zh-Hant": "浣熊記得第三段旋律，就是拉得太快，譜紙只剩最後一小節。",
+      "ja": "アライグマは三つ目を覚えているが、速すぎる。楽譜は最後の小節だけが空いている。",
+      "ko": "너구리는 세 번째 선율을 기억하지만 너무 빨리 연주해요. 악보에는 마지막 마디만 비어 있어요."
+     },
+     "hotspot": {
+      "x": 0.34,
+      "y": 0.63,
+      "radius": 0.15,
+      "targetPage": 6,
+      "hint": {
+       "en": "Still need a conductor",
+       "zh-Hans": "还差指挥",
+       "zh-Hant": "還差指揮",
+       "ja": "あとは指揮者",
+       "ko": "지휘자가 필요해요"
+      }
+     }
+    },
+    {
+     "id": "moth2-07",
+     "imageName": "GameContent/Images/moth2/p07.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The old conductor shakes his head: that last bar was never finished, and he has not held a baton in fifty years.",
+      "zh-Hans": "老指挥摇头拒绝：最后一小节没奏完，他五十年没拿指挥棒。",
+      "zh-Hant": "老指揮搖頭拒絕：最後一小節沒奏完，他五十年沒拿指揮棒。",
+      "ja": "老指揮者は首を振る。最後の小節が終わらなかったから、五十年指揮棒を持っていない。",
+      "ko": "늙은 지휘자는 고개를 저어요. 마지막 마디를 마치지 못해 50년 동안 지휘봉을 잡지 않았어요."
+     },
+     "hotspot": {
+      "x": 0.56,
+      "y": 0.45,
+      "radius": 0.15,
+      "targetPage": 7,
+      "hint": {
+       "en": "Night is falling",
+       "zh-Hans": "天黑了",
+       "zh-Hant": "天黑了",
+       "ja": "夜になった",
+       "ko": "밤이 됐어요"
+      }
+     }
+    },
+    {
+     "id": "moth2-08",
+     "imageName": "GameContent/Images/moth2/p08.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "On a clear night the townsfolk and musicians have all arrived — only the conductor's podium stands empty.",
+      "zh-Hans": "晴夜里镇民和乐手都到了，只有指挥台还空着。",
+      "zh-Hant": "晴夜裡鎮民和樂手都到了，只有指揮台還空著。",
+      "ja": "晴れた夜、町の人と楽手は皆集まった——指揮台だけが空いている。",
+      "ko": "맑은 밤, 마을 사람들과 연주자들이 모두 왔지만 지휘대만 비어 있어요."
+     },
+     "hotspot": {
+      "x": 0.33,
+      "y": 0.63,
+      "radius": 0.15,
+      "targetPage": 8,
+      "hint": {
+       "en": "Amu takes the podium",
+       "zh-Hans": "阿幕上台",
+       "zh-Hant": "阿幕上台",
+       "ja": "アムが指揮台へ",
+       "ko": "아무가 지휘대로"
+      }
+     }
+    },
+    {
+     "id": "moth2-09",
+     "imageName": "GameContent/Images/moth2/p09.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "Amu conducts in a tangle of rhythm, but Grandpa plays the harmonica — he has remembered the melody for fifty years.",
+      "zh-Hans": "阿幕指挥得节奏全乱，爷爷却吹出口琴——旋律他记了五十年。",
+      "zh-Hant": "阿幕指揮得節奏全亂，爺爺卻吹出口琴——旋律他記了五十年。",
+      "ja": "アムの指揮はリズムがめちゃくちゃ。でもじいさんがハーモニカを吹く——旋律を五十年覚えていた。",
+      "ko": "아무의 지휘는 리듬이 엉망이지만, 할아버지가 하모니카를 불어요——선율을 50년 동안 기억했어요."
+     },
+     "hotspot": {
+      "x": 0.72,
+      "y": 0.68,
+      "radius": 0.15,
+      "targetPage": 9,
+      "hint": {
+       "en": "Who heard that?",
+       "zh-Hans": "谁听见了",
+       "zh-Hant": "誰聽見了",
+       "ja": "誰が聞いた？",
+       "ko": "누가 들었을까요?"
+      }
+     }
+    },
+    {
+     "id": "moth2-10",
+     "imageName": "GameContent/Images/moth2/p10.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The old conductor steps from the dark into the light, mounts the podium, and raises his baton.",
+      "zh-Hans": "老指挥从暗处走进光里，站上指挥台，举起了指挥棒。",
+      "zh-Hant": "老指揮從暗處走進光裡，站上指揮台，舉起了指揮棒。",
+      "ja": "老指揮者は暗がりから光の中へ歩み、指揮台に立って指揮棒を上げた。",
+      "ko": "늙은 지휘자가 어둠에서 빛 속으로 걸어 나와 지휘대에 서서 지휘봉을 들어요."
+     },
+     "hotspot": {
+      "x": 0.4,
+      "y": 0.47,
+      "radius": 0.15,
+      "targetPage": 10,
+      "hint": {
+       "en": "The final note",
+       "zh-Hans": "最后一个音",
+       "zh-Hant": "最後一個音",
+       "ja": "最後の音",
+       "ko": "마지막 음"
+      }
+     }
+    },
+    {
+     "id": "moth2-11",
+     "imageName": "GameContent/Images/moth2/p11.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The final note falls, fifty years late. This time, the film has sound.",
+      "zh-Hans": "最后一个音落下，迟到了五十年。这一次，电影有声音了。",
+      "zh-Hant": "最後一個音落下，遲到了五十年。這一次，電影有聲音了。",
+      "ja": "最後の音が落ちる、五十年遅れて。今回は、映画に音がある。",
+      "ko": "마지막 음이 떨어져요, 50년 늦게. 이번에는 영화에 소리가 있어요."
+     },
+     "hotspot": {
+      "x": 0.44,
+      "y": 0.16,
+      "radius": 0.15,
+      "targetPage": 11,
+      "hint": {
+       "en": "The show is over",
+       "zh-Hans": "散场了",
+       "zh-Hant": "散場了",
+       "ja": "上映が終わった",
+       "ko": "상영이 끝났어요"
+      }
+     }
+    },
+    {
+     "id": "moth2-12",
+     "imageName": "GameContent/Images/moth2/p12.webp",
+     "maxColumns": 7,
+     "maxRows": 7,
+     "caption": {
+      "en": "The score is full and this reel is complete. Deep in the cabinet, the next reel is glowing.",
+      "zh-Hans": "谱纸写满了，这一卷完整了。柜子深处，下一卷在发光。",
+      "zh-Hant": "譜紙寫滿了，這一卷完整了。櫃子深處，下一卷在發光。",
+      "ja": "楽譜は埋まり、このフィルムは完成した。棚の奥で、次のフィルムが光っている。",
+      "ko": "악보가 가득 차고 이 필름이 완성됐어요. 장 깊숙한 곳에서 다음 필름이 빛나요."
+     },
+     "hotspot": {
+      "x": 0.21,
+      "y": 0.31,
+      "radius": 0.15,
+      "targetPage": -1,
+      "hint": {
+       "en": "The next reel",
+       "zh-Hans": "下一卷",
+       "zh-Hant": "下一卷",
+       "ja": "次のフィルム",
+       "ko": "다음 필름"
+      }
+     }
+    }
+   ]
   }
  ]
 }
