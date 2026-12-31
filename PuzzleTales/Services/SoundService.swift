@@ -28,7 +28,7 @@ nonisolated final class SoundService: @unchecked Sendable {
 
     /// One stem of the score. All four loops are the same length and start
     /// together, so they stay sample-aligned while their volumes move.
-    private enum MusicStem: CaseIterable {
+    enum MusicStem: CaseIterable {
         case pad, bass, arpeggio, lead
     }
 
