@@ -15,7 +15,7 @@ enum StoryRepositoryError: LocalizedError, Equatable {
         case .invalidCatalog:
             return String(localized: "The bundled story catalog is not valid.")
         case .emptyStory(let storyID):
-            return String(localized: "Story \(storyID) does not contain any puzzle pages.")
+            return String(localized: "Story \(storyID) does not contain any scenes.")
         case .duplicateLevelID(let levelID):
             return String(localized: "Puzzle level \(levelID) is declared more than once.")
         case .missingImage(let path):

@@ -85,7 +85,7 @@ struct StoryReaderView: View {
 
                 footer(progress: progress, pageIDs: pageIDs, index: index)
             } else {
-                ContentUnavailableView("Finish the first puzzle to start reading", systemImage: "book.closed")
+                ContentUnavailableView("Finish the first scene to start reading", systemImage: "book.closed")
             }
         }
         .reservedRegionSafeArea()
@@ -138,11 +138,22 @@ struct StoryReaderView: View {
 
     private func footer(progress: StoryReadingProgress, pageIDs: [String], index: Int) -> some View {
         let total = pageIDs.count
+        // Artwork is numbered by scene, like a film; the closing-credits
+        // screen after the final scene is not itself a scene.
+        let sceneNumber = index < progress.pages.count
+            ? (story.pages.firstIndex { $0.id == progress.pages[index].id } ?? index) + 1
+            : nil
         return VStack(spacing: 8) {
-            Text(verbatim: "\(index + 1) / \(total)")
+            Group {
+                if let sceneNumber {
+                    Text("Scene \(sceneNumber) of \(story.pages.count)")
+                } else {
+                    Text("The End")
+                }
+            }
                 .font(.footnote.monospacedDigit())
                 .foregroundStyle(.secondary)
-                .accessibilityLabel("Reading page \(index + 1) of \(total)")
+                .accessibilityLabel(sceneNumber.map { "Reading scene \($0) of \(story.pages.count)" } ?? "The End")
                 .accessibilityIdentifier("story-reader.page-number")
                 .accessibilityAdjustableAction { direction in
                     switch direction {
@@ -159,7 +170,7 @@ struct StoryReaderView: View {
             // collected page. A finished story gets the closing page instead,
             // so the final artwork page keeps its normal layout.
             if index == progress.pages.count - 1, let nextIndex = progress.nextPuzzleIndex {
-                Button("Continue to Puzzle \(nextIndex + 1)") { exit(.puzzle(nextIndex)) }
+                Button("Continue to Scene \(nextIndex + 1)") { exit(.puzzle(nextIndex)) }
                     .buttonStyle(.borderedProminent)
                     .accessibilityIdentifier("story-reader.continue")
             }
@@ -480,7 +491,7 @@ private struct StoryEndPage: View {
                             .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("Reading page \((pages.firstIndex { $0.id == page.id } ?? 0) + 1) of \(pages.count)")
+                        .accessibilityLabel("Reading scene \((pages.firstIndex { $0.id == page.id } ?? 0) + 1) of \(pages.count)")
                     }
                 }
                 perforations

@@ -413,7 +413,7 @@ private struct StoryCard: View {
 
             HStack {
                 if !layout.isNarrow {
-                    Label("\(story.pages.count) puzzles", systemImage: "puzzlepiece.extension")
+                    Label("\(story.pages.count) scenes", systemImage: "puzzlepiece.extension")
                 }
                 Spacer()
                 Text(verbatim: "\(completedCount)/\(story.pages.count)")

@@ -302,7 +302,8 @@ struct CompletionOverlay: View {
 
             Button(action: onOpenDetails) {
                 HStack(spacing: 8) {
-                    Text("PAGE \(pageNumber) OF \(pageCount)")
+                    Text("Scene \(pageNumber) of \(pageCount)")
+                        .textCase(.uppercase)
                     captionStars
                     Image(systemName: "chevron.up")
                         .font(.system(size: 10, weight: .bold))
@@ -361,7 +362,7 @@ struct CompletionOverlay: View {
         }
         switch primaryKind {
         case .next:
-            return PrimarySpec(title: "Next Puzzle", icon: "arrow.right", action: onNextLevel)
+            return PrimarySpec(title: "Next Scene", icon: "arrow.right", action: onNextLevel)
         case .fullStory:
             return PrimarySpec(title: "Read the Full Story", icon: "book", action: onReadStory)
         case .storyMap:
@@ -727,7 +728,7 @@ private struct HotspotOverlay: View {
         .offset(x: missShake)
         .contentShape(Circle().size(width: diameter, height: diameter).offset(x: center.x - diameter / 2, y: center.y - diameter / 2))
         .onTapGesture(perform: onTap)
-        .accessibilityLabel(hotspot.hint ?? "Next page")
+        .accessibilityLabel(hotspot.hint ?? "Next Scene")
         .accessibilityIdentifier("puzzle.completion.hotspot")
         .onAppear {
             if reduceMotion {
@@ -1035,7 +1036,8 @@ struct CompletionDetailsSheet: View {
             .accessibilityLabel("\(stars) of 3 stars")
             .padding(.top, 18)
 
-            Text("PAGE \(pageNumber) OF \(pageCount)")
+            Text("Scene \(pageNumber) of \(pageCount)")
+                .textCase(.uppercase)
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(.secondary)
 

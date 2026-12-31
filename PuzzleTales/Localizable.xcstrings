@@ -71,37 +71,37 @@
         }
       }
     },
-    "%lld of %lld pages completed": {
+    "%lld of %lld scenes completed": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld of %lld pages completed"
+            "value": "%lld of %lld scenes completed"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld / %lldページ完了"
+            "value": "%lld / %lld幕完了"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld / %lld페이지 완료"
+            "value": "%lld / %lld장면 완료"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已拼完 %lld / %lld 页"
+            "value": "已拼完 %lld / %lld 幕"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "已拼完 %lld / %lld 頁"
+            "value": "已拼完 %lld / %lld 幕"
           }
         }
       }
@@ -172,6 +172,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 關拼圖"
+          }
+        }
+      }
+    },
+    "%lld scenes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld scenes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全%lld幕"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "총 %lld장면"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 幕"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 幕"
           }
         }
       }
@@ -962,37 +997,37 @@
         }
       }
     },
-    "Continue to Puzzle %lld": {
+    "Continue to Scene %lld": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Continue to Puzzle %lld"
+            "value": "Continue to Scene %lld"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "パズル%lldへ進む"
+            "value": "第%lld幕へ進む"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "퍼즐 %lld로 계속하기"
+            "value": "%lld번째 장면으로 계속하기"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "继续拼第 %lld 关"
+            "value": "继续拼第 %lld 幕"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "繼續拼第 %lld 關"
+            "value": "繼續拼第 %lld 幕"
           }
         }
       }
@@ -1172,37 +1207,37 @@
         }
       }
     },
-    "Finish the first puzzle to start reading": {
+    "Finish the first scene to start reading": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finish the first puzzle to start reading"
+            "value": "Finish the first scene to start reading"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "最初のパズルを完成すると読めます"
+            "value": "第1幕を完成すると読めます"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "첫 번째 퍼즐을 완성하면 읽을 수 있어요"
+            "value": "첫 번째 장면을 완성하면 읽을 수 있어요"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "拼完第 1 关后可阅读"
+            "value": "拼完第 1 幕后可阅读"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "拼完第 1 關後可閱讀"
+            "value": "拼完第 1 幕後可閱讀"
           }
         }
       }
@@ -1573,37 +1608,37 @@
         }
       }
     },
-    "Next Puzzle": {
+    "Next Scene": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next Puzzle"
+            "value": "Next Scene"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "次のパズル"
+            "value": "次の幕"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "다음 퍼즐"
+            "value": "다음 장면"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "下一关"
+            "value": "下一幕"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "下一關"
+            "value": "下一幕"
           }
         }
       }
@@ -1725,41 +1760,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "이야기를 엽니다"
-          }
-        }
-      }
-    },
-    "PAGE %lld OF %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PAGE %lld OF %lld"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld / %lldページ"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld / %lld페이지"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "第 %lld 页 · 共 %lld 页"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "第 %lld 頁 · 共 %lld 頁"
           }
         }
       }
@@ -2254,37 +2254,37 @@
         }
       }
     },
-    "Reading page %lld of %lld": {
+    "Reading scene %lld of %lld": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Page %lld of %lld"
+            "value": "Scene %lld of %lld"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld / %lldページ"
+            "value": "第%lld幕 / 全%lld幕"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld / %lld페이지"
+            "value": "%lld번째 장면 / 총 %lld장면"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "第 %lld 页，共 %lld 页"
+            "value": "第 %lld 幕，共 %lld 幕"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "第 %lld 頁，共 %lld 頁"
+            "value": "第 %lld 幕，共 %lld 幕"
           }
         }
       }
@@ -3110,37 +3110,37 @@
         }
       }
     },
-    "Story %@ does not contain any puzzle pages.": {
+    "Story %@ does not contain any scenes.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Story %@ does not contain any puzzle pages."
+            "value": "Story %@ does not contain any scenes."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "物語%@にはパズルページがありません。"
+            "value": "物語%@には幕がありません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이야기 %@에 퍼즐 페이지가 없습니다."
+            "value": "이야기 %@에 장면이 없습니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "故事 %@ 没有任何拼图关卡。"
+            "value": "故事 %@ 没有任何一幕。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "故事 %@ 沒有任何拼圖關卡。"
+            "value": "故事 %@ 沒有任何一幕。"
           }
         }
       }

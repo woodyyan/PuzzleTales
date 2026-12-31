@@ -181,10 +181,10 @@ struct StoryDetailView: View {
                     Text("Story Collection")
                         .font(.headline)
                     if progress.pages.isEmpty {
-                        Text("Finish the first puzzle to start reading")
+                        Text("Finish the first scene to start reading")
                             .font(.subheadline)
                     } else {
-                        Text("\(progress.pages.count) of \(story.pages.count) pages completed")
+                        Text("\(progress.pages.count) of \(story.pages.count) scenes completed")
                             .font(.subheadline)
                     }
                 }
