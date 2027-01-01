@@ -4219,20 +4219,20 @@
     {
       "id": "starfox",
       "title": {
-        "en": "Star Fox's Planet Voyage",
-        "zh-Hans": "小星狐的星球旅行",
-        "zh-Hant": "小星狐的星球旅行",
-        "ja": "スターフォックスの惑星めぐり",
-        "ko": "스타폭스의 행성 여행",
-        "de": "Star Fox und die Reise zu den Planeten"
+        "en": "Home Star",
+        "zh-Hans": "归星",
+        "zh-Hant": "歸星",
+        "ja": "星へ帰る",
+        "ko": "별로 돌아가기",
+        "de": "Sternheimkehr"
       },
       "subtitle": {
-        "en": "Ten wondrous planets, one little fox, and the best place of all to land.",
-        "zh-Hans": "十颗奇妙星球、一只小星狐，和最终最想回去的地方。",
-        "zh-Hant": "十顆奇妙星球、一隻小星狐，和最終最想回去的地方。",
-        "ja": "不思議な惑星が十個、小さなキツネが一匹、そして最後に降り立つ最高の場所。",
-        "ko": "신비한 행성 열 개, 작은 여우 한 마리, 그리고 마지막에 내릴 가장 좋은 곳.",
-        "de": "Zehn wunderbare Planeten, ein kleiner Fuchs und der allerschönste Ort zum Landen."
+        "en": "Ayin searches the stars for a perfect home, then learns home is where someone leaves a light on.",
+        "zh-Hans": "阿银满宇宙寻找完美的家，最后发现家是有人愿意为你留一盏灯的地方。",
+        "zh-Hant": "阿銀滿宇宙尋找完美的家，最後發現家是有人願意為你留一盞燈的地方。",
+        "ja": "完璧な家を探して星々を旅したアインは、家とは誰かが灯りをともして待つ場所だと知る。",
+        "ko": "완벽한 집을 찾아 별들을 여행한 아인은, 집이란 누군가 불을 켜 두고 기다리는 곳임을 알게 돼요.",
+        "de": "Ayin sucht zwischen den Sternen nach einem perfekten Zuhause und lernt: Zuhause ist, wo jemand ein Licht für dich brennen lässt."
       },
       "coverImage": "GameContent/Images/starfox/p01.webp",
       "pages": [
@@ -4242,12 +4242,26 @@
           "maxColumns": 7,
           "maxRows": 7,
           "caption": {
-            "en": "Little Star Fox waves goodbye to friends in the nebula home and rides a shooting star off to explore the universe's most wondrous planets.",
-            "zh-Hans": "小星狐挥别星云家园的朋友们，乘着流星出发，去探索宇宙里最神奇的星球。",
-            "zh-Hant": "小星狐揮別星雲家園的朋友們，乘著流星出發，去探索宇宙裡最神奇的星球。",
-            "ja": "小さなスターフォックスは星雲の故郷の友だちに手を振り、流れ星に乗って、宇宙で一番不思議な惑星を探検しに出発した。",
-            "ko": "작은 스타폭스는 성운 고향의 친구들에게 손을 흔들고, 별똥별을 타고 우주에서 가장 신비한 행성들을 탐험하러 출발했어요.",
-            "de": "Der kleine Star Fox winkte seinen Freunden in der Nebelheimat zum Abschied und ritt auf einer Sternschnuppe davon, um die wunderbarsten Planeten des Universums zu erkunden."
+            "en": "Ayin thinks his home planet is too small and dark, so he sets out to find the perfect golden planet.",
+            "zh-Hans": "阿银嫌家乡太小太暗，决定去找传说中完美的金色星球安家。",
+            "zh-Hant": "阿銀嫌家鄉太小太暗，決定去找傳說中完美的金色星球安家。",
+            "ja": "故郷は小さくて暗いと思ったアインは、完璧な金色の惑星を探しに出ることにした。",
+            "ko": "고향이 너무 작고 어둡다고 생각한 아인은 완벽한 황금 행성을 찾아 떠나기로 했어요.",
+            "de": "Ayin fand seine Heimat zu klein und dunkel und beschloss, den perfekten goldenen Planeten zu suchen."
+          },
+          "hotspot": {
+            "x": 0.86,
+            "y": 0.285,
+            "radius": 0.15,
+            "targetPage": 1,
+            "hint": {
+              "en": "See what is far away",
+              "zh-Hans": "去看看远方",
+              "zh-Hant": "去看看遠方",
+              "ja": "遠くを見に行こう",
+              "ko": "먼 곳을 보러 가요",
+              "de": "Sieh in die Ferne"
+            }
           }
         },
         {
@@ -4256,12 +4270,26 @@
           "maxColumns": 7,
           "maxRows": 7,
           "caption": {
-            "en": "First stop, Crystal Planet: the whole world is colorful crystal, and glowing crystal sprites live in its crystal forest.",
-            "zh-Hans": "第一站水晶星：整颗星球都是彩色水晶，水晶森林里住着会发光的晶灵。",
-            "zh-Hant": "第一站水晶星：整顆星球都是彩色水晶，水晶森林裡住著會發光的晶靈。",
-            "ja": "一か所目は水晶の惑星。世界中が色とりどりの水晶で、水晶の森には光る水晶の精霊が住んでいた。",
-            "ko": "첫 번째는 수정 행성. 온 세상이 알록달록한 수정이고, 수정 숲에는 빛나는 수정 요정들이 살고 있었어요.",
-            "de": "Erste Station, der Kristallplanet: Die ganze Welt bestand aus buntem Kristall, und leuchtende Kristallgeister lebten in seinem Kristallwald."
+            "en": "Before leaving, Ayin rescues a frozen little comet and gives it his only warm blanket.",
+            "zh-Hans": "阿银出发前先救下冻僵的小彗星，把自己唯一的暖毯子给了它。",
+            "zh-Hant": "阿銀出發前先救下凍僵的小彗星，把自己唯一的暖毯子給了它。",
+            "ja": "出発前に凍えた小さな彗星を助け、唯一の温かい毛布をかけてあげた。",
+            "ko": "떠나기 전 얼어붙은 작은 혜성을 구하고, 하나뿐인 따뜻한 담요를 덮어 주었어요.",
+            "de": "Vor der Abreise rettete Ayin einen frierenden kleinen Kometen und gab ihm seine einzige warme Decke."
+          },
+          "hotspot": {
+            "x": 0.7,
+            "y": 0.7,
+            "radius": 0.15,
+            "targetPage": 2,
+            "hint": {
+              "en": "It is shivering",
+              "zh-Hans": "它在发抖",
+              "zh-Hant": "它在發抖",
+              "ja": "震えている",
+              "ko": "떨고 있어요",
+              "de": "Es zittert"
+            }
           }
         },
         {
@@ -4270,12 +4298,26 @@
           "maxColumns": 7,
           "maxRows": 8,
           "caption": {
-            "en": "Second stop, Rainbow Dune Planet: pink, purple, and gold dunes roll like waves, and every grain of sand is a tiny gem.",
-            "zh-Hans": "第二站彩虹沙丘星：粉紫金黄的沙丘像海浪，每一粒沙都是一颗小宝石。",
-            "zh-Hant": "第二站彩虹沙丘星：粉紫金黃的沙丘像海浪，每一粒沙都是一顆小寶石。",
-            "ja": "二か所目は虹色砂丘の惑星。ピンクと紫と金色の砂丘が波のようにうねり、砂の一粒一粒が小さな宝石だった。",
-            "ko": "두 번째는 무지개 모래언덕 행성. 분홍, 보라, 금빛 모래언덕이 파도처럼 넘실대고, 모래 한 알 한 알이 작은 보석이었어요.",
-            "de": "Zweite Station, der Regenbogendünenplanet: Rosa, violette und goldene Dünen wogten wie Wellen, und jedes Sandkorn war ein winziger Edelstein."
+            "en": "The little comet carries Ayin from star to star in search of a perfect new home.",
+            "zh-Hans": "小彗星驮着阿银出发，沿着星光一站站去找完美的新家。",
+            "zh-Hant": "小彗星馱著阿銀出發，沿著星光一站站去找完美的新家。",
+            "ja": "小さな彗星はアインを乗せ、完璧な新しい家を探して星々を巡った。",
+            "ko": "작은 혜성은 아인을 태우고 완벽한 새 집을 찾아 별들을 하나씩 찾아갔어요.",
+            "de": "Der kleine Komet trug Ayin von Stern zu Stern auf der Suche nach einem perfekten neuen Zuhause."
+          },
+          "hotspot": {
+            "x": 0.89,
+            "y": 0.33,
+            "radius": 0.15,
+            "targetPage": 3,
+            "hint": {
+              "en": "First stop ahead",
+              "zh-Hans": "第一站到了",
+              "zh-Hant": "第一站到了",
+              "ja": "最初の星だ",
+              "ko": "첫 번째 행성이에요",
+              "de": "Erste Station"
+            }
           }
         },
         {
@@ -4284,12 +4326,26 @@
           "maxColumns": 7,
           "maxRows": 8,
           "caption": {
-            "en": "Third stop, Bubble Planet: the hills are giant clear bubbles, and bubble trees release strings of bubbles at a touch.",
-            "zh-Hans": "第三站气泡星：山丘是透明的大气泡，泡泡树一碰就飘出成串的小泡泡。",
-            "zh-Hant": "第三站氣泡星：山丘是透明的大氣泡，泡泡樹一碰就飄出成串的小泡泡。",
-            "ja": "三か所目はシャボン玉の惑星。丘は大きな透明の泡で、泡の木は触れると泡を数珠つなぎに放った。",
-            "ko": "세 번째는 비눗방울 행성. 언덕은 커다란 투명 방울이고, 방울 나무는 건드리면 방울들을 줄줄이 내보냈어요.",
-            "de": "Dritte Station, der Blasenplanet: Die Hügel waren riesige, klare Blasen, und Blasenbäume ließen bei der leisesten Berührung ganze Ketten von Blasen aufsteigen."
+            "en": "Crystal Planet shines like a dream, but it is so quiet that even a laugh can crack it.",
+            "zh-Hans": "水晶星亮得像梦，却安静得连笑一声都会裂开。",
+            "zh-Hant": "水晶星亮得像夢，卻安靜得連笑一聲都會裂開。",
+            "ja": "水晶の惑星は夢のように輝くけれど、笑い声でもひびが入るほど静かだった。",
+            "ko": "수정 행성은 꿈처럼 빛났지만, 웃음소리에도 금이 갈 만큼 조용했어요.",
+            "de": "Der Kristallplanet leuchtete wie ein Traum, war aber so still, dass selbst ein Lachen ihn reißen ließ."
+          },
+          "hotspot": {
+            "x": 0.53,
+            "y": 0.8,
+            "radius": 0.15,
+            "targetPage": 4,
+            "hint": {
+              "en": "Too quiet here",
+              "zh-Hans": "这里太安静了",
+              "zh-Hant": "這裡太安靜了",
+              "ja": "静かすぎる",
+              "ko": "너무 조용해요",
+              "de": "Zu still hier"
+            }
           }
         },
         {
@@ -4298,12 +4354,26 @@
           "maxColumns": 7,
           "maxRows": 9,
           "caption": {
-            "en": "Fourth stop, Ice Crystal Planet: colorful ice towers pierce the sky, and ice flowers sparkle like stars.",
-            "zh-Hans": "第四站冰晶星：彩色冰晶塔直插天空，冰晶花开得像星星一样闪。",
-            "zh-Hant": "第四站冰晶星：彩色冰晶塔直插天空，冰晶花開得像星星一樣閃。",
-            "ja": "四か所目は氷の結晶の惑星。色とりどりの氷の塔が空を突き、氷の花は星みたいにきらめいた。",
-            "ko": "네 번째는 얼음 결정 행성. 알록달록한 얼음 탑이 하늘을 찌를 듯 솟고, 얼음꽃은 별처럼 반짝였어요.",
-            "de": "Vierte Station, der Eiskristallplanet: Bunte Eistürme stachen in den Himmel, und Eisblumen funkelten wie Sterne."
+            "en": "Bubble Planet is full of laughter, but a home here pops the moment you hug it.",
+            "zh-Hans": "气泡星热闹极了，可这里的家一抱就会破。",
+            "zh-Hant": "氣泡星熱鬧極了，可這裡的家一抱就會破。",
+            "ja": "泡の惑星は笑いにあふれているけれど、家は抱きしめると割れてしまう。",
+            "ko": "거품 행성은 웃음으로 가득했지만, 이곳의 집은 안으면 터져 버렸어요.",
+            "de": "Auf dem Blasenplaneten wurde viel gelacht, aber ein Zuhause platzte, sobald man es umarmte."
+          },
+          "hotspot": {
+            "x": 0.57,
+            "y": 0.41,
+            "radius": 0.15,
+            "targetPage": 5,
+            "hint": {
+              "en": "A home you cannot hug",
+              "zh-Hans": "抱不住的家",
+              "zh-Hant": "抱不住的家",
+              "ja": "抱きしめられない家",
+              "ko": "안을 수 없는 집",
+              "de": "Ein Zuhause zum Platzen"
+            }
           }
         },
         {
@@ -4312,12 +4382,26 @@
           "maxColumns": 7,
           "maxRows": 9,
           "caption": {
-            "en": "Fifth stop, Mushroom Planet: giant mushroom forests glow at night, and little mushroom boats float down the mushroom river.",
-            "zh-Hans": "第五站蘑菇星：巨型蘑菇森林在夜里发光，蘑菇河里漂着一艘艘小蘑菇船。",
-            "zh-Hant": "第五站蘑菇星：巨型蘑菇森林在夜裡發光，蘑菇河裡漂著一艘艘小蘑菇船。",
-            "ja": "五か所目はキノコの惑星。巨大なキノコの森は夜に光り、キノコの川には小さなキノコ船が浮かんでいた。",
-            "ko": "다섯 번째는 버섯 행성. 거대한 버섯 숲은 밤에 빛나고, 버섯 강에는 작은 버섯 배들이 떠다녔어요.",
-            "de": "Fünfte Station, der Pilzplanet: Riesige Pilzwälder leuchteten in der Nacht, und kleine Pilzboote trieben den Pilzfluss hinab."
+            "en": "Mushroom Planet is warm and welcoming, yet morning never comes there.",
+            "zh-Hans": "蘑菇星温暖又好客，却永远等不到天亮。",
+            "zh-Hant": "蘑菇星溫暖又好客，卻永遠等不到天亮。",
+            "ja": "きのこの惑星は温かく迎えてくれたけれど、朝は決して来なかった。",
+            "ko": "버섯 행성은 따뜻하고 반겨 주었지만, 아침은 영원히 오지 않았어요.",
+            "de": "Der Pilzplanet war warm und gastfreundlich, doch der Morgen kam dort nie."
+          },
+          "hotspot": {
+            "x": 0.58,
+            "y": 0.28,
+            "radius": 0.15,
+            "targetPage": 6,
+            "hint": {
+              "en": "Morning has not come",
+              "zh-Hans": "天还没亮",
+              "zh-Hant": "天還沒亮",
+              "ja": "朝が来ない",
+              "ko": "아침이 오지 않아요",
+              "de": "Noch kein Morgen"
+            }
           }
         },
         {
@@ -4326,12 +4410,26 @@
           "maxColumns": 8,
           "maxRows": 10,
           "caption": {
-            "en": "Sixth stop, Vine Planet: glowing vines weave bridges in the air, and Star Fox swings across deep valleys on them.",
-            "zh-Hans": "第六站藤蔓星：发光藤蔓在空中织成桥，小星狐顺着藤桥荡过深深的山谷。",
-            "zh-Hant": "第六站藤蔓星：發光藤蔓在空中織成橋，小星狐順著藤橋蕩過深深的山谷。",
-            "ja": "六か所目はつる草の惑星。光るつるが空中に橋を織り、スターフォックスはその橋を伝って深い谷を渡った。",
-            "ko": "여섯 번째는 덩굴 행성. 빛나는 덩굴이 공중에 다리를 짜고, 스타폭스는 그 덩굴다리를 타고 깊은 골짜기를 건넜어요.",
-            "de": "Sechste Station, der Rankenplanet: Leuchtende Ranken woben Brücken durch die Luft, und Star Fox schwang sich an ihnen über tiefe Schluchten."
+            "en": "Magnet Planet is endless and vast, but it cannot even keep a bed in place.",
+            "zh-Hans": "磁力星大得无边无际，却连一张床都留不住。",
+            "zh-Hant": "磁力星大得無邊無際，卻連一張床都留不住。",
+            "ja": "磁石の惑星は果てしなく広いけれど、ベッド一つ留めておけなかった。",
+            "ko": "자석 행성은 끝없이 넓었지만, 침대 하나도 붙잡아 두지 못했어요.",
+            "de": "Der Magnetplanet war endlos weit, konnte aber nicht einmal ein Bett festhalten."
+          },
+          "hotspot": {
+            "x": 0.767,
+            "y": 0.284,
+            "radius": 0.15,
+            "targetPage": 7,
+            "hint": {
+              "en": "The bed is floating away",
+              "zh-Hans": "床飘走了",
+              "zh-Hant": "床飄走了",
+              "ja": "ベッドが浮いていく",
+              "ko": "침대가 떠내려가요",
+              "de": "Das Bett schwebt fort"
+            }
           }
         },
         {
@@ -4340,12 +4438,26 @@
           "maxColumns": 8,
           "maxRows": 10,
           "caption": {
-            "en": "Seventh stop, Magnet Planet: stone mountains float in midair, lined up neatly by rainbow magnetic poles.",
-            "zh-Hans": "第七站磁力星：石头山一座座悬浮在半空，彩虹磁极让石头排成一列列。",
-            "zh-Hant": "第七站磁力星：石頭山一座座懸浮在半空，彩虹磁極讓石頭排成一列列。",
-            "ja": "七か所目は磁石の惑星。石の山々が空中に浮かび、虹色の磁極に沿ってきれいに並んでいた。",
-            "ko": "일곱 번째는 자석 행성. 돌산들이 공중에 떠 있고, 무지개 자석 극을 따라 가지런히 줄지어 있었어요.",
-            "de": "Siebte Station, der Magnetplanet: Steinberge schwebten in der Luft, fein säuberlich aufgereiht an regenbogenfarbenen Magnetpolen."
+            "en": "Flower Planet is almost perfect but blooms for only one day, and tonight the golden planet appears.",
+            "zh-Hans": "花海星几乎完美却只开一天，金色星球偏偏在今夜出现了。",
+            "zh-Hant": "花海星幾乎完美卻只開一天，金色星球偏偏在今夜出現了。",
+            "ja": "花の惑星はほぼ完璧でも一日しか咲かず、今夜、金色の惑星が現れた。",
+            "ko": "꽃 행성은 거의 완벽했지만 하루만 피었고, 오늘 밤 황금 행성이 나타났어요.",
+            "de": "Der Blumenplanet war fast perfekt, blühte aber nur einen Tag – und heute Nacht erschien der goldene Planet."
+          },
+          "hotspot": {
+            "x": 0.81,
+            "y": 0.187,
+            "radius": 0.15,
+            "targetPage": 8,
+            "hint": {
+              "en": "The golden planet is here",
+              "zh-Hans": "金色星球出现了",
+              "zh-Hant": "金色星球出現了",
+              "ja": "金色の惑星だ",
+              "ko": "황금 행성이 나타났어요",
+              "de": "Der goldene Planet"
+            }
           }
         },
         {
@@ -4354,12 +4466,26 @@
           "maxColumns": 8,
           "maxRows": 11,
           "caption": {
-            "en": "Eighth stop, Flower Sea Planet: giant flowers are as big as houses, and the lake is filled with sweet nectar.",
-            "zh-Hans": "第八站花海星：巨型花朵像小房子，花海湖里装的是甜甜的花露。",
-            "zh-Hant": "第八站花海星：巨型花朵像小房子，花海湖裡裝的是甜甜的花露。",
-            "ja": "八か所目は花畑の惑星。巨大な花は家ほど大きく、湖には甘い花の蜜が満ちていた。",
-            "ko": "여덟 번째는 꽃바다 행성. 거대한 꽃은 집만큼 크고, 호수에는 달콤한 꽃꿀이 가득했어요.",
-            "de": "Achte Station, der Blumenmeerplanet: Riesige Blumen waren so groß wie Häuser, und der See war voller süßen Nektars."
+            "en": "The golden planet has a perfect house, but only Ayin may go inside.",
+            "zh-Hans": "金色星球的房子完美无缺，却只能让阿银一个人进去。",
+            "zh-Hant": "金色星球的房子完美無缺，卻只能讓阿銀一個人進去。",
+            "ja": "金色の惑星の家は完璧だったけれど、中に入れるのはアインだけだった。",
+            "ko": "황금 행성의 집은 완벽했지만, 아인 혼자만 들어갈 수 있었어요.",
+            "de": "Das Haus auf dem goldenen Planeten war perfekt, aber nur Ayin durfte hinein."
+          },
+          "hotspot": {
+            "x": 0.734,
+            "y": 0.796,
+            "radius": 0.15,
+            "targetPage": 9,
+            "hint": {
+              "en": "Only one may enter",
+              "zh-Hans": "只能一个人进去",
+              "zh-Hant": "只能一個人進去",
+              "ja": "一人だけ入れる",
+              "ko": "혼자만 들어갈 수 있어요",
+              "de": "Nur einer darf hinein"
+            }
           }
         },
         {
@@ -4368,12 +4494,26 @@
           "maxColumns": 8,
           "maxRows": 11,
           "caption": {
-            "en": "Ninth stop, Rainbow Falls Planet: rainbow waterfalls pour from the sky into a glowing ocean of starlight.",
-            "zh-Hans": "第九站彩虹瀑布星：彩虹瀑布从天空倾泻而下，落入一片发光的星光海洋。",
-            "zh-Hant": "第九站彩虹瀑布星：彩虹瀑布從天空傾瀉而下，落入一片發光的星光海洋。",
-            "ja": "九か所目は虹の滝の惑星。虹色の滝が空から流れ落ち、光る星明かりの海へ注いでいた。",
-            "ko": "아홉 번째는 무지개 폭포 행성. 무지개 폭포가 하늘에서 쏟아져 빛나는 별빛 바다로 흘러들었어요.",
-            "de": "Neunte Station, der Regenbogenfallplanet: Regenbogenwasserfälle stürzten vom Himmel in einen leuchtenden Ozean aus Sternenlicht."
+            "en": "In the perfect empty house, Ayin admits he fears no one will ever come looking for him.",
+            "zh-Hans": "坐在完美的空房子里，阿银承认自己怕的是没人愿意来找他。",
+            "zh-Hant": "坐在完美的空房子裡，阿銀承認自己怕的是沒人願意來找他。",
+            "ja": "完璧で空っぽの家で、アインは誰も自分を探しに来ないのが怖かったと認めた。",
+            "ko": "완벽하고 빈 집에서 아인은 아무도 자신을 찾아오지 않을까 봐 두려웠다고 인정했어요.",
+            "de": "Im perfekten leeren Haus gab Ayin zu, dass er fürchtete, niemand würde je nach ihm suchen."
+          },
+          "hotspot": {
+            "x": 0.775,
+            "y": 0.395,
+            "radius": 0.15,
+            "targetPage": 10,
+            "hint": {
+              "en": "Cold outside the window",
+              "zh-Hans": "窗外好冷",
+              "zh-Hant": "窗外好冷",
+              "ja": "窓の外は寒い",
+              "ko": "창밖이 추워요",
+              "de": "Kalt vor dem Fenster"
+            }
           }
         },
         {
@@ -4382,12 +4522,26 @@
           "maxColumns": 8,
           "maxRows": 12,
           "caption": {
-            "en": "Tenth stop, Stardust Desert Planet: dunes of stardust shimmer as shooting stars streak across the sky like rain.",
-            "zh-Hans": "第十站星尘沙漠星：星尘沙丘闪着微光，流星像雨一样划过整片天空。",
-            "zh-Hant": "第十站星塵沙漠星：星塵沙丘閃著微光，流星像雨一樣劃過整片天空。",
-            "ja": "十か所目は星屑砂漠の惑星。星屑の砂丘がきらめき、流れ星が雨のように空を横切った。",
-            "ko": "열 번째는 별가루 사막 행성. 별가루 모래언덕이 반짝이고, 별똥별이 비처럼 하늘을 가로질렀어요.",
-            "de": "Zehnte Station, der Sternenstaubwüstenplanet: Dünen aus Sternenstaub schimmerten, während Sternschnuppen wie Regen über den Himmel huschten."
+            "en": "Ayin leaves the key behind, takes the comet home, and sends a light signal to his friends.",
+            "zh-Hans": "阿银放下完美房子的钥匙，带小彗星回家并向朋友们发出信号。",
+            "zh-Hant": "阿銀放下完美房子的鑰匙，帶小彗星回家並向朋友們發出信號。",
+            "ja": "アインは鍵を置き、彗星と家へ帰って友だちに光の合図を送った。",
+            "ko": "아인은 열쇠를 두고 혜성과 집으로 돌아가며 친구들에게 빛 신호를 보냈어요.",
+            "de": "Ayin legte den Schlüssel zurück, brachte den Kometen nach Hause und sendete seinen Freunden ein Lichtsignal."
+          },
+          "hotspot": {
+            "x": 0.21,
+            "y": 0.53,
+            "radius": 0.15,
+            "targetPage": 11,
+            "hint": {
+              "en": "Time to go home",
+              "zh-Hans": "回家去",
+              "zh-Hant": "回家去",
+              "ja": "家へ帰ろう",
+              "ko": "집으로 돌아가요",
+              "de": "Auf nach Hause"
+            }
           }
         },
         {
@@ -4396,12 +4550,26 @@
           "maxColumns": 9,
           "maxRows": 12,
           "caption": {
-            "en": "Star Fox comes home carrying the starlight of the journey, and friends rush out to greet it. The most wondrous planet is the one called home.",
-            "zh-Hans": "小星狐带着一路的星光回到家园，朋友们都来迎接它——原来最神奇的星球，是回家的地方。",
-            "zh-Hant": "小星狐帶著一路的星光回到家園，朋友們都來迎接它——原來最神奇的星球，是回家的地方。",
-            "ja": "スターフォックスは旅の星明かりを抱えて帰り、友だちが駆け寄って迎えた。一番不思議な惑星は、家と呼ばれる場所だった。",
-            "ko": "스타폭스는 여행의 별빛을 안고 돌아왔고, 친구들이 달려 나와 맞이했어요. 가장 신비한 행성은 바로 집이라 불리는 곳이었어요.",
-            "de": "Star Fox kehrte mit dem Sternenlicht der Reise nach Hause zurück, und seine Freunde stürmten heraus, um ihn zu begrüßen. Der wunderbarste Planet war der, den man Zuhause nennt."
+            "en": "Back on his tiny home planet, Ayin learns home is where someone leaves a light on for you.",
+            "zh-Hans": "阿银回到小小的家乡，才发现家是有人愿意为你留一盏灯的地方。",
+            "zh-Hant": "阿銀回到小小的家鄉，才發現家是有人願意為你留一盞燈的地方。",
+            "ja": "小さな故郷に戻り、家とは誰かが灯りをともして待つ場所だと知った。",
+            "ko": "작은 고향으로 돌아온 아인은 집이란 누군가 불을 켜 두고 기다리는 곳임을 알았어요.",
+            "de": "Zurück auf seiner winzigen Heimat lernte Ayin: Zuhause ist, wo jemand ein Licht für dich brennen lässt."
+          },
+          "hotspot": {
+            "x": 0.32,
+            "y": 0.6,
+            "radius": 0.15,
+            "targetPage": -1,
+            "hint": {
+              "en": "The light is still on",
+              "zh-Hans": "灯还亮着",
+              "zh-Hant": "燈還亮著",
+              "ja": "灯りがついている",
+              "ko": "불이 아직 켜져 있어요",
+              "de": "Das Licht brennt noch"
+            }
           }
         }
       ]
