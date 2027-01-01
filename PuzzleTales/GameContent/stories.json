@@ -2915,18 +2915,18 @@
     {
       "id": "raccoon",
       "title": {
-        "en": "Little Raccoon Washes the Stars",
-        "zh-Hans": "小浣熊洗星星",
-        "zh-Hant": "小浣熊洗星星",
-        "ja": "小さなアライグマの星あらい",
-        "ko": "작은 너구리의 별 씻기"
+        "en": "The Spring Bell",
+        "zh-Hans": "惊春铃",
+        "zh-Hant": "驚春鈴",
+        "ja": "春告げの鈴",
+        "ko": "봄을 깨우는 종"
       },
       "subtitle": {
-        "en": "A raccoon who washes everything finds stars in the river, and a moon missing a bite.",
-        "zh-Hans": "爱洗东西的小浣熊在河里捞到星星，也发现了缺了一角的月亮。",
-        "zh-Hant": "愛洗東西的小浣熊在河裡撈到星星，也發現了缺了一角的月亮。",
-        "ja": "なんでも洗うのが大好きなアライグマが、川で星を見つけ、欠けた月にも気づいた。",
-        "ko": "무엇이든 씻기 좋아하는 너구리가 강에서 별을 찾고, 한 조각 모자란 달도 발견했어요."
+        "en": "Impatient for spring, Splash rings the spring bell early — then must guard the spring he woke.",
+        "zh-Hans": "阿浣等不及春天，提前敲响惊春铃，却要和朋友一起守住被叫醒的春天。",
+        "zh-Hant": "阿浣等不及春天，提前敲響驚春鈴，卻要和朋友一起守住被叫醒的春天。",
+        "ja": "春を待ちきれず鈴を早く鳴らしたスプラッシュは、目覚めた春をみんなと守らなければならなくなった。",
+        "ko": "봄을 기다리지 못해 종을 일찍 울린 스플래시는, 깨어난 봄을 친구들과 함께 지켜야 했어요."
       },
       "coverImage": "GameContent/Images/raccoon/p01.webp",
       "pages": [
@@ -2936,11 +2936,24 @@
           "maxColumns": 7,
           "maxRows": 7,
           "caption": {
-            "en": "By the river lives a little raccoon who loves washing things: fruit, pebbles, anything at all.",
-            "zh-Hans": "河边住着一只爱洗东西的小浣熊，它洗果子、洗石头，什么都想洗一洗。",
-            "zh-Hant": "河邊住著一隻愛洗東西的小浣熊，它洗果子、洗石頭，什麼都想洗一洗。",
-            "ja": "川のほとりに、洗うのが大好きな小さなアライグマが住んでいた。果物も小石も、なんでも洗いたがる。",
-            "ko": "강가에 씻기를 아주 좋아하는 작은 너구리가 살고 있었어요. 과일도 조약돌도 무엇이든 씻고 싶어 했지요."
+            "en": "Winter is not over and Splash's friends are still hibernating, so he waits for spring all alone.",
+            "zh-Hans": "冬天还没过完，朋友们都在冬眠，阿浣一个人等春天等得太孤单了。",
+            "zh-Hant": "冬天還沒過完，朋友們都在冬眠，阿浣一個人等春天等得太孤單了。",
+            "ja": "冬はまだ終わらず、友だちはみんな冬眠中。スプラッシュは一人で春を待っていた。",
+            "ko": "겨울이 아직 끝나지 않아 친구들은 모두 겨울잠을 자고, 스플래시는 혼자 봄을 기다렸어요."
+          },
+          "hotspot": {
+            "x": 0.82,
+            "y": 0.34,
+            "radius": 0.15,
+            "targetPage": 1,
+            "hint": {
+              "en": "First the blossom, then the bell",
+              "zh-Hans": "花先开，铃才响",
+              "zh-Hant": "花先開，鈴才響",
+              "ja": "花が先、鈴はあと",
+              "ko": "꽃이 먼저, 종은 그다음"
+            }
           }
         },
         {
@@ -2949,11 +2962,24 @@
           "maxColumns": 7,
           "maxRows": 7,
           "caption": {
-            "en": "One evening, Splash sees something twinkling in the river and scoops it up. It's a tiny star!",
-            "zh-Hans": "一天傍晚，阿浣发现河里有个东西一闪一闪，捞起来一看——是一颗小小的星星。",
-            "zh-Hant": "一天傍晚，阿浣發現河裡有個東西一閃一閃，撈起來一看——是一顆小小的星星。",
-            "ja": "ある夕方、スプラッシュは川の中で何かきらきら光るのを見つけ、すくい上げた。小さな星だった！",
-            "ko": "어느 날 저녁, 스플래시는 강에서 반짝이는 무언가를 발견해 건져 올렸어요. 작은 별이었어요!"
+            "en": "Splash gives his last berries to the hungry hedgehog and digs the mole out of the snow.",
+            "zh-Hans": "阿浣把最后几颗莓果分给饿醒的小刺猬，又从雪堆里救出了鼹鼠。",
+            "zh-Hant": "阿浣把最後幾顆莓果分給餓醒的小刺蝟，又從雪堆裡救出了鼴鼠。",
+            "ja": "スプラッシュは最後の木の実をハリネズミに分け、雪の中からモグラを助け出した。",
+            "ko": "스플래시는 마지막 열매를 고슴도치에게 나눠 주고, 눈 속에서 두더지를 구했어요."
+          },
+          "hotspot": {
+            "x": 0.45,
+            "y": 0.62,
+            "radius": 0.15,
+            "targetPage": 2,
+            "hint": {
+              "en": "Winter is too long",
+              "zh-Hans": "冬天太长了",
+              "zh-Hant": "冬天太長了",
+              "ja": "冬が長すぎる",
+              "ko": "겨울이 너무 길어요"
+            }
           }
         },
         {
@@ -2962,11 +2988,24 @@
           "maxColumns": 7,
           "maxRows": 8,
           "caption": {
-            "en": "Thinking the star is dirty, Splash washes it carefully, but the more he washes, the brighter it shines.",
-            "zh-Hans": "阿浣以为星星脏了，把它放进水里仔细地洗，可星星越洗越亮。",
-            "zh-Hant": "阿浣以為星星髒了，把它放進水裡仔細地洗，可星星越洗越亮。",
-            "ja": "星が汚れていると思ったスプラッシュは丁寧に洗ったけれど、洗えば洗うほど星は明るく輝いた。",
-            "ko": "별이 더러운 줄 안 스플래시는 정성껏 씻었지만, 씻을수록 별은 더 밝게 빛났어요."
+            "en": "Too impatient for the plum blossoms, Splash rings the spring bell early to wake up spring.",
+            "zh-Hans": "阿浣等不及梅花开，提前敲响了老梅树上的惊春铃，想叫醒春天。",
+            "zh-Hant": "阿浣等不及梅花開，提前敲響了老梅樹上的驚春鈴，想叫醒春天。",
+            "ja": "梅の花を待ちきれず、スプラッシュは春告げの鈴を早く鳴らして春を起こそうとした。",
+            "ko": "매화가 피기를 기다리지 못한 스플래시는 봄을 깨우는 종을 일찍 울렸어요."
+          },
+          "hotspot": {
+            "x": 0.72,
+            "y": 0.36,
+            "radius": 0.15,
+            "targetPage": 3,
+            "hint": {
+              "en": "Follow the bell",
+              "zh-Hans": "跟着铃声去",
+              "zh-Hant": "跟著鈴聲去",
+              "ja": "鈴の音を追って",
+              "ko": "종소리를 따라가요"
+            }
           }
         },
         {
@@ -2975,11 +3014,24 @@
           "maxColumns": 7,
           "maxRows": 8,
           "caption": {
-            "en": "He sets the star on the bank. It glows softly, and Splash spins around with joy.",
-            "zh-Hans": "它把星星捞起来放在岸边，星星发出柔柔的光，阿浣开心得直转圈。",
-            "zh-Hant": "它把星星撈起來放在岸邊，星星發出柔柔的光，阿浣開心得直轉圈。",
-            "ja": "岸辺に星を置くと、星はやわらかく光り、スプラッシュは嬉しくてくるくる回った。",
-            "ko": "강가에 별을 내려놓자 별은 부드럽게 빛났고, 스플래시는 기뻐서 빙글빙글 돌았어요."
+            "en": "The bell wakes the flowers and his friends, and the valley suddenly feels like spring.",
+            "zh-Hans": "铃声叫醒了花草和朋友们，山谷一下子像春天一样热闹起来。",
+            "zh-Hant": "鈴聲叫醒了花草和朋友們，山谷一下子像春天一樣熱鬧起來。",
+            "ja": "鈴の音が花や友だちを起こし、谷はたちまち春のようににぎやかになった。",
+            "ko": "종소리가 꽃과 친구들을 깨우자 골짜기는 갑자기 봄처럼 북적였어요."
+          },
+          "hotspot": {
+            "x": 0.82,
+            "y": 0.68,
+            "radius": 0.15,
+            "targetPage": 4,
+            "hint": {
+              "en": "The picnic begins",
+              "zh-Hans": "野餐开始了",
+              "zh-Hant": "野餐開始了",
+              "ja": "ピクニックのはじまり",
+              "ko": "소풍이 시작됐어요"
+            }
           }
         },
         {
@@ -2988,11 +3040,24 @@
           "maxColumns": 7,
           "maxRows": 9,
           "caption": {
-            "en": "That night, lots more lights twinkle in the river. Splash scoops them up one by one. They're all little stars.",
-            "zh-Hans": "夜里，河里又亮起好多光点，阿浣一颗颗捞起来，全都是小星星。",
-            "zh-Hant": "夜裡，河裡又亮起好多光點，阿浣一顆顆撈起來，全都是小星星。",
-            "ja": "その夜、川にはもっとたくさんの光がきらめいた。スプラッシュが一つずつすくうと、全部小さな星だった。",
-            "ko": "그날 밤 강에는 빛이 훨씬 더 많이 반짝였어요. 스플래시가 하나씩 건져 보니 전부 작은 별이었어요."
+            "en": "Splash holds his spring picnic early, but the flowers opened too fast and are already wilting.",
+            "zh-Hans": "阿浣提前办起了春日野餐，可花开得太急，花瓣已经开始发蔫。",
+            "zh-Hant": "阿浣提前辦起了春日野餐，可花開得太急，花瓣已經開始發蔫。",
+            "ja": "スプラッシュは春のピクニックを早めに開いたが、急いで咲いた花はもうしおれかけていた。",
+            "ko": "스플래시는 봄 소풍을 일찍 열었지만, 급히 핀 꽃잎은 벌써 시들기 시작했어요."
+          },
+          "hotspot": {
+            "x": 0.42,
+            "y": 0.84,
+            "radius": 0.15,
+            "targetPage": 5,
+            "hint": {
+              "en": "Something is wrong",
+              "zh-Hans": "有什么不对劲",
+              "zh-Hant": "有什麼不對勁",
+              "ja": "何かおかしい",
+              "ko": "뭔가 이상해요"
+            }
           }
         },
         {
@@ -3001,11 +3066,24 @@
           "maxColumns": 7,
           "maxRows": 9,
           "caption": {
-            "en": "Splash looks up: a piece of the moon is missing, like a round cookie with a bite taken out.",
-            "zh-Hans": "阿浣抬头一看，天上的月亮缺了一块，像个被咬了一口的圆饼。",
-            "zh-Hant": "阿浣抬頭一看，天上的月亮缺了一塊，像個被咬了一口的圓餅。",
-            "ja": "スプラッシュが見上げると、月が一かけら欠けていた。まるで一口かじられた丸いクッキーみたいだった。",
-            "ko": "스플래시가 올려다보니 달 한 조각이 모자랐어요. 마치 한 입 베어 문 둥근 쿠키 같았지요."
+            "en": "Everyone woke too early: there is no food yet, and the sprouts have not rooted firmly.",
+            "zh-Hans": "大家醒得太早，地里还没有吃的，嫩芽的根也还没扎稳。",
+            "zh-Hant": "大家醒得太早，地裡還沒有吃的，嫩芽的根也還沒扎穩。",
+            "ja": "みんな早く起きすぎた。食べ物はまだなく、芽の根もまだしっかり張っていない。",
+            "ko": "모두 너무 일찍 깨어났어요. 먹을 것도 없고 새싹의 뿌리도 아직 단단하지 않았어요."
+          },
+          "hotspot": {
+            "x": 0.5,
+            "y": 0.785,
+            "radius": 0.15,
+            "targetPage": 6,
+            "hint": {
+              "en": "The sky is changing",
+              "zh-Hans": "天边变了",
+              "zh-Hant": "天邊變了",
+              "ja": "空の色が変わる",
+              "ko": "하늘이 변하고 있어요"
+            }
           }
         },
         {
@@ -3014,11 +3092,24 @@
           "maxColumns": 8,
           "maxRows": 10,
           "caption": {
-            "en": "These stars are pieces that fell from the moon, and the moon has been waiting for them to come home.",
-            "zh-Hans": "原来这些星星是月亮掉下来的碎片，月亮一直在等它们回家。",
-            "zh-Hant": "原來這些星星是月亮掉下來的碎片，月亮一直在等它們回家。",
-            "ja": "この星たちは月から落ちたかけらで、月はずっと星たちの帰りを待っていたのだ。",
-            "ko": "이 별들은 달에서 떨어진 조각들이었고, 달은 줄곧 별들이 집으로 돌아오기를 기다리고 있었어요."
+            "en": "A cold wave returns tonight, and the newly woken flowers and friends could all freeze.",
+            "zh-Hans": "寒潮今夜就要回山谷，刚醒来的花草和朋友们都会被冻伤。",
+            "zh-Hant": "寒潮今夜就要回山谷，剛醒來的花草和朋友們都會被凍傷。",
+            "ja": "今夜、寒波が谷に戻ってくる。目覚めたばかりの花や友だちが凍えてしまう。",
+            "ko": "오늘 밤 한파가 골짜기로 돌아와, 막 깨어난 꽃과 친구들이 얼어버릴 수 있어요."
+          },
+          "hotspot": {
+            "x": 0.88,
+            "y": 0.35,
+            "radius": 0.15,
+            "targetPage": 7,
+            "hint": {
+              "en": "Ring it once more",
+              "zh-Hans": "再敲一次试试",
+              "zh-Hant": "再敲一次試試",
+              "ja": "もう一度鳴らして",
+              "ko": "한 번 더 울려 봐요"
+            }
           }
         },
         {
@@ -3027,11 +3118,24 @@
           "maxColumns": 8,
           "maxRows": 10,
           "caption": {
-            "en": "Now Splash understands. He carefully returns the washed stars to the sky, one at a time.",
-            "zh-Hans": "阿浣明白了，它把洗好的星星一颗颗小心地放回天上。",
-            "zh-Hant": "阿浣明白了，它把洗好的星星一顆顆小心地放回天上。",
-            "ja": "スプラッシュは分かった。洗った星を一つずつ、そっと空へ返していった。",
-            "ko": "스플래시는 알았어요. 씻은 별들을 하나씩 조심스럽게 하늘로 돌려보냈어요."
+            "en": "Splash tries to ring spring back, but the bell will not sound the way it did before.",
+            "zh-Hans": "阿浣想把春天敲回去，可惊春铃再也敲不出原来的声音了。",
+            "zh-Hant": "阿浣想把春天敲回去，可驚春鈴再也敲不出原來的聲音了。",
+            "ja": "春を戻そうと鈴を鳴らしても、もう元の音は出なかった。",
+            "ko": "봄을 되돌리려 종을 울려 봐도, 종은 더 이상 원래 소리를 내지 않았어요."
+          },
+          "hotspot": {
+            "x": 0.12,
+            "y": 0.48,
+            "radius": 0.15,
+            "targetPage": 8,
+            "hint": {
+              "en": "Spring is not here yet",
+              "zh-Hans": "真春还没到",
+              "zh-Hant": "真春還沒到",
+              "ja": "本当の春はまだ",
+              "ko": "진짜 봄은 아직이에요"
+            }
           }
         },
         {
@@ -3040,11 +3144,24 @@
           "maxColumns": 8,
           "maxRows": 11,
           "caption": {
-            "en": "The stars float up into the night and settle back into the moon's missing piece.",
-            "zh-Hans": "星星自己飘向夜空，一颗颗重新镶回月亮缺掉的地方。",
-            "zh-Hant": "星星自己飄向夜空，一顆顆重新鑲回月亮缺掉的地方。",
-            "ja": "星たちは夜空へふわりと浮かび上がり、月の欠けたところへ戻っていった。",
-            "ko": "별들은 밤하늘로 둥실 떠올라 달의 모자란 자리에 다시 자리 잡았어요."
+            "en": "Splash admits he rushed spring because he feared being alone, and the hedgehog stays beside him.",
+            "zh-Hans": "阿浣承认自己怕孤单才催春天，小刺猬却没有离开他。",
+            "zh-Hant": "阿浣承認自己怕孤單才催春天，小刺蝟卻沒有離開他。",
+            "ja": "一人ぼっちが怖くて春を急がせたと認めるスプラッシュのそばに、ハリネズミはいてくれた。",
+            "ko": "혼자가 두려워 봄을 재촉했다고 고백하는 스플래시 곁에 고슴도치는 남아 있었어요."
+          },
+          "hotspot": {
+            "x": 0.57,
+            "y": 0.825,
+            "radius": 0.15,
+            "targetPage": 9,
+            "hint": {
+              "en": "There is still time",
+              "zh-Hans": "还来得及",
+              "zh-Hant": "還來得及",
+              "ja": "まだ間に合う",
+              "ko": "아직 늦지 않았어요"
+            }
           }
         },
         {
@@ -3053,11 +3170,24 @@
           "maxColumns": 8,
           "maxRows": 11,
           "caption": {
-            "en": "Little by little the moon grows round, and Splash and the riverside animals gaze up in wonder.",
-            "zh-Hans": "月亮一点点变圆，阿浣和河边的小动物们仰着头看呆了。",
-            "zh-Hant": "月亮一點點變圓，阿浣和河邊的小動物們仰著頭看呆了。",
-            "ja": "月は少しずつ丸くなり、スプラッシュと川辺の動物たちは見上げてうっとりした。",
-            "ko": "달은 조금씩 둥글어졌고, 스플래시와 강가의 동물들은 올려다보며 넋을 잃었어요."
+            "en": "Splash stops rushing spring and guards the sprouts with everyone through the cold night.",
+            "zh-Hans": "阿浣不再催春天，和大家一起盖住嫩芽，守过寒潮的夜晚。",
+            "zh-Hant": "阿浣不再催春天，和大家一起蓋住嫩芽，守過寒潮的夜晚。",
+            "ja": "スプラッシュは春を急がせるのをやめ、みんなと芽を守って寒い夜を越えた。",
+            "ko": "스플래시는 봄을 재촉하지 않고 모두와 함께 새싹을 지키며 추운 밤을 보냈어요."
+          },
+          "hotspot": {
+            "x": 0.52,
+            "y": 0.72,
+            "radius": 0.15,
+            "targetPage": 10,
+            "hint": {
+              "en": "Dawn is coming",
+              "zh-Hans": "天快亮了",
+              "zh-Hant": "天快亮了",
+              "ja": "夜が明けてくる",
+              "ko": "날이 밝아 와요"
+            }
           }
         },
         {
@@ -3066,11 +3196,24 @@
           "maxColumns": 8,
           "maxRows": 12,
           "caption": {
-            "en": "The last star goes back, the moon is whole, and the whole river shines with starlight reflections.",
-            "zh-Hans": "最后一颗星星放回去，月亮圆了，整条河都亮起星光的倒影。",
-            "zh-Hant": "最後一顆星星放回去，月亮圓了，整條河都亮起星光的倒影。",
-            "ja": "最後の星が戻ると月はまん丸になり、川全体に星明かりが映って輝いた。",
-            "ko": "마지막 별까지 돌아가자 달은 동그래졌고, 강 전체에 별빛이 비쳐 반짝였어요."
+            "en": "Real spring arrives, the plum blossom opens on its own, and the guarded sprouts survive.",
+            "zh-Hans": "真正的春天到了，梅花自己开了，被守住的嫩芽也活了下来。",
+            "zh-Hant": "真正的春天到了，梅花自己開了，被守住的嫩芽也活了下來。",
+            "ja": "本当の春が来て、梅の花が自分で開き、守られた芽も生き延びた。",
+            "ko": "진짜 봄이 오고 매화가 스스로 피었으며, 지켜낸 새싹도 살아남았어요."
+          },
+          "hotspot": {
+            "x": 0.5,
+            "y": 0.22,
+            "radius": 0.15,
+            "targetPage": 11,
+            "hint": {
+              "en": "See the meadow",
+              "zh-Hans": "去看看草地",
+              "zh-Hant": "去看看草地",
+              "ja": "草原を見に行こう",
+              "ko": "초원을 보러 가요"
+            }
           }
         },
         {
@@ -3079,11 +3222,24 @@
           "maxColumns": 9,
           "maxRows": 12,
           "caption": {
-            "en": "Now Splash knows: stars shine on their own, no washing needed. And every night, the moon winks at him.",
-            "zh-Hans": "从此阿浣知道：星星本来就会发光，不用洗也亮；月亮每晚都朝它眨眼睛。",
-            "zh-Hant": "從此阿浣知道：星星本來就會發光，不用洗也亮；月亮每晚都朝它眨眼睛。",
-            "ja": "スプラッシュは知った。星は自分で光るから、洗わなくて大丈夫。そして月は毎晩、スプラッシュにウィンクしてくれる。",
-            "ko": "이제 스플래시는 알아요. 별은 스스로 빛나서 씻지 않아도 된다는 것을요. 그리고 달은 매일 밤 스플래시에게 윙크해 준답니다."
+            "en": "Splash plants a seed and waits quietly, because good things come when they are ready.",
+            "zh-Hans": "阿浣种下一颗种子慢慢等，因为好事会在该来的时候来。",
+            "zh-Hant": "阿浣種下一顆種子慢慢等，因為好事會在該來的時候來。",
+            "ja": "スプラッシュは種を植えて静かに待った。良いことは、来るべき時に来るから。",
+            "ko": "스플래시는 씨앗을 심고 조용히 기다렸어요. 좋은 일은 올 때가 되면 오니까요."
+          },
+          "hotspot": {
+            "x": 0.545,
+            "y": 0.86,
+            "radius": 0.15,
+            "targetPage": -1,
+            "hint": {
+              "en": "Wait for it to grow",
+              "zh-Hans": "慢慢等它长大",
+              "zh-Hant": "慢慢等它長大",
+              "ja": "ゆっくり育つのを待って",
+              "ko": "천천히 자라기를 기다려요"
+            }
           }
         }
       ]
