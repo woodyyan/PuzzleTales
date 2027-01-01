@@ -2,7 +2,7 @@
 //  ScreenshotTests.swift
 //  PuzzleTalesUITests
 //
-//  App Store screenshot automation: 5 languages x 12 scenes, one launch per
+//  App Store screenshot automation: 6 languages x 12 scenes, one launch per
 //  combination. Each capture is stored as an XCTAttachment named
 //  "<lang>-<scene>" (lifetime .keepAlways); appstore/tools/extract-screenshots.py
 //  pulls them out of the .xcresult into <lang>/<scene>.png.
@@ -59,6 +59,7 @@ final class ScreenshotTests: XCTestCase {
     @MainActor func testScreenshotsTraditionalChinese() { capture(language: Language(code: "zh-Hant", appleLanguages: "zh-Hant", appleLocale: "zh_TW")) }
     @MainActor func testScreenshotsJapanese() { capture(language: Language(code: "ja", appleLanguages: "ja", appleLocale: "ja_JP")) }
     @MainActor func testScreenshotsKorean() { capture(language: Language(code: "ko", appleLanguages: "ko", appleLocale: "ko_KR")) }
+    @MainActor func testScreenshotsGerman() { capture(language: Language(code: "de", appleLanguages: "de", appleLocale: "de_DE")) }
 
     @MainActor
     private func capture(language: Language) {

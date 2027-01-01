@@ -203,6 +203,7 @@ struct SettingsView: View {
         case "zh-Hant": path = "zh-tw/"
         case "ja": path = "ja/"
         case "ko": path = "ko/"
+        case "de": path = "" // No German site yet; fall back to the English site.
         default: path = ""
         }
         return URL(string: "https://puzzle.woodyyan.com/\(path)")!
