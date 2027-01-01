@@ -1,7 +1,7 @@
 # Puzzle Tales 1.5 App Store 真机界面截图自动化
 
-使用 **当前 SwiftUI DEBUG 构建 + XCTest 实拍**。6 种 UI 语言 × 12 个场景 × 5 类显示屏，
-全量共 360 张原始 PNG（每设备 72 张）。香港／台湾繁体中文共用同一套繁体界面截图；
+使用 **当前 SwiftUI DEBUG 构建 + XCTest 实拍**。6 种 UI 语言 × 12 个场景 × 4 类显示屏，
+全量共 288 张原始 PNG（每设备 72 张）。香港／台湾繁体中文共用同一套繁体界面截图；
 不必为同一 UI 的地区变体重复截图。旧版 `generate_screenshots.py` 等营销渲染脚本和
 `metadata/shot-list.json` 的旧文案不是 1.5 实拍流程，不要用它们代替本命令。
 
@@ -10,13 +10,12 @@
 | 参数 | 设备建议 | 目标像素（默认方向；同档允许其他官方尺寸） |
 |---|---|---|
 | iphone | iPhone 18 Pro / 17 Pro / 16 Pro | 1206×2622 或 1179×2556，竖屏 |
-| iphone-large | iPhone 18 Pro Max / 17 Pro Max / 16 Pro Max | 1320×2868 / 1290×2796 / 1260×2736，竖屏 |
 | ipad | iPad Pro 13-inch (M5/M4) | 2752×2064 或 2732×2048，横屏 |
 | duo-outer | iPhone Duo 外屏（合上） | 1398×2034，竖屏 |
 | duo-inner | iPhone Duo 内屏（完全展开） | 2853×2007，横屏 |
 
 语言参数：`en`、`zh-Hans`、`zh-Hant`、`ja`、`ko`、`de`；默认 all。
-每个设备/语言最多上传 10 张，12 张是待筛选的真实素材池。其他旧设备档位可由
+每个设备/语言最多上传 10 张，12 张是待筛选的真实素材池。其他尺寸可由
 App Store Connect 自动缩放；见 [Apple 截屏规范](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)。
 
 ## 运行（Mac，仓库根目录）
@@ -27,13 +26,12 @@ App Store Connect 自动缩放；见 [Apple 截屏规范](https://developer.appl
 ```sh
 xcrun simctl list devices available
 python3 appstore/tools/run-screenshots.py all --plan
-# 全量：5 类显示屏 × 6 语言 × 12 场景
+# 全量：4 类显示屏 × 6 语言 × 12 场景
 python3 appstore/tools/run-screenshots.py all
-# 只跑常规 iPhone / 大屏 iPhone / iPad（无需折叠交互）
+# 只跑常规 iPhone / iPad（无需折叠交互）
 python3 appstore/tools/run-screenshots.py standard
 # 单设备（该设备的全部 6 种语言）
 python3 appstore/tools/run-screenshots.py iphone
-python3 appstore/tools/run-screenshots.py iphone-large
 python3 appstore/tools/run-screenshots.py ipad
 # Duo 可分别跑，按提示在 Device Hub 设置正确姿态
 python3 appstore/tools/run-screenshots.py duo-outer
@@ -59,7 +57,7 @@ IPHONE_SIM="iPhone 16 Pro" python3 appstore/tools/run-screenshots.py iphone
 IPAD_SIM="iPad Pro 13-inch (M4)" python3 appstore/tools/run-screenshots.py ipad
 ```
 
-其余覆盖变量：`IPHONE_LARGE_SIM`、`DUO_OUTER_SIM`、`DUO_INNER_SIM`。
+其余覆盖变量：`DUO_OUTER_SIM`、`DUO_INNER_SIM`。
 结果路径：`appstore/screenshots/raw/<device>/<language>/<scene>.png`；
 测试记录：`build/screenshots/<timestamp>-<device>-<language>.xcresult`。
 单语言重拍只替换该语言的原图，不会覆盖其他设备或语言。

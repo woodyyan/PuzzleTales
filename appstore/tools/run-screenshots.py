@@ -12,7 +12,7 @@ from screenshot_matrix import DEVICES, LANGUAGE_TESTS, SCENES, pick_simulator
 
 ROOT = Path(__file__).resolve().parents[2]
 TOOLS = Path(__file__).resolve().parent
-STANDARD = ("iphone", "iphone-large", "ipad")
+STANDARD = ("iphone", "ipad")
 SUITE = "PuzzleTalesUITests/ScreenshotTests"
 
 def run(args, **kwargs):

@@ -29,12 +29,6 @@ DEVICES = {
         "minimum": (26, 0), "orientation": "portrait",
         "sizes": ("1206x2622", "1179x2556"), "override": "IPHONE_SIM",
     },
-    "iphone-large": {
-        "names": (r"iPhone 18 Pro Max", r"iPhone 17 Pro Max", r"iPhone 16 Pro Max",
-                  r"iPhone (?:15|14) Pro Max", r"iPhone Air", r"iPhone (?:16|15) Plus"),
-        "minimum": (26, 0), "orientation": "portrait",
-        "sizes": ("1320x2868", "1290x2796", "1260x2736"), "override": "IPHONE_LARGE_SIM",
-    },
     "ipad": {
         "names": (r"iPad Pro.*13.*M5.*", r"iPad Pro.*13.*M4.*",
                   r"iPad Pro.*13.*", r"iPad Air.*13.*", r"iPad Pro.*12\.9.*"),

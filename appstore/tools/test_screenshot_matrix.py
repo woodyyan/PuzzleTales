@@ -51,13 +51,13 @@ class ScreenshotMatrixTests(unittest.TestCase):
         }}
         self.assertEqual(pick_simulator(listing, "iphone")["udid"], "latest")
         self.assertEqual(pick_simulator(listing, "iphone", "phone")["udid"], "phone")
-        self.assertEqual(pick_simulator(listing, "iphone-large")["udid"], "large")
         self.assertEqual(pick_simulator(listing, "ipad")["udid"], "pad")
         self.assertEqual(pick_simulator(listing, "duo-inner")["udid"], "duo")
         self.assertEqual(pick_simulator(listing, "duo-outer")["udid"], "duo")
         with self.assertRaises(ValueError):
             pick_simulator(listing, "duo-inner", "unsupported-duo")
-        self.assertEqual(len(DEVICES) * len(LANGUAGE_TESTS) * len(SCENES), 360)
+        self.assertEqual(tuple(DEVICES), ("iphone", "ipad", "duo-outer", "duo-inner"))
+        self.assertEqual(len(DEVICES) * len(LANGUAGE_TESTS) * len(SCENES), 288)
 
     def test_missing_german_and_duplicate_and_wrong_display_are_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
