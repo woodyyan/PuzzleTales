@@ -5293,20 +5293,20 @@
   {
    "id": "snail",
    "title": {
-    "en": "Little Snail Goes to School",
-    "zh-Hans": "小蜗牛上学",
-    "zh-Hant": "小蝸牛上學",
-    "ja": "小さなカタツムリの学校",
-    "ko": "작은 달팽이의 학교 가는 길",
-    "de": "Die kleine Schnecke geht zur Schule"
+    "en": "Nono: Leaf Boat",
+    "zh-Hans": "诺诺：叶子船",
+    "zh-Hant": "諾諾：葉子船",
+    "ja": "ノノ：葉っぱの舟",
+    "ko": "노노: 나뭇잎 배",
+    "de": "Nono: Das Blattboot"
    },
    "subtitle": {
-    "en": "The slowest walk to school turns out to be the kindest.",
-    "zh-Hans": "最慢的上学路，原来也是最温暖的路。",
-    "zh-Hant": "最慢的上學路，原來也是最溫暖的路。",
-    "ja": "一番遅い登校の道が、一番優しい道だった。",
-    "ko": "가장 느린 등굣길이 가장 다정한 길이었어요.",
-    "de": "Der langsamste Schulweg erwies sich als der freundlichste."
+    "en": "Even the slowest steps can save the day.",
+    "zh-Hans": "最慢的脚步，也能创造奇迹。",
+    "zh-Hant": "最慢的腳步，也能創造奇蹟。",
+    "ja": "ゆっくりでも、奇跡は起こせる。",
+    "ko": "느린 걸음도 기적을 만들 수 있어요.",
+    "de": "Auch langsame Schritte können Wunder wirken."
    },
    "coverImage": "GameContent/Images/snail/p01.webp",
    "pages": [
@@ -5316,12 +5316,26 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "School starts in the valley. The little animals race to school with their backpacks, while the little snail is still creeping down the hill.",
-      "zh-Hans": "山谷学校开学了，小动物们背着书包往学校跑，只有小蜗牛还在山坡上慢慢爬。",
-      "zh-Hant": "山谷學校開學了，小動物們揹著書包往學校跑，只有小蝸牛還在山坡上慢慢爬。",
-      "ja": "谷の学校が始まった。小さな動物たちはリュックを背負って学校へ駆けていくのに、小さなカタツムリはまだ丘をゆっくり下っていた。",
-      "ko": "골짜기 학교가 시작되었어요. 작은 동물들은 가방을 메고 학교로 달려가는데, 작은 달팽이는 아직 언덕을 천천히 내려가고 있었어요.",
-      "de": "Im Tal begann die Schule. Die kleinen Tiere rannten mit ihren Rucksäcken zur Schule, während die kleine Schnecke noch den Hügel hinabkroch."
+      "en": "Nono helped an ant find its pencil and fell behind.",
+      "zh-Hans": "诺诺帮蚂蚁捡回铅笔，却落在了最后。",
+      "zh-Hant": "諾諾幫螞蟻撿回鉛筆，卻落在了最後。",
+      "ja": "ノノはアリの鉛筆を拾ってあげ、最後になった。",
+      "ko": "노노는 개미의 연필을 주워 주다가 뒤처졌어요.",
+      "de": "Nono hob den Stift einer Ameise auf und blieb zurück."
+     },
+     "hotspot": {
+      "x": 0.795,
+      "y": 0.382,
+      "radius": 0.13,
+      "targetPage": 1,
+      "hint": {
+       "en": "Head to the dock",
+       "zh-Hans": "前往渡口",
+       "zh-Hant": "前往渡口",
+       "ja": "渡し場へ",
+       "ko": "나루터로",
+       "de": "Zur Anlegestelle"
+      }
      }
     },
     {
@@ -5330,12 +5344,26 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "The snail sets off with a tiny backpack and thinks: going slowly is fine, as long as I'm not late.",
-      "zh-Hans": "小蜗牛背上小书包出发，它想，慢慢爬也没关系，只要不迟到。",
-      "zh-Hant": "小蝸牛背上小書包出發，它想，慢慢爬也沒關係，只要不遲到。",
-      "ja": "カタツムリは小さなリュックを背負って出発し、思った。ゆっくりでも大丈夫、遅刻しなければいいんだ。",
-      "ko": "달팽이는 작은 가방을 메고 출발하며 생각했어요. 천천히 가도 괜찮아, 늦지만 않으면 돼.",
-      "de": "Die Schnecke machte sich mit einem winzigen Rucksack auf den Weg und dachte: Langsam zu gehen ist in Ordnung, solange ich nicht zu spät komme."
+      "en": "The wind swept the leaf boat away with three classmates aboard.",
+      "zh-Hans": "风卷走了叶子船，三个同学还在船上。",
+      "zh-Hant": "風捲走了葉子船，三個同學還在船上。",
+      "ja": "風が友だち3人を乗せた葉っぱの舟を流した。",
+      "ko": "바람이 친구 셋을 태운 나뭇잎 배를 휩쓸었어요.",
+      "de": "Der Wind riss das Blattboot mit drei Freunden an Bord fort."
+     },
+     "hotspot": {
+      "x": 0.76,
+      "y": 0.545,
+      "radius": 0.105,
+      "targetPage": 2,
+      "hint": {
+       "en": "Follow the red rope",
+       "zh-Hans": "追着红绳",
+       "zh-Hant": "追著紅繩",
+       "ja": "赤い綱を追う",
+       "ko": "붉은 줄을 따라",
+       "de": "Folge dem roten Seil"
+      }
      }
     },
     {
@@ -5344,12 +5372,26 @@
      "maxColumns": 7,
      "maxRows": 8,
      "caption": {
-      "en": "A line of ants needs to cross a puddle, so the snail stops and lets them use its shell as a bridge.",
-      "zh-Hans": "路上遇到一队蚂蚁要过水坑，小蜗牛停下来，用自己的壳当小桥让它们爬过去。",
-      "zh-Hant": "路上遇到一隊螞蟻要過水坑，小蝸牛停下來，用自己的殼當小橋讓它們爬過去。",
-      "ja": "アリの列が水たまりを渡らなければならなかったので、カタツムリは止まって、自分の殻を橋にして渡らせてあげた。",
-      "ko": "개미 행렬이 물웅덩이를 건너야 해서, 달팽이는 멈춰 서서 자기 껍데기를 다리로 내주었어요.",
-      "de": "Eine Reihe Ameisen musste eine Pfütze überqueren, also hielt die Schnecke an und ließ sie ihr Haus als Brücke benutzen."
+      "en": "The school bell rang, but Nono followed the river.",
+      "zh-Hans": "学校的钟响了，诺诺却转身追向河边。",
+      "zh-Hant": "學校的鐘響了，諾諾卻轉身追向河邊。",
+      "ja": "学校の鐘が鳴ったが、ノノは舟を追った。",
+      "ko": "학교 종이 울렸지만 노노는 강가로 향했어요.",
+      "de": "Die Schulglocke läutete, doch Nono folgte dem Fluss."
+     },
+     "hotspot": {
+      "x": 0.708,
+      "y": 0.422,
+      "radius": 0.14,
+      "targetPage": 3,
+      "hint": {
+       "en": "Cross the root",
+       "zh-Hans": "爬过树根",
+       "zh-Hant": "爬過樹根",
+       "ja": "根を渡る",
+       "ko": "뿌리를 건너",
+       "de": "Über die Wurzel"
+      }
      }
     },
     {
@@ -5358,12 +5400,26 @@
      "maxColumns": 7,
      "maxRows": 8,
      "caption": {
-      "en": "A butterfly is tangled in a spider's web, and the snail frees it bit by bit with its antennae.",
-      "zh-Hans": "一只蝴蝶被蛛网缠住，小蜗牛用触角一点一点帮它解开。",
-      "zh-Hant": "一隻蝴蝶被蛛網纏住，小蝸牛用觸角一點一點幫它解開。",
-      "ja": "チョウがクモの巣に絡まっていて、カタツムリは触角で少しずつほどいてあげた。",
-      "ko": "나비가 거미줄에 걸려 있어서, 달팽이는 더듬이로 조금씩 풀어 주었어요.",
-      "de": "Ein Schmetterling hatte sich in einem Spinnennetz verfangen, und die Schnecke befreite ihn Stück für Stück mit ihren Fühlern."
+      "en": "Upside down, Nono crawled along a root to reach the red rope.",
+      "zh-Hans": "诺诺倒挂着爬过树根，终于够到了红绳。",
+      "zh-Hant": "諾諾倒掛著爬過樹根，終於夠到了紅繩。",
+      "ja": "ノノは根の裏をはい、ついに赤い綱に届いた。",
+      "ko": "노노는 나무뿌리 아래를 기어 붉은 밧줄에 닿았어요.",
+      "de": "Kopfüber kroch Nono an einer Wurzel zum roten Seil."
+     },
+     "hotspot": {
+      "x": 0.78,
+      "y": 0.653,
+      "radius": 0.105,
+      "targetPage": 4,
+      "hint": {
+       "en": "Grab the rope",
+       "zh-Hans": "抓住红绳",
+       "zh-Hant": "抓住紅繩",
+       "ja": "綱をつかむ",
+       "ko": "밧줄을 잡아",
+       "de": "Greif das Seil"
+      }
      }
     },
     {
@@ -5372,12 +5428,26 @@
      "maxColumns": 7,
      "maxRows": 9,
      "caption": {
-      "en": "A bee spills its pollen bucket, and the snail helps pick up the pollen grain by grain.",
-      "zh-Hans": "蜜蜂的花粉桶打翻了，小蜗牛帮它把花粉一粒一粒捡回桶里。",
-      "zh-Hant": "蜜蜂的花粉桶打翻了，小蝸牛幫它把花粉一粒一粒撿回桶裡。",
-      "ja": "ミツバチが花粉のバケツをこぼしてしまい、カタツムリは花粉を一粒ずつ拾うのを手伝った。",
-      "ko": "꿀벌이 꽃가루 통을 엎질러서, 달팽이는 꽃가루를 한 알씩 줍는 것을 도와주었어요.",
-      "de": "Eine Biene verschüttete ihren Polleneimer, und die Schnecke half, die Pollen Korn für Korn aufzusammeln."
+      "en": "Nono tied the rope to a reed, and the boat stopped.",
+      "zh-Hans": "红绳系住芦苇，叶子船终于停了下来。",
+      "zh-Hant": "紅繩繫住蘆葦，葉子船終於停了下來。",
+      "ja": "ノノが綱をアシに結ぶと、舟は止まった。",
+      "ko": "갈대에 줄을 묶자 나뭇잎 배가 멈췄어요.",
+      "de": "Nono band das Seil am Schilf fest, und das Boot hielt an."
+     },
+     "hotspot": {
+      "x": 0.72,
+      "y": 0.735,
+      "radius": 0.105,
+      "targetPage": 5,
+      "hint": {
+       "en": "The reed is cracking",
+       "zh-Hans": "芦苇裂开了",
+       "zh-Hant": "蘆葦裂開了",
+       "ja": "アシが裂けた",
+       "ko": "갈대가 갈라져요",
+       "de": "Das Schilf bricht"
+      }
      }
     },
     {
@@ -5386,12 +5456,26 @@
      "maxColumns": 7,
      "maxRows": 9,
      "caption": {
-      "en": "The sky grows dark. The snail finally sees the school roof, but classes are already over.",
-      "zh-Hans": "天色越来越暗，小蜗牛终于看见学校的屋顶，可同学们已经放学了。",
-      "zh-Hant": "天色越來越暗，小蝸牛終於看見學校的屋頂，可同學們已經放學了。",
-      "ja": "空は暗くなってきた。カタツムリはやっと学校の屋根を見たけれど、授業はもう終わっていた。",
-      "ko": "하늘이 어두워졌어요. 달팽이는 드디어 학교 지붕을 보았지만 수업은 이미 끝나 있었어요.",
-      "de": "Der Himmel wurde dunkel. Endlich sah die Schnecke das Schuldach, aber der Unterricht war schon vorbei."
+      "en": "The reed snapped, sending the boat toward the waterfall.",
+      "zh-Hans": "芦苇断了，船被冲向瀑布。",
+      "zh-Hant": "蘆葦斷了，船被沖向瀑布。",
+      "ja": "アシが折れ、舟は滝へ流された。",
+      "ko": "갈대가 부러지고 배는 폭포로 떠밀렸어요.",
+      "de": "Das Schilf brach, und das Boot trieb zum Wasserfall."
+     },
+     "hotspot": {
+      "x": 0.714,
+      "y": 0.09,
+      "radius": 0.11,
+      "targetPage": 6,
+      "hint": {
+       "en": "Head to the bridge",
+       "zh-Hans": "追向石桥",
+       "zh-Hant": "追向石橋",
+       "ja": "石橋へ",
+       "ko": "돌다리로",
+       "de": "Zur Steinbrücke"
+      }
      }
     },
     {
@@ -5400,12 +5484,26 @@
      "maxColumns": 8,
      "maxRows": 10,
      "caption": {
-      "en": "Yet the classroom light is still on. Not one classmate has left; they're all waiting at the gate.",
-      "zh-Hans": "教室里却亮着灯——同学们一个都没走，都在校门口等它。",
-      "zh-Hant": "教室裡卻亮著燈——同學們一個都沒走，都在校門口等它。",
-      "ja": "でも教室の明かりはまだついていた。クラスメイトは一人も帰らず、みんな校門で待っていた。",
-      "ko": "그런데 교실 불은 아직 켜져 있었어요. 친구들은 한 명도 가지 않고 모두 교문에서 기다리고 있었어요.",
-      "de": "Doch im Klassenzimmer brannte noch Licht. Kein einziges Kind war gegangen; alle warteten am Tor."
+      "en": "The branch broke, and Nono's backpack fell into the river.",
+      "zh-Hans": "树枝断了，诺诺的书包也掉进水里。",
+      "zh-Hant": "樹枝斷了，諾諾的書包也掉進水裡。",
+      "ja": "枝が折れ、ノノのかばんも川に落ちた。",
+      "ko": "나뭇가지가 부러져 노노의 가방도 강에 빠졌어요.",
+      "de": "Der Ast brach, und Nonos Schulranzen fiel ins Wasser."
+     },
+     "hotspot": {
+      "x": 0.8,
+      "y": 0.487,
+      "radius": 0.11,
+      "targetPage": 7,
+      "hint": {
+       "en": "The twig is cracking",
+       "zh-Hans": "枯枝快断了",
+       "zh-Hant": "枯枝快斷了",
+       "ja": "枝が折れそう",
+       "ko": "가지가 부러지려 해요",
+       "de": "Der Ast bricht gleich"
+      }
      }
     },
     {
@@ -5414,12 +5512,26 @@
      "maxColumns": 8,
      "maxRows": 10,
      "caption": {
-      "en": "The class leader counted heads and noticed the snail was missing, so the whole class decided to wait.",
-      "zh-Hans": "原来班长早就数了人数，发现少了小蜗牛，全班决定一起等它来。",
-      "zh-Hant": "原來班長早就數了人數，發現少了小蝸牛，全班決定一起等它來。",
-      "ja": "学級委員が人数を数えてカタツムリがいないのに気づき、クラスみんなで待つことにしたのだ。",
-      "ko": "반장이 인원을 세다가 달팽이가 없는 걸 알아채고, 반 전체가 함께 기다리기로 했던 거예요.",
-      "de": "Der Klassensprecher hatte die Kinder gezählt und bemerkt, dass die Schnecke fehlte, also beschloss die ganze Klasse zu warten."
+      "en": "Pip's glow revealed a ring reflected in the water.",
+      "zh-Hans": "点点的微光，照出了铁环的倒影。",
+      "zh-Hant": "點點的微光，照出了鐵環的倒影。",
+      "ja": "ピップの光で、水に映る鉄の輪が見えた。",
+      "ko": "핍의 불빛에 물에 비친 쇠고리가 보였어요.",
+      "de": "Pips Licht zeigte das Spiegelbild eines Eisenrings."
+     },
+     "hotspot": {
+      "x": 0.756,
+      "y": 0.562,
+      "radius": 0.105,
+      "targetPage": 8,
+      "hint": {
+       "en": "The reflection",
+       "zh-Hans": "水中的倒影",
+       "zh-Hant": "水中的倒影",
+       "ja": "水に映る輪",
+       "ko": "물에 비친 고리",
+       "de": "Die Spiegelung"
+      }
      }
     },
     {
@@ -5428,12 +5540,26 @@
      "maxColumns": 8,
      "maxRows": 11,
      "caption": {
-      "en": "The snail comes into the classroom, and its classmates gather round to share everything they learned today.",
-      "zh-Hans": "小蜗牛走进教室，同学们围过来，把今天学的功课一样样讲给它听。",
-      "zh-Hant": "小蝸牛走進教室，同學們圍過來，把今天學的功課一樣樣講給它聽。",
-      "ja": "カタツムリが教室に入ると、クラスメイトが集まってきて、今日習ったことを全部教えてくれた。",
-      "ko": "달팽이가 교실에 들어오자 친구들이 모여들어 오늘 배운 것을 모두 알려 주었어요.",
-      "de": "Die Schnecke kam ins Klassenzimmer, und ihre Mitschüler versammelten sich um sie, um alles zu teilen, was sie an diesem Tag gelernt hatten."
+      "en": "Nono crawled under the bridge and threaded the rope through the ring.",
+      "zh-Hans": "诺诺爬进桥洞，把红绳穿过铁环。",
+      "zh-Hant": "諾諾爬進橋洞，把紅繩穿過鐵環。",
+      "ja": "ノノは橋の下をはい、赤い綱を鉄の輪に通した。",
+      "ko": "노노는 다리 밑을 기어가 쇠고리에 줄을 꿰었어요.",
+      "de": "Nono kroch unter die Brücke und zog das Seil durch den Ring."
+     },
+     "hotspot": {
+      "x": 0.798,
+      "y": 0.393,
+      "radius": 0.135,
+      "targetPage": 9,
+      "hint": {
+       "en": "Thread the ring",
+       "zh-Hans": "穿过铁环",
+       "zh-Hant": "穿過鐵環",
+       "ja": "輪に綱を通す",
+       "ko": "고리에 줄을 꿰기",
+       "de": "Seil durch den Ring"
+      }
      }
     },
     {
@@ -5442,12 +5568,26 @@
      "maxColumns": 8,
      "maxRows": 11,
      "caption": {
-      "en": "The teacher pins a little red flower on its shell: you are the slowest snail, and the kindest.",
-      "zh-Hans": "老师把一朵小红花戴到它的壳上：你是最慢、也最暖的蜗牛。",
-      "zh-Hant": "老師把一朵小紅花戴到它的殼上：你是最慢、也最暖的蝸牛。",
-      "ja": "先生は殻に小さな赤い花をつけてくれた。あなたは一番遅くて、一番優しいカタツムリね。",
-      "ko": "선생님은 껍데기에 작은 빨간 꽃을 달아 주셨어요. 너는 가장 느리고, 가장 다정한 달팽이란다.",
-      "de": "Die Lehrerin steckte eine kleine rote Blume an ihr Haus: Du bist die langsamste Schnecke – und die freundlichste."
+      "en": "Together they pulled the boat into the shallows.",
+      "zh-Hans": "大家一起拉绳，叶子船驶进了浅水湾。",
+      "zh-Hant": "大家一起拉繩，葉子船駛進了淺水灣。",
+      "ja": "みんなで綱を引き、舟を浅瀬に寄せた。",
+      "ko": "다 함께 줄을 당겨 배를 얕은 물가로 끌었어요.",
+      "de": "Gemeinsam zogen sie das Boot ins flache Wasser."
+     },
+     "hotspot": {
+      "x": 0.85,
+      "y": 0.264,
+      "radius": 0.1,
+      "targetPage": 10,
+      "hint": {
+       "en": "Go to school",
+       "zh-Hans": "一起去学校",
+       "zh-Hant": "一起去學校",
+       "ja": "学校へ",
+       "ko": "함께 학교로",
+       "de": "Zur Schule"
+      }
      }
     },
     {
@@ -5456,12 +5596,26 @@
      "maxColumns": 8,
      "maxRows": 12,
      "caption": {
-      "en": "At dusk, the snail creeps out of the gate with its red flower as classmates wave goodbye.",
-      "zh-Hans": "黄昏，小蜗牛背着小红花爬出校门，同学们在校门口挥手送别它。",
-      "zh-Hant": "黃昏，小蝸牛揹著小紅花爬出校門，同學們在校門口揮手送別它。",
-      "ja": "夕暮れ、カタツムリは赤い花をつけて校門を出て、クラスメイトが手を振って見送った。",
-      "ko": "해 질 무렵, 달팽이는 빨간 꽃을 달고 교문을 나섰고 친구들이 손을 흔들며 배웅했어요.",
-      "de": "In der Abenddämmerung kroch die Schnecke mit ihrer roten Blume aus dem Tor, während ihre Mitschüler ihr zum Abschied winkten."
+      "en": "A seat was waiting for Nono in the classroom.",
+      "zh-Hans": "教室里，伙伴们为诺诺留着一个座位。",
+      "zh-Hant": "教室裡，夥伴們為諾諾留著一個座位。",
+      "ja": "教室には、ノノのための席が空けてあった。",
+      "ko": "교실에는 노노를 위한 자리가 비어 있었어요.",
+      "de": "Im Klassenzimmer wartete ein Platz auf Nono."
+     },
+     "hotspot": {
+      "x": 0.857,
+      "y": 0.197,
+      "radius": 0.09,
+      "targetPage": 11,
+      "hint": {
+       "en": "Walk home together",
+       "zh-Hans": "一起回家",
+       "zh-Hant": "一起回家",
+       "ja": "一緒に帰ろう",
+       "ko": "함께 집으로",
+       "de": "Gemeinsam heim"
+      }
      }
     },
     {
@@ -5470,12 +5624,26 @@
      "maxColumns": 9,
      "maxRows": 12,
      "caption": {
-      "en": "The moon rises as the snail slowly heads home. Today it learned that being slow has its own gifts.",
-      "zh-Hans": "月亮升起来，小蜗牛背着小红花慢慢爬回家，它今天明白了：慢也有慢的好。",
-      "zh-Hant": "月亮升起來，小蝸牛揹著小紅花慢慢爬回家，它今天明白了：慢也有慢的好。",
-      "ja": "月が昇り、カタツムリはゆっくり家へ向かった。今日、遅いことにも良いところがあると知った。",
-      "ko": "달이 떠오르고 달팽이는 천천히 집으로 향했어요. 오늘, 느린 것에도 좋은 점이 있다는 걸 알았답니다.",
-      "de": "Der Mond ging auf, als die Schnecke langsam nach Hause kroch. An diesem Tag hatte sie gelernt, dass Langsamsein seine eigenen Geschenke hat."
+      "en": "This time, no one walked ahead of Nono.",
+      "zh-Hans": "这一次，没有谁走在诺诺前面。",
+      "zh-Hant": "這一次，沒有誰走在諾諾前面。",
+      "ja": "今度は、誰もノノより先に行かなかった。",
+      "ko": "이번에는 아무도 노노보다 앞서 가지 않았어요.",
+      "de": "Diesmal ging niemand vor Nono."
+     },
+     "hotspot": {
+      "x": 0.567,
+      "y": 0.303,
+      "radius": 0.125,
+      "targetPage": -1,
+      "hint": {
+       "en": "Read the story",
+       "zh-Hans": "回顾故事",
+       "zh-Hant": "回顧故事",
+       "ja": "物語を読む",
+       "ko": "이야기 읽기",
+       "de": "Geschichte lesen"
+      }
      }
     }
    ]

@@ -72,6 +72,25 @@ struct LocalizationTests {
         }
     }
 
+    @Test func nonoLeafBoatHasShortCaptionsAndLocalizedHotspotHints() throws {
+        let url = try #require(Bundle.main.url(forResource: "stories", withExtension: "json", subdirectory: "GameContent"))
+        let json = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any]
+        let stories = try #require(json?["stories"] as? [[String: Any]])
+        let story = try #require(stories.first { $0["id"] as? String == "snail" })
+        let pages = try #require(story["pages"] as? [[String: Any]])
+        #expect(pages.count == 12)
+        let languages: Set<String> = ["en", "zh-Hans", "zh-Hant", "ja", "ko", "de"]
+        for page in pages {
+            let captions = try #require(page["caption"] as? [String: String])
+            let english = try #require(captions["en"])
+            #expect(english.count <= 70)
+            let hotspot = try #require(page["hotspot"] as? [String: Any])
+            let hints = try #require(hotspot["hint"] as? [String: String])
+            #expect(Set(hints.keys) == languages)
+            #expect(hints.values.allSatisfy { !$0.isEmpty })
+        }
+    }
+
     @Test func appShipsAllSixLocalizations() {
         let localizations = Set(Bundle.main.localizations)
         #expect(localizations.isSuperset(of: ["en", "zh-Hans", "zh-Hant", "ja", "ko", "de"]))
