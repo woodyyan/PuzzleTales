@@ -91,6 +91,22 @@ struct LocalizationTests {
         }
     }
 
+    @Test func gallerySaveLabelIsShortInGermanAndPreservesOtherTranslations() throws {
+        for language in ["en", "zh-Hans", "zh-Hant", "ja", "ko", "de"] {
+            let path = try #require(Bundle.main.path(forResource: language, ofType: "lproj"))
+            let bundle = try #require(Bundle(path: path))
+            let label = bundle.localizedString(forKey: "gallery.save-to-photos", value: nil, table: nil)
+            let fullLabel = bundle.localizedString(forKey: "Save to Photos", value: nil, table: nil)
+            #expect(label != "gallery.save-to-photos")
+            if language == "de" {
+                #expect(label == "Speichern")
+                #expect(fullLabel == "In Fotos speichern")
+            } else {
+                #expect(label == fullLabel)
+            }
+        }
+    }
+
     @Test func appShipsAllSixLocalizations() {
         let localizations = Set(Bundle.main.localizations)
         #expect(localizations.isSuperset(of: ["en", "zh-Hans", "zh-Hant", "ja", "ko", "de"]))

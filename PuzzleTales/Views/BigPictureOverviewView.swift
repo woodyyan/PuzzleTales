@@ -474,16 +474,21 @@ struct BigPictureGalleryView: View {
                     Button {
                         save()
                     } label: {
-                        Label(isSaving ? LocalizedStringKey("Saving…") : LocalizedStringKey("Save to Photos"), systemImage: "arrow.down.to.line")
+                        Label(isSaving ? LocalizedStringKey("Saving…") : LocalizedStringKey("gallery.save-to-photos"), systemImage: "arrow.down.to.line")
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 12)
                     }
                     .buttonStyle(.borderedProminent)
+                    .accessibilityLabel(isSaving ? Text("Saving…") : Text("Save to Photos"))
                     .disabled(isSaving)
 
                     if let shareURL {
                         ShareLink(item: shareURL) {
                             Label("Share", systemImage: "square.and.arrow.up")
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 12)
                         }

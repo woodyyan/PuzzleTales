@@ -672,8 +672,14 @@ private struct HeroCard: View {
                     Text(story.title)
                         .font(.system(.title, design: .serif).weight(.bold))
                         .foregroundStyle(.white)
-                        .lineLimit(2)
+                        // Prefer natural wrapping, then scale long localized titles
+                        // within the available width instead of truncating at two lines.
+                        .lineLimit(3)
+                        .minimumScaleFactor(0.75)
                         .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .layoutPriority(1)
                     HStack(alignment: .bottom, spacing: 12) {
                         HStack(spacing: 4) {
                             if story.pages.contains(where: { $0.hotspot != nil }) {
