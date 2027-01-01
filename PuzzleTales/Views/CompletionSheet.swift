@@ -578,9 +578,17 @@ struct CompletionOverlay: View {
     /// it was inside the object all along.
     private func travelThroughHotspot(_ hotspot: PageHotspot) {
         guard !isDiving else { return }
+        // Never try to advance past the last scene, even if its catalog
+        // hotspot accidentally specifies a nonnegative target.
+        let shouldAdvance = hasNextLevel && hotspot.targetPage >= 0
         isDiving = true
         if reduceMotion {
-            if hotspot.targetPage >= 0 { onNextLevel() } else { onReadStory() }
+            if shouldAdvance {
+                onNextLevel()
+            } else {
+                onReadStory()
+                isDiving = false
+            }
             return
         }
         // One continuous push-in: the camera drifts toward the glowing
@@ -592,7 +600,7 @@ struct CompletionOverlay: View {
         withAnimation(.timingCurve(0.5, 0.0, 0.86, 0.56, duration: duration)) { dive = 1 }
         withAnimation(.easeIn(duration: 0.55).delay(duration - 0.55)) { diveFlash = 1 }
         DispatchQueue.main.asyncAfter(deadline: .now() + duration) {
-            if hotspot.targetPage >= 0 {
+            if shouldAdvance {
                 onNextLevel()
             } else {
                 onReadStory()

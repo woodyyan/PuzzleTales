@@ -23,6 +23,19 @@ struct CatalogTests {
         }
     }
 
+    @Test func hotspotTargetsFollowStoryProgression() throws {
+        let stories = try StoryRepository().loadStories()
+        for story in stories {
+            for (index, page) in story.pages.enumerated() {
+                guard let hotspot = page.hotspot else { continue }
+                // A terminal hotspot opens the reader; earlier hotspots
+                // advance to the next scene (zero-based index).
+                let expected = index == story.pages.count - 1 ? -1 : index + 1
+                #expect(hotspot.targetPage == expected, "Invalid hotspot target for \(page.id)")
+            }
+        }
+    }
+
     @Test func levelIDsAreStableAndUnique() throws {
         let ids = try StoryRepository().loadStories().flatMap { $0.pages.map(\.id) }
         #expect(Set(ids).count == ids.count)
