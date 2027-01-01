@@ -180,6 +180,7 @@ struct BigPictureOverviewView: View {
                 completionPrimaryTitle: "Back to Big Picture"
             )
             .id(level.id)
+            .puzzleBackSwipeDisabled()
         }
     }
 }

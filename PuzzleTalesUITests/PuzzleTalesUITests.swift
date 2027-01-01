@@ -34,6 +34,62 @@ final class PuzzleTalesUITests: XCTestCase {
     }
 
     @MainActor
+    func testPuzzleBlocksBackSwipesAndRestoresNavigationAfterLeaving() throws {
+        XCUIDevice.shared.orientation = .portrait
+        let app = XCUIApplication()
+        // Existing isolated fixture: no changes to players' saves or entitlements.
+        app.launchArguments = ["--screenshot-scene", "library"]
+        app.launch()
+
+        try XCTSkipIf(app.frame.width < 360 || app.frame.height < 720, "Requires a full-size portrait window")
+        let hero = app.buttons["library.hero.moth2"]
+        XCTAssertTrue(hero.waitForExistence(timeout: 12))
+        hero.tap()
+
+        let firstLevel = app.buttons["story-level.moth2-01"]
+        XCTAssertTrue(firstLevel.waitForExistence(timeout: 10))
+        for _ in 0..<4 where !firstLevel.isHittable { app.swipeUp() }
+        XCTAssertTrue(firstLevel.isHittable)
+        firstLevel.tap()
+
+        let pieces = app.descendants(matching: .any)["puzzle.piece-count"].firstMatch
+        XCTAssertTrue(pieces.waitForExistence(timeout: 10))
+
+        // Repeated edge swipes must not navigate away (deferral only blocks
+        // the first attempt). Also exercise the iOS 26 content-area recognizer
+        // from the HUD, without changing the puzzle.
+        for _ in 0..<2 {
+            swipeRight(in: app, fromX: 0.005, y: 0.45)
+            XCTAssertTrue(pieces.exists, "Edge swipe exited the puzzle")
+        }
+        // Start just inside the leading margin, where the leftmost tiles
+        // sit on a portrait iPhone, and drag across the board.
+        swipeRight(in: app, fromX: 0.045, y: 0.45)
+        XCTAssertTrue(pieces.exists, "Dragging a left-edge tile exited the puzzle")
+
+        let hudY = (pieces.frame.midY - app.frame.minY) / app.frame.height
+        swipeRight(in: app, fromX: 0.2, y: hudY)
+        XCTAssertTrue(pieces.exists, "Content swipe exited the puzzle")
+
+        // The native navigation bar back button is still present and works.
+        let back = app.navigationBars.firstMatch.buttons.firstMatch
+        XCTAssertTrue(back.exists)
+        back.tap()
+        XCTAssertTrue(firstLevel.waitForExistence(timeout: 10))
+
+        // On the story detail page, normal edge navigation must work again.
+        swipeRight(in: app, fromX: 0.005, y: 0.45)
+        XCTAssertTrue(hero.waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    private func swipeRight(in app: XCUIApplication, fromX: CGFloat, y: CGFloat) {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: fromX, dy: y))
+        let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: y))
+        start.press(forDuration: 0.04, thenDragTo: end, withVelocity: .fast, thenHoldForDuration: 0)
+    }
+
+    @MainActor
     func testEndgameOpensAsSeventyPieces() throws {
         XCUIDevice.shared.orientation = .portrait
         let app = XCUIApplication()

@@ -41,6 +41,9 @@ struct StoryPuzzleFlowView: View {
             onReadStory: { isReaderPresented = true }
         )
         .id(story.pages[currentIndex].id)
+        // Keep the lock outside the level identity so advancing between
+        // puzzles does not release and reacquire the navigation gestures.
+        .puzzleBackSwipeDisabled()
         .fullScreenCover(isPresented: $isReaderPresented, onDismiss: handleReaderExit) {
             StoryReaderView(
                 story: story,
