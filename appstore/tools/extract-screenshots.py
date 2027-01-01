@@ -1,26 +1,16 @@
 #!/usr/bin/env python3
-"""Extract App Store screenshots from an .xcresult bundle.
-
-ScreenshotTests stores each capture as an attachment named "<lang>-<scene>"
-(e.g. "zh-Hans-hotspot-underglow-03"). This script exports the attachments
-and reorganizes them as <out>/<lang>/<scene>.png.
+"""Extract and validate real XCTest captures from an xcresult.
 
 Usage:
-    python3 appstore/tools/extract-screenshots.py build/Screenshots.xcresult [out-dir]
+    python3 appstore/tools/extract-screenshots.py build/example.xcresult --device iphone
+    python3 appstore/tools/extract-screenshots.py build/example.xcresult --device iphone --language de
 
-Default out-dir: appstore/screenshots/raw
-
-Xcode version notes:
-  * Xcode 16+: `xcrun xcresulttool export attachments --path <bundle>
-    --output-path <dir>` writes the files plus a manifest.json mapping each
-    exported file to its attachment name. This script uses that.
-  * Xcode 15 and earlier: `export attachments` does not exist; the legacy
-    route is `xcrun xcresulttool get --legacy --path <bundle> --format json`
-    to walk the result tree for attachment payloads, then
-    `xcresulttool export --type file --id <payload-id>`. If the modern
-    export fails, this script falls back to the legacy walk automatically.
+All selected languages and all 12 scenes must occur exactly once, in the
+correct native resolution for the selected device. No files are copied until
+the entire bundle passes. Omit --device for the legacy <out>/<lang> layout
+(no device-specific size validation); --language still selects expected shots.
 """
-
+import argparse
 import json
 import re
 import shutil
@@ -29,10 +19,17 @@ import sys
 import tempfile
 from pathlib import Path
 
-# Longest-first so "zh-Hans" wins over any shorter prefix.
-LANGUAGES = ["zh-Hans", "zh-Hant", "en", "ja", "ko"]
-NAME_RE = re.compile(r"^(?P<lang>" + "|".join(LANGUAGES) + r")-(?P<scene>.+)$")
+from screenshot_matrix import DEVICES, LANGUAGE_TESTS, SCENES, png_size
 
+# The attachment's suggested filename can include an extension, numbered
+# collision suffix or XCTest's _<index>_<UUID> suffix.
+NAME_RE = re.compile(r"^(?P<lang>" + "|".join(map(re.escape, LANGUAGE_TESTS)) +
+                     r")-(?P<scene>" + "|".join(map(re.escape, SCENES)) +
+                     r")(?:\s*\(\d+\)|_\d+(?:_[0-9a-fA-F-]{36})?)?$")
+
+def parse_name(name):
+    match = NAME_RE.fullmatch(Path(name).stem)
+    return (match["lang"], match["scene"]) if match else None
 
 def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True)
@@ -76,8 +73,8 @@ def export_legacy(bundle: Path, dest: Path):
             name = node.get("name", {}).get("_value", "") if isinstance(node.get("name"), dict) else ""
             payload = node.get("payloadRef", {})
             payload_id = payload.get("id", {}).get("_value") if isinstance(payload, dict) else None
-            if name and payload_id and NAME_RE.match(name):
-                filename = f"{name}.png"
+            if name and payload_id and parse_name(name):
+                filename = f"capture-{len(mapping)}.png"
                 out = dest / filename
                 exported = run([
                     "xcrun", "xcresulttool", "export", "--legacy",
@@ -96,44 +93,77 @@ def export_legacy(bundle: Path, dest: Path):
     return mapping or None
 
 
-def main():
-    if len(sys.argv) < 2:
-        print(__doc__)
-        return 2
-    bundle = Path(sys.argv[1])
-    out_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("appstore/screenshots/raw")
-    if not bundle.exists():
-        print(f"No such result bundle: {bundle}", file=sys.stderr)
-        return 1
 
+def validate_captures(mapping, staging, device, language):
+    languages = LANGUAGE_TESTS if language == "all" else (language,)
+    expected = {(lang, scene) for lang in languages for scene in SCENES}
+    found = {}
+    dimensions = set()
+    errors = []
+    for exported, name in sorted(mapping.items()):
+        capture = parse_name(name)
+        if capture is None:
+            continue  # system/diagnostic attachments
+        if capture not in expected:
+            errors.append(f"Unexpected capture: {name}")
+            continue
+        if capture in found:
+            errors.append(f"Duplicate capture: {name}")
+            continue
+        source = staging / exported
+        if not source.is_file():
+            errors.append(f"Missing exported file for {name}")
+            continue
+        try:
+            size = png_size(source)
+        except (OSError, ValueError) as exc:
+            errors.append(str(exc))
+            continue
+        if device and size not in DEVICES[device]["sizes"]:
+            errors.append(f"Wrong PNG size for {name}: {size}; expected {DEVICES[device]['sizes']}")
+            continue
+        found[capture] = source
+        dimensions.add(size)
+    if len(dimensions) > 1:
+        errors.append(f"Mixed resolutions in one device run: {sorted(dimensions)}")
+    missing = expected - found.keys()
+    if missing:
+        errors.append("Missing captures: " + ", ".join(f"{lang}-{scene}" for lang, scene in sorted(missing)))
+    if errors:
+        raise ValueError("\n".join(errors))
+    return found, dimensions.pop()
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("bundle", type=Path)
+    parser.add_argument("out_dir", nargs="?", type=Path, default=Path("appstore/screenshots/raw"))
+    parser.add_argument("--device", choices=DEVICES)
+    parser.add_argument("--language", default="all", choices=["all", *LANGUAGE_TESTS])
+    args = parser.parse_args()
+    if not args.bundle.exists():
+        print(f"No such result bundle: {args.bundle}", file=sys.stderr)
+        return 1
     with tempfile.TemporaryDirectory() as tmp:
         staging = Path(tmp)
-        mapping = export_modern(bundle, staging) or export_legacy(bundle, staging)
+        mapping = export_modern(args.bundle, staging) or export_legacy(args.bundle, staging)
         if not mapping:
-            print("Could not export attachments from the bundle. "
-                  "Check the Xcode version and that ScreenshotTests ran.", file=sys.stderr)
+            print("Could not export attachments; check the xcresult and XCTest run.", file=sys.stderr)
+            return 1
+        try:
+            found, size = validate_captures(mapping, staging, args.device, args.language)
+        except ValueError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
             return 1
 
-        copied, skipped = 0, []
-        for exported_name, attachment_name in sorted(mapping.items()):
-            # Suggested names may carry an extension or a " (1)" suffix.
-            clean = re.sub(r"\s*\(\d+\)$", "", Path(attachment_name).stem)
-            match = NAME_RE.match(clean)
-            source = staging / exported_name
-            if not match or not source.exists():
-                skipped.append(attachment_name or exported_name)
-                continue
-            target = out_dir / match["lang"] / f"{match['scene']}.png"
+        output = args.out_dir / args.device if args.device else args.out_dir
+        for lang, scene in sorted(found):
+            target = output / lang / f"{scene}.png"
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
-            copied += 1
-            print(f"{target}")
-
-    print(f"\n{copied} screenshots -> {out_dir} (expect 50 = 5 languages x 10 scenes)")
-    if skipped:
-        print(f"Skipped non-screenshot attachments: {', '.join(skipped)}")
-    return 0 if copied else 1
-
+            # All combinations/dimensions were validated before any file is copied.
+            shutil.copyfile(found[lang, scene], target)
+            print(target)
+    print(f"\nValidated {len(found)} screenshots, all {size} -> {output}")
+    return 0
 
 if __name__ == "__main__":
     sys.exit(main())

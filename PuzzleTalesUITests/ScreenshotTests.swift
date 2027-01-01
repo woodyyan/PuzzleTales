@@ -3,17 +3,18 @@
 //  PuzzleTalesUITests
 //
 //  App Store screenshot automation: 6 languages x 12 scenes, one launch per
-//  combination. Each capture is stored as an XCTAttachment named
-//  "<lang>-<scene>" (lifetime .keepAlways); appstore/tools/extract-screenshots.py
-//  pulls them out of the .xcresult into <lang>/<scene>.png.
+//  combination per device. Each capture is stored as an XCTAttachment named
+//  "<lang>-<scene>" (lifetime .keepAlways); appstore/tools/run-screenshots.py
+//  validates and extracts them into <device>/<lang>/<scene>.png.
 //
 //  Scenes are DEBUG launch fixtures in PuzzleTalesApp.swift
 //  (`--screenshot-scene <name>`), seeded with in-memory progress, so runs are
-//  deterministic and never touch player saves. Run on a 6.9" iPhone
-//  simulator (iPhone 16 Pro Max, 1320x2868) for App Store-ready pixels.
+//  isolated from player saves. The runner selects the device and orientation,
+//  including both iPhone Duo displays, and validates actual PNG dimensions.
 //  See appstore/tools/SCREENSHOTS.md for the full command.
 //
 
+import Foundation
 import XCTest
 
 final class ScreenshotTests: XCTestCase {
@@ -34,7 +35,7 @@ final class ScreenshotTests: XCTestCase {
     }
 
     private static let scenes: [Scene] = [
-        Scene(name: "library", readyIdentifier: "Puzzle Tales", settleSeconds: 1.5),
+        Scene(name: "library", readyIdentifier: "library.hero.", settleSeconds: 1.5),
         Scene(name: "hotspot-underglow-03", readyIdentifier: "puzzle.completion.hotspot", settleSeconds: 1.5),
         Scene(name: "puzzle-underglow-05", readyIdentifier: "puzzle.piece-count", settleSeconds: 1.5),
         Scene(name: "detail-underglow", readyIdentifier: "story-detail.read", settleSeconds: 1.0),
@@ -49,7 +50,7 @@ final class ScreenshotTests: XCTestCase {
     ]
 
     override func setUpWithError() throws {
-        continueAfterFailure = true
+        continueAfterFailure = false
     }
 
     // One test per language keeps each run well under test-timeout limits
@@ -63,7 +64,18 @@ final class ScreenshotTests: XCTestCase {
 
     @MainActor
     private func capture(language: Language) {
-        XCUIDevice.shared.orientation = .portrait
+        let environment = ProcessInfo.processInfo.environment
+        let orientation = environment["SCREENSHOT_ORIENTATION"] ?? "portrait"
+        switch orientation {
+        case "portrait": XCUIDevice.shared.orientation = .portrait
+        case "landscape": XCUIDevice.shared.orientation = .landscapeLeft
+        // The Duo's actual folded/unfolded pose is set in Device Hub.
+        case "current": break
+        default: XCTFail("Unknown screenshot orientation: \(orientation)"); return
+        }
+        let allowedSizes = Set((environment["SCREENSHOT_ALLOWED_SIZES"] ?? "")
+            .split(separator: ",").map(String.init))
+
         for scene in Self.scenes {
             let app = XCUIApplication()
             app.launchArguments = [
@@ -73,24 +85,52 @@ final class ScreenshotTests: XCTestCase {
             ]
             app.launch()
 
-            // "Puzzle Tales" is the library navigation-bar title, matched by
-            // title rather than accessibility identifier.
-            let ready = scene.readyIdentifier == "Puzzle Tales"
-                ? app.navigationBars["Puzzle Tales"].firstMatch
+            defer { app.terminate() }
+
+            // The redesigned library has an empty navbar title. Match its
+            // real hero card instead, independent of language or story title.
+            let ready = scene.name == "library"
+                ? app.descendants(matching: .any).matching(
+                    NSPredicate(format: "identifier BEGINSWITH %@", scene.readyIdentifier)
+                ).firstMatch
                 : app.descendants(matching: .any)[scene.readyIdentifier].firstMatch
-            if !ready.waitForExistence(timeout: 20) {
+            guard ready.waitForExistence(timeout: 30) else {
                 XCTFail("\(language.code)-\(scene.name): '\(scene.readyIdentifier)' never appeared")
+                return
             }
             // Let layout, image decoding and idle animations settle so the
             // capture is the steady-state screen, not a transition frame.
             Thread.sleep(forTimeInterval: scene.settleSeconds)
 
-            let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            guard ready.exists else {
+                XCTFail("\(language.code)-\(scene.name): scene disappeared before capture")
+                return
+            }
+            let png = XCUIScreen.main.screenshot().pngRepresentation
+            if !allowedSizes.isEmpty {
+                let size = Self.pngSize(png)
+                guard let size, allowedSizes.contains(size) else {
+                    XCTFail("\(language.code)-\(scene.name): wrong display size \(size ?? "unknown"); expected \(allowedSizes.sorted())")
+                    return
+                }
+            }
+            let attachment = XCTAttachment(data: png, uniformTypeIdentifier: "public.png")
             attachment.name = "\(language.code)-\(scene.name)"
             attachment.lifetime = .keepAlways
             add(attachment)
-
-            app.terminate()
         }
+    }
+
+    /// PNG IHDR contains the real pixel width/height. This does not depend
+    /// on the UIKit point scale or the device's logical orientation.
+    private static func pngSize(_ data: Data) -> String? {
+        let bytes = Array(data.prefix(24))
+        guard bytes.count == 24,
+              Array(bytes.prefix(8)) == [137, 80, 78, 71, 13, 10, 26, 10],
+              Array(bytes[12..<16]) == [73, 72, 68, 82] else { return nil }
+        func read(_ start: Int) -> UInt32 {
+            bytes[start..<(start + 4)].reduce(UInt32(0)) { ($0 << 8) | UInt32($1) }
+        }
+        return "\(read(16))x\(read(20))"
     }
 }
