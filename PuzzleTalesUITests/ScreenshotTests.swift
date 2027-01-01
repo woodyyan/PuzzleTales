@@ -15,6 +15,7 @@
 //
 
 import Foundation
+import UIKit
 import XCTest
 
 final class ScreenshotTests: XCTestCase {
@@ -106,14 +107,9 @@ final class ScreenshotTests: XCTestCase {
                 XCTFail("\(language.code)-\(scene.name): scene disappeared before capture")
                 return
             }
-            let png = XCUIScreen.main.screenshot().pngRepresentation
-            if !allowedSizes.isEmpty {
-                let size = Self.pngSize(png)
-                guard let size, allowedSizes.contains(size) else {
-                    XCTFail("\(language.code)-\(scene.name): wrong display size \(size ?? "unknown"); expected \(allowedSizes.sorted())")
-                    return
-                }
-            }
+            guard let png = capturePNG(in: app, allowedSizes: allowedSizes,
+                                       requestedOrientation: orientation,
+                                       name: "\(language.code)-\(scene.name)") else { return }
             let attachment = XCTAttachment(data: png, uniformTypeIdentifier: "public.png")
             attachment.name = "\(language.code)-\(scene.name)"
             attachment.lifetime = .keepAlways
@@ -121,16 +117,69 @@ final class ScreenshotTests: XCTestCase {
         }
     }
 
-    /// PNG IHDR contains the real pixel width/height. This does not depend
-    /// on the UIKit point scale or the device's logical orientation.
-    private static func pngSize(_ data: Data) -> String? {
-        let bytes = Array(data.prefix(24))
-        guard bytes.count == 24,
-              Array(bytes.prefix(8)) == [137, 80, 78, 71, 13, 10, 26, 10],
-              Array(bytes[12..<16]) == [73, 72, 68, 82] else { return nil }
-        func read(_ start: Int) -> UInt32 {
-            bytes[start..<(start + 4)].reduce(UInt32(0)) { ($0 << 8) | UInt32($1) }
+    /// The iOS 27.3 simulator can return a portrait-ordered physical-screen
+    /// PNG even when the iPad interface has rotated. Prefer a genuine correctly
+    /// oriented capture; normalize orientation only when the evidence allows it.
+    @MainActor
+    private func capturePNG(in app: XCUIApplication, allowedSizes: Set<String>,
+                            requestedOrientation: String, name: String) -> Data? {
+        let screen = XCUIScreen.main.screenshot()
+        let raw = screen.pngRepresentation
+        if allowedSizes.isEmpty || ScreenshotPNG.matches(raw, allowedSizes: allowedSizes) {
+            return raw
         }
-        return "\(read(16))x\(read(20))"
+
+        // UIImage may carry the screenshot's native orientation even when the
+        // encoded physical pixels are still arranged in portrait order.
+        if screen.image.imageOrientation != .up,
+           let corrected = ScreenshotPNG.uprightPNG(screen.image, orientation: screen.image.imageOrientation),
+           ScreenshotPNG.matches(corrected, allowedSizes: allowedSizes) {
+            print("\(name): normalized native screen image orientation")
+            return corrected
+        }
+
+        // XCTest can capture the app itself in interface coordinates. Accept
+        // this only at the full requested native screen dimensions.
+        let appShot = app.screenshot()
+        let appPNG = appShot.pngRepresentation
+        if ScreenshotPNG.matches(appPNG, allowedSizes: allowedSizes) {
+            print("\(name): using full-size app screenshot instead of physical screen")
+            return appPNG
+        }
+        if appShot.image.imageOrientation != .up,
+           let corrected = ScreenshotPNG.uprightPNG(appShot.image, orientation: appShot.image.imageOrientation),
+           ScreenshotPNG.matches(corrected, allowedSizes: allowedSizes) {
+            print("\(name): normalized app screenshot orientation")
+            return corrected
+        }
+
+        // Last resort for an explicitly requested landscape interface only:
+        // never rotate a genuinely portrait UI, crop/resize, or accept a
+        // different display. A rotated PNG must have exactly the target pixels.
+        let appFrame = app.frame
+        let windowFrame = app.windows.firstMatch.exists ? app.windows.firstMatch.frame : .zero
+        let interfaceIsLandscape = appFrame.width > appFrame.height ||
+            windowFrame.width > windowFrame.height
+        if requestedOrientation == "landscape", interfaceIsLandscape,
+           ScreenshotPNG.transposedMatches(raw, allowedSizes: allowedSizes),
+           let turn = ScreenshotPNG.landscapeCorrection(for: XCUIDevice.shared.orientation),
+           let corrected = ScreenshotPNG.uprightPNG(screen.image, orientation: turn),
+           ScreenshotPNG.matches(corrected, allowedSizes: allowedSizes) {
+            print("\(name): oriented the verified landscape UI's native pixels (\(ScreenshotPNG.size(raw) ?? "?") → \(ScreenshotPNG.size(corrected) ?? "?"))")
+            return corrected
+        }
+
+        // Preserve evidence on failure, without naming these files like
+        // successful captures (the extractor ignores diagnostic attachments).
+        let diagnostic = XCTAttachment(screenshot: screen)
+        diagnostic.name = "diagnostic-screen-\(name)"
+        diagnostic.lifetime = .keepAlways
+        add(diagnostic)
+        let appDiagnostic = XCTAttachment(screenshot: appShot)
+        appDiagnostic.name = "diagnostic-app-\(name)"
+        appDiagnostic.lifetime = .keepAlways
+        add(appDiagnostic)
+        XCTFail("\(name): wrong display size: screen=\(ScreenshotPNG.size(raw) ?? "unknown"), app=\(ScreenshotPNG.size(appPNG) ?? "unknown"), app frame=\(appFrame), window frame=\(windowFrame), device orientation=\(XCUIDevice.shared.orientation.rawValue); expected \(allowedSizes.sorted())")
+        return nil
     }
 }
