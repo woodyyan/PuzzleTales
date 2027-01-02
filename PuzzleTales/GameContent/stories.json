@@ -6557,20 +6557,20 @@
   {
    "id": "owl",
    "title": {
-    "en": "The Owl and the Squirrel's Twilight Promise",
-    "zh-Hans": "猫头鹰与松鼠的黄昏约定",
-    "zh-Hant": "貓頭鷹與松鼠的黃昏約定",
-    "ja": "フクロウとリスの夕暮れの約束",
-    "ko": "올빼미와 다람쥐의 황혼 약속",
-    "de": "Die Eule und das Eichhörnchen und ihr Versprechen in der Dämmerung"
+    "en": "Dusk Duo: Two Maps",
+    "zh-Hans": "昼夜搭档：两张地图",
+    "zh-Hant": "晝夜搭檔：兩張地圖",
+    "ja": "昼夜コンビ：二枚の地図",
+    "ko": "낮과 밤의 단짝: 두 장의 지도",
+    "de": "Dämmerungsduo: Zwei Karten"
    },
    "subtitle": {
-    "en": "One lives by day, one by night. Can two neighbors ever meet?",
-    "zh-Hans": "一个白天醒、一个夜里醒，两个邻居能见上一面吗？",
-    "zh-Hant": "一個白天醒、一個夜裡醒，兩個鄰居能見上一面嗎？",
-    "ja": "昼に生きる子と夜に生きる子、隣同士は本当に会えるのでしょうか。",
-    "ko": "한쪽은 낮에, 한쪽은 밤에 깨어 있는데, 두 이웃은 과연 만날 수 있을까요?",
-    "de": "Eine lebte am Tag, eine in der Nacht. Konnten sich die beiden Nachbarn je begegnen?"
+    "en": "Two maps lead to a garden that appears only at dusk.",
+    "zh-Hans": "两张地图，指向一座只在黄昏出现的花园。",
+    "zh-Hant": "兩張地圖，指向一座只在黃昏出現的花園。",
+    "ja": "二枚の地図が、夕暮れだけ現れる庭へ導く。",
+    "ko": "두 장의 지도가 황혼에만 나타나는 정원으로 이끌어요.",
+    "de": "Zwei Karten führen zu einem Garten, der nur in der Dämmerung erscheint."
    },
    "coverImage": "GameContent/Images/owl/p01.webp",
    "pages": [
@@ -6580,12 +6580,26 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "In the old oak at the heart of the valley, Midnight the owl lives at the top and Sunny the squirrel lives halfway down. One wakes by day, one by night, and they have never met.",
-      "zh-Hans": "山谷中央的老橡树上，树顶住着猫头鹰阿夜，树腰住着松鼠阿昼，它们一个白天一个黑夜，从没见过面。",
-      "zh-Hant": "山谷中央的老橡樹上，樹頂住著貓頭鷹阿夜，樹腰住著松鼠阿晝，它們一個白天一個黑夜，從沒見過面。",
-      "ja": "谷の真ん中の古いオークの木では、てっぺんにフクロウのミッドナイト、幹の真ん中あたりにリスのサニーが住んでいて、昼と夜が逆なので一度も会ったことがありませんでした。",
-      "ko": "골짜기 한가운데의 오래된 참나무 꼭대기에는 올빼미 미드나이트가, 중간쯤에는 다람쥐 써니가 살았는데, 낮과 밤이 반대라 한 번도 만난 적이 없었어요.",
-      "de": "In der alten Eiche im Herzen des Tals lebte Midnight die Eule ganz oben und Sunny das Eichhörnchen auf halber Höhe. Eine wachte am Tag, eine in der Nacht, und sie waren sich noch nie begegnet."
+      "en": "Sunny found a golden map tucked into the tree bark.",
+      "zh-Hans": "阿昼找到了一张藏在树皮里的金色地图。",
+      "zh-Hant": "阿晝找到了一張藏在樹皮裡的金色地圖。",
+      "ja": "サニーは木の皮に隠された金色の地図を見つけた。",
+      "ko": "써니는 나무껍질에 숨겨진 황금빛 지도를 찾았어요.",
+      "de": "Sunny fand eine goldene Karte in der Baumrinde."
+     },
+     "hotspot": {
+      "x": 0.795,
+      "y": 0.4,
+      "radius": 0.09,
+      "targetPage": 1,
+      "hint": {
+       "en": "Examine the crescent",
+       "zh-Hans": "观察月牙",
+       "zh-Hant": "觀察月牙",
+       "ja": "三日月を調べる",
+       "ko": "초승달 살펴보기",
+       "de": "Halbmond betrachten"
+      }
      }
     },
     {
@@ -6594,12 +6608,26 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "In the morning, Sunny gathers acorns in the sun and always hears soft snoring from the treetop. Who lives up there?",
-      "zh-Hans": "清晨，阿昼在树梢摘橡果晒太阳，总听见树顶传来轻轻的鼾声，它好奇上面住着谁。",
-      "zh-Hant": "清晨，阿晝在樹梢摘橡果曬太陽，總聽見樹頂傳來輕輕的鼾聲，它好奇上面住著誰。",
-      "ja": "朝、サニーは日なたでドングリを集めながら、てっぺんから聞こえる小さないびきに「上には誰が住んでいるんだろう」と思っていました。",
-      "ko": "아침이면 써니는 햇볕 아래서 도토리를 모으며 꼭대기에서 들리는 작은 코 고는 소리에 “위에는 누가 살까?” 하고 궁금해했어요.",
-      "de": "Am Morgen sammelte Sunny Eicheln in der Sonne und hörte immer ein leises Schnarchen aus der Baumkrone. Wer wohnte da oben?"
+      "en": "At night, another map appeared.",
+      "zh-Hans": "原来，夜晚还有另一张地图。",
+      "zh-Hant": "原來，夜晚還有另一張地圖。",
+      "ja": "夜には、もう一枚の地図が現れた。",
+      "ko": "밤에는 또 다른 지도가 나타났어요.",
+      "de": "Nachts tauchte eine weitere Karte auf."
+     },
+     "hotspot": {
+      "x": 0.779,
+      "y": 0.777,
+      "radius": 0.1,
+      "targetPage": 2,
+      "hint": {
+       "en": "The other map",
+       "zh-Hans": "另一张地图",
+       "zh-Hant": "另一張地圖",
+       "ja": "もう一枚の地図",
+       "ko": "다른 지도",
+       "de": "Die andere Karte"
+      }
      }
     },
     {
@@ -6608,12 +6636,26 @@
      "maxColumns": 7,
      "maxRows": 8,
      "caption": {
-      "en": "Late at night, Midnight patrols the forest with big round eyes and always hears crunching from below. Who lives down there?",
-      "zh-Hans": "深夜，阿夜睁着圆眼睛巡视森林，总听见树下传来咔嚓咔嚓啃橡果的声音，它好奇下面是谁。",
-      "zh-Hant": "深夜，阿夜睜著圓眼睛巡視森林，總聽見樹下傳來咔嚓咔嚓啃橡果的聲音，它好奇下面是誰。",
-      "ja": "深夜、ミッドナイトは大きな丸い目で森を見回りながら、下から聞こえるカリカリという音に「下には誰が住んでいるんだろう」と思っていました。",
-      "ko": "깊은 밤이면 미드나이트는 크고 동그란 눈으로 숲을 살피며 아래에서 들리는 아작아작 소리에 “아래에는 누가 살까?” 하고 궁금해했어요.",
-      "de": "Spät in der Nacht patrouillierte Midnight mit großen runden Augen durch den Wald und hörte immer ein Knabbern von unten. Wer wohnte da unten?"
+      "en": "Each thought their own map was right.",
+      "zh-Hans": "它们都觉得，自己的地图才是对的。",
+      "zh-Hant": "牠們都覺得，自己的地圖才是對的。",
+      "ja": "ふたりとも、自分の地図が正しいと思った。",
+      "ko": "둘 다 자기 지도가 맞다고 생각했어요.",
+      "de": "Beide glaubten, ihre eigene Karte sei die richtige."
+     },
+     "hotspot": {
+      "x": 0.177,
+      "y": 0.676,
+      "radius": 0.09,
+      "targetPage": 3,
+      "hint": {
+       "en": "Follow the sun mark",
+       "zh-Hans": "跟随太阳标记",
+       "zh-Hant": "跟隨太陽標記",
+       "ja": "太陽の印を追う",
+       "ko": "태양 표식을 따라",
+       "de": "Dem Sonnenzeichen folgen"
+      }
      }
     },
     {
@@ -6622,12 +6664,26 @@
      "maxColumns": 7,
      "maxRows": 8,
      "caption": {
-      "en": "Sunny decides to stay awake by day to wait for the treetop friend, and Midnight decides to stay awake by day to wait for the friend below.",
-      "zh-Hans": "阿昼决定白天不睡，等树顶的朋友下来；阿夜也决定白天不睡，等树下的朋友上来。",
-      "zh-Hant": "阿晝決定白天不睡，等樹頂的朋友下來；阿夜也決定白天不睡，等樹下的朋友上來。",
-      "ja": "サニーは昼間起きたままてっぺんの友だちを待つことにし、ミッドナイトも昼間起きたまま下の友だちを待つことにしました。",
-      "ko": "써니는 낮에 자지 않고 꼭대기 친구를 기다리기로 했고, 미드나이트도 낮에 자지 않고 아래쪽 친구를 기다리기로 했어요.",
-      "de": "Sunny beschloss, am Tag wach zu bleiben und auf den Freund in der Baumkrone zu warten, und Midnight beschloss, am Tag wach zu bleiben und auf die Freundin unten zu warten."
+      "en": "Sunny reached the map’s end, but found no entrance.",
+      "zh-Hans": "阿昼走到了地图的尽头，却没有找到入口。",
+      "zh-Hant": "阿晝走到了地圖的盡頭，卻沒有找到入口。",
+      "ja": "サニーは地図の終点に着いたが、入口はなかった。",
+      "ko": "써니는 지도 끝에 도착했지만 입구를 찾지 못했어요.",
+      "de": "Sunny erreichte das Ende der Karte, fand aber keinen Eingang."
+     },
+     "hotspot": {
+      "x": 0.781,
+      "y": 0.154,
+      "radius": 0.085,
+      "targetPage": 4,
+      "hint": {
+       "en": "Look up",
+       "zh-Hans": "看向高处",
+       "zh-Hant": "看向高處",
+       "ja": "見上げる",
+       "ko": "위를 바라보기",
+       "de": "Nach oben schauen"
+      }
      }
     },
     {
@@ -6636,12 +6692,26 @@
      "maxColumns": 7,
      "maxRows": 9,
      "caption": {
-      "en": "Sunny waits until dusk, but her eyelids droop and she falls asleep, missing the very second Midnight opens his eyes.",
-      "zh-Hans": "阿昼等到黄昏，眼皮打架睡着了，错过了阿夜刚睁开眼的那一秒。",
-      "zh-Hant": "阿晝等到黃昏，眼皮打架睡著了，錯過了阿夜剛睜開眼的那一秒。",
-      "ja": "サニーは夕暮れまで待ちましたが、まぶたが重くなって眠ってしまい、ミッドナイトが目を開けるその瞬間を見逃しました。",
-      "ko": "써니는 황혼까지 기다렸지만 눈꺼풀이 무거워져 잠들어 버렸고, 미드나이트가 눈을 뜨는 바로 그 순간을 놓쳤어요.",
-      "de": "Sunny wartete bis zur Abenddämmerung, aber ihre Augenlider wurden schwer und sie schlief ein. Sie verpasste genau die Sekunde, in der Midnight die Augen öffnete."
+      "en": "Even the path from the sky vanished here.",
+      "zh-Hans": "天空中的路，也在这里消失了。",
+      "zh-Hant": "天空中的路，也在這裡消失了。",
+      "ja": "空から見えた道も、ここで途切れていた。",
+      "ko": "하늘에서 보이던 길도 여기서 사라졌어요.",
+      "de": "Auch der Weg aus der Luft endete hier."
+     },
+     "hotspot": {
+      "x": 0.771,
+      "y": 0.228,
+      "radius": 0.108,
+      "targetPage": 5,
+      "hint": {
+       "en": "Head to the rock wall",
+       "zh-Hans": "前往石壁",
+       "zh-Hant": "前往石壁",
+       "ja": "岩壁へ向かう",
+       "ko": "바위벽으로 가기",
+       "de": "Zur Felswand"
+      }
      }
     },
     {
@@ -6650,12 +6720,26 @@
      "maxColumns": 7,
      "maxRows": 9,
      "caption": {
-      "en": "Midnight waits until dawn, nodding off, and misses the very step Sunny takes out the door.",
-      "zh-Hans": "阿夜等到清晨，困得直点头，错过了阿昼刚跳出门的那一步。",
-      "zh-Hant": "阿夜等到清晨，困得直點頭，錯過了阿晝剛跳出門的那一步。",
-      "ja": "ミッドナイトは夜明けまで待ちましたが、こっくりこっくりと眠くなり、サニーが戸口から一歩踏み出す瞬間を見逃しました。",
-      "ko": "미드나이트는 새벽까지 기다렸지만 꾸벅꾸벅 졸다가 써니가 문밖으로 한 발 내딛는 순간을 놓쳤어요.",
-      "de": "Midnight wartete bis zum Morgengrauen, nickte immer wieder ein und verpasste genau den Schritt, mit dem Sunny aus der Tür trat."
+      "en": "Both trails led to the very same stone wall.",
+      "zh-Hans": "两条路线，竟然通向同一堵石墙。",
+      "zh-Hant": "兩條路線，竟然通向同一堵石牆。",
+      "ja": "二つの道は、同じ岩壁にたどり着いた。",
+      "ko": "두 길은 놀랍게도 같은 바위벽으로 이어졌어요.",
+      "de": "Beide Wege führten zur selben Felswand."
+     },
+     "hotspot": {
+      "x": 0.647,
+      "y": 0.362,
+      "radius": 0.126,
+      "targetPage": 6,
+      "hint": {
+       "en": "Night is falling",
+       "zh-Hans": "天快黑了",
+       "zh-Hant": "天快黑了",
+       "ja": "もうすぐ日が暮れる",
+       "ko": "날이 저물어요",
+       "de": "Es wird dunkel"
+      }
      }
     },
     {
@@ -6664,12 +6748,26 @@
      "maxColumns": 8,
      "maxRows": 10,
      "caption": {
-      "en": "They start leaving gifts: Sunny leaves acorns and little paintings in a hollow, and Midnight leaves feathers and moonstones on a branch.",
-      "zh-Hans": "它们开始留礼物：阿昼在树洞里放橡果和彩绘小画，阿夜在树杈上放羽毛和月光石。",
-      "zh-Hant": "它們開始留禮物：阿晝在樹洞裡放橡果和彩繪小畫，阿夜在樹杈上放羽毛和月光石。",
-      "ja": "二匹は贈り物を置くようになり、サニーはうろにドングリと小さな絵を、ミッドナイトは枝に羽と月明かりの石を置きました。",
-      "ko": "둘은 선물을 남기기 시작해서, 써니는 나무 구멍에 도토리와 작은 그림을, 미드나이트는 가지 위에 깃털과 달빛 돌을 놓았어요.",
-      "de": "Sie begannen, Geschenke zu hinterlassen: Sunny legte Eicheln und kleine Bilder in eine Höhle, und Midnight legte Federn und Mondsteine auf einen Ast."
+      "en": "Perhaps one map was never enough.",
+      "zh-Hans": "也许，一张地图从来就不够。",
+      "zh-Hant": "也許，一張地圖從來就不夠。",
+      "ja": "一枚の地図だけでは、足りなかったのかもしれない。",
+      "ko": "어쩌면 지도 한 장으로는 부족했을지도 몰라요.",
+      "de": "Vielleicht hatte eine Karte allein nie gereicht."
+     },
+     "hotspot": {
+      "x": 0.83,
+      "y": 0.712,
+      "radius": 0.112,
+      "targetPage": 7,
+      "hint": {
+       "en": "The translucent map",
+       "zh-Hans": "透光的地图",
+       "zh-Hant": "透光的地圖",
+       "ja": "光の透ける地図",
+       "ko": "빛이 비치는 지도",
+       "de": "Die durchscheinende Karte"
+      }
      }
     },
     {
@@ -6678,12 +6776,26 @@
      "maxColumns": 8,
      "maxRows": 10,
      "caption": {
-      "en": "Midnight sees the acorns and paintings, Sunny sees the feathers and moonstones, and each is sure the other is the best friend in the world.",
-      "zh-Hans": "阿夜看见橡果和画，阿昼看见羽毛和月光石，都觉得对方一定是世界上最好的朋友。",
-      "zh-Hant": "阿夜看見橡果和畫，阿晝看見羽毛和月光石，都覺得對方一定是世界上最好的朋友。",
-      "ja": "ミッドナイトはドングリと絵を見て、サニーは羽と月明かりの石を見て、どちらも相手は世界で一番の友だちに違いないと思いました。",
-      "ko": "미드나이트는 도토리와 그림을 보고, 써니는 깃털과 달빛 돌을 보고, 둘 다 상대가 세상에서 가장 좋은 친구일 거라고 확신했어요.",
-      "de": "Midnight sah die Eicheln und Bilder, Sunny sah die Federn und Mondsteine, und beide waren sicher, dass der andere der beste Freund der Welt war."
+      "en": "When the maps overlapped, a third path appeared!",
+      "zh-Hans": "两张地图重合，第三条路出现了！",
+      "zh-Hant": "兩張地圖重合，第三條路出現了！",
+      "ja": "二枚の地図を重ねると、第三の道が現れた！",
+      "ko": "두 지도를 겹치자 세 번째 길이 나타났어요!",
+      "de": "Als sich die Karten überlappten, erschien ein dritter Weg!"
+     },
+     "hotspot": {
+      "x": 0.498,
+      "y": 0.488,
+      "radius": 0.115,
+      "targetPage": 8,
+      "hint": {
+       "en": "Find the fern",
+       "zh-Hans": "寻找蕨叶",
+       "zh-Hant": "尋找蕨葉",
+       "ja": "シダの葉を探す",
+       "ko": "고사리 찾기",
+       "de": "Den Farn finden"
+      }
      }
     },
     {
@@ -6692,12 +6804,26 @@
      "maxColumns": 8,
      "maxRows": 11,
      "caption": {
-      "en": "The night of the storm, Sunny's hollow leaks. Midnight braves the rain to plug it with leaves and ends up soaked to the feathers.",
-      "zh-Hans": "暴风雨那晚阿昼的树洞漏雨，阿夜顶着雨把树叶衔来堵住洞口，自己却被淋得羽毛湿透。",
-      "zh-Hant": "暴風雨那晚阿晝的樹洞漏雨，阿夜頂著雨把樹葉銜來堵住洞口，自己卻被淋得羽毛溼透。",
-      "ja": "嵐の夜、サニーのうろに雨が漏ると、ミッドナイトは雨の中を飛んで葉っぱでふさいでくれましたが、自分の羽はびしょぬれになってしまいました。",
-      "ko": "폭풍우 치던 밤 써니의 나무 구멍에 비가 새자, 미드나이트는 비를 맞으며 날아가 나뭇잎으로 막아 주었지만 자기 깃털은 흠뻑 젖어 버렸어요.",
-      "de": "In der Sturmnacht leckte Sunnys Höhle. Midnight trotzte dem Regen, um sie mit Blättern zu stopfen, und war am Ende bis auf die Federn durchnässt."
+      "en": "This time, they decided to find the way together.",
+      "zh-Hans": "这一次，它们决定一起找路。",
+      "zh-Hant": "這一次，牠們決定一起找路。",
+      "ja": "今度は、ふたりで道を探すことにした。",
+      "ko": "이번에는 둘이 함께 길을 찾기로 했어요.",
+      "de": "Diesmal wollten sie den Weg gemeinsam finden."
+     },
+     "hotspot": {
+      "x": 0.786,
+      "y": 0.265,
+      "radius": 0.105,
+      "targetPage": 9,
+      "hint": {
+       "en": "Enter the narrow gap",
+       "zh-Hans": "进入窄缝",
+       "zh-Hant": "進入窄縫",
+       "ja": "狭い隙間に入る",
+       "ko": "좁은 틈으로 들어가기",
+       "de": "In den Felsspalt"
+      }
      }
     },
     {
@@ -6706,12 +6832,26 @@
      "maxColumns": 8,
      "maxRows": 11,
      "caption": {
-      "en": "In her hollow, Sunny finds a note written with a feather: Twilight, at the treetop. Midnight had already moved to the branch across from her.",
-      "zh-Hans": "阿昼在树洞里发现一张羽毛写的小纸条：黄昏，树梢见。原来阿夜早就搬到了它对面的树杈。",
-      "zh-Hant": "阿晝在樹洞裡發現一張羽毛寫的小紙條：黃昏，樹梢見。原來阿夜早就搬到了它對面的樹杈。",
-      "ja": "サニーがうろで羽で書かれた小さな手紙を見つけると、「夕暮れ、てっぺんで会おう」とあり、ミッドナイトはすでに向かいの枝へ引っ越してきていました。",
-      "ko": "써니가 나무 구멍에서 깃털로 쓴 작은 쪽지를 발견하자 “황혼에 꼭대기에서 만나자”라고 적혀 있었고, 미드나이트는 이미 맞은편 가지로 이사 와 있었어요.",
-      "de": "In ihrer Höhle fand Sunny eine mit einer Feder geschriebene Nachricht: Dämmerung, in der Baumkrone. Midnight war schon auf den Ast gegenüber von ihr gezogen."
+      "en": "Midnight spotted the latch, and Sunny opened it.",
+      "zh-Hans": "阿夜发现机关，阿昼伸手打开了它。",
+      "zh-Hant": "阿夜發現機關，阿晝伸手打開了它。",
+      "ja": "ミッドナイトが仕掛けを見つけ、サニーが開けた。",
+      "ko": "미드나이트가 장치를 발견하고 써니가 열었어요.",
+      "de": "Midnight entdeckte den Riegel, und Sunny öffnete ihn."
+     },
+     "hotspot": {
+      "x": 0.8,
+      "y": 0.507,
+      "radius": 0.115,
+      "targetPage": 10,
+      "hint": {
+       "en": "Open the stone door",
+       "zh-Hans": "打开石门",
+       "zh-Hant": "打開石門",
+       "ja": "石の扉を開く",
+       "ko": "돌문 열기",
+       "de": "Das Steintor öffnen"
+      }
      }
     },
     {
@@ -6720,12 +6860,26 @@
      "maxColumns": 8,
      "maxRows": 12,
      "caption": {
-      "en": "The moment the sun touches the treetop, Sunny climbs up with a basket of acorns, and Midnight is waiting with wide round eyes.",
-      "zh-Hans": "黄昏太阳落到树梢的那一刻，阿昼捧着一篮橡果爬上树顶，阿夜睁着圆眼睛等在那里。",
-      "zh-Hant": "黃昏太陽落到樹梢的那一刻，阿晝捧著一籃橡果爬上樹頂，阿夜睜著圓眼睛等在那裡。",
-      "ja": "夕日が木のてっぺんに触れる瞬間、サニーはドングリのかごを抱えて登り、ミッドナイトは丸い目を大きく開けて待っていました。",
-      "ko": "해가 나무 꼭대기에 닿는 순간 써니는 도토리 바구니를 안고 올라갔고, 미드나이트는 동그란 눈을 크게 뜨고 기다리고 있었어요.",
-      "de": "In dem Moment, als die Sonne die Baumkrone berührte, kletterte Sunny mit einem Korb Eicheln hinauf, und Midnight wartete mit weit geöffneten runden Augen."
+      "en": "This was the true treasure of the two maps.",
+      "zh-Hans": "原来，这才是两张地图真正的宝藏。",
+      "zh-Hant": "原來，這才是兩張地圖真正的寶藏。",
+      "ja": "これこそが、二枚の地図の本当の宝物だった。",
+      "ko": "이것이야말로 두 지도의 진정한 보물이었어요.",
+      "de": "Das war der wahre Schatz der beiden Karten."
+     },
+     "hotspot": {
+      "x": 0.774,
+      "y": 0.595,
+      "radius": 0.142,
+      "targetPage": 11,
+      "hint": {
+       "en": "Remember the garden",
+       "zh-Hans": "记下花园",
+       "zh-Hant": "記下花園",
+       "ja": "庭を記憶に残す",
+       "ko": "정원을 기억하기",
+       "de": "Den Garten festhalten"
+      }
      }
     },
     {
@@ -6734,12 +6888,26 @@
      "maxColumns": 9,
      "maxRows": 12,
      "caption": {
-      "en": "Since then, twilight is the forest's treetop meeting time. Every evening the two share acorns and moonlight while the animals smile below.",
-      "zh-Hans": "从此黄昏成了森林的树梢约会时间，阿夜和阿昼每天黄昏分享橡果和月光，小动物们在树下笑着看。",
-      "zh-Hant": "從此黃昏成了森林的樹梢約會時間，阿夜和阿晝每天黃昏分享橡果和月光，小動物們在樹下笑著看。",
-      "ja": "それ以来、夕暮れは森のてっぺんの待ち合わせ時間になり、二匹は毎晩ドングリと月明かりを分け合い、下では動物たちがにこにこ見守りました。",
-      "ko": "그 뒤로 황혼은 숲 꼭대기의 만남 시간이 되었고, 둘은 매일 저녁 도토리와 달빛을 나누었으며 아래에서는 동물들이 미소 지으며 지켜보았어요.",
-      "de": "Seitdem war die Dämmerung die Treffenszeit in der Baumkrone des Waldes. Jeden Abend teilten sich die beiden Eicheln und Mondlicht, während die Tiere unten lächelten."
+      "en": "From then on, they saw the forest through two pairs of eyes.",
+      "zh-Hans": "从此，它们用两双眼睛认识森林。",
+      "zh-Hant": "從此，牠們用兩雙眼睛認識森林。",
+      "ja": "それから、ふたりの目で森を見つめるようになった。",
+      "ko": "그날부터 둘은 서로의 눈으로 숲을 알아 갔어요.",
+      "de": "Von nun an sahen sie den Wald mit zwei Paar Augen."
+     },
+     "hotspot": {
+      "x": 0.596,
+      "y": 0.456,
+      "radius": 0.15,
+      "targetPage": -1,
+      "hint": {
+       "en": "Revisit the story",
+       "zh-Hans": "回顾故事",
+       "zh-Hant": "回顧故事",
+       "ja": "物語を振り返る",
+       "ko": "이야기 돌아보기",
+       "de": "Geschichte noch einmal"
+      }
      }
     }
    ]
