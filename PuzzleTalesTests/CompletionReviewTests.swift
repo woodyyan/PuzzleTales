@@ -73,13 +73,38 @@ struct CompletionReviewTests {
 
         #expect(viewModel.isCompleted)
         #expect(viewModel.isReviewingCompletion)
-        #expect(!viewModel.isCompletionChromeVisible)
         #expect(!viewModel.isCompletionDetailsPresented)
         #expect(PuzzleEngine.isSolved(viewModel.slots))
         #expect(viewModel.displayStars == 3)
         #expect(viewModel.moveCount == 12)
         #expect(viewModel.formattedTime == "0:42")
         #expect(viewModel.showsRunStats)
+    }
+
+    @Test func completionRevealStartsOnlyOnceAndSettlesPermanently() {
+        var phase = CompletionRevealPhase.pending
+        let started = phase.begin()
+        #expect(started)
+        #expect(phase == .revealing)
+        let duplicateStart = phase.begin()
+        #expect(!duplicateStart)
+
+        // Normal end, cancellation, timeout and a tap all use the same
+        // terminal state. Late animation work cannot re-hide the controls.
+        phase.settle()
+        #expect(phase == .settled)
+        let restarted = phase.begin()
+        #expect(!restarted)
+        phase.settle()
+        #expect(phase == .settled)
+    }
+
+    @Test func completionReviewCanSettleWithoutStartingAnimation() {
+        var phase = CompletionRevealPhase.pending
+        phase.settle()
+        #expect(phase == .settled)
+        let restarted = phase.begin()
+        #expect(!restarted)
     }
 
     @Test func onlyExplicitReplayReshufflesFinishedPuzzle() {

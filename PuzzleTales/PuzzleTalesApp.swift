@@ -205,6 +205,9 @@ private struct ScreenshotSceneView: View {
                 puzzle(storyID: "summertrain", pageIndex: 0)
             case "puzzle-cat-01":
                 puzzle(storyID: "cat", pageIndex: 0)
+            case "completion-last-move":
+                // Regression fixture: one known swap away from completion.
+                puzzle(storyID: "underglow", pageIndex: 2)
             case "hotspot-underglow-03":
                 // Seeded complete below -> review-mode completion page with
                 // the floating hotspot disc and hint capsule.
@@ -287,6 +290,7 @@ private struct ScreenshotSceneView: View {
         case "detail-balloon": return ["balloon": 3]
         case "detail-mill": return ["mill": 4]
         case "puzzle-underglow-05": return ["underglow": 4]
+        case "completion-last-move": return ["underglow": 2]
         case "hotspot-underglow-03": return ["underglow": 3]
         case "reader-whale": return ["whale": 12]
         case "reader-underglow": return ["underglow": 12]
@@ -339,6 +343,15 @@ private struct ScreenshotSceneView: View {
                     store.recordCompletion(levelID: page.id, stars: index % 3 == 1 ? 2 : 3)
                 }
             }
+        }
+        if scene == "completion-last-move",
+           let story = stories.first(where: { $0.id == "underglow" }),
+           story.pages.indices.contains(2) {
+            store.saveActivePuzzle(
+                ActivePuzzle(columns: 3, rows: 3, slots: [1, 0, 2, 3, 4, 5, 6, 7, 8],
+                             moves: 8, seconds: 30, combo: 0, bestCombo: 2),
+                for: story.pages[2].id
+            )
         }
         return store
     }

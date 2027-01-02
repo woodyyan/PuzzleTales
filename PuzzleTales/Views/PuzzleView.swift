@@ -137,18 +137,17 @@ struct PuzzleView: View {
                     isSavingPhoto: isSavingPhoto,
                     isReviewMode: viewModel.isReviewingCompletion,
                     reduceMotion: viewModel.reduceMotionEnabled,
-                    animationToken: viewModel.completionAnimationToken,
-                    isChromeVisible: viewModel.isCompletionChromeVisible,
                     onReadStory: onReadStory,
                     onOpenDetails: viewModel.openCompletionDetails,
                     onNextLevel: onNextLevel,
                     onReplay: viewModel.restart,
                     onSave: savePhoto,
                     onClose: { dismiss() },
-                    onSettled: viewModel.revealCompletionChrome,
                     primaryTitleOverride: completionPrimaryTitle,
                     storyTitle: story.title
                 )
+                // Each newly solved run owns a fresh, independent reveal.
+                .id(viewModel.completionAnimationToken)
                 // iPhone Duo fold / camera regions: keep the caption capsule and
                 // action bar out of reserved regions.
                 .reservedRegionSafeArea()

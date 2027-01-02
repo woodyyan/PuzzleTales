@@ -1,5 +1,21 @@
 import SwiftUI
 
+/// One source of truth for the reveal and every completed-page control.
+/// Settling is terminal for this completion; only a new puzzle creates a new state.
+enum CompletionRevealPhase: Equatable {
+    case pending, revealing, settled
+
+    mutating func begin() -> Bool {
+        guard self == .pending else { return false }
+        self = .revealing
+        return true
+    }
+
+    mutating func settle() {
+        self = .settled
+    }
+}
+
 /// Story-first completion stage.
 ///
 /// One-shot three-act reveal, played once per completion. The picture starts
@@ -15,8 +31,9 @@ import SwiftUI
 ///            layout at the top of the screen
 ///   ④ 1.00s  the story beat rises under the picture on the cream background
 /// Then it freezes. No panel interrupts the view; the action bar fades in at the
-/// bottom and can be toggled by tapping the picture.
+/// bottom and stays visible until the player leaves or explicitly replays.
 struct CompletionOverlay: View {
+    @Environment(\.scenePhase) private var scenePhase
     let image: UIImage?
     let caption: String
     /// Optional story-progression hotspot; nil keeps the classic flow.
@@ -40,15 +57,12 @@ struct CompletionOverlay: View {
     let isSavingPhoto: Bool
     let isReviewMode: Bool
     let reduceMotion: Bool
-    let animationToken: Int
-    let isChromeVisible: Bool
     let onReadStory: () -> Void
     let onOpenDetails: () -> Void
     let onNextLevel: () -> Void
     let onReplay: () -> Void
     let onSave: () -> Void
     let onClose: () -> Void
-    let onSettled: () -> Void
     /// Big-picture cells replace the story flow's primary action with a
     /// single "back to the big picture" action (and drop the Story Map slot).
     var primaryTitleOverride: LocalizedStringKey? = nil
@@ -66,9 +80,8 @@ struct CompletionOverlay: View {
     @State private var sweepProgress: CGFloat = 0
     @State private var showsBackdrop = false
     @State private var showsCaption = false
-    @State private var isSettled = false
-    /// Invalidates an in-flight reveal when the player skips it by tapping.
-    @State private var generation = 0
+    @State private var revealPhase: CompletionRevealPhase = .pending
+    private var isSettled: Bool { revealPhase == .settled }
     /// Hotspot travel transition: 0 = settled, 1 = dived into the hotspot.
     @State private var dive: CGFloat = 0
     @State private var diveFlash: CGFloat = 0
@@ -126,10 +139,25 @@ struct CompletionOverlay: View {
                     .allowsHitTesting(false)
             }
         }
-        .task(id: animationToken) { await runReveal() }
-        .task(id: animationToken) {
-            // Branded share card, rendered once per completion.
-            if let image {
+        // Unlike a view-scoped .task, a late layout update cannot cancel
+        // the reveal and leave the controls permanently invisible.
+        .onAppear(perform: startRevealIfNeeded)
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                startRevealIfNeeded()
+            } else if revealPhase == .revealing {
+                settleImmediately()
+            }
+        }
+        .onDisappear {
+            // Returning from a cover or an interrupted presentation is a
+            // finished-picture review, never an unfinished animation.
+            settleImmediately()
+        }
+        .task(id: isSettled) {
+            // Make the share card only when the controls are ready, and retry
+            // on a reappearance if the previous preparation was interrupted.
+            if isSettled, shareURL == nil, let image {
                 shareURL = ShareCardRenderer.makeFile(
                     image: image,
                     title: storyTitle,
@@ -401,6 +429,11 @@ struct CompletionOverlay: View {
                     }
                     .buttonStyle(PressableButtonStyle())
                     .accessibilityIdentifier("puzzle.share")
+                } else {
+                    // Keep the four-slot layout stable while the card renders.
+                    secondaryButton("Share", icon: "square.and.arrow.up", identifier: "puzzle.share", action: {})
+                        .disabled(true)
+                        .opacity(0.5)
                 }
             }
         }
@@ -408,10 +441,11 @@ struct CompletionOverlay: View {
         .padding(.bottom, 20)
         .frame(maxWidth: .infinity)
         .frame(maxHeight: .infinity, alignment: .bottom)
-        .opacity(isChromeVisible ? 1 : 0)
-        .offset(y: isChromeVisible ? 0 : 8)
-        .allowsHitTesting(isChromeVisible)
-        .animation(.easeOut(duration: 0.45), value: isChromeVisible)
+        .opacity(isSettled ? 1 : 0)
+        .offset(y: isSettled ? 0 : 8)
+        .allowsHitTesting(isSettled)
+        .accessibilityHidden(!isSettled)
+        .animation(.easeOut(duration: 0.45), value: isSettled)
     }
 
     private var primaryButton: some View {
@@ -487,14 +521,39 @@ struct CompletionOverlay: View {
     // MARK: - Timeline
 
     @MainActor
-    private func runReveal() async {
-        generation += 1
-        let token = generation
-
-        if isReviewMode {
-            // Reopened finished level: no motion at all, straight to the still picture.
-            settleImmediately(token: token)
+    private func startRevealIfNeeded() {
+        guard !isSettled else { return }
+        // Reopened finished levels and inactive scenes go directly to the
+        // final stage; do not wait for an animation that may not play.
+        if isReviewMode || scenePhase != .active {
+            settleImmediately()
             return
+        }
+        guard revealPhase.begin() else { return }
+
+        // The reveal belongs to this completion's identity, not to a
+        // cancellable SwiftUI .task. Each suspension checks the terminal
+        // phase so a tap, background transition or watchdog stops it.
+        Task { @MainActor in
+            await runReveal()
+        }
+
+        // Independent deadline: even if the animation never reaches its
+        // normal end, restore the painting, caption, hotspot and controls.
+        DispatchQueue.main.asyncAfter(deadline: .now() + (reduceMotion ? 1.0 : 4.0)) {
+            if revealPhase == .revealing {
+                settleImmediately()
+            }
+        }
+    }
+
+    @MainActor
+    private func runReveal() async {
+        guard revealPhase == .revealing else { return }
+        defer {
+            if revealPhase == .revealing {
+                settleImmediately()
+            }
         }
 
         if reduceMotion {
@@ -506,22 +565,22 @@ struct CompletionOverlay: View {
                 showsCaption = true
             }
             try? await Task.sleep(nanoseconds: 320_000_000)
-            guard token == generation, !Task.isCancelled else { return }
-            finish(token: token)
+            guard revealPhase == .revealing, !Task.isCancelled else { return }
+            finishReveal()
             return
         }
 
         // ① 定格 0 – 0.35s: nothing moves. The pause is the reward — the
         // player confirms "it's finished" on the exact picture they solved.
         try? await Task.sleep(nanoseconds: 350_000_000)
-        guard token == generation, !Task.isCancelled else { return }
+        guard revealPhase == .revealing, !Task.isCancelled else { return }
 
         // ② 落笔 0.35 – 0.97s: light from the last merge along the seams,
         // backdrop fading at the same pace instead of snapping in.
         withAnimation(.easeOut(duration: 0.62)) { showsBackdrop = true }
         withAnimation(.easeOut(duration: 0.62)) { wave = 1 }
         try? await Task.sleep(nanoseconds: 620_000_000)
-        guard token == generation, !Task.isCancelled else { return }
+        guard revealPhase == .revealing, !Task.isCancelled else { return }
 
         // ③ 入画 0.97 – 1.87s: gold frame draws itself, one breath, light
         // sweep, then settle into the stage card (shrink + lift).
@@ -529,23 +588,24 @@ struct CompletionOverlay: View {
         withAnimation(.easeInOut(duration: 0.45)) { breath = 1 }
         withAnimation(.easeInOut(duration: 1.0)) { sweepProgress = 1 }
         try? await Task.sleep(nanoseconds: 450_000_000)
-        guard token == generation, !Task.isCancelled else { return }
+        guard revealPhase == .revealing, !Task.isCancelled else { return }
         withAnimation(.easeInOut(duration: 0.55)) { breath = 0 }
         withAnimation(.easeInOut(duration: 0.85)) { expand = 1 }
         try? await Task.sleep(nanoseconds: 850_000_000)
-        guard token == generation, !Task.isCancelled else { return }
+        guard revealPhase == .revealing, !Task.isCancelled else { return }
 
         // ④ 落字 2.27 – 3.27s
         withAnimation(.easeOut(duration: 0.55)) { showsCaption = true }
         try? await Task.sleep(nanoseconds: 1_000_000_000)
-        guard token == generation, !Task.isCancelled else { return }
+        guard revealPhase == .revealing, !Task.isCancelled else { return }
 
         // ⑤ 定格
-        finish(token: token)
+        finishReveal()
     }
 
-    /// Jump straight to the frozen picture (tap during the reveal skips it).
-    private func settleImmediately(token: Int) {
+    /// Jump straight to the frozen picture (tap, interruption or watchdog).
+    private func settleImmediately() {
+        guard !isSettled else { return }
         var transaction = Transaction()
         transaction.disablesAnimations = true
         withTransaction(transaction) {
@@ -556,21 +616,17 @@ struct CompletionOverlay: View {
             sweepProgress = 1
             showsBackdrop = true
             showsCaption = true
+            revealPhase.settle()
         }
-        finish(token: token)
     }
 
-    private func finish(token: Int) {
-        guard token == generation else { return }
-        withAnimation(.easeOut(duration: 0.3)) { isSettled = true }
-        onSettled()
+    private func finishReveal() {
+        guard revealPhase == .revealing else { return }
+        withAnimation(.easeOut(duration: 0.3)) { revealPhase.settle() }
     }
 
     private func handleBackgroundTap() {
-        guard !isSettled else { return }
-        // Skip the reveal; the picture freezes immediately.
-        generation += 1
-        settleImmediately(token: generation)
+        settleImmediately()
     }
 
     /// Dive into the glowing object, then advance. The picture scales up

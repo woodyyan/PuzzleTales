@@ -268,7 +268,9 @@ private struct PuzzlePieceView: View {
             y: isDragging ? 10 : 0
         )
         .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel("Puzzle piece row \(row + 1), column \(column + 1)")
+        .accessibilityIdentifier("puzzle.piece.\(pieceID)")
     }
 
     private var seamOverlay: some View {

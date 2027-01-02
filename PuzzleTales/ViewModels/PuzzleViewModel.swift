@@ -35,9 +35,6 @@ final class PuzzleViewModel: ObservableObject {
     /// finished picture is shown with no celebration, and only an explicit
     /// replay starts a new shuffle.
     @Published private(set) var isReviewingCompletion = false
-    /// Action bar visible under the settled, frozen picture. Toggled by tapping
-    /// the picture and hidden automatically after a few idle seconds.
-    @Published var isCompletionChromeVisible = false
     /// Run details (stars, time, moves, combo) drawer, opened from the caption.
     @Published var isCompletionDetailsPresented = false
     /// Bumped only when a puzzle is solved by the player, so the reveal plays
@@ -354,13 +351,6 @@ final class PuzzleViewModel: ObservableObject {
 
     // MARK: - Completion chrome
 
-    /// Called once the reveal has settled (or immediately when reviewing an
-    /// already-finished picture). The action bar then stays visible.
-    func revealCompletionChrome() {
-        guard isCompleted else { return }
-        isCompletionChromeVisible = true
-    }
-
     func openCompletionDetails() {
         guard isCompleted else { return }
         isCompletionDetailsPresented = true
@@ -370,8 +360,7 @@ final class PuzzleViewModel: ObservableObject {
         isCompletionDetailsPresented = false
     }
 
-    private func resetCompletionChrome() {
-        isCompletionChromeVisible = false
+    private func resetCompletionDetails() {
         isCompletionDetailsPresented = false
     }
 
@@ -440,7 +429,7 @@ final class PuzzleViewModel: ObservableObject {
         mergeEvent = MergeEvent()
         isCompleted = false
         isReviewingCompletion = false
-        resetCompletionChrome()
+        resetCompletionDetails()
         startTimer()
         // The freshly shuffled board is the new resume point.
         saveProgress()
@@ -461,7 +450,7 @@ final class PuzzleViewModel: ObservableObject {
         mergeEvent = MergeEvent()
         isCompleted = false
         isReviewingCompletion = false
-        resetCompletionChrome()
+        resetCompletionDetails()
         activePuzzle = saved
         startTimer()
     }
@@ -477,7 +466,7 @@ final class PuzzleViewModel: ObservableObject {
         bestCombo = result?.bestCombo ?? progressStore.bestCombo(for: level.id)
         combo = 0
         isNewComboRecord = false
-        resetCompletionChrome()
+        resetCompletionDetails()
         // Set before the picture is shown so the view sees both flags together
         // and skips the reveal animation for a reopened level.
         isReviewingCompletion = reviewing
@@ -536,7 +525,7 @@ final class PuzzleViewModel: ObservableObject {
             bestCombo: bestCombo
         )
         isNewComboRecord = progressStore.recordBestCombo(levelID: level.id, combo: bestCombo)
-        resetCompletionChrome()
+        resetCompletionDetails()
         completionAnimationToken += 1
         playSound { $0.playWin() }
         hapticsService.playCompletion(enabled: hapticsEnabled())

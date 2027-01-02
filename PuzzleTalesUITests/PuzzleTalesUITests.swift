@@ -123,6 +123,65 @@ final class PuzzleTalesUITests: XCTestCase {
     }
 
     @MainActor
+    func testCompletionActionsAppearAfterTheFinalMove() {
+        let app = launchCompletionFixture("completion-last-move")
+        solveLastMove(in: app)
+        assertCompletionActions(in: app)
+        XCTAssertTrue(app.descendants(matching: .any)["puzzle.completion.hotspot"].firstMatch.exists)
+    }
+
+    @MainActor
+    func testCompletionActionsSurviveBackgroundAndReturn() {
+        let app = launchCompletionFixture("completion-last-move")
+        solveLastMove(in: app)
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        assertCompletionActions(in: app)
+    }
+
+    @MainActor
+    func testCompletionReviewShowsAllActionsAndKeepsThemVisible() {
+        let app = launchCompletionFixture("hotspot-underglow-03")
+        assertCompletionActions(in: app)
+        // Tapping the artwork/background must never hide the settled bar.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.12, dy: 0.35)).tap()
+        assertCompletionActions(in: app)
+    }
+
+    @MainActor
+    private func launchCompletionFixture(_ scene: String) -> XCUIApplication {
+        XCUIDevice.shared.orientation = .portrait
+        let app = XCUIApplication()
+        app.launchArguments = ["--screenshot-scene", scene, "-AppleLanguages", "(en)"]
+        app.launch()
+        return app
+    }
+
+    @MainActor
+    private func solveLastMove(in app: XCUIApplication) {
+        let first = app.descendants(matching: .any)["puzzle.piece.1"].firstMatch
+        let second = app.descendants(matching: .any)["puzzle.piece.0"].firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 10))
+        XCTAssertTrue(second.waitForExistence(timeout: 10))
+        let start = first.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        let end = second.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        start.press(forDuration: 0.04, thenDragTo: end, withVelocity: .fast, thenHoldForDuration: 0)
+    }
+
+    @MainActor
+    private func assertCompletionActions(in app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
+        for id in ["puzzle.story-map", "puzzle.save-photo", "puzzle.replay", "puzzle.share"] {
+            let button = app.buttons[id].firstMatch
+            let ready = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "exists == true AND hittable == true AND enabled == true"),
+                object: button
+            )
+            XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed,
+                           "\(id) never became available", file: file, line: line)
+        }
+    }
+
+    @MainActor
     func testEndgameOpensAsSeventyPieces() throws {
         XCUIDevice.shared.orientation = .portrait
         let app = XCUIApplication()
