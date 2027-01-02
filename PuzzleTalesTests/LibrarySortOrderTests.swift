@@ -12,6 +12,43 @@ struct LibrarySortOrderTests {
         return (viewModel, progress, stories)
     }
 
+    @Test func heroFollowsNewestUnfinishedStoryWithoutResortingLibrary() throws {
+        let (viewModel, progress, stories) = try makeLibrary()
+        let latest = try #require(stories.last)
+        let previous = try #require(stories.dropLast().last)
+        #expect(viewModel.heroStory?.id == latest.id)
+
+        progress.saveActivePuzzle(unfinishedBoard(), for: latest.pages[0].id)
+        #expect(viewModel.sectionKind(for: latest) == .ongoing)
+        #expect(viewModel.heroStory?.id == latest.id)
+
+        for page in latest.pages.dropLast() {
+            progress.recordCompletion(levelID: page.id, stars: 1)
+        }
+        #expect(viewModel.heroStory?.id == latest.id)
+        let frozenSections = viewModel.sections
+        progress.recordCompletion(levelID: latest.pages.last!.id, stars: 1)
+        #expect(viewModel.heroStory?.id == previous.id)
+        #expect(viewModel.sections == frozenSections)
+
+        viewModel.apply(sort: .title)
+        #expect(viewModel.heroStory?.id == previous.id)
+        viewModel.apply(sort: .catalog)
+        #expect(viewModel.heroStory?.id == previous.id)
+
+        for story in stories {
+            for page in story.pages {
+                progress.recordCompletion(levelID: page.id, stars: 1)
+            }
+        }
+        #expect(viewModel.heroStory?.id == latest.id)
+        #expect(viewModel.sectionKind(for: latest) == .completed)
+
+        progress.resetAll()
+        #expect(viewModel.heroStory?.id == latest.id)
+        #expect(viewModel.sectionKind(for: latest) == .notStarted)
+    }
+
     @Test func threeSectionsKeepCatalogOrderAndSkipEmptySections() throws {
         let (viewModel, progress, stories) = try makeLibrary()
         // No progress yet: one single section, no empty headers.

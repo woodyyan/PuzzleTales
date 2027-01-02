@@ -42,11 +42,12 @@ final class PuzzleTalesUITests: XCTestCase {
         app.launch()
 
         try XCTSkipIf(app.frame.width < 360 || app.frame.height < 720, "Requires a full-size portrait window")
-        let hero = app.buttons["library.hero.moth2"]
+        let hero = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "library.hero.")).firstMatch
         XCTAssertTrue(hero.waitForExistence(timeout: 12))
+        let storyID = String(hero.identifier.dropFirst("library.hero.".count))
         hero.tap()
 
-        let firstLevel = app.buttons["story-level.moth2-01"]
+        let firstLevel = app.buttons["story-level.\(storyID)-01"]
         XCTAssertTrue(firstLevel.waitForExistence(timeout: 10))
         for _ in 0..<4 where !firstLevel.isHittable { app.swipeUp() }
         XCTAssertTrue(firstLevel.isHittable)
@@ -80,6 +81,38 @@ final class PuzzleTalesUITests: XCTestCase {
         // On the story detail page, normal edge navigation must work again.
         swipeRight(in: app, fromX: 0.005, y: 0.45)
         XCTAssertTrue(hero.waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    func testHeroSkipsCompletedStoryAndChangesActionForProgress() {
+        let app = XCUIApplication()
+        func launch(_ scene: String) -> XCUIElement {
+            app.launchArguments = ["--screenshot-scene", scene, "-AppleLanguages", "(en)"]
+            app.launch()
+            let hero = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "library.hero.")).firstMatch
+            XCTAssertTrue(hero.waitForExistence(timeout: 12))
+            return hero
+        }
+
+        var hero = launch("library")
+        let newest = hero.identifier
+        XCTAssertTrue(hero.label.contains("Start Exploring"))
+        app.terminate()
+
+        hero = launch("hero-in-progress")
+        XCTAssertEqual(hero.identifier, newest)
+        XCTAssertTrue(hero.label.contains("Continue Exploring"))
+        app.terminate()
+
+        hero = launch("hero-latest-completed")
+        XCTAssertNotEqual(hero.identifier, newest)
+        XCTAssertTrue(hero.label.contains("Start Exploring"))
+        app.terminate()
+
+        hero = launch("hero-all-completed")
+        XCTAssertEqual(hero.identifier, newest)
+        XCTAssertTrue(hero.label.contains("Story Collection"))
+        XCTAssertFalse(hero.label.contains("Start Exploring"))
     }
 
     @MainActor

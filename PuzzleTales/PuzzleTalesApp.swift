@@ -313,6 +313,21 @@ private struct ScreenshotSceneView: View {
                 store.markCellCompleted(cell, for: picture)
             }
         }
+        // Isolated UI regression fixtures; never modify real progress.
+        if scene == "hero-latest-completed", let latest = stories.last {
+            for page in latest.pages {
+                store.recordCompletion(levelID: page.id, stars: 1)
+            }
+        } else if scene == "hero-in-progress", let latest = stories.last,
+                  let first = latest.pages.first {
+            store.recordCompletion(levelID: first.id, stars: 1)
+        } else if scene == "hero-all-completed" {
+            for story in stories {
+                for page in story.pages {
+                    store.recordCompletion(levelID: page.id, stars: 1)
+                }
+            }
+        }
         for (storyID, count) in seedCounts(scene: scene) {
             guard let story = stories.first(where: { $0.id == storyID }) else { continue }
             for (index, page) in story.pages.prefix(count).enumerated() {

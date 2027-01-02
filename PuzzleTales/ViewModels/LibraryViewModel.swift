@@ -75,6 +75,14 @@ final class LibraryViewModel: ObservableObject {
         }
     }
 
+    /// The catalog is append-ordered by release. Always feature the most
+    /// recently added unfinished story, irrespective of the library sort.
+    /// When all stories are collected, keep the latest cover for revisiting.
+    /// Read live progress rather than the session-frozen section snapshot.
+    var heroStory: Story? {
+        stories.last(where: { sectionKind(for: $0) != .completed }) ?? stories.last
+    }
+
     func story(withID id: String) -> Story? {
         storyByID[id]
     }
@@ -143,7 +151,7 @@ final class LibraryViewModel: ObservableObject {
         ids.filter { freeIDs.contains($0) } + ids.filter { !freeIDs.contains($0) }
     }
 
-    private func sectionKind(for story: Story) -> StorySectionKind {
+    func sectionKind(for story: Story) -> StorySectionKind {
         let completed = progressStore.completedCount(in: story)
         if completed == story.pages.count { return .completed }
         let hasResumableBoard = story.pages.contains {

@@ -12,17 +12,18 @@ struct StoryLibraryView: View {
 
     private var palette: CinemaPalette { CinemaPalette(colorScheme: colorScheme) }
 
-    /// Hero feature: the newest story, falling back to the catalog tail.
-    private var heroStory: Story? {
-        viewModel.story(withID: "moth2") ?? viewModel.story(withID: "sky5") ?? viewModel.stories.last
-    }
+    private var heroStory: Story? { viewModel.heroStory }
 
-    /// First ongoing story for the Continue Exploring strip (default sort only).
+    /// Keep the strip separate from the Hero and ignore stale completed
+    /// cards in the session-frozen sections.
     private var continueStory: Story? {
         guard settingsStore.librarySortMode == .default,
-              let section = viewModel.sections.first(where: { $0.kind == .ongoing }),
-              let id = section.storyIDs.first else { return nil }
-        return viewModel.story(withID: id)
+              let section = viewModel.sections.first(where: { $0.kind == .ongoing }) else { return nil }
+        return section.storyIDs.compactMap { viewModel.story(withID: $0) }.first {
+            $0.id != heroStory?.id
+                && viewModel.sectionKind(for: $0) == .ongoing
+                && entitlements.isUnlocked(storyID: $0.id)
+        }
     }
     @State private var isSettingsPresented = false
 
@@ -54,7 +55,15 @@ struct StoryLibraryView: View {
                             VStack(alignment: .leading, spacing: 22) {
                                 BrandHeader(palette: palette)
                                 if let heroStory {
-                                    HeroCard(story: heroStory, imageStore: imageStore, palette: palette)
+                                    HeroCard(
+                                        story: heroStory,
+                                        progressKind: viewModel.sectionKind(for: heroStory),
+                                        completedCount: progressStore.completedCount(in: heroStory),
+                                        isLatest: heroStory.id == viewModel.stories.last?.id,
+                                        isLocked: !entitlements.isUnlocked(storyID: heroStory.id),
+                                        imageStore: imageStore,
+                                        palette: palette
+                                    )
                                 }
                                 if let continueStory {
                                     ContinueExploringCard(
@@ -88,6 +97,11 @@ struct StoryLibraryView: View {
                 .background(palette.background.ignoresSafeArea())
                 .navigationTitle("")
                 .navigationBarTitleDisplayMode(.inline)
+                // Value-based navigation keeps the open story stable when
+                // finishing a puzzle changes the Hero or Continue card.
+                .navigationDestination(for: Story.self) { story in
+                    StoryDetailView(story: story, imageStore: imageStore)
+                }
                 .toolbarBackground(palette.background, for: .navigationBar)
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -631,13 +645,37 @@ private struct BrandHeader: View {
 
 private struct HeroCard: View {
     let story: Story
+    let progressKind: StorySectionKind
+    let completedCount: Int
+    let isLatest: Bool
+    let isLocked: Bool
     let imageStore: StoryImageStore
     let palette: CinemaPalette
 
+    private var badgeTitle: LocalizedStringKey {
+        switch progressKind {
+        case .completed: return "Collected"
+        case .ongoing: return "In Progress"
+        default: return isLatest ? "New Story" : "Recommended Story"
+        }
+    }
+
+    private var actionTitle: LocalizedStringKey {
+        if isLocked { return "Preview Story" }
+        switch progressKind {
+        case .completed: return "Story Collection"
+        case .ongoing: return "Continue Exploring"
+        default: return "Start Exploring"
+        }
+    }
+
+    private var actionIcon: String {
+        if isLocked { return "lock.fill" }
+        return progressKind == .completed ? "book.fill" : "play.fill"
+    }
+
     var body: some View {
-        NavigationLink {
-            StoryDetailView(story: story, imageStore: imageStore)
-        } label: {
+        NavigationLink(value: story) {
             ZStack(alignment: .bottomLeading) {
                 if let image = imageStore.image(named: story.coverImage) {
                     Image(uiImage: image)
@@ -659,7 +697,7 @@ private struct HeroCard: View {
                 .frame(height: 400)
                 .allowsHitTesting(false)
 
-                Text("New Story")
+                Text(badgeTitle)
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.black.opacity(0.85))
                     .padding(.horizontal, 12)
@@ -687,15 +725,22 @@ private struct HeroCard: View {
                                 Text("Explore")
                                 Text(verbatim: "·")
                             }
-                            Text("\(story.pages.count) scenes")
+                            if progressKind == .ongoing || progressKind == .completed {
+                                Text(verbatim: "\(completedCount)/\(story.pages.count)")
+                            } else {
+                                Text("\(story.pages.count) scenes")
+                            }
                         }
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.white.opacity(0.9))
 
                         Spacer()
 
-                        Label("Start Exploring", systemImage: "play.fill")
+                        Label(actionTitle, systemImage: actionIcon)
                             .font(.subheadline.weight(.bold))
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.8)
+                            .multilineTextAlignment(.center)
                             .foregroundStyle(.black.opacity(0.88))
                             .padding(.horizontal, 18)
                             .padding(.vertical, 11)
@@ -738,9 +783,7 @@ private struct ContinueExploringCard: View {
                     .frame(height: 1)
             }
 
-            NavigationLink {
-                StoryDetailView(story: story, imageStore: imageStore)
-            } label: {
+            NavigationLink(value: story) {
                 ZStack(alignment: .bottomLeading) {
                     if let image = imageStore.image(named: nextImageName) {
                         Image(uiImage: image)
