@@ -6199,20 +6199,20 @@
   {
    "id": "bamboo",
    "title": {
-    "en": "Panda and Sparrow's Dream of Flight",
-    "zh-Hans": "熊猫与麻雀的飞行梦",
-    "zh-Hant": "熊貓與麻雀的飛行夢",
-    "ja": "パンダとスズメの空を飛ぶ夢",
-    "ko": "판다와 참새의 하늘을 나는 꿈",
-    "de": "Panda und Spatz und der Traum vom Fliegen"
+    "en": "Roly: First Flight",
+    "zh-Hans": "滚滚：追风",
+    "zh-Hant": "滾滾：追風",
+    "ja": "ローリー：風を追って",
+    "ko": "롤리: 바람을 따라",
+    "de": "Roly: Erster Flug"
    },
    "subtitle": {
-    "en": "A panda who longs to fly, a sparrow who won't give up on him, and a new way to soar.",
-    "zh-Hans": "想飞的熊猫、不放弃它的麻雀，和一种不一样的飞法。",
-    "zh-Hant": "想飛的熊貓、不放棄它的麻雀，和一種不一樣的飛法。",
-    "ja": "空に憧れるパンダと、諦めないスズメが見つけた、新しい飛び方のお話です。",
-    "ko": "하늘을 동경하는 판다와 포기하지 않는 참새가 찾아낸 새로운 날기 방식에 대한 이야기예요.",
-    "de": "Ein Panda, der sich danach sehnte zu fliegen, ein Spatz, der ihn nicht aufgab, und eine neue Art zu schweben."
+    "en": "A panda dreams of flying, with a little sparrow by his side.",
+    "zh-Hans": "想飞的熊猫和一只不离不弃的麻雀。",
+    "zh-Hant": "想飛的熊貓和一隻不離不棄的麻雀。",
+    "ja": "空に憧れるパンダと、いつもそばにいる小さなスズメ。",
+    "ko": "하늘을 꿈꾸는 판다와 늘 곁을 지키는 작은 참새.",
+    "de": "Ein Panda träumt vom Fliegen, ein kleiner Spatz bleibt an seiner Seite."
    },
    "coverImage": "GameContent/Images/bamboo/p01.webp",
    "pages": [
@@ -6222,12 +6222,26 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "In the bamboo grove, Roly the panda gazes up at the sky, watching Chirp the sparrow flit about, his eyes full of longing.",
-      "zh-Hans": "竹林里，熊猫阿滚滚仰头望着天空，看麻雀阿啾飞来飞去，满眼都是羡慕。",
-      "zh-Hant": "竹林裡，熊貓阿滾滾仰頭望著天空，看麻雀阿啾飛來飛去，滿眼都是羨慕。",
-      "ja": "竹林でパンダのローリーは空を見上げ、飛び回るスズメのチャープをうらやましそうに眺めていました。",
-      "ko": "대나무 숲에서 판다 롤리는 하늘을 올려다보며 날아다니는 참새 처프를 부러운 눈으로 바라보았어요.",
-      "de": "Im Bambushain schaute Roly der Panda zum Himmel hinauf und sah Chirp dem Spatz beim Herumflattern zu, die Augen voller Sehnsucht."
+      "en": "Roly wants to fly through the sky, just like Chirp.",
+      "zh-Hans": "阿滚滚也想像阿啾一样，飞上天空。",
+      "zh-Hant": "阿滾滾也想像阿啾一樣，飛上天空。",
+      "ja": "ローリーもチャープのように空を飛びたかった。",
+      "ko": "롤리도 처프처럼 하늘을 날고 싶었어요.",
+      "de": "Roly möchte wie Chirp durch die Lüfte fliegen."
+     },
+     "hotspot": {
+      "x": 0.51,
+      "y": 0.486,
+      "radius": 0.085,
+      "targetPage": 1,
+      "hint": {
+       "en": "Follow the feather",
+       "zh-Hans": "跟着羽毛",
+       "zh-Hant": "跟著羽毛",
+       "ja": "羽を追って",
+       "ko": "깃털을 따라",
+       "de": "Der Feder folgen"
+      }
      }
     },
     {
@@ -6236,12 +6250,26 @@
      "maxColumns": 7,
      "maxRows": 7,
      "caption": {
-      "en": "Chirp lands on his head and asks what's wrong. Roly says he wants to fly. Chirp flaps her wings: \"Come on, I'll teach you!\"",
-      "zh-Hans": "阿啾落在它头顶问它怎么了，它说想飞，阿啾拍拍翅膀：「来，我教你飞！」",
-      "zh-Hant": "阿啾落在它頭頂問它怎麼了，它說想飛，阿啾拍拍翅膀：「來，我教你飛！」",
-      "ja": "チャープが頭に止まって理由を聞くと、ローリーは飛びたいと言い、チャープは羽をばたつかせて「来て、私が教えてあげる！」と言いました。",
-      "ko": "처프가 머리에 앉아 무슨 일이냐고 묻자 롤리는 날고 싶다고 했고, 처프는 날개를 퍼덕이며 “이리 와, 내가 가르쳐 줄게!”라고 말했어요.",
-      "de": "Chirp landete auf seinem Kopf und fragte, was los sei. Roly sagte, er wolle fliegen. Chirp flatterte mit den Flügeln: „Komm, ich bringe es dir bei!“"
+      "en": "Chirp says, “We can find a way together.”",
+      "zh-Hans": "阿啾说，我们可以一起想办法。",
+      "zh-Hant": "阿啾說，我們可以一起想辦法。",
+      "ja": "チャープは「一緒に考えよう」と言った。",
+      "ko": "처프가 말했어요. “같이 방법을 찾아보자.”",
+      "de": "Chirp sagt: „Wir finden gemeinsam einen Weg.“"
+     },
+     "hotspot": {
+      "x": 0.73,
+      "y": 0.374,
+      "radius": 0.102,
+      "targetPage": 2,
+      "hint": {
+       "en": "Head to the flight festival",
+       "zh-Hans": "前往飞行节",
+       "zh-Hant": "前往飛行節",
+       "ja": "飛行祭へ",
+       "ko": "비행 축제로",
+       "de": "Zum Flugfest"
+      }
      }
     },
     {
@@ -6250,12 +6278,26 @@
      "maxColumns": 7,
      "maxRows": 8,
      "caption": {
-      "en": "First try: Roly jumps from the top of a bamboo stalk and lands with a thump in a pile of leaves.",
-      "zh-Hans": "第一次，阿滚滚站上竹梢往下跳，咚的一声摔进了竹叶堆里。",
-      "zh-Hant": "第一次，阿滾滾站上竹梢往下跳，咚的一聲摔進了竹葉堆裡。",
-      "ja": "一回目は竹のてっぺんから跳び、どすんと葉っぱの山に落ちてしまいました。",
-      "ko": "첫 번째 시도에서는 대나무 꼭대기에서 뛰어내렸다가 쿵 하고 나뭇잎 더미에 떨어졌어요.",
-      "de": "Erster Versuch: Roly sprang von der Spitze eines Bambushalms und landete mit einem Plumps in einem Blätterhaufen."
+      "en": "I'll fly over the bamboo forest before sunset!",
+      "zh-Hans": "今天日落前，我也要飞越竹海！",
+      "zh-Hant": "今天日落前，我也要飛越竹海！",
+      "ja": "日が沈むまでに、竹林の上を飛ぶぞ！",
+      "ko": "해가 지기 전에 나도 대나무 숲을 날아넘을 거야!",
+      "de": "Noch vor Sonnenuntergang fliege ich über den Bambuswald!"
+     },
+     "hotspot": {
+      "x": 0.864,
+      "y": 0.557,
+      "radius": 0.102,
+      "targetPage": 3,
+      "hint": {
+       "en": "Make the wings",
+       "zh-Hans": "制作翅膀",
+       "zh-Hant": "製作翅膀",
+       "ja": "翼を作る",
+       "ko": "날개 만들기",
+       "de": "Flügel bauen"
+      }
      }
     },
     {
@@ -6264,12 +6306,26 @@
      "maxColumns": 7,
      "maxRows": 8,
      "caption": {
-      "en": "Second try: he straps on bamboo-leaf wings and runs, but rolls into a big ball all the way to the pond.",
-      "zh-Hans": "第二次，它绑上竹叶翅膀跑起来，结果滚成了一个大球，一路滚到水潭边。",
-      "zh-Hant": "第二次，它綁上竹葉翅膀跑起來，結果滾成了一個大球，一路滾到水潭邊。",
-      "ja": "二回目は竹の葉の翼をつけて走りましたが、大きなボールみたいに転がって池まで行ってしまいました。",
-      "ko": "두 번째 시도에서는 대나무 잎 날개를 달고 달렸지만, 커다란 공처럼 굴러 연못까지 가 버렸어요.",
-      "de": "Zweiter Versuch: Er schnallte sich Flügel aus Bambusblättern um und rannte los, rollte aber als große Kugel bis zum Teich."
+      "en": "Together, they made a pair of bamboo-leaf wings.",
+      "zh-Hans": "它们一起造出了一双竹叶翅膀。",
+      "zh-Hant": "牠們一起造出了一雙竹葉翅膀。",
+      "ja": "二匹は一緒に竹の葉で翼を作った。",
+      "ko": "둘은 함께 대나무 잎으로 날개를 만들었어요.",
+      "de": "Gemeinsam bauten sie Flügel aus Bambusblättern."
+     },
+     "hotspot": {
+      "x": 0.711,
+      "y": 0.606,
+      "radius": 0.13,
+      "targetPage": 4,
+      "hint": {
+       "en": "Test the wings",
+       "zh-Hans": "试飞翅膀",
+       "zh-Hant": "試飛翅膀",
+       "ja": "翼で試し飛び",
+       "ko": "시험 비행",
+       "de": "Flügel erproben"
+      }
      }
     },
     {
@@ -6278,12 +6334,26 @@
      "maxColumns": 7,
      "maxRows": 9,
      "caption": {
-      "en": "Third try: he glides from a steep slope and still drops straight into the leaves. Even Chirp is too tired to flap.",
-      "zh-Hans": "第三次，它从陡坡滑翔，还是直直坠进竹叶堆，阿啾也累得扑腾不动了。",
-      "zh-Hant": "第三次，它從陡坡滑翔，還是直直墜進竹葉堆，阿啾也累得撲騰不動了。",
-      "ja": "三回目は急な坂から滑空してもまっすぐ葉っぱの中へ落ちてしまい、チャープも疲れて羽を動かせなくなりました。",
-      "ko": "세 번째 시도에서는 가파른 비탈에서 활공했지만 곧장 나뭇잎 속으로 떨어졌고, 처프도 지쳐 날개를 퍼덕일 수 없게 되었어요.",
-      "de": "Dritter Versuch: Er glitt von einem steilen Hang und fiel trotzdem geradewegs in die Blätter. Sogar Chirp war zu müde zum Flattern."
+      "en": "The wings flapped, but Roly couldn't fly.",
+      "zh-Hans": "翅膀会扇动，熊猫却飞不起来。",
+      "zh-Hant": "翅膀會扇動，熊貓卻飛不起來。",
+      "ja": "翼は動いても、ローリーは飛べなかった。",
+      "ko": "날개는 움직였지만, 롤리는 날지 못했어요.",
+      "de": "Die Flügel flatterten, doch Roly konnte nicht fliegen."
+     },
+     "hotspot": {
+      "x": 0.847,
+      "y": 0.761,
+      "radius": 0.112,
+      "targetPage": 5,
+      "hint": {
+       "en": "Try a different wing",
+       "zh-Hans": "换一种翅膀",
+       "zh-Hant": "換一種翅膀",
+       "ja": "別の翼を試す",
+       "ko": "다른 날개 시도",
+       "de": "Andere Flügel ausprobieren"
+      }
      }
     },
     {
@@ -6292,12 +6362,26 @@
      "maxColumns": 7,
      "maxRows": 9,
      "caption": {
-      "en": "Roly loses heart and hides behind the bamboo hut, thinking he's too heavy to ever fly.",
-      "zh-Hans": "阿滚滚泄了气，躲到竹屋后面，觉得自己太重，这辈子都飞不起来。",
-      "zh-Hant": "阿滾滾洩了氣，躲到竹屋後面，覺得自己太重，這輩子都飛不起來。",
-      "ja": "ローリーはがっかりして竹の小屋の後ろに隠れ、自分は重すぎて一生飛べないのだと思いました。",
-      "ko": "롤리는 실망해서 대나무 오두막 뒤에 숨었고, 자기는 너무 무거워 평생 날 수 없을 거라고 생각했어요.",
-      "de": "Roly verlor den Mut und versteckte sich hinter der Bambushütte. Er dachte, er sei zu schwer, um je zu fliegen."
+      "en": "For the first time, Roly really lifted off the ground!",
+      "zh-Hans": "第一次，阿滚滚真的离开了地面！",
+      "zh-Hant": "第一次，阿滾滾真的離開了地面！",
+      "ja": "ローリーは初めて本当に地面を離れた！",
+      "ko": "처음으로 롤리가 정말 땅에서 떠올랐어요!",
+      "de": "Zum ersten Mal hob Roly wirklich vom Boden ab!"
+     },
+     "hotspot": {
+      "x": 0.714,
+      "y": 0.264,
+      "radius": 0.092,
+      "targetPage": 6,
+      "hint": {
+       "en": "The wing is about to tear",
+       "zh-Hans": "翼面快裂开了",
+       "zh-Hant": "翼面快裂開了",
+       "ja": "翼が破れそう",
+       "ko": "날개가 찢어지려 해",
+       "de": "Der Flügel reißt gleich"
+      }
      }
     },
     {
@@ -6306,12 +6390,26 @@
      "maxColumns": 8,
      "maxRows": 10,
      "caption": {
-      "en": "Chirp searches a long time and finds him in the bamboo. Fly or not, she says softly, you're my best friend.",
-      "zh-Hans": "阿啾找了它很久，在竹丛里找到它，轻声说：飞不飞都没关系，你是我最好的朋友。",
-      "zh-Hant": "阿啾找了它很久，在竹叢裡找到它，輕聲說：飛不飛都沒關係，你是我最好的朋友。",
-      "ja": "チャープは長く探して竹の茂みでローリーを見つけ、「飛べても飛べなくても、あなたは私の一番の友だちだよ」とそっと言いました。",
-      "ko": "처프는 한참 찾아다니다 대나무 덤불에서 롤리를 발견하고 “날 수 있든 없든, 넌 내 가장 친한 친구야”라고 다정하게 말했어요.",
-      "de": "Chirp suchte lange und fand ihn im Bambus. Ob du fliegst oder nicht, sagte sie leise, du bist mein bester Freund."
+      "en": "A gust of wind shattered his dream of flight.",
+      "zh-Hans": "一阵大风，吹碎了它的飞行梦。",
+      "zh-Hant": "一陣大風，吹碎了牠的飛行夢。",
+      "ja": "強い風が、空を飛ぶ夢を吹き飛ばした。",
+      "ko": "거센 바람이 롤리의 꿈을 산산조각 냈어요.",
+      "de": "Eine Windböe zerstörte seinen Traum vom Fliegen."
+     },
+     "hotspot": {
+      "x": 0.82,
+      "y": 0.254,
+      "radius": 0.128,
+      "targetPage": 7,
+      "hint": {
+       "en": "Head to the shelter",
+       "zh-Hans": "去避风棚",
+       "zh-Hant": "去避風棚",
+       "ja": "風よけ小屋へ",
+       "ko": "바람막이 쉼터로",
+       "de": "Zum Unterstand"
+      }
      }
     },
     {
@@ -6320,12 +6418,26 @@
      "maxColumns": 8,
      "maxRows": 10,
      "caption": {
-      "en": "Chirp takes him to a bamboo swing. At the highest point he lets go and \"floats\" out over the pond.",
-      "zh-Hans": "阿啾带它去荡竹秋千，荡到最高点时阿滚滚松开手——它「飘」了出去，划过水潭上空。",
-      "zh-Hant": "阿啾帶它去蕩竹鞦韆，盪到最高點時阿滾滾鬆開手——它「飄」了出去，劃過水潭上空。",
-      "ja": "チャープが竹のブランコへ連れて行くと、ローリーは一番高いところで手を離し、池の上へふわりと「浮かんで」いきました。",
-      "ko": "처프가 대나무 그네로 데려가자 롤리는 가장 높은 지점에서 손을 놓고 연못 위로 둥실 “떠올라” 갔어요.",
-      "de": "Chirp nahm ihn mit zu einer Bambusschaukel. Am höchsten Punkt ließ er los und „schwebte“ über den Teich hinaus."
+      "en": "Even if you can't fly, you're still my best friend.",
+      "zh-Hans": "就算不会飞，你也是我最好的朋友。",
+      "zh-Hant": "就算不會飛，你也是我最好的朋友。",
+      "ja": "飛べなくても、君は私の一番の友だちだよ。",
+      "ko": "날지 못해도 넌 내 가장 친한 친구야.",
+      "de": "Auch wenn du nicht fliegen kannst, bist du mein bester Freund."
+     },
+     "hotspot": {
+      "x": 0.851,
+      "y": 0.217,
+      "radius": 0.084,
+      "targetPage": 8,
+      "hint": {
+       "en": "Look at that bamboo leaf",
+       "zh-Hans": "看那片竹叶",
+       "zh-Hant": "看那片竹葉",
+       "ja": "あの竹の葉を見て",
+       "ko": "저 대나무 잎을 봐",
+       "de": "Sieh das Bambusblatt"
+      }
      }
     },
     {
@@ -6334,12 +6446,26 @@
      "maxColumns": 8,
      "maxRows": 11,
      "caption": {
-      "en": "He was born to \"swing-fly\": the bamboo is his wing, and for the first time he knows how flying feels.",
-      "zh-Hans": "原来它天生就适合「荡着飞」，竹子就是它的翅膀，它第一次尝到了飞的感觉。",
-      "zh-Hant": "原來它天生就適合「蕩著飛」，竹子就是它的翅膀，它第一次嚐到了飛的感覺。",
-      "ja": "ローリーは「揺れて飛ぶ」のが得意で、竹が翼になって、初めて空を飛ぶ気持ちを知りました。",
-      "ko": "롤리는 원래 “그네 타며 날기”에 타고났고, 대나무가 날개가 되어 처음으로 나는 기분을 알게 되었어요.",
-      "de": "Er war zum „Schaukelfliegen“ geboren: Der Bambus war sein Flügel, und zum ersten Mal wusste er, wie sich Fliegen anfühlte."
+      "en": "A kite can fly without flapping its wings!",
+      "zh-Hans": "风筝不拍翅膀，也能飞起来！",
+      "zh-Hant": "風箏不拍翅膀，也能飛起來！",
+      "ja": "凧は翼を羽ばたかせなくても飛べる！",
+      "ko": "연은 날개를 퍼덕이지 않아도 날 수 있어!",
+      "de": "Ein Drachen kann auch ohne Flügelschlag fliegen!"
+     },
+     "hotspot": {
+      "x": 0.85,
+      "y": 0.631,
+      "radius": 0.125,
+      "targetPage": 9,
+      "hint": {
+       "en": "Harness the kite's power",
+       "zh-Hans": "借风筝的力量",
+       "zh-Hant": "借風箏的力量",
+       "ja": "凧の力を借りる",
+       "ko": "연의 힘을 빌려",
+       "de": "Die Kraft des Drachens nutzen"
+      }
      }
     },
     {
@@ -6348,12 +6474,26 @@
      "maxColumns": 8,
      "maxRows": 11,
      "caption": {
-      "en": "Chirp teaches him to kick, let go, and pick his landing. Again and again he swings farther and steadier.",
-      "zh-Hans": "阿啾教它摆腿、松手、看落点，阿滚滚一次次荡出去，越荡越远、越荡越稳。",
-      "zh-Hant": "阿啾教它擺腿、鬆手、看落點，阿滾滾一次次盪出去，越蕩越遠、越蕩越穩。",
-      "ja": "チャープが足の蹴り方や手の離し方、着地の場所を教えると、ローリーは何度も揺れて、どんどん遠くへ安定して飛べるようになりました。",
-      "ko": "처프가 발 구르는 법과 손 놓는 법, 착지할 곳 고르는 법을 가르쳐 주자 롤리는 거듭 그네를 타며 점점 더 멀리, 더 안정적으로 날게 되었어요.",
-      "de": "Chirp brachte ihm bei, sich abzustoßen, loszulassen und seine Landung zu wählen. Immer wieder schaukelte er weiter und sicherer."
+      "en": "This time, Roly will fly his own way.",
+      "zh-Hans": "这一次，它要用自己的方式飞。",
+      "zh-Hant": "這一次，牠要用自己的方式飛。",
+      "ja": "今度こそ、ローリーは自分のやり方で飛ぶ。",
+      "ko": "이번에는 롤리만의 방식으로 날 거예요.",
+      "de": "Diesmal wird Roly auf seine eigene Weise fliegen."
+     },
+     "hotspot": {
+      "x": 0.8,
+      "y": 0.448,
+      "radius": 0.106,
+      "targetPage": 10,
+      "hint": {
+       "en": "Take off into the wind",
+       "zh-Hans": "迎风起飞",
+       "zh-Hant": "迎風起飛",
+       "ja": "風に向かって飛ぶ",
+       "ko": "바람을 맞으며 이륙",
+       "de": "Gegen den Wind abheben"
+      }
      }
     },
     {
@@ -6362,12 +6502,26 @@
      "maxColumns": 8,
      "maxRows": 12,
      "caption": {
-      "en": "On Bamboo Flight Day, Roly swings the longest arc of all. The animals cheer below while Chirp judges beside him.",
-      "zh-Hans": "竹林飞行节那天，阿滚滚从竹秋千上荡出最远的一道弧线，小动物们在下面欢呼，阿啾在旁边当裁判。",
-      "zh-Hant": "竹林飛行節那天，阿滾滾從竹鞦韆上盪出最遠的一道弧線，小動物們在下面歡呼，阿啾在旁邊當裁判。",
-      "ja": "竹林飛行祭の日、ローリーは一番遠くまで大きな弧を描いて飛び、下では動物たちが歓声を上げ、そばではチャープが審判をしていました。",
-      "ko": "대나무 숲 비행 축제 날, 롤리는 가장 먼 곳까지 커다란 포물선을 그리며 날았고, 아래에서는 동물들이 환호했으며 곁에서는 처프가 심판을 보고 있었어요.",
-      "de": "Am Bambus-Flugtag schaukelte Roly den längsten Bogen von allen. Die Tiere jubelten unten, während Chirp neben ihm als Schiedsrichterin saß."
+      "en": "At last, Roly and Chirp flew over the bamboo forest together.",
+      "zh-Hans": "阿滚滚和阿啾，终于一起飞越竹海。",
+      "zh-Hant": "阿滾滾和阿啾，終於一起飛越竹海。",
+      "ja": "ローリーとチャープは、ついに一緒に竹林を飛び越えた。",
+      "ko": "마침내 롤리와 처프가 함께 대나무 숲을 날아넘었어요.",
+      "de": "Endlich flogen Roly und Chirp gemeinsam über den Bambuswald."
+     },
+     "hotspot": {
+      "x": 0.835,
+      "y": 0.173,
+      "radius": 0.124,
+      "targetPage": 11,
+      "hint": {
+       "en": "Fly toward the hill",
+       "zh-Hans": "飞向山丘",
+       "zh-Hant": "飛向山丘",
+       "ja": "丘へ飛ぶ",
+       "ko": "언덕으로 날기",
+       "de": "Zum Hügel fliegen"
+      }
      }
     },
     {
@@ -6376,12 +6530,26 @@
      "maxColumns": 9,
      "maxRows": 12,
      "caption": {
-      "en": "At dusk, the two sit atop the tallest bamboo watching the sunset. Chirp says: you could always fly, just in your own way.",
-      "zh-Hans": "黄昏，两只坐在最高的竹子上看夕阳，阿啾说：你一直都会飞，只是方式不一样。",
-      "zh-Hant": "黃昏，兩隻坐在最高的竹子上看夕陽，阿啾說：你一直都會飛，只是方式不一樣。",
-      "ja": "夕暮れ、二匹は一番高い竹の上で夕日を眺め、チャープは「あなたはいつでも飛べたんだよ、自分のやり方でね」と言いました。",
-      "ko": "해 질 무렵 둘은 가장 높은 대나무 위에 앉아 노을을 바라보았고, 처프는 “넌 언제든 날 수 있었어, 너만의 방식으로”라고 말했어요.",
-      "de": "In der Abenddämmerung saßen die beiden auf dem höchsten Bambus und sahen dem Sonnenuntergang zu. Chirp sagte: Du konntest schon immer fliegen, nur auf deine eigene Weise."
+      "en": "Every dream has its own way of taking flight.",
+      "zh-Hans": "原来每一个梦想，都有自己的飞法。",
+      "zh-Hant": "原來每一個夢想，都有自己的飛法。",
+      "ja": "どんな夢にも、自分だけの飛び方があるんだ。",
+      "ko": "모든 꿈에는 저마다의 날아오르는 방법이 있답니다.",
+      "de": "Jeder Traum hat seine eigene Art, abzuheben."
+     },
+     "hotspot": {
+      "x": 0.812,
+      "y": 0.772,
+      "radius": 0.108,
+      "targetPage": -1,
+      "hint": {
+       "en": "Revisit the story",
+       "zh-Hans": "回顾故事",
+       "zh-Hant": "回顧故事",
+       "ja": "物語を振り返る",
+       "ko": "이야기 다시 보기",
+       "de": "Geschichte ansehen"
+      }
      }
     }
    ]
